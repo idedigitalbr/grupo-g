@@ -1,0 +1,33 @@
+# Changelog
+
+## V3.0 — Premium Gold consolidado
+
+- Mantida a estrutura de dados, rotas e módulos de negócio da V2, com nova camada de componentes de catálogo, vitrine e conteúdo.
+- Analisadas as 23 páginas Stitch e reunidos os padrões pertinentes em uma única aplicação.
+- Paleta Premium Gold, cabeçalho, sidebar, cards, tipografia editorial, formulários e estados visuais harmonizados.
+- Catálogo filtrável, comparação, galeria, seleção de soluções, solicitação por loja e acompanhamento local.
+- 24 minissites históricos e seis perfis profissionais demonstrativos com abas compartilhadas.
+- Contato e atendimento administrativo, ajuda, dicas, carrossel, novos atalhos de navegação e CRM visual.
+- Deduplicação de imagens e conversão para WebP; Tailwind compilado e ícones locais.
+- Corrigido fechamento dos modais e vinculação de projetos às oportunidades.
+- Checkout transacional substituído por orçamento conforme escopo G+.
+- Testes de fumaça e auditoria DOM em Chromium, com resultados e limites documentados.
+
+
+## V2.0 — Protótipo ampliado
+
+- Reorganização do portal público com G+ Business e G+ Connect.
+- Diretório de lojas com 24 minissites e sinalização de vínculo confirmado versus histórico a confirmar.
+- Diretório profissional com perfis e portfólios demonstrativos.
+- Jornada de cliente com Meu Projeto G+ em três etapas e seleção de profissionais.
+- Painéis de cliente, profissional, lojista, parceiro, colaborador (subperfil) e administração.
+- CRM Kanban por loja, catálogo, campanhas, cupons, pontos e equipe multi-loja.
+- Programa de pontos, estrelas, missões, ranking, premiação e benefícios com regras históricas sinalizadas como pendentes.
+- Clube de Parceiros com voucher de 15 minutos, validação por código e limite mensal demonstrativo.
+- Benefícios para colaboradores em educação, saúde, gastronomia e serviços.
+- Eventos, RSVP, check-in, NPS, conteúdo e moderação.
+- CRM omnichannel demonstrativo, segmentação, relatórios, exportações e migração do legado.
+- Simulador de rateio, governança de premiações, modelo econômico e ativos digitais.
+- Roadmap com 12 sprints de referência e prévias de recursos pós-lançamento.
+- Design responsivo, busca, filtros, mapa ilustrativo, modais e persistência local.
+- Documentação de escopo, regras, rastreabilidade, pendências e QA.

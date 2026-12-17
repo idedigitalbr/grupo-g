@@ -1,0 +1,46 @@
+import PublicLayout from './PublicLayout';
+import { assetUrl, useLegacyData, type LegacyEvent } from './useLegacyData';
+
+function EventCard({ event, action }: { event: LegacyEvent; action: boolean }) {
+  return <article className="event-card"><img src={assetUrl('assets/img/stitch/photo-20.webp')} alt="Encontro G+" /><div className="event-card-body"><span className="eyebrow">{event.date} · {event.time}</span><h3>{event.name}</h3><p>{event.place}</p><div className="flex justify-between items-center mt-4"><span className="chip chip-neutral">{event.status}</span>{action ? <button className="text-link" type="button" data-action="event-public-rsvp" data-id={event.id}>Tenho interesse ↗</button> : <a className="text-link" href="#/eventos">Ver agenda ↗</a>}</div></div></article>;
+}
+
+export function BenefitsPage({ ready }: { ready: boolean }) {
+  const data = useLegacyData(ready);
+  return <PublicLayout><main className="public-page"><div className="container-wide"><div className="breadcrumb"><a href="#/">Início</a> / Benefícios</div><div className="explore-heading"><div><span className="section-kicker">G+ PARTNER</span><h1 className="display-title">Vantagens que fazem parte da rede.</h1><p className="section-copy">Benefícios demonstrativos de parceiros externos, com regras, validade e elegibilidade por nível.</p></div></div>
+    {!data ? <p role="status">Carregando benefícios…</p> : <div className="grid-cards-3">{data.benefits.map((benefit) => <article className="benefit-card" key={benefit.id}><img src={assetUrl(benefit.img)} alt="" /><div className="benefit-card-body"><div className="flex items-center justify-between"><span className="chip chip-blue">{benefit.stars} estrela(s)</span><span className="chip chip-neutral">{benefit.validity}</span></div><h3>{benefit.name}</h3><p>{benefit.partner} · {benefit.category}</p><div className="benefit-rule">{benefit.rule}</div><button className="pill-btn pill-outline w-full" type="button" data-action="open-role-from-benefit">Acessar benefício ↗</button></div></article>)}</div>}
+    <div className="detail-side-note mt-8">A ativação e validação real dependem de elegibilidade, regras aprovadas, disponibilidade do parceiro e integração de produção. No protótipo, o código é demonstrativo.</div>
+  </div></main></PublicLayout>;
+}
+
+export function CampaignsPage({ ready }: { ready: boolean }) {
+  const data = useLegacyData(ready);
+  const campaigns = data?.campaigns.filter((campaign) => campaign.status !== 'Encerrada') ?? [];
+  return <PublicLayout><main className="public-page"><div className="container-wide"><div className="breadcrumb"><a href="#/">Início</a> / Campanhas</div><span className="section-kicker">G+ BUSINESS</span><h1 className="display-title">Campanhas e oportunidades.</h1><p className="section-copy mb-8">Acompanhe as ações das lojas da base G+. Consulte as condições diretamente com a empresa responsável.</p>
+    {!data ? <p role="status">Carregando campanhas…</p> : campaigns.length ? <div className="grid-cards-3">{campaigns.map((campaign) => <article className="event-card" key={campaign.id}><img src={assetUrl(data.banners[0]?.image || 'assets/img/stitch/photo-00.webp')} alt="Campanha G+" /><div className="event-card-body"><span className="eyebrow">{campaign.period} · {campaign.audience}</span><h3>{campaign.name}</h3><p>{data.stores.find((store) => store.id === campaign.store)?.name || 'Loja'}</p><div className="flex justify-between items-center mt-4"><span className="chip chip-neutral">{campaign.status}</span><a className="text-link" href={`#/lojas/${campaign.store}`}>Ver loja ↗</a></div><small className="block mt-3 text-gray-400">Canais previstos: {(campaign.channels || []).join(' · ')}</small></div></article>)}</div> : <div className="empty-panel"><strong>Nenhuma campanha publicada</strong><p>As campanhas aparecerão aqui quando forem aprovadas e publicadas.</p></div>}
+    <div className="detail-side-note mt-8">Ofertas, cupons e campanhas são publicados com condições e validade definidas pela loja. A negociação e a compra acontecem diretamente com a empresa.</div>
+  </div></main></PublicLayout>;
+}
+
+export function EventsPage({ ready }: { ready: boolean }) {
+  const data = useLegacyData(ready);
+  return <PublicLayout><main className="public-page"><div className="container-wide"><div className="breadcrumb"><a href="#/">Início</a> / Agenda G+</div><span className="section-kicker">G+ CONNECT</span><h1 className="display-title">Encontros que aproximam.</h1><p className="section-copy mb-8">Agenda demonstrativa de experiências, encontros e ações de relacionamento.</p>
+    {data ? <div className="grid-cards-3">{data.events.map((event) => <EventCard key={event.id} event={event} action />)}</div> : <p role="status">Carregando eventos…</p>}
+  </div></main></PublicLayout>;
+}
+
+export function ConnectPage({ ready }: { ready: boolean }) {
+  const data = useLegacyData(ready);
+  return <PublicLayout><main className="public-page"><div className="container-wide"><div className="breadcrumb"><a href="#/">Início</a> / G+ Connect</div><span className="section-kicker">G+ CONNECT</span><h1 className="display-title">Relacionamento que continua depois do encontro.</h1><p className="section-copy mb-8">Um espaço para acompanhar a agenda, conhecer iniciativas da rede, compartilhar referências e fortalecer conexões profissionais.</p>
+    <div className="grid xl:grid-cols-[1.1fr_.8fr] gap-5"><div className="space-y-4">{data ? data.events.map((event) => <EventCard key={event.id} event={event} action={false} />) : <p role="status">Carregando eventos…</p>}</div><aside className="space-y-4"><div className="panel"><h2 className="panel-title">Destaques da rede</h2><p className="panel-subtitle">Conteúdo demonstrativo</p><div className="template-card"><span className="eyebrow">INSPIRAÇÃO</span><strong>Materiais e acabamentos para novos projetos</strong><p>Referências e soluções compartilhadas pelas empresas da base G+.</p></div><div className="template-card"><span className="eyebrow">COMUNIDADE</span><strong>Conheça os profissionais G+</strong><p>Descubra perfis, especialidades e portfólios.</p><a className="text-link" href="#/profissionais">Explorar profissionais</a></div></div><div className="panel"><h2 className="panel-title">Faça parte</h2><p className="text-xs text-gray-600 leading-6">O G+ Connect reúne comunicação, networking, eventos e conteúdo útil para a comunidade.</p><a className="pill-btn pill-primary w-full mt-4" href="#/cadastro">Participar do G+ ↗</a></div></aside></div>
+  </div></main></PublicLayout>;
+}
+
+export function BusinessPage() {
+  const features = [['Vitrine e diretório', 'Presença pública e descoberta das lojas listadas no ecossistema.'], ['Portfólio profissional', 'Perfis, especialidades e projetos para apresentar repertório.'], ['Meu Projeto G+', 'Briefings e solicitações encaminhados a profissionais.'], ['Leads e CRM', 'Organização de contatos e oportunidades por etapa.'], ['Campanhas e benefícios', 'Divulgação de condições, cupons e vantagens.'], ['Indicadores', 'Visualizações, contatos e andamento do funil.']];
+  return <PublicLayout><main className="public-page"><div className="container-wide"><div className="breadcrumb"><a href="#/">Início</a> / G+ Business</div><span className="section-kicker">G+ BUSINESS</span><h1 className="display-title">Mais oportunidades para quem projeta, fornece e realiza.</h1><p className="section-copy mb-9">A frente de negócios do G+ organiza a descoberta, os contatos, as solicitações e o relacionamento entre clientes, profissionais e lojas.</p>
+    <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">{features.map(([title, description]) => <article className="value-card value-light" key={title}><h3>{title}</h3><p>{description}</p></article>)}</div>
+    <div className="feature-banner mt-12 rounded-2xl"><div className="container-wide feature-banner-inner"><div><span className="section-kicker text-yellow-300">PARA LOJISTAS E PROFISSIONAIS</span><h2>Uma rede que transforma presença em <em>conexões.</em></h2><p>O G+ facilita a descoberta e a negociação direta entre as partes. Não intermedeia pagamentos nem aplica comissão automática no MVP.</p><a className="pill-btn pill-primary" href="#/cadastro">Participar do G+ ↗</a></div><div className="feature-photo"><img src={assetUrl('assets/img/stitch/photo-09.webp')} alt="Projeto de interiores" /></div></div></div>
+    <div className="grid md:grid-cols-2 gap-4 mt-10"><div className="panel"><h2 className="panel-title">Sou lojista</h2><p className="panel-subtitle mt-2">Gerencie vitrine, catálogo, leads, campanhas e indicadores da sua loja.</p><a className="pill-btn pill-outline mt-4" href="#/cadastro">Criar acesso de lojista</a></div><div className="panel"><h2 className="panel-title">Sou arquiteto ou profissional</h2><p className="panel-subtitle mt-2">Apresente seu portfólio, receba oportunidades e acompanhe propostas.</p><a className="pill-btn pill-outline mt-4" href="#/cadastro">Criar acesso profissional</a></div></div>
+  </div></main></PublicLayout>;
+}

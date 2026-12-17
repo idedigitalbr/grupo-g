@@ -1,0 +1,47 @@
+import { useState } from 'react';
+import { useLocation } from 'react-router-dom';
+import PublicLayout from './PublicLayout';
+import { assetUrl, useLegacyData } from './useLegacyData';
+
+export default function CatalogPage({ ready }: { ready: boolean }) {
+  const location = useLocation();
+  const initial = new URLSearchParams(location.search);
+  const [query, setQuery] = useState(initial.get('q') || '');
+  const [category, setCategory] = useState(initial.get('categoria') || '');
+  const [storeId, setStoreId] = useState('');
+  const data = useLegacyData(ready);
+  const items = data?.products ?? [];
+  const stores = data?.stores ?? [];
+  const visible = items.filter((item) => {
+    const storeName = stores.find((store) => store.id === item.store)?.name ?? '';
+    return `${item.name} ${item.category} ${storeName}`.toLocaleLowerCase('pt-BR').includes(query.toLocaleLowerCase('pt-BR'))
+      && (!category || item.category === category) && (!storeId || item.store === storeId);
+  });
+
+  return <PublicLayout><main className="public-page"><div className="container-wide">
+    <div className="pg-heading"><div className="section-kicker">G+ MARKETPLACE</div><h1 className="display-title">Encontre a solução ideal.</h1><p className="section-copy">Explore produtos, serviços e referências. Solicite condições diretamente às lojas.</p></div>
+    {!data ? <p role="status">Carregando catálogo demonstrativo…</p> : <div className="pg-catalog-layout">
+      <aside className="filter-box"><h3>Filtrar resultados</h3>
+        <label className="field-label" htmlFor="react-catalog-query">Buscar</label><input className="input-control" id="react-catalog-query" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Produto ou loja" />
+        <label className="field-label" htmlFor="react-catalog-category">Categoria</label><select className="input-control" id="react-catalog-category" value={category} onChange={(event) => setCategory(event.target.value)}><option value="">Todas</option>{[...new Set(items.map((item) => item.category))].map((item) => <option key={item}>{item}</option>)}</select>
+        <label className="field-label" htmlFor="react-catalog-store">Loja</label><select className="input-control" id="react-catalog-store" value={storeId} onChange={(event) => setStoreId(event.target.value)}><option value="">Todas as lojas</option>{stores.map((store) => <option key={store.id} value={store.id}>{store.name}</option>)}</select>
+        <button className="pill-btn pill-outline w-full mt-4" type="button" onClick={() => { setQuery(''); setCategory(''); setStoreId(''); }}>Limpar filtros</button>
+      </aside>
+      <div><div className="results-toolbar"><span>{visible.length} {visible.length === 1 ? 'solução' : 'soluções'}</span><div className="flex flex-wrap gap-2"><a className="pill-btn pill-outline" href="#/comparar">Comparar ({data.compareItems.length})</a><a className="pill-btn pill-primary" href="#/selecao">Minha seleção ({data.quoteSelection.length})</a></div></div>
+        <div className="grid-cards-3">{visible.map((item) => {
+          const selected = data.quoteSelection.includes(item.id);
+          const compared = data.compareItems.includes(item.id);
+          const storeName = stores.find((store) => store.id === item.store)?.name ?? 'Loja';
+          return <article className="photo-card pg-product" key={item.id}>
+            <a className="pg-product-photo" href={`#/produto/${item.id}`}><img src={assetUrl(item.img)} alt={`Referência ilustrativa de ${item.name}`} /></a>
+            <div className="photo-card-body"><div className="eyebrow">{item.category}</div><h3><a href={`#/produto/${item.id}`}>{item.name}</a></h3><p className="muted-line">{storeName}</p><div className="pg-card-price">Sob consulta</div>
+              <div className="pg-card-actions"><a className="pill-btn pill-outline" href={`#/produto/${item.id}`}>Ver detalhes</a><button className={`pg-icon-button${selected ? ' selected' : ''}`} type="button" data-action="pg-add" data-id={item.id} aria-pressed={selected} aria-label={`${selected ? 'Remover' : 'Adicionar'} ${item.name} ${selected ? 'da' : 'à'} seleção`}>{selected ? '✓' : '+'}</button><button className={`pg-icon-button${compared ? ' selected' : ''}`} type="button" data-action="pg-compare" data-id={item.id} aria-pressed={compared} aria-label={`${compared ? 'Remover' : 'Adicionar'} ${item.name} ${compared ? 'da' : 'à'} comparação`}>⚖</button></div>
+            </div>
+          </article>;
+        })}</div>
+        {visible.length === 0 && <p className="empty-panel">Nenhuma solução encontrada. Experimente outros filtros.</p>}
+        {query && <div className="pg-search-alternatives">Também procure por <a href={`#/lojas?q=${encodeURIComponent(query)}`}>lojas</a> e <a href={`#/profissionais?q=${encodeURIComponent(query)}`}>profissionais</a>.</div>}
+      </div>
+    </div>}
+  </div></main></PublicLayout>;
+}
