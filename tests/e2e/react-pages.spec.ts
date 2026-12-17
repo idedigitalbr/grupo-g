@@ -168,3 +168,22 @@ test('paineis internos rodam dentro do React e navegam na SPA', async ({ page })
   await expect(page).toHaveURL(/#\/admin\/usuarios$/);
   await expect(host).toBeVisible();
 });
+
+test('cabeçalho e rodapé públicos seguem o visual compacto com busca e links legais', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('./#/lojas');
+  const header = page.locator('#root > header.gph-header');
+  await expect(header).toBeVisible();
+  await expect(header).toHaveCSS('height', '52px');
+  await expect(header).toHaveCSS('background-color', 'rgb(14, 13, 11)');
+  await expect(header.getByRole('navigation', { name: 'Navegação principal' })).toBeVisible();
+  const search = header.getByRole('searchbox', { name: 'Buscar lojas, produtos e arquitetos' });
+  await search.fill('Bontempo');
+  await search.press('Enter');
+  await expect(page).toHaveURL(/#\/catalogo\?q=Bontempo$/);
+  await expect(header).toBeVisible();
+  const footer = page.locator('#root > footer.gpf-footer');
+  await expect(footer.getByText('Plataforma oficial')).toBeVisible();
+  await expect(footer.getByRole('link', { name: 'Termos de Uso' })).toHaveAttribute('href', '#/termos');
+  await expect(footer.getByRole('link', { name: 'Privacidade (LGPD)' })).toHaveAttribute('href', '#/privacidade');
+});
