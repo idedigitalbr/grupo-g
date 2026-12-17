@@ -11,6 +11,8 @@ import ExplorePage from './pages/ExplorePage';
 import { BenefitsPage, BusinessPage, CampaignsPage, ConnectPage, EventsPage } from './pages/NetworkPages';
 import ProfilePage from './pages/ProfilePage';
 import { ComparePage, ProductDetailPage, SelectionPage } from './pages/ProductPages';
+import HomePage from './pages/HomePage';
+import PanelPage from './pages/PanelPage';
 
 const legacyScripts = ['icons.js', 'premium.js', 'app.js', 'react-bridge.js'];
 
@@ -19,10 +21,14 @@ function LegacyExperience() {
   const [legacyReady, setLegacyReady] = useState(false);
   const location = useLocation();
   const path = location.pathname.replace(/\/+$/, '') || '/';
-  const isReactPage = ['/sobre', '/termos', '/privacidade', '/divulgue-sua-marca', '/ajuda', '/contatos', '/entrar', '/cadastro', '/dicas', '/catalogo', '/lojas', '/explorar-lojas', '/profissionais', '/explorar', '/explorar-profissionais', '/beneficios', '/business', '/campanhas', '/eventos', '/connect', '/comparar', '/selecao', '/carrinho', '/checkout'].includes(path)
+  const isReactPage = ['/', '/sobre', '/termos', '/privacidade', '/divulgue-sua-marca', '/ajuda', '/contatos', '/entrar', '/cadastro', '/dicas', '/catalogo', '/lojas', '/explorar-lojas', '/profissionais', '/explorar', '/explorar-profissionais', '/beneficios', '/business', '/campanhas', '/eventos', '/connect', '/comparar', '/selecao', '/carrinho', '/checkout'].includes(path)
     || /^\/dicas\/[^/]+$/.test(path)
     || /^\/produto\/[^/]+$/.test(path)
-    || /^\/(lojas|profissionais)\/[^/]+(?:\/[^/]+)?$/.test(path);
+    || /^\/(lojas|profissionais)\/[^/]+(?:\/[^/]+)?$/.test(path)
+    || /^\/(cliente|profissional|lojista|parceiro|colaborador|admin)(?:\/|$)/.test(path)
+    || path === '/orcamento'
+    || path === '/validar-cupom'
+    || path.startsWith('/evolucao/');
 
   useEffect(() => {
     let cancelled = false;
@@ -62,6 +68,7 @@ function LegacyExperience() {
       <div id="modal-root" />
       <div id="toast-root" role="status" aria-live="polite" />
       <Routes>
+        <Route path="/" element={<HomePage ready={legacyReady} />} />
         <Route path="/sobre" element={<AboutPage />} />
         <Route path="/termos" element={<PublicInfoPage type="termos" />} />
         <Route path="/privacidade" element={<PublicInfoPage type="privacidade" />} />
@@ -92,6 +99,15 @@ function LegacyExperience() {
         <Route path="/selecao" element={<SelectionPage ready={legacyReady} />} />
         <Route path="/carrinho" element={<SelectionPage ready={legacyReady} />} />
         <Route path="/checkout" element={<SelectionPage ready={legacyReady} />} />
+        <Route path="/orcamento" element={<PanelPage ready={legacyReady} />} />
+        <Route path="/validar-cupom" element={<PanelPage ready={legacyReady} />} />
+        <Route path="/evolucao/*" element={<PanelPage ready={legacyReady} />} />
+        <Route path="/cliente/*" element={<PanelPage ready={legacyReady} />} />
+        <Route path="/profissional/*" element={<PanelPage ready={legacyReady} />} />
+        <Route path="/lojista/*" element={<PanelPage ready={legacyReady} />} />
+        <Route path="/parceiro/*" element={<PanelPage ready={legacyReady} />} />
+        <Route path="/colaborador/*" element={<PanelPage ready={legacyReady} />} />
+        <Route path="/admin/*" element={<PanelPage ready={legacyReady} />} />
         <Route path="*" element={null} />
       </Routes>
       {loadError && <p role="alert">{loadError}</p>}

@@ -37,7 +37,8 @@ test('login demonstrativo oferece troca de perfil e menu público funciona no ce
   await expect(page.locator('#modal-root')).toContainText('Escolha um perfil');
   await page.locator('#modal-root').getByRole('link', { name: /Cliente/ }).click();
   await expect(page).toHaveURL(/#\/cliente$/);
-  await expect(page.locator('#app')).toBeVisible();
+  await expect(page.locator('#app')).toBeHidden();
+  await expect(page.locator('#root .react-panel-host .dashboard-shell')).toBeVisible();
 });
 
 test('catálogo React filtra e preserva seleção para orçamento', async ({ page }) => {
@@ -59,9 +60,9 @@ test('catálogo React filtra e preserva seleção para orçamento', async ({ pag
   await page.getByRole('checkbox', { name: 'Autorizo compartilhar meus dados com as lojas selecionadas.' }).check();
   await page.getByRole('button', { name: 'Enviar solicitações de orçamento' }).click();
   await expect(page).toHaveURL(/#\/cliente\/orcamentos$/);
-  await expect(page.locator('#app')).toContainText('Cadeira Aurora');
+  await expect(page.locator('#root .react-panel-host')).toContainText('Cadeira Aurora');
   await page.goto('./#/admin/leads');
-  await expect(page.locator('#app')).toContainText('Cadeira para sala demonstrativa');
+  await expect(page.locator('#root .react-panel-host')).toContainText('Cadeira para sala demonstrativa');
 });
 
 test('diretório React filtra, favorita e mantém o mapa e perfil conectados', async ({ page }) => {
@@ -131,4 +132,39 @@ test('abas de loja e profissional preservam navegação para produtos e portfól
   await expect(page.getByRole('heading', { name: 'Apartamento integrado' })).toBeVisible();
   await page.getByRole('button', { name: 'Solicitar orçamento' }).first().click();
   await expect(page).toHaveURL(/#\/cliente\/projetos\/novo$/);
+});
+
+test('home React busca do hero até o catálogo e preserva a vitrine', async ({ page }) => {
+  await page.goto('./#/');
+  await expect(page.locator('#app')).toBeHidden();
+  await expect(page.getByRole('heading', { name: /Seu projeto,\s*novas possibilidades/ })).toBeVisible();
+  await expect(page.locator('#root > main.pg-home .pg-categories a')).toHaveCount(8);
+  await expect(page.locator('#root > main.pg-home .pg-product').first()).toBeVisible();
+  await page.locator('#react-home-search').fill('cadeira');
+  await page.getByRole('button', { name: 'Buscar' }).click();
+  await expect(page).toHaveURL(/#\/catalogo\?q=cadeira$/);
+  await expect(page.getByRole('heading', { name: 'Encontre a solução ideal.' })).toBeVisible();
+  await expect(page.locator('#root #react-catalog-query')).toHaveValue('cadeira');
+});
+
+test('paineis internos rodam dentro do React e navegam na SPA', async ({ page }) => {
+  const routes = ['/cliente', '/profissional', '/lojista', '/parceiro', '/colaborador', '/admin', '/orcamento', '/validar-cupom'];
+  for (const route of routes) {
+    await page.goto(`./#${route}`);
+    await expect(page.locator('#app')).toBeHidden();
+    const host = page.locator('#root .react-panel-host');
+    await expect(host).toBeVisible();
+    await expect
+      .poll(async () => (await host.textContent())?.trim().length ?? 0, { timeout: 10000 })
+      .toBeGreaterThan(80);
+  }
+
+  await page.goto('./#/admin');
+  const host = page.locator('#root .react-panel-host');
+  await expect
+    .poll(async () => (await host.textContent())?.trim().length ?? 0, { timeout: 10000 })
+    .toBeGreaterThan(80);
+  await page.locator('#root a[href="#/admin/usuarios"]:visible').first().click();
+  await expect(page).toHaveURL(/#\/admin\/usuarios$/);
+  await expect(host).toBeVisible();
 });
