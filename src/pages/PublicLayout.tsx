@@ -5,6 +5,7 @@ import { useLegacyData } from './useLegacyData';
 import './public-chrome.css';
 
 const logoUrl = `${import.meta.env.BASE_URL}assets/img/gplus-logo-gold.webp`;
+const headerLogoUrl = `${import.meta.env.BASE_URL}assets/img/gmais-plus-logo.png`;
 
 const desktopNav = [
   { label: 'Lojas', path: '/lojas' },
@@ -47,8 +48,7 @@ export default function PublicLayout({ children, hideFooter = false, overlay = f
     <header className={`public-header gph-header${overlay ? ' gph-header-overlay' : ''}`}>
       <div className="gph-inner">
         <a href="#/" className="gph-brand" aria-label="Grupo G+ — Início">
-          <img src={logoUrl} alt="G+" />
-          <span className="gph-brand-name" aria-hidden="true">GMAIS PLUS</span>
+          <img src={headerLogoUrl} alt="GMAIS PLUS" width={46} height={46} />
         </a>
 
         <nav className="gph-nav" aria-label="Navegação principal">

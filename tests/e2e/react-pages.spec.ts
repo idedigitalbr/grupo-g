@@ -194,9 +194,9 @@ test('home segue o print: header transparente, vídeo de fundo tocando, logo e E
   await expect(header.locator('a[href="#/selecao"]')).toBeVisible();
   await expect(header.locator('a[href="#/entrar"]')).toBeVisible();
   const headerLogo = header.locator('.gph-brand img');
-  await expect(headerLogo).toHaveAttribute('src', /\/grupo-g\/assets\/img\/gplus-logo-gold\.webp$/);
-  await expect.poll(() => headerLogo.evaluate((el: HTMLImageElement) => ({ w: el.naturalWidth, h: el.naturalHeight })), { timeout: 10000 }).toEqual({ w: 595, h: 653 });
-  expect(await headerLogo.evaluate((el) => { const r = el.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height) }; })).toEqual({ w: 29, h: 32 });
+  await expect(headerLogo).toHaveAttribute('src', /\/grupo-g\/assets\/img\/gmais-plus-logo\.png$/);
+  await expect.poll(() => headerLogo.evaluate((el: HTMLImageElement) => ({ w: el.naturalWidth, h: el.naturalHeight })), { timeout: 10000 }).toEqual({ w: 176, h: 176 });
+  expect(await headerLogo.evaluate((el) => { const r = el.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height) }; })).toEqual({ w: 46, h: 46 });
   const navStyle = await nav.locator('a').first().evaluate((el) => {
     const cs = getComputedStyle(el);
     return { font: cs.fontFamily, size: cs.fontSize, weight: cs.fontWeight, spacing: cs.letterSpacing, height: Math.round(el.getBoundingClientRect().height) };
@@ -464,10 +464,10 @@ test('cabeçalho e rodapé públicos seguem o visual compacto com busca e links 
   await expect(header.getByRole('button', { name: 'Painéis' })).toHaveCount(0);
   await expect(header.getByRole('link', { name: 'Grupo G+ — Início' })).toHaveAttribute('href', '#/');
   const headerLogo = header.locator('.gph-brand img');
-  await expect(headerLogo).toHaveAttribute('src', /\/grupo-g\/assets\/img\/gplus-logo-gold\.webp$/);
-  await expect.poll(() => headerLogo.evaluate((el: HTMLImageElement) => ({ w: el.naturalWidth, h: el.naturalHeight })), { timeout: 10000 }).toEqual({ w: 595, h: 653 });
+  await expect(headerLogo).toHaveAttribute('src', /\/grupo-g\/assets\/img\/gmais-plus-logo\.png$/);
+  await expect.poll(() => headerLogo.evaluate((el: HTMLImageElement) => ({ w: el.naturalWidth, h: el.naturalHeight })), { timeout: 10000 }).toEqual({ w: 176, h: 176 });
   const headerLogoSize = await headerLogo.evaluate((el) => { const r = el.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height) }; });
-  expect(headerLogoSize).toEqual({ w: 29, h: 32 });
+  expect(headerLogoSize).toEqual({ w: 46, h: 46 });
   await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', /\/grupo-g\/assets\/img\/gplus-favicon\.png$/);
   const layout = await header.evaluate((el) => {
     const rect = (selector: string) => el.querySelector(selector)!.getBoundingClientRect();
