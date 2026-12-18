@@ -26,7 +26,7 @@ function SearchIcon() {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg>;
 }
 
-export default function PublicLayout({ children }: { children: ReactNode }) {
+export default function PublicLayout({ children, hideFooter = false }: { children: ReactNode; hideFooter?: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [query, setQuery] = useState('');
   const location = useLocation();
@@ -111,7 +111,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
       </nav>
     </header>
     {children}
-    <footer className="public-footer gpf-footer">
+    {!hideFooter && <footer className="public-footer gpf-footer">
       <div className="gpf-main">
         <div className="gpf-brand">
           <img src={logoUrl} alt="G+" />
@@ -146,6 +146,6 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
           <span>Plataforma oficial <strong>G+</strong></span>
         </div>
       </div>
-    </footer>
+    </footer>}
   </>;
 }

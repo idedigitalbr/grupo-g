@@ -68,7 +68,7 @@ function LegacyExperience() {
       <div id="modal-root" />
       <div id="toast-root" role="status" aria-live="polite" />
       <Routes>
-        <Route path="/" element={<HomePage ready={legacyReady} />} />
+        <Route path="/" element={<HomePage />} />
         <Route path="/sobre" element={<AboutPage />} />
         <Route path="/termos" element={<PublicInfoPage type="termos" />} />
         <Route path="/privacidade" element={<PublicInfoPage type="privacidade" />} />

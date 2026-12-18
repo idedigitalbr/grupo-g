@@ -134,22 +134,28 @@ test('abas de loja e profissional preservam navegação para produtos e portfól
   await expect(page).toHaveURL(/#\/cliente\/projetos\/novo$/);
 });
 
-test('home React busca do hero até o catálogo e preserva a vitrine', async ({ page }) => {
+test('home enxuta: só header, vídeo 16:9 no fundo e logo na frente, sem rodapé', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('./#/');
   await expect(page.locator('#app')).toBeHidden();
-  await expect(page.getByRole('heading', { name: /Seu projeto,\s*novas possibilidades/ })).toBeVisible();
-  await expect(page.locator('#root > main.pg-home .pg-categories a')).toHaveCount(8);
-  await expect(page.locator('#root > main.pg-home .pg-product').first()).toBeVisible();
-  await page.locator('#react-home-search').fill('cadeira');
-  await page.getByRole('button', { name: 'Buscar' }).click();
-  await expect(page).toHaveURL(/#\/catalogo\?q=cadeira$/);
-  await expect(page.getByRole('heading', { name: 'Encontre a solução ideal.' })).toBeVisible();
-  await expect(page.locator('#root #react-catalog-query')).toHaveValue('cadeira');
-});
 
-test('home abre com vídeo de fundo no hero tocando sozinho, mudo e em loop', async ({ page }) => {
-  await page.goto('./#/');
-  const video = page.locator('#root > main.pg-home .pg-hero video.pg-hero-video');
+  const main = page.locator('#root > main.pg-home-splash');
+  await expect(main).toBeVisible();
+  await expect(page.locator('#root > header.gph-header')).toBeVisible();
+  await expect(page.locator('#root > header.gph-header')).toHaveCSS('height', '52px');
+  await expect(page.locator('#root > footer.gpf-footer')).toHaveCount(0);
+  await expect(main.locator('.pg-categories, .pg-quick, .pg-hero-inner, .pg-carousel-controls')).toHaveCount(0);
+  await expect(main.locator('#react-home-search')).toHaveCount(0);
+  await expect(main.getByText(/Seu projeto/)).toHaveCount(0);
+
+  const logo = main.locator('.pg-splash-logo img');
+  await expect(logo).toBeVisible();
+  await expect(logo).toHaveAttribute('src', /\/grupo-g\/assets\/img\/gplus-logo-transparent\.webp$/);
+  await expect(main.locator('.pg-splash-logo span')).toContainText('Grupo G+');
+  await expect(main.locator('.pg-splash-logo span')).toBeVisible();
+  await expect.poll(() => logo.evaluate((el: HTMLImageElement) => el.naturalWidth), { timeout: 10000 }).toBe(180);
+
+  const video = main.locator('.pg-splash-stage video.pg-splash-video');
   await expect(video).toBeVisible();
   await expect(video).toHaveAttribute('autoplay', '');
   await expect(video).toHaveAttribute('loop', '');
@@ -165,34 +171,52 @@ test('home abre com vídeo de fundo no hero tocando sozinho, mudo e em loop', as
   expect(await video.evaluate((el: HTMLVideoElement) => ({ w: el.videoWidth, h: el.videoHeight, duration: el.duration }))).toEqual({ w: 1920, h: 1080, duration: 19.75 });
 
   const layout = await page.evaluate(() => {
-    const hero = document.querySelector('#root > main.pg-home .pg-hero')!;
-    const videoEl = hero.querySelector('video.pg-hero-video')!;
-    const inner = hero.querySelector('.pg-hero-inner')!;
-    const heroRect = hero.getBoundingClientRect();
+    const mainEl = document.querySelector('#root > main.pg-home-splash')!;
+    const stage = mainEl.querySelector('.pg-splash-stage')!;
+    const videoEl = stage.querySelector('video.pg-splash-video')!;
+    const logoWrap = stage.querySelector('.pg-splash-logo')!;
+    const mainRect = mainEl.getBoundingClientRect();
+    const stageRect = stage.getBoundingClientRect();
     const videoRect = videoEl.getBoundingClientRect();
-    const videoStyle = getComputedStyle(videoEl);
+    const wrapRect = logoWrap.getBoundingClientRect();
+    const center = (r: DOMRect) => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+    const stageCenter = center(stageRect);
+    const wrapCenter = center(wrapRect);
     return {
-      coversHero: Math.abs(heroRect.width - videoRect.width) < 1 && Math.abs(heroRect.height - videoRect.height) < 1,
-      fit: videoStyle.objectFit,
-      videoZ: Number(videoStyle.zIndex),
-      overlay: getComputedStyle(hero, '::before').backgroundImage,
-      overlayZ: Number(getComputedStyle(hero, '::before').zIndex),
-      contentZ: Number(getComputedStyle(inner).zIndex),
+      mainHeight: Math.round(mainRect.height),
+      stageCoversMain: Math.abs(mainRect.width - stageRect.width) < 1 && Math.abs(mainRect.height - stageRect.height) < 1,
+      videoCoversStage: Math.abs(stageRect.width - videoRect.width) < 1 && Math.abs(stageRect.height - videoRect.height) < 1,
+      fit: getComputedStyle(videoEl).objectFit,
+      logoZ: Number(getComputedStyle(logoWrap).zIndex),
+      centerOffsetX: Math.abs(stageCenter.x - wrapCenter.x),
+      centerOffsetY: Math.abs(stageCenter.y - wrapCenter.y),
       overflowX: document.documentElement.scrollWidth > window.innerWidth,
+      scrollHeight: document.documentElement.scrollHeight,
+      innerHeight: window.innerHeight,
     };
   });
-  expect(layout.coversHero).toBe(true);
+  expect(layout.mainHeight).toBe(848);
+  expect(layout.stageCoversMain).toBe(true);
+  expect(layout.videoCoversStage).toBe(true);
   expect(layout.fit).toBe('cover');
-  expect(layout.overlay).toContain('linear-gradient');
-  expect(layout.overlayZ).toBeGreaterThan(layout.videoZ);
-  expect(layout.contentZ).toBeGreaterThan(layout.overlayZ);
+  expect(layout.logoZ).toBeGreaterThan(0);
+  expect(layout.centerOffsetX).toBeLessThan(2);
+  expect(layout.centerOffsetY).toBeLessThan(2);
   expect(layout.overflowX).toBe(false);
+  expect(layout.scrollHeight).toBeLessThanOrEqual(layout.innerHeight);
 
   const src = await source.getAttribute('src');
   const response = await page.request.head(new URL(src!, page.url()).toString());
   expect(response.status()).toBe(200);
   expect(response.headers()['content-type']).toContain('video/mp4');
   expect(Number(response.headers()['content-length'])).toBeGreaterThan(3_000_000);
+
+  const headerSearch = page.getByRole('searchbox', { name: 'Buscar lojas, produtos e arquitetos' });
+  await headerSearch.fill('cadeira');
+  await headerSearch.press('Enter');
+  await expect(page).toHaveURL(/#\/catalogo\?q=cadeira$/);
+  await expect(page.getByRole('heading', { name: 'Encontre a solução ideal.' })).toBeVisible();
+  await expect(page.locator('#root > footer.gpf-footer')).toHaveCount(1);
 });
 
 test('paineis internos rodam dentro do React e navegam na SPA', async ({ page }) => {
