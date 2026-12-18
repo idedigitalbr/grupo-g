@@ -16,9 +16,12 @@
     "serve:legacy": "python -m http.server 5500"
   },
   "dependencies": {
+    "@hookform/resolvers": "^7.0.22",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "react-hook-form": "^7.93.0",
     "react-router-dom": "7.18.8",
+    "zod": "^4.6.7",
     "zustand": "5.1.0"
   },
   "devDependencies": {

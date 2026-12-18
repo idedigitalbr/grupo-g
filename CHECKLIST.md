@@ -13,7 +13,7 @@ Atualizado em 18/12/2026, conferido no código. Usar este arquivo para ir marcan
 | Parte | Situação |
 |---|---|
 | Telas públicas | ✅ todas em React |
-| Painéis e prévias | ✔️ 76 telas funcionando no motor antigo, 1 já em React |
+| Painéis e prévias | ✔️ 66 telas funcionando no motor antigo, 11 já em React |
 | Listas com 18 cards e "Ver mais" | ✅ prontas |
 | Técnico | ✔️ falta migrar painéis e adotar React Hook Form, Zod e shadcn/ui |
 | Produção (backend, login, banco etc.) | [ ] não começou |
@@ -102,12 +102,12 @@ Nada em andamento no momento.
 
 ## 3. PENDENTE
 
-### Painéis e prévias ainda no motor antigo (76 telas)
+### Painéis e prévias ainda no motor antigo (66 telas)
 Todas abrem e funcionam como demonstração. Falta passar para React.
 
 | Painel | Telas |
 |---|---|
-| Cliente | 10 |
+| Cliente | 0 (pronto) |
 | Arquiteto | 15 |
 | Lojista | 11 |
 | Parceiro | 5 |
@@ -115,18 +115,18 @@ Todas abrem e funcionam como demonstração. Falta passar para React.
 | Admin G+ | 23 |
 | Prévias pós-lançamento | 8 |
 
-### PAINEL DO CLIENTE
-- [✔️] [`/cliente`](https://idedigitalbr.github.io/grupo-g/#/cliente) Visão geral
-- [✔️] [`/cliente/projetos`](https://idedigitalbr.github.io/grupo-g/#/cliente/projetos) Lista de projetos
+### PAINEL DO CLIENTE (em React)
+- [✅] [`/cliente`](https://idedigitalbr.github.io/grupo-g/#/cliente) Visão geral
+- [✅] [`/cliente/projetos`](https://idedigitalbr.github.io/grupo-g/#/cliente/projetos) Lista de projetos
 - [✅] [`/cliente/projetos/novo`](https://idedigitalbr.github.io/grupo-g/#/cliente/projetos/novo) Meu Projeto G+ (briefing em 3 etapas)
-- [✔️] `/cliente/projetos/:id` Detalhe e linha do tempo
-- [✔️] [`/cliente/solicitacoes`](https://idedigitalbr.github.io/grupo-g/#/cliente/solicitacoes) Solicitações e propostas
-- [✔️] [`/cliente/orcamentos`](https://idedigitalbr.github.io/grupo-g/#/cliente/orcamentos) Acompanhamento da seleção enviada
-- [✔️] [`/cliente/mensagens`](https://idedigitalbr.github.io/grupo-g/#/cliente/mensagens) Conversas
-- [✔️] [`/cliente/favoritos`](https://idedigitalbr.github.io/grupo-g/#/cliente/favoritos) Lojas e profissionais salvos
-- [✔️] [`/cliente/beneficios`](https://idedigitalbr.github.io/grupo-g/#/cliente/beneficios) Benefícios
-- [✔️] [`/cliente/perfil`](https://idedigitalbr.github.io/grupo-g/#/cliente/perfil) Dados do cliente
-- [✔️] [`/cliente/privacidade`](https://idedigitalbr.github.io/grupo-g/#/cliente/privacidade) Consentimentos (LGPD)
+- [✅] `/cliente/projetos/:id` Detalhe e linha do tempo
+- [✅] [`/cliente/solicitacoes`](https://idedigitalbr.github.io/grupo-g/#/cliente/solicitacoes) Solicitações e propostas
+- [✅] [`/cliente/orcamentos`](https://idedigitalbr.github.io/grupo-g/#/cliente/orcamentos) Acompanhamento da seleção enviada
+- [✅] [`/cliente/mensagens`](https://idedigitalbr.github.io/grupo-g/#/cliente/mensagens) Conversas
+- [✅] [`/cliente/favoritos`](https://idedigitalbr.github.io/grupo-g/#/cliente/favoritos) Lojas e profissionais salvos
+- [✅] [`/cliente/beneficios`](https://idedigitalbr.github.io/grupo-g/#/cliente/beneficios) Benefícios
+- [✅] [`/cliente/perfil`](https://idedigitalbr.github.io/grupo-g/#/cliente/perfil) Dados do cliente
+- [✅] [`/cliente/privacidade`](https://idedigitalbr.github.io/grupo-g/#/cliente/privacidade) Consentimentos (LGPD)
 
 ### PAINEL DO ARQUITETO / PROFISSIONAL
 - [✔️] [`/profissional`](https://idedigitalbr.github.io/grupo-g/#/profissional) Dashboard
@@ -208,8 +208,8 @@ Todas abrem e funcionam como demonstração. Falta passar para React.
 
 ### Técnico
 - [✔️] Migrar os painéis para React e remover a ponte com o motor antigo (as telas públicas em React ainda leem os dados dele)
-- [ ] React Hook Form
-- [ ] Zod
+- [✔️] React Hook Form (já no painel do cliente)
+- [✔️] Zod (já no painel do cliente)
 - [ ] shadcn/ui
 - [✔️] Mais testes unitários das telas React
 

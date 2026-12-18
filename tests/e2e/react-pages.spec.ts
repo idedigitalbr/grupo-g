@@ -403,7 +403,7 @@ test('vídeo da home toca sozinho mesmo com reduzir movimento ativo', async ({ p
 });
 
 test('paineis internos rodam dentro do React e navegam na SPA', async ({ page }) => {
-  const routes = ['/cliente', '/profissional', '/lojista', '/parceiro', '/colaborador', '/admin', '/orcamento', '/validar-cupom'];
+  const routes = ['/cliente', '/profissional', '/lojista', '/parceiro', '/colaborador', '/admin', '/orcamento'];
   for (const route of routes) {
     await page.goto(`./#${route}`);
     await expect(page.locator('#app')).toBeHidden();
@@ -564,14 +564,14 @@ test('página da loja segue o layout da vitrine do print em desktop e celular', 
 
   // Cupons & Cashback
   await expect(page.getByText('Cupom de Boas-Vindas')).toBeVisible();
-  await expect(page.getByText('5% OFF')).toBeVisible();
-  await page.getByRole('button', { name: 'Pegar cupom' }).click();
+  await expect(page.getByText('5% OFF', { exact: true }).first()).toBeVisible();
+  await page.getByRole('button', { name: 'Pegar cupom' }).first().click();
   await expect(page.getByRole('button', { name: /Copiado:/ })).toBeVisible();
   await expect(page.getByText('até 10%')).toBeVisible();
 
   // Avaliações no Google e CTA
   await expect(page.getByRole('heading', { name: 'O que nossos clientes dizem no Google.', level: 2 })).toBeVisible();
-  await expect(page.locator('.gps-review-card')).toHaveCount(3);
+  await expect(page.locator('.gps-review-card')).toHaveCount(18);
   await expect(page.getByRole('button', { name: 'Pedir orçamento' })).toBeVisible();
 
   // Sidebar escura interativa

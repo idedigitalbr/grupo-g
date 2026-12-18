@@ -14,6 +14,7 @@ export default function DashboardShell({ engine, role, path, children }: { engin
   const unread = engine.state.notifications.filter((item) => !item.read).length;
   const photo = role === 'profissional' ? engine.professionals[0]?.img : undefined;
   return (
+    <div className="react-panel-host">
     <div className="dashboard-shell">
       <aside className="sidebar" id="sidebar">
         <div className="sidebar-brand">
@@ -65,6 +66,7 @@ export default function DashboardShell({ engine, role, path, children }: { engin
           <div className="demo-disclaimer"><Icon engine={engine} name="info" className="w-3 h-3" /> Ambiente demonstrativo · Dados fictícios · Ações salvas somente neste navegador. Não há autenticação, API, e-mail, WhatsApp ou operação financeira real.</div>
         </main>
       </div>
+    </div>
     </div>
   );
 }

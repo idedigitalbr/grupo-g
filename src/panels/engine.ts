@@ -21,7 +21,22 @@ export type Project = { id: string; name: string; type: string; date: string; st
 export type Opportunity = { id: string; title: string; client: string; location: string; budget: string; date: string; status: string; detail: string; professional?: string; projectId?: string; professionalId?: string };
 export type ProjectDraft = Partial<Record<'name' | 'type' | 'location' | 'stage' | 'description' | 'need' | 'budget' | 'deadline' | 'size' | 'references', string>> & { recipients?: string[]; consent?: string };
 
+export type ChatMessage = { id: string; text: string; date: string; fromClient: boolean };
+export type Conversation = { proName: string; proImg?: string; clientName: string; clientInitials?: string; project: string; time: string; unread: boolean; messages: ChatMessage[] };
+export type Benefit = { id: string; name: string; category: string; partner: string; img: string; stars: number; validity: string; rule: string };
+
 export type EngineState = {
+  activeTab?: string;
+  benefits: Benefit[];
+  favorites: string[];
+  consents: { shareBriefing: boolean; transactional: boolean; marketing: boolean };
+  privacyRequests: { id: string; user: string; kind: string; date: string; status: string }[];
+  quoteRequests?: { id: string; store: string; items: string[] }[];
+  leads: { id: string; stage: string }[];
+  conversations?: Conversation[];
+  selectedConversation?: number;
+  messages: { id: string; from: string; to: string; text: string; date: string; mine: boolean }[];
+  profileOverrides?: Record<string, Record<string, string>>;
   notifications: { id: string; title: string; detail: string; date: string; read: boolean }[];
   partners: { name: string; redemptions: number }[];
   projects: Project[];
@@ -35,6 +50,10 @@ export type Engine = {
   professionals: (LegacyProfessional & { stars?: number })[];
   roleInfo: Record<Role, RoleInfo>;
   currentStoreName: () => string;
+  storeName: (id: string) => string;
+  productName: (id: string) => string;
+  stores: { id: string; name: string; segment: string; img: string }[];
+  images: Record<string, string>;
   icon: (name: string, className?: string) => string;
   toast: (message: string, type?: 'success' | 'error') => void;
   addAudit: (action: string, area?: string) => void;

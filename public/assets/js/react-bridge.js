@@ -3,7 +3,7 @@
 (() => {
   const notify = () => window.dispatchEvent(new Event('gplus:legacy-change'));
   /* Rotas cujas telas já são React: o motor legado não as desenha mais. */
-  const migrated = [/^\/validar-cupom$/, /^\/orcamento$/, /^\/cliente\/projetos\/novo$/];
+  const migrated = [/^\/validar-cupom$/, /^\/orcamento$/, /^\/cliente(\/|$)/];
   const isMigrated = () => migrated.some((pattern) => pattern.test(route()));
   const legacyRender = renderApp;
   const clearApp = () => { const app = document.getElementById('app'); if (app) app.innerHTML = ''; };
@@ -19,6 +19,10 @@
     professionals,
     roleInfo,
     currentStoreName: () => currentStore().name,
+    storeName: (id) => storeById(id).name,
+    productName: (id) => pgProduct(id)?.name || id,
+    get stores() { return allStores(); },
+    images: IMG,
     icon: (name, className) => icon(name, className),
     toast,
     addAudit,
