@@ -39,7 +39,7 @@ Atualizado em 18/12/2026, conferido no código. Usar este arquivo para ir marcan
 
 ### Lojas
 - [✅] [`/lojas`](https://idedigitalbr.github.io/grupo-g/#/lojas) Diretório das 24 lojas, com busca e filtros
-- [✅] [`/lojas`](https://idedigitalbr.github.io/grupo-g/#/lojas) Banner de publicidade a cada 3 linhas (demonstração) em lojas, arquitetos, catálogo, benefícios, campanhas, agenda, Connect e dicas
+- [✅] [`/lojas`](https://idedigitalbr.github.io/grupo-g/#/lojas) Banner de publicidade a cada 3 linhas (demonstração) em lojas, arquitetos, catálogo, benefícios, campanhas, agenda, Connect, dicas e nas subpáginas de lojas e arquitetos
 - [✅] [`/lojas/:loja`](https://idedigitalbr.github.io/grupo-g/#/lojas/breton) (vitrine) Página da loja fiel ao Stitch
 - [✅] [`/lojas/:loja/produtos`](https://idedigitalbr.github.io/grupo-g/#/lojas/breton/produtos) Produtos e serviços da loja
 - [✅] [`/lojas/:loja/cupons`](https://idedigitalbr.github.io/grupo-g/#/lojas/breton/cupons) Cupons da loja (cashback fica para depois)

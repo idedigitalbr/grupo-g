@@ -109,3 +109,10 @@
     font-size: 18px;
   }
 }
+
+/* em listas com divisórias, o banner não herda a linha e ganha respiro */
+li.promo-slot,
+li.promo-slot:first-child {
+  padding: 14px 0;
+  border: 0 !important;
+}

@@ -4,6 +4,7 @@ import PublicLayout from './PublicLayout';
 import { photoUrl, tips } from './TipsPage';
 import { assetUrl, useLegacyData, type LegacyCoupon, type LegacyProduct, type LegacyStore } from './useLegacyData';
 import { LoadMoreButton, useListLimit } from './LoadMore';
+import PromoGrid from '../components/PromoGrid';
 import { EXTRA_PROMOS } from '../data/storeDemo';
 import { CouponValidity } from '../components/CouponValidity';
 import './store-profile.css';
@@ -1150,7 +1151,8 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                 </section>
 
                 {/* 3. Cupons & Cashback */}
-                <section className="gps-promos-grid" aria-label="Cupons e Cashback">
+                <section aria-label="Cupons e Cashback">
+                <PromoGrid placement="loja-perfil" className="gps-promos-grid">
                   <div className="gps-promo-card">
                     <div className="gps-promo-copy">
                       <span className="gps-promo-title">Cupom de Boas-Vindas</span>
@@ -1200,6 +1202,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                       </div>
                     );
                   })}
+                </PromoGrid>
                 </section>
                 {EXTRA_PROMOS.length + 2 > promosLimit.limit && <LoadMoreButton onClick={promosLimit.more} />}
 
@@ -1258,7 +1261,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
               <section className="gps-tab-panel" aria-labelledby="gps-produtos-heading">
                 <h2 id="gps-produtos-heading" className="sr-only">Produtos e serviços</h2>
 
-                <div className="gps-catalog-grid">
+                <PromoGrid placement="loja-perfil" className="gps-catalog-grid">
                   {catalogPager.shown.map((item) => {
                     const real = item.realProduct;
                     const selected = real ? data.quoteSelection.includes(real.id) : false;
@@ -1320,7 +1323,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                       </article>
                     );
                   })}
-                </div>
+                </PromoGrid>
 
                 {catalogPager.hasMore && <LoadMoreButton onClick={catalogPager.more} />}
               </section>
@@ -1360,7 +1363,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
 
                 <h2 id="gps-cupons-heading" className="sr-only">Cupons de Desconto Ativos</h2>
 
-                <div className="gps-coupon-grid">
+                <PromoGrid placement="loja-perfil" className="gps-coupon-grid">
                   {shownCoupons.map((coupon) => (
                     <article className="gps-coupon-card" key={coupon.id}>
                       <div>
@@ -1384,7 +1387,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                       </div>
                     </article>
                   ))}
-                </div>
+                </PromoGrid>
                 {couponCards.length > couponsLimit.limit && <LoadMoreButton onClick={couponsLimit.more} />}
               </section>
             )}
@@ -1393,7 +1396,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
               <section className="gps-tab-panel" aria-labelledby="gps-dicas-heading">
                 <h2 id="gps-dicas-heading" className="sr-only">Dicas e conteúdos</h2>
 
-                <div className="gps-tips-list">
+                <PromoGrid placement="loja-perfil" className="gps-tips-list">
                   {tips.slice(0, tipsLimit.limit).map((tip) => (
                     <article className="gps-tip-card" key={tip.id}>
                       <img className="gps-tip-img" src={photoUrl(tip.photo)} alt={tip.title} />
@@ -1405,7 +1408,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                       </div>
                     </article>
                   ))}
-                </div>
+                </PromoGrid>
                 {tips.length > tipsLimit.limit && <LoadMoreButton onClick={tipsLimit.more} />}
               </section>
             )}
