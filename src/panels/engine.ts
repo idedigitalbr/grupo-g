@@ -28,13 +28,26 @@ export type Benefit = { id: string; name: string; category: string; partner: str
 export type EventRecord = { id: string; name: string; date: string; time: string; place: string; status: string; attendees: number; capacity: number; checkinOpen?: boolean };
 export type PointRecord = { id: string; professional: string; store: string; amount: string; points: number; date: string; status: string };
 export type ActiveCoupon = { code: string; name: string; partner: string; rule: string; createdAt: number; expiresAt: number; used?: boolean };
-export type Mission = { star: number; title: string; detail: string; progress: number; target: number; status: string; kind?: string };
+export type Mission = { id: string; star: number; title: string; detail: string; progress: number; target: number; status: string; kind?: string };
 export type PortfolioItem = { id: string; title: string; category: string; year?: string; image: string; description?: string };
 
 export type Campaign = { id: string; name: string; audience: string; period: string; channels?: string[]; status: string; store: string };
 export type StoreCoupon = { id: string; name: string; code: string; rule: string; validity: string; uses: number; status: string; store: string };
 
+export type Governance = { rateioMethod: string; budget?: string; awardCap?: string; annualTripAlternative?: string; legalReview?: string; includeOca?: boolean | null; includeLasso?: boolean | null };
+
 export type EngineState = {
+  users: { id: string; name: string; email: string; role: string; status: string }[];
+  contents: { id: string; title: string; kind: string; date: string; status: string }[];
+  banners: { id: string; image: string; title: string; subtitle: string; placement: string; status: string }[];
+  surveys: { name: string; audience: string; questions: number; responses: number; score: number; status: string }[];
+  audit: { id: string; date: string; actor: string; action: string; area: string }[];
+  corrections?: { id: string; pointId: string; kind: string; reason: string; status: string }[];
+  crmSegment?: string;
+  crmCampaigns: { name: string; audience: string; channels?: string[]; status: string }[];
+  migrationSteps?: boolean[];
+  governance?: Governance;
+  supportRequests?: { id: string; name: string; subject: string; message: string; status: string }[];
   activeStoreId: string;
   campaigns: Campaign[];
   coupons: StoreCoupon[];
@@ -65,18 +78,20 @@ export type EngineState = {
   messages: { id: string; from: string; to: string; text: string; date: string; mine: boolean }[];
   profileOverrides?: Record<string, Record<string, string>>;
   notifications: { id: string; title: string; detail: string; date: string; read: boolean }[];
-  partners: { name: string; redemptions: number }[];
+  partners: { id: string; name: string; category: string; benefits: number; redemptions: number; status: string }[];
   projects: Project[];
   opportunities: Opportunity[];
   projectStep?: number;
   projectDraft?: ProjectDraft;
 };
 
-export type StoreRecord = { id: string; name: string; segment: string; img: string; rep: string; instagram: string; city: string; description: string };
+export type StoreRecord = { id: string; name: string; segment: string; img: string; rep: string; instagram: string; city: string; description: string; status: string; company: string };
 
 export type Engine = {
   state: EngineState;
-  professionals: (LegacyProfessional & { stars?: number; points?: number })[];
+  professionals: (LegacyProfessional & { stars?: number; points?: number; cau?: string; status?: string })[];
+  baseStores: { name: string; points: number }[];
+  defaultGovernance: Governance;
   roleInfo: Record<Role, RoleInfo>;
   currentStoreName: () => string;
   storeName: (id: string) => string;

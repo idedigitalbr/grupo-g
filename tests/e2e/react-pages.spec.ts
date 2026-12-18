@@ -21,9 +21,9 @@ test('formulário React registra suporte localmente e aparece na administração
   await page.getByRole('button', { name: 'Registrar mensagem' }).click();
   await expect(page.locator('#toast-root')).toContainText('registrada localmente');
   await page.goto('./#/admin/suporte');
-  await expect(page.locator('#app')).toContainText('Dúvida demonstrativa sobre cadastro');
+  await expect(page.locator('#root .react-panel-host')).toContainText('Dúvida demonstrativa sobre cadastro');
   await page.reload();
-  await expect(page.locator('#app')).toContainText('Dúvida demonstrativa sobre cadastro');
+  await expect(page.locator('#root .react-panel-host')).toContainText('Dúvida demonstrativa sobre cadastro');
 });
 
 test('login demonstrativo oferece troca de perfil e menu público funciona no celular', async ({ page }) => {
@@ -129,9 +129,9 @@ test('perfil React registra contato que aparece no CRM legado', async ({ page })
   await modal.getByRole('button', { name: 'Salvar' }).click();
   await expect(page.locator('#toast-root')).toContainText('Solicitação de contato enviada');
   await page.goto('./#/lojista/leads');
-  await expect(page.locator('#app')).toContainText('Projeto de cozinha demonstrativo');
+  await expect(page.locator('#root .react-panel-host')).toContainText('Projeto de cozinha demonstrativo');
   await page.reload();
-  await expect(page.locator('#app')).toContainText('Projeto de cozinha demonstrativo');
+  await expect(page.locator('#root .react-panel-host')).toContainText('Projeto de cozinha demonstrativo');
 });
 
 test('diretório de lojas abre com 18 cards e usa "Ver mais" em vez de paginação', async ({ page }) => {

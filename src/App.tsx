@@ -13,12 +13,12 @@ import StoreProfilePage from './pages/StoreProfilePage';
 import ProfessionalProfilePage from './pages/ProfessionalProfilePage';
 import { ComparePage, ProductDetailPage, SelectionPage } from './pages/ProductPages';
 import HomePage from './pages/HomePage';
-import PanelPage from './pages/PanelPage';
 import ValidateCouponPage from './pages/ValidateCouponPage';
 import ClientPanel from './panels/ClientPanel';
 import ArchitectPanel from './panels/ArchitectPanel';
 import StorePanel from './panels/StorePanel';
 import { PartnerPanel, EmployeePanel } from './panels/PartnerPanels';
+import AdminPanel, { EvolutionPanel } from './panels/AdminPanel';
 import { useTheme } from './lib/theme';
 import './pages/theme.css';
 
@@ -126,13 +126,13 @@ function LegacyExperience() {
         <Route path="/checkout" element={<SelectionPage ready={legacyReady} />} />
         <Route path="/orcamento" element={<ClientPanel ready={legacyReady} />} />
         <Route path="/validar-cupom" element={<ValidateCouponPage ready={legacyReady} />} />
-        <Route path="/evolucao/*" element={<PanelPage ready={legacyReady} />} />
+        <Route path="/evolucao/*" element={<EvolutionPanel ready={legacyReady} />} />
         <Route path="/cliente/*" element={<ClientPanel ready={legacyReady} />} />
         <Route path="/profissional/*" element={<ArchitectPanel ready={legacyReady} />} />
         <Route path="/lojista/*" element={<StorePanel ready={legacyReady} />} />
         <Route path="/parceiro/*" element={<PartnerPanel ready={legacyReady} />} />
         <Route path="/colaborador/*" element={<EmployeePanel ready={legacyReady} />} />
-        <Route path="/admin/*" element={<PanelPage ready={legacyReady} />} />
+        <Route path="/admin/*" element={<AdminPanel ready={legacyReady} />} />
         <Route path="*" element={null} />
       </Routes>
       {loadError && <p role="alert">{loadError}</p>}

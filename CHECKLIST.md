@@ -13,7 +13,7 @@ Atualizado em 18/12/2026, conferido no código. Usar este arquivo para ir marcan
 | Parte | Situação |
 |---|---|
 | Telas públicas | ✅ todas em React |
-| Painéis e prévias | ✔️ 31 telas no motor antigo, 46 já em React |
+| Painéis e prévias | ✔️ todas as telas em React (ações ainda no motor antigo) |
 | Listas com 18 cards e "Ver mais" | ✅ prontas |
 | Técnico | ✔️ falta migrar painéis e adotar React Hook Form, Zod e shadcn/ui |
 | Produção (backend, login, banco etc.) | [ ] não começou |
@@ -102,7 +102,7 @@ Nada em andamento no momento.
 
 ## 3. PENDENTE
 
-### Painéis e prévias ainda no motor antigo (31 telas)
+### Painéis e prévias (0 telas, falta só as ações)
 Todas abrem e funcionam como demonstração. Falta passar para React.
 
 | Painel | Telas |
@@ -112,8 +112,8 @@ Todas abrem e funcionam como demonstração. Falta passar para React.
 | Lojista | 0 (pronto) |
 | Parceiro | 0 (pronto) |
 | Colaborador | 0 (pronto) |
-| Admin G+ | 23 |
-| Prévias pós-lançamento | 8 |
+| Admin G+ | 0 (pronto) |
+| Prévias pós-lançamento | 0 (pronto) |
 
 ### PAINEL DO CLIENTE (em React)
 - [✅] [`/cliente`](https://idedigitalbr.github.io/grupo-g/#/cliente) Visão geral
@@ -171,40 +171,40 @@ Todas abrem e funcionam como demonstração. Falta passar para React.
 - [✅] [`/colaborador/voucher`](https://idedigitalbr.github.io/grupo-g/#/colaborador/voucher) Voucher temporário
 - [✅] [`/colaborador/perfil`](https://idedigitalbr.github.io/grupo-g/#/colaborador/perfil) Vínculo empresarial
 
-### PAINEL ADMIN G+
-- [✔️] [`/admin`](https://idedigitalbr.github.io/grupo-g/#/admin) Dashboard
-- [✔️] [`/admin/usuarios`](https://idedigitalbr.github.io/grupo-g/#/admin/usuarios) Usuários e acessos
-- [✔️] [`/admin/privacidade`](https://idedigitalbr.github.io/grupo-g/#/admin/privacidade) Pedidos de titulares (LGPD)
-- [✔️] [`/admin/empresas`](https://idedigitalbr.github.io/grupo-g/#/admin/empresas) As 24 lojas e grupos
-- [✔️] [`/admin/profissionais`](https://idedigitalbr.github.io/grupo-g/#/admin/profissionais) Aprovar perfis
-- [✔️] [`/admin/banners`](https://idedigitalbr.github.io/grupo-g/#/admin/banners) Banners da home
-- [✔️] [`/admin/conteudo`](https://idedigitalbr.github.io/grupo-g/#/admin/conteudo) Conteúdo e moderação
-- [✔️] [`/admin/campanhas`](https://idedigitalbr.github.io/grupo-g/#/admin/campanhas) Campanhas
-- [✔️] [`/admin/cupons`](https://idedigitalbr.github.io/grupo-g/#/admin/cupons) Cupons e benefícios
-- [✔️] [`/admin/pontuacao`](https://idedigitalbr.github.io/grupo-g/#/admin/pontuacao) Comprovantes e estornos
-- [✔️] [`/admin/jogo`](https://idedigitalbr.github.io/grupo-g/#/admin/jogo) Missões, níveis e ranking
-- [✔️] [`/admin/eventos`](https://idedigitalbr.github.io/grupo-g/#/admin/eventos) Eventos e check-in
-- [✔️] [`/admin/pesquisas`](https://idedigitalbr.github.io/grupo-g/#/admin/pesquisas) Pesquisas e NPS
-- [✔️] [`/admin/parceiros`](https://idedigitalbr.github.io/grupo-g/#/admin/parceiros) Parceiros externos
-- [✔️] [`/admin/colaboradores`](https://idedigitalbr.github.io/grupo-g/#/admin/colaboradores) Regras de colaboradores
-- [✔️] [`/admin/crm`](https://idedigitalbr.github.io/grupo-g/#/admin/crm) Segmentação e comunicação
-- [✔️] [`/admin/relatorios`](https://idedigitalbr.github.io/grupo-g/#/admin/relatorios) Indicadores e exportação CSV
-- [✔️] [`/admin/migracao`](https://idedigitalbr.github.io/grupo-g/#/admin/migracao) CRM legado
-- [✔️] [`/admin/governanca`](https://idedigitalbr.github.io/grupo-g/#/admin/governanca) Rateio e premiações
-- [✔️] [`/admin/roadmap`](https://idedigitalbr.github.io/grupo-g/#/admin/roadmap) MVP e 12 sprints
-- [✔️] [`/admin/monetizacao`](https://idedigitalbr.github.io/grupo-g/#/admin/monetizacao) Modelo econômico
-- [✔️] [`/admin/auditoria`](https://idedigitalbr.github.io/grupo-g/#/admin/auditoria) Histórico de ações
-- [✔️] [`/admin/configuracoes`](https://idedigitalbr.github.io/grupo-g/#/admin/configuracoes) Configurações e reset da demo
+### PAINEL ADMIN G+ (em React)
+- [✅] [`/admin`](https://idedigitalbr.github.io/grupo-g/#/admin) Dashboard
+- [✅] [`/admin/usuarios`](https://idedigitalbr.github.io/grupo-g/#/admin/usuarios) Usuários e acessos
+- [✅] [`/admin/privacidade`](https://idedigitalbr.github.io/grupo-g/#/admin/privacidade) Pedidos de titulares (LGPD)
+- [✅] [`/admin/empresas`](https://idedigitalbr.github.io/grupo-g/#/admin/empresas) As 24 lojas e grupos
+- [✅] [`/admin/profissionais`](https://idedigitalbr.github.io/grupo-g/#/admin/profissionais) Aprovar perfis
+- [✅] [`/admin/banners`](https://idedigitalbr.github.io/grupo-g/#/admin/banners) Banners da home
+- [✅] [`/admin/conteudo`](https://idedigitalbr.github.io/grupo-g/#/admin/conteudo) Conteúdo e moderação
+- [✅] [`/admin/campanhas`](https://idedigitalbr.github.io/grupo-g/#/admin/campanhas) Campanhas
+- [✅] [`/admin/cupons`](https://idedigitalbr.github.io/grupo-g/#/admin/cupons) Cupons e benefícios
+- [✅] [`/admin/pontuacao`](https://idedigitalbr.github.io/grupo-g/#/admin/pontuacao) Comprovantes e estornos
+- [✅] [`/admin/jogo`](https://idedigitalbr.github.io/grupo-g/#/admin/jogo) Missões, níveis e ranking
+- [✅] [`/admin/eventos`](https://idedigitalbr.github.io/grupo-g/#/admin/eventos) Eventos e check-in
+- [✅] [`/admin/pesquisas`](https://idedigitalbr.github.io/grupo-g/#/admin/pesquisas) Pesquisas e NPS
+- [✅] [`/admin/parceiros`](https://idedigitalbr.github.io/grupo-g/#/admin/parceiros) Parceiros externos
+- [✅] [`/admin/colaboradores`](https://idedigitalbr.github.io/grupo-g/#/admin/colaboradores) Regras de colaboradores
+- [✅] [`/admin/crm`](https://idedigitalbr.github.io/grupo-g/#/admin/crm) Segmentação e comunicação
+- [✅] [`/admin/relatorios`](https://idedigitalbr.github.io/grupo-g/#/admin/relatorios) Indicadores e exportação CSV
+- [✅] [`/admin/migracao`](https://idedigitalbr.github.io/grupo-g/#/admin/migracao) CRM legado
+- [✅] [`/admin/governanca`](https://idedigitalbr.github.io/grupo-g/#/admin/governanca) Rateio e premiações
+- [✅] [`/admin/roadmap`](https://idedigitalbr.github.io/grupo-g/#/admin/roadmap) MVP e 12 sprints
+- [✅] [`/admin/monetizacao`](https://idedigitalbr.github.io/grupo-g/#/admin/monetizacao) Modelo econômico
+- [✅] [`/admin/auditoria`](https://idedigitalbr.github.io/grupo-g/#/admin/auditoria) Histórico de ações
+- [✅] [`/admin/configuracoes`](https://idedigitalbr.github.io/grupo-g/#/admin/configuracoes) Configurações e reset da demo
 
-### PRÉVIAS PÓS-LANÇAMENTO
-- [✔️] [`/evolucao/ia-visual`](https://idedigitalbr.github.io/grupo-g/#/evolucao/ia-visual)
-- [✔️] [`/evolucao/impacto`](https://idedigitalbr.github.io/grupo-g/#/evolucao/impacto)
-- [✔️] [`/evolucao/revista`](https://idedigitalbr.github.io/grupo-g/#/evolucao/revista)
-- [✔️] [`/evolucao/partner`](https://idedigitalbr.github.io/grupo-g/#/evolucao/partner)
-- [✔️] [`/evolucao/automacoes`](https://idedigitalbr.github.io/grupo-g/#/evolucao/automacoes)
-- [✔️] [`/evolucao/bi`](https://idedigitalbr.github.io/grupo-g/#/evolucao/bi)
-- [✔️] [`/evolucao/cashback-chat`](https://idedigitalbr.github.io/grupo-g/#/evolucao/cashback-chat)
-- [✔️] [`/evolucao/app`](https://idedigitalbr.github.io/grupo-g/#/evolucao/app)
+### PRÉVIAS PÓS-LANÇAMENTO (em React)
+- [✅] [`/evolucao/ia-visual`](https://idedigitalbr.github.io/grupo-g/#/evolucao/ia-visual)
+- [✅] [`/evolucao/impacto`](https://idedigitalbr.github.io/grupo-g/#/evolucao/impacto)
+- [✅] [`/evolucao/revista`](https://idedigitalbr.github.io/grupo-g/#/evolucao/revista)
+- [✅] [`/evolucao/partner`](https://idedigitalbr.github.io/grupo-g/#/evolucao/partner)
+- [✅] [`/evolucao/automacoes`](https://idedigitalbr.github.io/grupo-g/#/evolucao/automacoes)
+- [✅] [`/evolucao/bi`](https://idedigitalbr.github.io/grupo-g/#/evolucao/bi)
+- [✅] [`/evolucao/cashback-chat`](https://idedigitalbr.github.io/grupo-g/#/evolucao/cashback-chat)
+- [✅] [`/evolucao/app`](https://idedigitalbr.github.io/grupo-g/#/evolucao/app)
 
 ### Técnico
 - [✔️] Migrar os painéis para React e remover a ponte com o motor antigo (as telas públicas em React ainda leem os dados dele)
