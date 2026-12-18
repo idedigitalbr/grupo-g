@@ -105,7 +105,7 @@ Atualizado em 18/12/2026, conferido no código. Usar este arquivo para ir marcan
 ## 2. PAUSADO (continuar daqui)
 
 - [ ] **Publicar o site:** fazer passar `tests/e2e/a11y.spec.ts` (telas públicas). O ajuste `da69e29` não resolveu
-- [✔️] Cards da [loja](https://idedigitalbr.github.io/grupo-g/#/lojas/breton) abrindo em modal: **sem commit, só no PC**, sem teste no navegador
+- [✔️] Cards da [loja](https://idedigitalbr.github.io/grupo-g/#/lojas/breton) abrindo em modal (Seleção especial, materiais, produtos, serviços e dicas): **feito, testado no navegador (claro, escuro e celular) e enviado**. Página da loja liberada para o shadcn/ui
 - [✔️] shadcn/ui: faltam botões e campos escritos à mão (principalmente a página da loja), o `GSelect` e opções redondas (radio)
 - [ ] Limpar o estilo antigo do topo do perfil do arquiteto (`professional-profile.css`)
 

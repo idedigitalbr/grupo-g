@@ -700,3 +700,20 @@
     animation: none;
   }
 }
+
+/* cards que abrem janela */
+.gps-page .gpv-product {
+  cursor: pointer;
+}
+
+.gps-page button.gpv-material {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  text-align: left;
+}
+
+.gps-page button.gpv-material .gpv-material-copy strong {
+  display: block;
+}

@@ -1,0 +1,177 @@
+/* Janela dos cards da loja (fica fora de .gps-page, por isso traz as próprias cores). */
+
+.gcm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(8, 6, 4, 0.78);
+  backdrop-filter: blur(10px);
+  animation: gcm-fade 200ms ease-out;
+}
+
+.gcm {
+  --gcm-bg: #FFFDF8;
+  --gcm-text: #141210;
+  --gcm-muted: #5A5248;
+  --gcm-accent: #75570D;
+
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  z-index: 91;
+  display: grid;
+  width: min(880px, calc(100vw - 28px));
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  border: 1px solid rgba(229, 184, 66, 0.45);
+  border-radius: 20px;
+  background: var(--gcm-bg);
+  color: var(--gcm-text);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  animation: gcm-zoom 240ms ease-out;
+}
+
+html[data-theme='dark'] .gcm {
+  --gcm-bg: #171512;
+  --gcm-text: #F4F0E8;
+  --gcm-muted: #B9B2A6;
+  --gcm-accent: #E5B842;
+}
+
+.gcm-photo {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+.gcm-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 24px;
+}
+
+.gcm-kicker {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gcm-accent);
+}
+
+.gcm-title {
+  margin: 0;
+  font-family: 'GPS Display', 'Cormorant Garamond', Georgia, serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.gcm-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--gcm-muted);
+}
+
+.gcm-price {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.gcm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.gcm-gold,
+.gcm-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 10px 22px;
+  border: 1px solid #E5B842;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gcm-gold {
+  background: #E5B842;
+  color: #0E0D0B;
+}
+
+.gcm-ghost {
+  background: transparent;
+  color: var(--gcm-text);
+}
+
+.gcm-ghost[aria-pressed='true'] {
+  background: rgba(229, 184, 66, 0.2);
+}
+
+.gcm-gold svg {
+  width: 15px;
+  height: 15px;
+}
+
+.gcm-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid rgba(229, 184, 66, 0.6);
+  border-radius: 999px;
+  background: #171512;
+  color: #E5B842;
+  cursor: pointer;
+}
+
+.gcm-close:hover {
+  background: #E5B842;
+  color: #0E0D0B;
+}
+
+@media (min-width: 720px) {
+  .gcm {
+    grid-template-columns: 1fr 1fr;
+    min-height: 380px;
+  }
+
+  .gcm-photo {
+    height: 100%;
+    min-height: 380px;
+  }
+
+  .gcm-body {
+    justify-content: center;
+    padding: 36px 32px;
+  }
+}
+
+@keyframes gcm-fade {
+  from { opacity: 0; }
+}
+
+@keyframes gcm-zoom {
+  from { opacity: 0; scale: 0.94; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gcm,
+  .gcm-backdrop {
+    animation: none;
+  }
+}

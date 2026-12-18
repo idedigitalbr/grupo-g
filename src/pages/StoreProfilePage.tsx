@@ -7,6 +7,7 @@ import { LoadMoreButton, useListLimit } from './LoadMore';
 import PromoGrid from '../components/PromoGrid';
 import { Button } from '../components/ui/button';
 import StoreVitrine from './StoreVitrine';
+import StoreCardModal, { type CardDetail } from './StoreCardModal';
 import { PanelRight } from 'lucide-react';
 import { CouponValidity } from '../components/CouponValidity';
 import './store-profile.css';
@@ -842,6 +843,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
   const [copiedCode, setCopiedCode] = useState('');
   const [cashbackActive, setCashbackActive] = useState(false);
   const [sidebarMode, setSidebarMode] = useState(readSidebarMode);
+  const [detail, setDetail] = useState<CardDetail | null>(null);
 
   const activeTab: StoreTab = TABS.some((item) => item.slug === tab) ? (tab as StoreTab) : 'vitrine';
   const store = data?.stores.find((item) => item.id === id);
@@ -1128,6 +1130,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                   products={storeProducts}
                   favorites={data.favorites}
                   onCategory={setSelectedCategory}
+                  onOpen={setDetail}
                 />
 
                 <section className="gps-promos-grid" aria-label="Cupons e Cashback">
@@ -1168,26 +1171,28 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                     const real = item.realProduct;
                     const selected = real ? data.quoteSelection.includes(real.id) : false;
                     const compared = real ? data.compareItems.includes(real.id) : false;
+                    const open = () => setDetail({
+                      image: assetUrl(item.image), eyebrow: `${item.category} · Sob consulta`, title: item.title,
+                      text: item.description, productId: real?.id,
+                    });
                     return (
-                      <article className="gps-catalog-card" key={item.id}>
-                        {real ? (
-                          <a className="gps-catalog-photo" href={`#/produto/${real.id}`}>
-                            <img src={assetUrl(item.image)} alt={`Referência ilustrativa de ${item.title}`} />
-                          </a>
-                        ) : (
-                          <div className="gps-catalog-photo">
-                            <img src={assetUrl(item.image)} alt={item.title} />
-                          </div>
-                        )}
+                      <article
+                        className="gps-catalog-card"
+                        key={item.id}
+                        onClick={(event) => { if (!(event.target as HTMLElement).closest('a, button')) open(); }}
+                      >
+                        <button type="button" className="gps-catalog-photo" aria-label={`Ver detalhes de ${item.title}`} aria-haspopup="dialog" onClick={open}>
+                          <img src={assetUrl(item.image)} alt={real ? `Referência ilustrativa de ${item.title}` : item.title} />
+                        </button>
 
                         <div className="gps-catalog-body">
                           <span className="gps-catalog-eyebrow">{item.category} · Sob consulta</span>
-                          <h3>{real ? <a href={`#/produto/${real.id}`}>{item.title}</a> : item.title}</h3>
+                          <h3><button type="button" className="gps-title-btn" aria-haspopup="dialog" onClick={open}>{item.title}</button></h3>
                           <p className="gps-catalog-desc">{item.description}</p>
                           <div className="gps-catalog-actions">
                             {real ? (
                               <>
-                                <a className="gps-btn-gold" href={`#/produto/${real.id}`}>Ver detalhes</a>
+                                <button type="button" className="gps-btn-gold" aria-haspopup="dialog" onClick={open}>Ver detalhes</button>
                                 <button
                                   type="button"
                                   className={`gps-mini-icon-btn${selected ? ' is-selected' : ''}`}
@@ -1299,17 +1304,24 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                 <h2 id="gps-dicas-heading" className="sr-only">Dicas e conteúdos</h2>
 
                 <PromoGrid placement="loja-perfil" className="gps-tips-list">
-                  {tips.slice(0, tipsLimit.limit).map((tip) => (
-                    <article className="gps-tip-card" key={tip.id}>
+                  {tips.slice(0, tipsLimit.limit).map((tip) => {
+                    const open = () => setDetail({ image: photoUrl(tip.photo), eyebrow: 'Guia G+', title: tip.title, text: tip.text });
+                    return (
+                    <article
+                      className="gps-tip-card"
+                      key={tip.id}
+                      onClick={(event) => { if (!(event.target as HTMLElement).closest('a, button')) open(); }}
+                    >
                       <img className="gps-tip-img" src={photoUrl(tip.photo)} alt={tip.title} />
                       <div className="gps-tip-body">
                         <span className="gps-tip-tag">Guia G+</span>
-                        <h3><a href={`#/dicas/${tip.id}`}>{tip.title}</a></h3>
+                        <h3><button type="button" className="gps-title-btn" aria-haspopup="dialog" onClick={open}>{tip.title}</button></h3>
                         <p>{tip.text}</p>
                         <span className="gps-tip-meta">Curadoria editorial · {store.name}</span>
                       </div>
                     </article>
-                  ))}
+                    );
+                  })}
                 </PromoGrid>
                 {tips.length > tipsLimit.limit && <LoadMoreButton onClick={tipsLimit.more} />}
               </section>
@@ -1439,6 +1451,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
           </div>
         </div>
       </main>
+      <StoreCardModal detail={detail} storeId={store.id} selection={data.quoteSelection} onClose={() => setDetail(null)} />
     </PublicLayout>
   );
 }

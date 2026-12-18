@@ -7,7 +7,7 @@ Ler nesta ordem: este arquivo, `CHECKLIST.md`, `DESIGN.md`, `ARCHITECTURE.md`.
 ## 0. Atenção antes de tudo
 
 1. **O site público está atrasado.** A última publicação que deu certo é a do commit `c03ed6b` (18/12, por volta das 17:00). Tudo que veio depois está na `main`, mas **não está no site**. O workflow de publicação para nos testes de navegador (`npm run test:e2e`), em `tests/e2e/a11y.spec.ts`. Ver seção 5.
-2. **Há trabalho sem commit no PC** (cards da loja abrindo em modal). Quem clonar do GitHub não recebe esses arquivos. Ver seção 6.
+2. Os cards da loja abrindo em modal já estão na `main` (ver seção 6).
 3. A pasta `docs/` é só local (está no `.gitignore`).
 
 ## 1. O projeto
@@ -76,19 +76,16 @@ Detalhes em `DESIGN.md`.
 
 **Primeira tarefa de quem pegar:** `gh run list`. A publicação continua falhando: corrigir o `a11y.spec.ts` (ou o rótulo das caixas) até o site voltar a atualizar.
 
-## 6. Pausado, sem commit (só no PC)
+## 6. Cards da loja em modal (feito)
 
-**Cards da loja abrindo em modal** (loja one page):
-
-- Novos: `src/pages/StoreCardModal.tsx`, `src/pages/store-card-modal.css`.
-- Alterados: `StoreProfilePage.tsx`, `StoreVitrine.tsx`, `store-profile.css`, `store-vitrine.css`.
-- Typecheck e lint passam. **Não foi testado no navegador.**
-- Para continuar: abrir `/lojas/breton`, clicar nos cards, conferir o modal (claro, escuro, celular), rodar os testes, commit e push.
+- Os cards da loja (Seleção especial, materiais, produtos, serviços e dicas) abrem uma janela em vez de ir para outra página: `src/pages/StoreCardModal.tsx` e `store-card-modal.css`; os cards chamam `onOpen`/`setDetail` em `StoreVitrine.tsx` e `StoreProfilePage.tsx`.
+- A janela mostra foto, tipo, título, texto e preço, com "Solicitar orçamento" e, em produto cadastrado, "Adicionar à seleção". Fecha com X, Esc ou clique fora.
+- Conferido no navegador em `/lojas/breton` (claro, escuro e celular). Lint, typecheck e 104 testes passam.
+- A página da loja está liberada para trocar botões por shadcn/ui.
 
 ## 7. Pendente
 
 - Publicação do site (seções 0 e 5).
-- Terminar os cards da loja em modal (seção 6).
 - **shadcn/ui é parcial**: ainda há dezenas de botões e campos escritos à mão (principalmente na página da loja), o `GSelect` é próprio e algumas opções redondas (radio) seguem nativas. Estimativa para fechar: 15 a 20 minutos.
 - Limpar o estilo antigo do topo do perfil em `professional-profile.css`, que ficou sem uso.
 - Mais prints do perfil do arquiteto devem chegar.

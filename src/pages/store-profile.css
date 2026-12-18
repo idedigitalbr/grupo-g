@@ -2461,3 +2461,27 @@
   }
 
 }
+
+/* cards que abrem janela */
+.gps-catalog-card,
+.gps-tip-card {
+  cursor: pointer;
+}
+
+.gps-page button.gps-catalog-photo {
+  padding: 0;
+  border: 0;
+}
+
+.gps-page .gps-title-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.gps-page .gps-title-btn:hover {
+  color: var(--gps-primary-deep);
+}

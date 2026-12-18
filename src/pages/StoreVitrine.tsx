@@ -6,6 +6,7 @@ import {
 import { Dialog as DialogPrimitive } from 'radix-ui';
 import { Dialog, DialogClose, DialogTitle, DialogTrigger } from '../components/ui/dialog';
 import { assetUrl, type LegacyProduct } from './useLegacyData';
+import type { CardDetail } from './StoreCardModal';
 import './store-vitrine.css';
 
 /* número = foto do acervo; nome = recorte do layout de referência */
@@ -21,10 +22,10 @@ const CATEGORIES = [
 
 /* Itens demonstrativos da "Seleção especial" (completam os produtos reais da loja) */
 const SELECTION = [
-  { id: 'sel-porcelanato', eyebrow: 'Revestimentos', title: 'Porcelanato Marmorizado Calacatta Gold', price: 'R$ 219,90 m²', image: 'porcelanato' },
-  { id: 'sel-painel', eyebrow: 'Painéis', title: 'Painel Ripado Amadeirado', price: 'R$ 189,90 m²', image: 'painel' },
-  { id: 'sel-torneira', eyebrow: 'Metais', title: 'Torneira Monocomando Premium', price: 'R$ 749,90', image: 'torneira' },
-  { id: 'sel-pendente', eyebrow: 'Iluminação', title: 'Pendente Circular LED Dourado', price: 'R$ 1.299,90', image: 'pendente' },
+  { id: 'sel-porcelanato', eyebrow: 'Revestimentos', title: 'Porcelanato Marmorizado Calacatta Gold', price: 'R$ 219,90 m²', image: 'porcelanato', text: 'Porcelanato de grande formato com veios dourados, acabamento premium para pisos e paredes.' },
+  { id: 'sel-painel', eyebrow: 'Painéis', title: 'Painel Ripado Amadeirado', price: 'R$ 189,90 m²', image: 'painel', text: 'Painel ripado em tom amadeirado para salas, halls e cabeceiras.' },
+  { id: 'sel-torneira', eyebrow: 'Metais', title: 'Torneira Monocomando Premium', price: 'R$ 749,90', image: 'torneira', text: 'Torneira monocomando em acabamento dourado, com design moderno e alta durabilidade.' },
+  { id: 'sel-pendente', eyebrow: 'Iluminação', title: 'Pendente Circular LED Dourado', price: 'R$ 1.299,90', image: 'pendente', text: 'Pendente circular em LED com acabamento dourado, para mesas de jantar e ambientes de estar.' },
 ];
 
 const MATERIALS = [
@@ -155,16 +156,23 @@ type Props = {
   products: LegacyProduct[];
   favorites: string[];
   onCategory: (category: string) => void;
+  onOpen: (detail: CardDetail) => void;
 };
 
-export default function StoreVitrine({ storeId, storeName, products, favorites, onCategory }: Props) {
+export default function StoreVitrine({ storeId, storeName, products, favorites, onCategory, onOpen }: Props) {
   const [liked, setLiked] = useState<string[]>([]);
   const productsHref = `#/lojas/${storeId}/produtos`;
 
   const real = products.slice(0, 4).map((item) => ({
     id: item.id, eyebrow: item.category, title: item.name, price: 'Sob consulta', image: assetUrl(item.img), real: true,
+    text: item.description || `${item.category} com atendimento sob consulta pela loja ${storeName}.`,
   }));
   const selection = [...real, ...SELECTION.slice(real.length).map((item) => ({ ...item, image: photo(item.image), real: false }))];
+
+  const detailOf = (item: (typeof selection)[number]): CardDetail => ({
+    image: item.image, eyebrow: item.eyebrow, title: item.title, text: item.text, price: item.price,
+    productId: item.real ? item.id : undefined,
+  });
 
   return (
     <>
@@ -227,7 +235,11 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
           {selection.map((item) => {
             const isLiked = item.real ? favorites.includes(item.id) : liked.includes(item.id);
             return (
-              <article className="gpv-card gpv-product" key={item.id}>
+              <article
+                className="gpv-card gpv-product"
+                key={item.id}
+                onClick={(event) => { if (!(event.target as HTMLElement).closest('a, button')) onOpen(detailOf(item)); }}
+              >
                 <div className="gpv-product-photo">
                   <img src={item.image} alt={`Referência ilustrativa de ${item.title}`} />
                   <button
@@ -246,15 +258,9 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
                   <p className="gpv-kicker">{item.eyebrow}</p>
                   <h3>{item.title}</h3>
                   <strong>{item.price}</strong>
-                  {item.real ? (
-                    <a className="gps-btn-soft" href={`#/produto/${item.id}`}>
-                      <span>Saber mais</span><ArrowRight width={13} height={13} aria-hidden="true" />
-                    </a>
-                  ) : (
-                    <button type="button" className="gps-btn-soft" data-action="request-store-contact" data-id={storeId}>
-                      <span>Saber mais</span><ArrowRight aria-hidden="true" />
-                    </button>
-                  )}
+                  <button type="button" className="gps-btn-soft" aria-haspopup="dialog" onClick={() => onOpen(detailOf(item))}>
+                    <span>Saber mais</span><ArrowRight aria-hidden="true" />
+                  </button>
                 </div>
               </article>
             );
@@ -271,7 +277,13 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
         </div>
         <div className="gpv-mosaic">
           {MATERIALS.map((item) => (
-            <a className="gpv-material" key={item.title} href={productsHref} onClick={() => onCategory(item.category)}>
+            <button
+              type="button"
+              className="gpv-material"
+              key={item.title}
+              aria-haspopup="dialog"
+              onClick={() => onOpen({ image: photo(item.image), eyebrow: item.eyebrow, title: item.title, text: item.text })}
+            >
               <img src={photo(item.image)} alt="" />
               <span className="gpv-material-copy">
                 <span className="gpv-kicker">{item.eyebrow}</span>
@@ -279,7 +291,7 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
                 <span>{item.text}</span>
               </span>
               <span className="gpv-material-go" aria-hidden="true"><ArrowRight /></span>
-            </a>
+            </button>
           ))}
         </div>
       </section>
