@@ -27,6 +27,7 @@ const publicRoutes = [
   '/comparar',
   '/carrinho',
   '/checkout',
+  '/orcamento',
   '/validar-cupom',
 ];
 

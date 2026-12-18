@@ -721,3 +721,16 @@ svg.pg-icon.w-6{width:24px;height:24px}
   .portfolio-grid{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Briefing (/orcamento e /cliente/projetos/novo): entre 761px e 900px a barra lateral
+   do painel (256px) deixa pouco espaco para aside (300px) + formulario, e o botao
+   "Continuar" estourava a lateral (12-15px com barra de rolagem classica).
+   Empilha o assistente nessa faixa, como ja acontece abaixo de 760px. */
+@media(max-width:900px){
+  .wizard-layout{grid-template-columns:minmax(0,1fr)}
+  .wizard-aside{position:static}
+  .wizard-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:22px}
+  .wizard-step{display:block}
+  .wizard-step>div{margin-top:7px}
+  .wizard-step small{display:none}
+}
