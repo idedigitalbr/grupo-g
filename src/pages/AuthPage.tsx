@@ -2,7 +2,7 @@ import PublicLayout from './PublicLayout';
 
 export default function AuthPage({ register, ready }: { register: boolean; ready: boolean }) {
   return <PublicLayout><main className="auth-page">
-    <div className="auth-visual"><img src={`${import.meta.env.BASE_URL}assets/img/stitch/photo-00.webp`} alt="Ambiente de arquitetura" /><div><span className="section-kicker text-yellow-300">G+ ECOSSISTEMA</span><h2>Conexões que transformam espaços e oportunidades.</h2></div></div>
+    <div className="auth-visual"><img src={`${import.meta.env.BASE_URL}assets/img/stitch/photo-00.webp`} alt="Ambiente de arquitetura" /><div><span className="section-kicker text-yellow-300">G+ ECOSSISTEMA</span><p className="auth-visual-title">Conexões que transformam espaços e oportunidades.</p></div></div>
     <div className="auth-form-wrap"><div className="auth-form">
       <span className="section-kicker">BEM-VINDO AO G+</span><h1 className="display-title">{register ? 'Crie sua conta.' : 'Que bom ter você de volta.'}</h1>
       <p>{register ? 'Escolha como deseja participar do ecossistema.' : 'Acesse seu espaço para continuar de onde parou.'}</p>

@@ -42,6 +42,9 @@ const auditPage = async (page: import('@playwright/test').Page) =>
       .map((heading) => ({ level: Number(heading.tagName[1]), text: (heading.textContent ?? '').trim() }));
     const h1Count = headings.filter((heading) => heading.level === 1).length;
     if (h1Count !== 1) problems.push(`${h1Count} h1 visíveis (esperado 1)`);
+    if (headings[0] && headings[0].level !== 1) {
+      problems.push(`primeiro título é h${headings[0].level}: "${headings[0].text.slice(0, 40)}"`);
+    }
     let previous = 0;
     for (const heading of headings) {
       if (previous && heading.level > previous + 1) {
