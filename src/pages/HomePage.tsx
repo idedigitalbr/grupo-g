@@ -5,7 +5,7 @@ import './home-hero.css';
 
 const heroVideo = assetUrl('assets/video/hero-topo-gmais.mp4');
 const heroPoster = assetUrl('assets/video/hero-topo-gmais-poster.webp');
-const heroLogo = assetUrl('assets/img/gplus-logo-transparent.webp');
+const heroLogo = assetUrl('assets/img/gplus-logo-gold.webp');
 
 export default function HomePage() {
   const videoRef = useRef<HTMLVideoElement>(null);

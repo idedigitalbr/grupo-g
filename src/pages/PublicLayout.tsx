@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useLegacyData } from './useLegacyData';
 import './public-chrome.css';
 
-const logoUrl = `${import.meta.env.BASE_URL}assets/img/gplus-logo.webp`;
+const logoUrl = `${import.meta.env.BASE_URL}assets/img/gplus-logo-gold.webp`;
 
 const desktopNav = [
   { label: 'Grupo G+', path: '/sobre' },

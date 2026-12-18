@@ -150,10 +150,10 @@ test('home enxuta: só header, vídeo 16:9 no fundo e logo na frente, sem rodap�
 
   const logo = main.locator('.pg-splash-logo img');
   await expect(logo).toBeVisible();
-  await expect(logo).toHaveAttribute('src', /\/grupo-g\/assets\/img\/gplus-logo-transparent\.webp$/);
+  await expect(logo).toHaveAttribute('src', /\/grupo-g\/assets\/img\/gplus-logo-gold\.webp$/);
   await expect(main.locator('.pg-splash-logo span')).toContainText('Grupo G+');
   await expect(main.locator('.pg-splash-logo span')).toBeVisible();
-  await expect.poll(() => logo.evaluate((el: HTMLImageElement) => el.naturalWidth), { timeout: 10000 }).toBe(180);
+  await expect.poll(() => logo.evaluate((el: HTMLImageElement) => ({ w: el.naturalWidth, h: el.naturalHeight })), { timeout: 10000 }).toEqual({ w: 595, h: 653 });
 
   const video = main.locator('.pg-splash-stage video.pg-splash-video');
   await expect(video).toBeVisible();
@@ -256,6 +256,10 @@ test('paineis internos rodam dentro do React e navegam na SPA', async ({ page })
   await page.locator('#root a[href="#/admin/usuarios"]:visible').first().click();
   await expect(page).toHaveURL(/#\/admin\/usuarios$/);
   await expect(host).toBeVisible();
+  const panelLogo = page.locator('#root .react-panel-host .pg-brand-mark').first();
+  await expect(panelLogo).toBeVisible();
+  await expect(panelLogo).toHaveAttribute('src', /assets\/img\/gplus-logo-gold\.webp$/);
+  await expect.poll(() => panelLogo.evaluate((el: HTMLImageElement) => el.naturalWidth), { timeout: 10000 }).toBe(595);
 });
 
 test('cabeçalho e rodapé públicos seguem o visual compacto com busca e links legais', async ({ page }) => {
@@ -271,6 +275,12 @@ test('cabeçalho e rodapé públicos seguem o visual compacto com busca e links 
   await expect(header.locator('.gph-caret')).toHaveCount(0);
   await expect(header.getByRole('button', { name: 'Painéis' })).toHaveCount(0);
   await expect(header.getByRole('link', { name: 'Grupo G+ — Início' })).toHaveAttribute('href', '#/');
+  const headerLogo = header.locator('.gph-brand img');
+  await expect(headerLogo).toHaveAttribute('src', /\/grupo-g\/assets\/img\/gplus-logo-gold\.webp$/);
+  await expect.poll(() => headerLogo.evaluate((el: HTMLImageElement) => ({ w: el.naturalWidth, h: el.naturalHeight })), { timeout: 10000 }).toEqual({ w: 595, h: 653 });
+  const headerLogoSize = await headerLogo.evaluate((el) => { const r = el.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height) }; });
+  expect(headerLogoSize).toEqual({ w: 31, h: 34 });
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', /\/grupo-g\/assets\/img\/gplus-favicon\.png$/);
   const layout = await header.evaluate((el) => {
     const rect = (selector: string) => el.querySelector(selector)!.getBoundingClientRect();
     const inner = el.querySelector('.gph-inner')!;
@@ -299,6 +309,10 @@ test('cabeçalho e rodapé públicos seguem o visual compacto com busca e links 
   await expect(page).toHaveURL(/#\/catalogo\?q=Bontempo$/);
   await expect(header).toBeVisible();
   const footer = page.locator('#root > footer.gpf-footer');
+  const footerLogo = footer.locator('.gpf-brand img');
+  await expect(footerLogo).toHaveAttribute('src', /\/grupo-g\/assets\/img\/gplus-logo-gold\.webp$/);
+  await expect.poll(() => footerLogo.evaluate((el: HTMLImageElement) => ({ w: el.naturalWidth, h: el.naturalHeight })), { timeout: 10000 }).toEqual({ w: 595, h: 653 });
+  expect(await footerLogo.evaluate((el) => Math.round(el.getBoundingClientRect().height))).toBe(40);
   await expect(footer.getByText('Plataforma oficial')).toBeVisible();
   await expect(footer.getByRole('link', { name: 'Termos de Uso' })).toHaveAttribute('href', '#/termos');
   await expect(footer.getByRole('link', { name: 'Privacidade (LGPD)' })).toHaveAttribute('href', '#/privacidade');

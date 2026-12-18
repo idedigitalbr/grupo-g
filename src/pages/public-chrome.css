@@ -34,10 +34,9 @@
 
 .gph-header .gph-brand img {
   display: block;
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
-  object-fit: cover;
+  width: auto;
+  height: 34px;
+  object-fit: contain;
 }
 
 .gph-header .gph-nav {
@@ -287,10 +286,9 @@
 
 .gpf-footer .gpf-brand img {
   display: block;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  object-fit: cover;
+  width: auto;
+  height: 40px;
+  object-fit: contain;
 }
 
 .gpf-footer .gpf-brand span {
