@@ -1,0 +1,43 @@
+/* Respiro dos cards: texto nunca colado na borda. Mude o espaço só aqui. */
+:root {
+  --gp-card-pad: 22px;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --gp-card-pad: 16px;
+  }
+}
+
+html body :is(
+  .gpd-card:not(.gpd-pro-card) .gpd-card-body, .photo-card-body, .benefit-card-body, .event-card-body, .project-card-body, .portfolio-body,
+  .gpa-portfolio-body, .gpa-service-body, .gpa-tip-body, .gpa-about-portrait figcaption, .gpa-gallery-item figcaption,
+  .gps-page .gps-service-body, .gps-page .gps-catalog-body, .gps-page .gps-coupon-card, .gps-page .gps-tip-body,
+  .gps-page .gps-review-card, .gps-page .gps-verified-card, .gps-page .gps-record-card, .gps-page .gps-purpose-card,
+  .gps-page .gps-promo-card, .gps-page .gpv-product-body, .gps-page .gpv-help,
+  .panel, .kpi-card, .track-card, .kanban-card, .pg-kanban-card, .campaign-mini-card, .template-card, .team-role-card,
+  .roadmap-preview-card, .home-banner-card, .coupon-pass-head, .coupon-pass-foot,
+  .banner-admin-card > div, .store-switch-card > div
+) {
+  padding-inline: var(--gp-card-pad) !important;
+}
+
+/* perfil em lista: a folga é do próprio card */
+html body .gpd-pro-card {
+  padding: var(--gp-card-pad);
+}
+
+/* texto sobre foto: afasta também do pé do card */
+html body .gps-page .gpv-material-copy {
+  padding-left: var(--gp-card-pad);
+  padding-bottom: var(--gp-card-pad);
+}
+
+html body .gps-page .gpv-material-go {
+  right: var(--gp-card-pad);
+  bottom: var(--gp-card-pad);
+}
+
+html body .gps-page .gpv-tour-title {
+  left: var(--gp-card-pad);
+}
