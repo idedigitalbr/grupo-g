@@ -56,17 +56,31 @@ describe('PublicLayout', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
-  it('abre o menu da conta com atalhos e Sair', () => {
+  it('sem login o menu da conta oferece Entrar e Criar conta', () => {
+    localStorage.removeItem('gplus:demo-role');
     renderLayout();
 
     const button = screen.getByRole('button', { name: 'Minha conta' });
     fireEvent.click(button);
     expect(button).toHaveAttribute('aria-expanded', 'true');
     const menu = screen.getByRole('menu', { name: 'Menu da conta' });
-    expect(within(menu).getByRole('menuitem', { name: /Painel do cliente/ })).toHaveAttribute('href', '#/cliente');
-    expect(within(menu).getByRole('menuitem', { name: 'Sua conta' })).toBeInTheDocument();
-    expect(within(menu).getByRole('menuitem', { name: 'Fale com lojista' })).toBeInTheDocument();
-    expect(within(menu).getByRole('menuitem', { name: 'Sair' })).toHaveAttribute('href', '#/entrar');
+    expect(menu).toHaveTextContent('Você não entrou');
+    expect(within(menu).getByRole('menuitem', { name: 'Entrar' })).toHaveAttribute('href', '#/entrar');
+    expect(within(menu).getByRole('menuitem', { name: 'Criar conta' })).toHaveAttribute('href', '#/cadastro');
+  });
+
+  it('o menu da conta mostra o perfil que fez login', () => {
+    localStorage.setItem('gplus:demo-role', 'lojista');
+    renderLayout();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Minha conta: Lojista' }));
+    const menu = screen.getByRole('menu', { name: 'Menu da conta' });
+    expect(within(menu).getByLabelText('Você entrou como Lojista')).toBeInTheDocument();
+    expect(within(menu).getByRole('menuitem', { name: /Painel da loja/ })).toHaveAttribute('href', '#/lojista');
+    expect(within(menu).getByRole('menuitem', { name: 'Leads e CRM' })).toHaveAttribute('href', '#/lojista/leads');
+
+    fireEvent.click(within(menu).getByRole('menuitem', { name: 'Sair' }));
+    expect(localStorage.getItem('gplus:demo-role')).toBeNull();
   });
 
   it('abre e fecha o menu móvel', () => {

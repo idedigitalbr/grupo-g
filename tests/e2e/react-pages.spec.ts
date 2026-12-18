@@ -190,9 +190,9 @@ test('home segue o print: header transparente, vídeo de fundo tocando, logo e E
   await expect(nav.getByRole('link')).toHaveText(['Lojas', 'Arquitetos']);
   await expect(nav.getByRole('link', { name: 'Lojas' })).toHaveAttribute('href', '#/lojas');
   await expect(nav.getByRole('link', { name: 'Arquitetos' })).toHaveAttribute('href', '#/profissionais');
-  await expect(header.locator('a[href="#/cliente/favoritos"]')).toHaveCount(0);
-  await expect(header.locator('a[href="#/selecao"]')).toBeVisible();
-  await expect(header.locator('a[href="#/entrar"]')).toBeVisible();
+  await expect(header.getByRole('button', { name: 'Favoritos' })).toHaveCount(0);
+  await expect(header.getByRole('button', { name: /^Minha cotação/ })).toBeVisible();
+  await expect(header.getByRole('button', { name: /^Minha conta/ })).toBeVisible();
   const headerLogo = header.locator('.gph-brand img');
   await expect(headerLogo).toHaveAttribute('src', /\/grupo-g\/assets\/img\/gplus-logo-gold\.webp$/);
   await expect.poll(() => headerLogo.evaluate((el: HTMLImageElement) => ({ w: el.naturalWidth, h: el.naturalHeight })), { timeout: 10000 }).toEqual({ w: 595, h: 653 });

@@ -281,14 +281,82 @@ html[data-theme='dark'] {
   animation: ghp-pop 160ms ease-out;
 }
 
-.ghp-hello {
-  margin: 2px 4px 0;
-  color: var(--ghp-muted);
+/* Identidade de quem entrou: avatar, nome e o perfil bem visível */
+.ghp-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 4px 0;
+}
+
+.ghp-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 9999px;
+  background: #0E0D0B;
+  color: #E5B842;
+  box-shadow: 0 0 0 2px #E5B842;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+
+.ghp-avatar-guest { background: var(--ghp-soft); color: var(--ghp-gold-deep); box-shadow: none; }
+.ghp-avatar-guest svg { width: 26px; height: 26px; }
+
+.ghp-identity-text { display: grid; min-width: 0; }
+.ghp-identity-text small { color: var(--ghp-muted); font-size: 12px; }
+.ghp-identity-text strong {
+  overflow: hidden;
+  color: var(--ghp-text);
+  font-size: 17px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ghp-role {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(229, 184, 66, .6);
+  border-radius: 12px;
+  background: var(--ghp-soft);
+  color: var(--ghp-text);
   font-size: 13px;
 }
 
-.ghp-hello strong { color: var(--ghp-text); }
-.ghp-hello span { font-size: 11px; }
+.ghp-role svg { width: 18px; height: 18px; flex: none; color: var(--ghp-gold-deep); }
+.ghp-role b {
+  color: var(--ghp-gold-deep);
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.ghp-guest-copy { margin: 0 4px 4px; color: var(--ghp-muted); font-size: 13px; line-height: 1.5; }
+.ghp-menu .ghp-btn { gap: 8px; min-height: 44px; }
+.ghp-menu .ghp-btn svg { width: 17px; height: 17px; }
+
+/* Ícone do header com as iniciais quando há login */
+.ghp-avatar-sm {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  background: #E5B842;
+  color: #0E0D0B;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.gph-header .gph-account.is-open .ghp-avatar-sm { box-shadow: 0 0 0 2px #0E0D0B, 0 0 0 3px #E5B842; }
 
 .ghp-panel-link {
   display: grid;
