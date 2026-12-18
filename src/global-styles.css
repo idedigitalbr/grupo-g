@@ -8,3 +8,23 @@
 @import '../assets/css/tailwind.css';
 @import '../assets/css/styles.css';
 @import '../assets/css/premium.css';
+
+/*
+ * Layout: espaço padrão entre o conteúdo e a barra lateral (sidebar)
+ * em todas as páginas com conteúdo + barra lateral. Mude só aqui.
+ */
+:root {
+  --gp-sidebar-gap: 56px;
+}
+
+@media (max-width: 1280px) {
+  :root {
+    --gp-sidebar-gap: 40px;
+  }
+}
+
+@media (max-width: 980px) {
+  :root {
+    --gp-sidebar-gap: 24px;
+  }
+}

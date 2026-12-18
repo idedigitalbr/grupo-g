@@ -565,7 +565,7 @@
 @media (min-width: 1024px) {
   .gps-main-grid {
     grid-template-columns: minmax(0, 1fr) 300px;
-    gap: 36px;
+    gap: var(--gp-sidebar-gap, 56px);
   }
 }
 

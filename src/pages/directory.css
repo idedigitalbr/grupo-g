@@ -318,7 +318,7 @@
 .gpd-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 300px;
-  gap: 22px;
+  gap: var(--gp-sidebar-gap, 56px);
   align-items: start;
 }
 

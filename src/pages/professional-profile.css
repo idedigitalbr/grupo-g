@@ -1269,7 +1269,7 @@
 .gpa-project-copy .gpa-text-link svg { width: 11px; height: 11px; }
 
 /* Serviços: lista + painel lateral */
-.gpa-services-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, .9fr); gap: 22px; align-items: start; }
+.gpa-services-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, .9fr); gap: var(--gp-sidebar-gap, 56px); align-items: start; }
 .gpa-service-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid #231E18; }
 .gpa-service-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 16px 4px; border-bottom: 1px solid #231E18; }
 .gpa-service-row-icon { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid rgba(229, 184, 66, .35); border-radius: 10px; color: var(--gpa-gold); }
