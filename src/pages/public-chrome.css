@@ -25,18 +25,88 @@
   padding: 0;
 }
 
+/* Marca: G+ animado num círculo preto, "PLATAFORMA" dourado em cima de "GMAIS PLUS"
+   e uma linha vertical fina separando do menu. */
 .gph-header .gph-brand {
   display: inline-flex;
   flex: none;
+  align-items: center;
+  gap: 10px;
   justify-self: start;
+  height: 36px;
+  padding-right: 22px;
+  border-right: 1px solid #2C2720;
   line-height: 0;
+  text-decoration: none;
+}
+
+.gph-header .gph-brand-badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #000000;
+  box-shadow: inset 0 0 0 1px rgba(229, 184, 66, .08);
 }
 
 .gph-header .gph-brand img {
   display: block;
   width: auto;
-  height: 34px;
+  height: 21px;
   object-fit: contain;
+}
+
+.gph-header .gph-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.gph-header .gph-brand-text small {
+  font-family: var(--font-ui);
+  font-size: 6px;
+  font-weight: 500;
+  line-height: 7px;
+  letter-spacing: .72em;
+  text-transform: uppercase;
+  color: #F3D57A;
+}
+
+.gph-header .gph-brand-text strong {
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 17px;
+  letter-spacing: .05em;
+  color: #FFF6E3;
+}
+
+html[data-theme='light'] .gph-header.gph-header-overlay .gph-brand {
+  border-right-color: rgba(28, 26, 23, .16);
+}
+
+@media (max-width: 480px) {
+  .gph-header .gph-brand { padding-right: 0; border-right: 0; gap: 7px; }
+  .gph-header .gph-brand-badge { width: 32px; height: 32px; }
+  .gph-header .gph-brand img { height: 19px; }
+  .gph-header .gph-brand-text strong { font-size: 13px; line-height: 15px; }
+  .gph-header .gph-brand-text small { font-size: 5px; letter-spacing: .6em; }
+}
+
+@media (max-width: 360px) {
+  .gph-header .gph-brand { gap: 6px; }
+  .gph-header .gph-brand-badge { width: 28px; height: 28px; }
+  .gph-header .gph-brand img { height: 17px; }
+  .gph-header .gph-brand-text strong { font-size: 11px; line-height: 13px; letter-spacing: .03em; }
+  .gph-header .gph-brand-text small { font-size: 4.5px; letter-spacing: .5em; }
+}
+
+html[data-theme='light'] .gph-header.gph-header-overlay .gph-brand-text strong {
+  color: #1C1A17;
 }
 
 .gph-header .gph-nav {

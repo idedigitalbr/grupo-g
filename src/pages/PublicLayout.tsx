@@ -47,7 +47,11 @@ export default function PublicLayout({ children, hideFooter = false, overlay = f
     <header className={`public-header gph-header${overlay ? ' gph-header-overlay' : ''}`}>
       <div className="gph-inner">
         <a href="#/" className="gph-brand" aria-label="Grupo G+ — Início">
-          <img src={logoUrl} alt="G+" />
+          <span className="gph-brand-badge"><img src={logoUrl} alt="G+" /></span>
+          <span className="gph-brand-text" aria-hidden="true">
+            <small>Plataforma</small>
+            <strong>GMAIS PLUS</strong>
+          </span>
         </a>
 
         <nav className="gph-nav" aria-label="Navegação principal">
