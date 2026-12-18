@@ -3,6 +3,7 @@ import App from './App';
 import './global-styles.css';
 import './shadcn.css';
 import './pages/card-glow.css';
+import './native-ui.css';
 import './pages/interactions.css';
 
 const rootElement = document.getElementById('root');

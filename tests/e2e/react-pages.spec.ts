@@ -79,7 +79,7 @@ test('diretório de arquitetos filtra por tipo de projeto e abre o perfil', asyn
   await expect(page.getByRole('heading', { name: 'Encontre Arquitetos para tirar seu projeto do papel' })).toBeVisible();
   await page.getByRole('button', { name: 'Reforma', exact: true }).click();
   await expect(page.locator('.gpd-pro-card').first()).toContainText('Pedro Martins');
-  await page.getByRole('link', { name: 'Saber mais' }).first().click();
+  await page.getByRole('link', { name: 'Ver perfil de Pedro Martins' }).click();
   await expect(page).toHaveURL(/#\/profissionais\/pedro-martins$/);
   await expect(page.locator('#app')).toBeHidden();
   await expect(page.getByRole('heading', { name: 'Pedro Martins', level: 1 })).toBeVisible();
@@ -89,7 +89,8 @@ test('card inteiro é clicável: clique fora do botão abre o detalhe', async ({
   await page.goto('./#/profissionais');
   const card = page.locator('.gpd-pro-card').first();
   await expect(card).toBeVisible();
-  await card.locator('h3').click();
+  /* o link esticado cobre o card: o clique forçado cai nele, como para o usuário */
+  await card.locator('h3').click({ force: true });
   await expect(page).toHaveURL(/#\/profissionais\/marina-cavalcante$/);
   await expect(page.getByRole('heading', { name: 'Marina Cavalcante', level: 1 })).toBeVisible();
 });
@@ -546,11 +547,11 @@ test('página da loja segue o layout da vitrine do print em desktop e celular', 
   await expect(headerNav.getByRole('link')).toHaveText(['Lojas', 'Arquitetos']);
 
   // Hero carousel
-  await expect(page.locator('.gps-hero-headline')).toContainText('Projetos que valorizam');
-  await page.getByRole('button', { name: 'Próximo slide' }).click();
   await expect(page.locator('.gps-hero-headline')).toContainText('Ambientes pensados');
-  await page.getByRole('button', { name: 'Slide anterior' }).click();
+  await page.getByRole('button', { name: 'Próximo slide' }).click();
   await expect(page.locator('.gps-hero-headline')).toContainText('Projetos que valorizam');
+  await page.getByRole('button', { name: 'Slide anterior' }).click();
+  await expect(page.locator('.gps-hero-headline')).toContainText('Ambientes pensados');
 
   // abas da loja
   const tabs = page.getByRole('navigation', { name: 'Seções da loja' });
@@ -565,12 +566,15 @@ test('página da loja segue o layout da vitrine do print em desktop e celular', 
 
   // Barra lateral: alterna entre integrada e flutuante e guarda a escolha
   const toggle = page.getByRole('button', { name: 'Barra lateral integrada' });
-  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
-  await toggle.click();
   await expect(page.locator('.gps-body')).toHaveClass(/is-flutuante/);
-  expect(await page.evaluate(() => localStorage.getItem('gplus-store-sidebar'))).toBe('flutuante');
+  await expect(toggle).toHaveCSS('opacity', '0');
+  await page.locator('.gps-sidebar').hover();
+  await expect(toggle).toHaveCSS('opacity', '1');
   await toggle.click();
   await expect(page.locator('.gps-body')).toHaveClass(/is-integrada/);
+  expect(await page.evaluate(() => localStorage.getItem('gplus-store-sidebar-v2'))).toBe('integrada');
+  await toggle.click();
+  await expect(page.locator('.gps-body')).toHaveClass(/is-flutuante/);
 
   // Cupons & Cashback
   await expect(page.getByText('Cupom de Boas-Vindas')).toBeVisible();

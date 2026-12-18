@@ -12,7 +12,6 @@ export default function ThemeToggle() {
       role="switch"
       aria-checked={isDark}
       aria-label={isDark ? 'Alternar para modo claro' : 'Alternar para modo escuro'}
-      title={isDark ? 'Mudar para modo claro' : 'Mudar para modo escuro'}
       className={`gph-theme-toggle${isDark ? ' is-dark' : ''}`}
       onClick={toggleTheme}
     >

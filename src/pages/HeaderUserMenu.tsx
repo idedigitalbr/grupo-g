@@ -157,7 +157,6 @@ export default function HeaderUserMenu() {
       type="button"
       className={`gph-icon gph-account${open ? ' is-open' : ''}${profile ? ' is-logged' : ''}`}
       aria-label={profile ? `Minha conta: ${profile.label}` : 'Minha conta'}
-      title={profile ? `${profile.name} · ${profile.label}` : 'Minha conta'}
       aria-haspopup="menu"
       aria-expanded={open}
       aria-controls="gph-user-menu"

@@ -2310,40 +2310,63 @@
   .is-flutuante .gps-sidebar {
     max-height: calc(100vh - 90px);
     overflow-y: auto;
-    scrollbar-width: thin;
   }
 
   .is-flutuante .gps-sidebar > * {
     flex-shrink: 0;
   }
 
+  /* botão discreto no canto direito: aparece só com o mouse na barra (ou pelo teclado) */
   .gps-page .gps-sidebar-toggle {
     position: absolute;
     top: 10px;
-    left: -18px;
+    right: 10px;
     z-index: 3;
     display: grid;
     place-items: center;
-    width: 36px;
-    min-width: 36px;
-    height: 36px;
-    min-height: 36px;
+    width: 28px;
+    min-width: 28px;
+    height: 28px;
+    min-height: 28px;
     padding: 0;
-    border: 1px solid var(--gps-primary);
-    border-radius: 10px;
-    background: var(--gps-secondary);
-    color: var(--gps-primary);
-    box-shadow: 0 6px 14px rgba(14, 13, 11, 0.28);
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--gps-on-dark-muted);
+    box-shadow: none;
+    opacity: 0;
+    transition: opacity 180ms ease, background 180ms ease, color 180ms ease;
+  }
+
+  .gps-page .gps-aside-inner:hover .gps-sidebar-toggle,
+  .gps-page .gps-sidebar-toggle:focus-visible {
+    opacity: 1;
+  }
+
+  @media (hover: none) {
+    .gps-page .gps-sidebar-toggle {
+      opacity: 0.8;
+    }
   }
 
   .gps-page .gps-sidebar-toggle:hover {
-    background: var(--gps-primary);
-    color: var(--gps-on-primary);
+    background: rgba(229, 184, 66, 0.16);
+    color: var(--gps-primary);
+    transform: none;
   }
 
   .gps-sidebar-toggle svg {
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
+  }
+
+  /* rolagem da barra lateral: só aparece com o mouse em cima */
+  .gps-page .gps-sidebar::-webkit-scrollbar-thumb {
+    background-color: transparent;
+  }
+
+  .gps-page .gps-sidebar:hover::-webkit-scrollbar-thumb {
+    background-color: rgba(229, 184, 66, 0.55);
   }
 
   /* flutuante: cartão separado, ao lado do conteúdo */
@@ -2407,10 +2430,7 @@
     border: 0;
     border-radius: 0;
     box-shadow: none;
-    padding: 56px 18px 24px;
+    padding: 44px 18px 24px;
   }
 
-  .is-integrada .gps-sidebar-toggle {
-    left: 14px;
-  }
 }

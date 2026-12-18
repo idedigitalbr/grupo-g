@@ -195,7 +195,7 @@ svg.pg-icon.w-6{width:24px;height:24px}
 
 /* Dashboard shell: sidebar + topbar + panels */
 .dashboard-shell{background:var(--surface);grid-template-columns:256px minmax(0,1fr)}
-.sidebar{background:var(--secondary);padding:22px 15px;scrollbar-width:thin}
+.sidebar{background:var(--secondary);padding:22px 15px}
 .sidebar-brand{padding:0 8px 22px;border-bottom:1px solid rgba(255,255,255,.1)}
 .sidebar-tag{font-size:9px;letter-spacing:.16em;color:#A59C8C}
 .sidebar-label,.sidebar-context span{color:#9E9586;font-size:10px;letter-spacing:.14em}

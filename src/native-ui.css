@@ -1,0 +1,101 @@
+/* Nada com cara de sistema antigo: rolagem, listas, caixas de marcação e campos com a identidade G+. */
+
+:root {
+  --gp-ui-gold: rgba(196, 155, 42, 0.6);
+  accent-color: #c49b2a;
+}
+
+/* ---------- Rolagem fina, sem setas ---------- */
+
+@supports selector(::-webkit-scrollbar) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background-color: var(--gp-ui-gold);
+    background-clip: padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #e5b842;
+  }
+
+  ::-webkit-scrollbar-button {
+    display: none;
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--gp-ui-gold) transparent;
+  }
+}
+
+/* ---------- Listas suspensas que ainda usam <select> ---------- */
+
+@supports (appearance: base-select) {
+  select:not([multiple]),
+  select:not([multiple])::picker(select) {
+    appearance: base-select;
+  }
+
+  select:not([multiple])::picker(select) {
+    padding: 6px;
+    border: 1px solid var(--gp-ui-gold);
+    border-radius: 14px;
+    background: #171512;
+    color: #f4f0e8;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+  }
+
+  select:not([multiple]) option {
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: transparent;
+    color: #f4f0e8;
+  }
+
+  select:not([multiple]) option:hover,
+  select:not([multiple]) option:focus-visible {
+    background: rgba(229, 184, 66, 0.18);
+  }
+
+  select:not([multiple]) option:checked {
+    background: #e5b842;
+    color: #0e0d0b;
+  }
+}
+
+/* ---------- Campos de número e de arquivo ---------- */
+
+input[type='number'] {
+  appearance: textfield;
+}
+
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+input[type='file']::file-selector-button {
+  margin-right: 10px;
+  padding: 7px 16px;
+  border: 1px solid var(--gp-ui-gold);
+  border-radius: 999px;
+  background: #171512;
+  color: #e5b842;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}

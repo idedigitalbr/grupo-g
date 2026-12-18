@@ -457,13 +457,13 @@ function unitsForStore(store: LegacyStore): StoreUnit[] {
 
 const PERKS = ['Projetos personalizados', 'Produtos selecionados', 'Suporte especializado', 'Qualidade e procedência', 'Atendimento consultivo'];
 
-const SIDEBAR_KEY = 'gplus-store-sidebar';
+const SIDEBAR_KEY = 'gplus-store-sidebar-v2';
 
 function readSidebarMode(): 'integrada' | 'flutuante' {
   try {
-    return localStorage.getItem(SIDEBAR_KEY) === 'flutuante' ? 'flutuante' : 'integrada';
+    return localStorage.getItem(SIDEBAR_KEY) === 'integrada' ? 'integrada' : 'flutuante';
   } catch {
-    return 'integrada';
+    return 'flutuante';
   }
 }
 
@@ -1404,7 +1404,6 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                 onClick={toggleSidebar}
                 aria-pressed={sidebarMode === 'integrada'}
                 aria-label="Barra lateral integrada"
-                title={sidebarMode === 'integrada' ? 'Deixar a barra flutuante' : 'Fixar a barra na coluna direita'}
               >
                 <PanelRight aria-hidden="true" />
               </Button>

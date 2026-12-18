@@ -41,11 +41,9 @@ export function syncThemeToggleElements(mode: ThemeMode): void {
   if (typeof document === 'undefined') return;
   const isDark = mode === 'dark';
   const label = isDark ? 'Alternar para modo claro' : 'Alternar para modo escuro';
-  const title = isDark ? 'Mudar para modo claro' : 'Mudar para modo escuro';
   document.querySelectorAll<HTMLElement>('[data-theme-toggle]').forEach((el) => {
     el.setAttribute('aria-checked', String(isDark));
     el.setAttribute('aria-label', label);
-    el.setAttribute('title', title);
     el.classList.toggle('is-dark', isDark);
   });
 }
