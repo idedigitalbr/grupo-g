@@ -5,6 +5,7 @@ import { photoUrl, tips } from './TipsPage';
 import { assetUrl, useLegacyData, type LegacyPortfolio, type LegacyProfessional } from './useLegacyData';
 import heroArt from '../assets/professional/hero-art.webp';
 import ctaArt from '../assets/professional/cta-art.webp';
+import { CouponValidity } from '../components/CouponValidity';
 import './professional-profile.css';
 
 /* ---------- Ícones de linha (SVG local) ---------- */
@@ -263,8 +264,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
                 <p>{coupon.rule}</p>
               </div>
               <div className="gpa-coupon-side">
-                <span>Validade</span>
-                <strong>{coupon.validity}</strong>
+                <CouponValidity value={coupon.validity} className="on-dark" />
                 <button className="gpa-btn-ghost gpa-btn-sm" type="button" data-action="pg-copy-coupon" data-id={coupon.id}>Ver código <ArrowRightIcon /></button>
               </div>
             </article>

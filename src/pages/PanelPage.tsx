@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { syncThemeToggleElements, type ThemeMode } from '../lib/theme';
+import '../components/coupon-validity.css';
 
 type LegacyWindow = Window & {
   renderApp?: () => void;

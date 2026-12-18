@@ -1,5 +1,6 @@
 import { LoadMoreButton, useLoadMore } from './LoadMore';
 import PublicLayout from './PublicLayout';
+import { CouponValidity } from '../components/CouponValidity';
 import { assetUrl, useLegacyData, type LegacyEvent } from './useLegacyData';
 
 function EventCard({ event, action }: { event: LegacyEvent; action: boolean }) {
@@ -11,7 +12,7 @@ export function BenefitsPage({ ready }: { ready: boolean }) {
   const pager = useLoadMore(data?.benefits ?? []);
   return <PublicLayout><main className="public-page"><div className="container-wide"><div className="breadcrumb"><a href="#/">Início</a> / Benefícios</div><div className="explore-heading"><div><span className="section-kicker">G+ PARTNER</span><h1 className="display-title">Vantagens que fazem parte da rede.</h1><p className="section-copy">Benefícios demonstrativos de parceiros externos, com regras, validade e elegibilidade por nível.</p></div></div>
     <h2 className="sr-only">Benefícios disponíveis</h2>
-    {!data ? <p role="status">Carregando benefícios…</p> : <><div className="grid-cards-3">{pager.shown.map((benefit) => <article className="benefit-card" key={benefit.id}><img src={assetUrl(benefit.img)} alt="" /><div className="benefit-card-body"><div className="flex items-center justify-between"><span className="chip chip-blue">{benefit.stars} estrela(s)</span><span className="chip chip-neutral">{benefit.validity}</span></div><h3>{benefit.name}</h3><p>{benefit.partner} · {benefit.category}</p><div className="benefit-rule">{benefit.rule}</div><button className="pill-btn pill-outline w-full" type="button" data-action="open-role-from-benefit">Acessar benefício ↗</button></div></article>)}</div>{pager.hasMore && <LoadMoreButton onClick={pager.more} />}</>}
+    {!data ? <p role="status">Carregando benefícios…</p> : <><div className="grid-cards-3">{pager.shown.map((benefit) => <article className="benefit-card" key={benefit.id}><img src={assetUrl(benefit.img)} alt="" /><div className="benefit-card-body"><div className="flex items-center justify-between"><span className="chip chip-blue">{benefit.stars} estrela(s)</span><CouponValidity value={benefit.validity} /></div><h3>{benefit.name}</h3><p>{benefit.partner} · {benefit.category}</p><div className="benefit-rule">{benefit.rule}</div><button className="pill-btn pill-outline w-full" type="button" data-action="open-role-from-benefit">Acessar benefício ↗</button></div></article>)}</div>{pager.hasMore && <LoadMoreButton onClick={pager.more} />}</>}
     <div className="detail-side-note mt-8">A ativação e validação real dependem de elegibilidade, regras aprovadas, disponibilidade do parceiro e integração de produção. No protótipo, o código é demonstrativo.</div>
   </div></main></PublicLayout>;
 }

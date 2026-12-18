@@ -1,0 +1,94 @@
+.coupon-validity {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(229, 184, 66, 0.18), rgba(212, 160, 23, 0.1));
+  border: 1px solid rgba(201, 151, 22, 0.45);
+  color: #8a6410;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.coupon-validity-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.coupon-validity svg { flex: none; color: #c99716; }
+
+/* Cards de cupom da loja: selo e validade quebram de linha sem amassar */
+.gps-coupon-top { flex-wrap: wrap; }
+.gps-coupon-badge { white-space: nowrap; }
+
+.coupon-validity-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.coupon-validity strong {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: inherit;
+}
+
+.coupon-validity-note {
+  font-style: normal;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  background: currentColor;
+}
+
+.coupon-validity-note { color: #fff; background: #d9822b; }
+
+.coupon-validity.is-soon {
+  background: rgba(217, 130, 43, 0.14);
+  border-color: rgba(217, 130, 43, 0.55);
+  color: #a3561a;
+  animation: coupon-validity-pulse 2.2s ease-in-out infinite;
+}
+.coupon-validity.is-soon svg { color: #d9822b; }
+
+.coupon-validity.is-expired {
+  background: rgba(200, 70, 60, 0.12);
+  border-color: rgba(200, 70, 60, 0.45);
+  color: #a8392f;
+}
+.coupon-validity.is-expired svg { color: #c8463c; }
+.coupon-validity.is-expired strong { text-decoration: line-through; }
+
+@keyframes coupon-validity-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(217, 130, 43, 0); }
+  50% { box-shadow: 0 0 0 4px rgba(217, 130, 43, 0.18); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coupon-validity.is-soon { animation: none; }
+}
+
+/* Fundos escuros */
+[data-theme='dark'] .coupon-validity,
+.coupon-validity.on-dark {
+  color: #f0cd6a;
+  background: rgba(229, 184, 66, 0.12);
+  border-color: rgba(229, 184, 66, 0.4);
+}
+[data-theme='dark'] .coupon-validity svg,
+.coupon-validity.on-dark svg { color: #e5b842; }
+[data-theme='dark'] .coupon-validity.is-soon,
+.coupon-validity.on-dark.is-soon { color: #f5a65b; background: rgba(217, 130, 43, 0.16); border-color: rgba(245, 166, 91, 0.5); }
+[data-theme='dark'] .coupon-validity.is-expired,
+.coupon-validity.on-dark.is-expired { color: #f08a80; background: rgba(200, 70, 60, 0.16); border-color: rgba(240, 138, 128, 0.45); }
