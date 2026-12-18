@@ -122,7 +122,7 @@ function ProfessionalCard({ item }: { item: LegacyProfessional }) {
   return (
     <article className="gpd-card gpd-pro-card">
       <div className="gpd-card-media gpd-pro-media">
-        <img src={assetUrl(item.cover)} alt={`Projeto de ${item.name}`} loading="lazy" />
+        <img src={assetUrl(item.img)} alt={`Foto de ${item.name}`} loading="lazy" />
         <span className="gpd-card-chip is-neutral">Exemplo de perfil</span>
         <span className="gpd-card-chip is-online">Online</span>
       </div>
