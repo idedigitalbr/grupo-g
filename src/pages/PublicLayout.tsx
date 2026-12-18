@@ -1,6 +1,8 @@
-import { useState, type FormEvent, type ReactNode } from 'react';
+import { useCallback, useState, type FormEvent, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import ThemeToggle from '../components/ThemeToggle';
+import { FavoritesDrawer, HeartIcon, QuoteDrawer, QuoteIcon, type DrawerKind } from './HeaderDrawers';
+import HeaderUserMenu from './HeaderUserMenu';
 import { useLegacyData } from './useLegacyData';
 import { useHeaderAutoHide } from './useHeaderAutoHide';
 import './public-chrome.css';
@@ -28,6 +30,8 @@ function SearchIcon() {
 export default function PublicLayout({ children, hideFooter = false, overlay = false }: { children: ReactNode; hideFooter?: boolean; overlay?: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const [drawer, setDrawer] = useState<DrawerKind | null>(null);
+  const closeDrawer = useCallback(() => setDrawer(null), []);
   const location = useLocation();
   const navigate = useNavigate();
   const data = useLegacyData(true);
@@ -79,21 +83,21 @@ export default function PublicLayout({ children, hideFooter = false, overlay = f
           </form>
           <div className="gph-actions">
             <ThemeToggle />
-            {!overlay && <a href="#/cliente/favoritos" className="gph-icon" aria-label="Favoritos" title="Favoritos">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z" /></svg>
-            </a>}
-            <a
-              href="#/selecao"
+            {!overlay && <button type="button" className="gph-icon" aria-label="Favoritos" title="Favoritos" aria-haspopup="dialog" onClick={() => setDrawer('favorites')}>
+              <HeartIcon />
+            </button>}
+            <button
+              type="button"
               className="gph-icon gph-cart"
-              aria-label={selectionCount ? `Minha seleção com ${selectionCount} ${selectionCount === 1 ? 'item' : 'itens'}` : 'Minha seleção'}
-              title="Minha seleção"
+              aria-label={selectionCount ? `Minha cotação com ${selectionCount} ${selectionCount === 1 ? 'item' : 'itens'}` : 'Minha cotação'}
+              title="Minha cotação"
+              aria-haspopup="dialog"
+              onClick={() => setDrawer('quote')}
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1" /><circle cx="19" cy="21" r="1" /><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /></svg>
-              {selectionCount > 0 && <span className="gph-badge" aria-hidden="true">{selectionCount}</span>}
-            </a>
-            <a href="#/entrar" className="gph-icon gph-account" aria-label="Minha conta" title="Minha conta">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="10" r="3" /><path d="M7 20.66V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.66" /></svg>
-            </a>
+              <QuoteIcon />
+              <span className={`gph-badge${selectionCount ? '' : ' is-zero'}`} aria-hidden="true">{selectionCount}</span>
+            </button>
+            <HeaderUserMenu />
             <button
               className="gph-menu-btn"
               type="button"
@@ -118,6 +122,8 @@ export default function PublicLayout({ children, hideFooter = false, overlay = f
         </div>
       </nav>
     </header>
+    {drawer === 'quote' && <QuoteDrawer data={data} onClose={closeDrawer} />}
+    {drawer === 'favorites' && <FavoritesDrawer data={data} onClose={closeDrawer} />}
     {children}
     {!hideFooter && <footer className="public-footer gpf-footer">
       <div className="gpf-main">

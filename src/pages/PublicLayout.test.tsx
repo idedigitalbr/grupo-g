@@ -28,10 +28,45 @@ describe('PublicLayout', () => {
     expect(within(nav).getAllByRole('link').map((link) => link.textContent)).toEqual(['Lojas', 'Arquitetos']);
     expect(within(nav).getByRole('link', { name: 'Lojas' })).toHaveAttribute('aria-current', 'page');
     expect(screen.getByRole('searchbox', { name: 'Buscar lojas, produtos e arquitetos' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Favoritos' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Minha seleção' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Minha conta' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Favoritos' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Minha cotação' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Minha conta' })).toBeInTheDocument();
     expect(screen.getByText('Conteúdo da página')).toBeInTheDocument();
+  });
+
+  it('abre o carrinho de cotação vazio e fecha no X', () => {
+    renderLayout();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Minha cotação' }));
+    const drawer = screen.getByRole('dialog', { name: 'Carrinho de cotação' });
+    expect(within(drawer).getByText('Sua lista de cotação está vazia')).toBeInTheDocument();
+    expect(within(drawer).getByRole('link', { name: 'Ver catálogo' })).toHaveAttribute('href', '#/catalogo');
+
+    fireEvent.click(within(drawer).getByRole('button', { name: 'Fechar' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('abre o painel de favoritos e fecha com Esc', () => {
+    renderLayout();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Favoritos' }));
+    expect(screen.getByRole('dialog', { name: 'Favoritos' })).toHaveTextContent('Nenhum favorito ainda');
+
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('abre o menu da conta com atalhos e Sair', () => {
+    renderLayout();
+
+    const button = screen.getByRole('button', { name: 'Minha conta' });
+    fireEvent.click(button);
+    expect(button).toHaveAttribute('aria-expanded', 'true');
+    const menu = screen.getByRole('menu', { name: 'Menu da conta' });
+    expect(within(menu).getByRole('menuitem', { name: /Painel do cliente/ })).toHaveAttribute('href', '#/cliente');
+    expect(within(menu).getByRole('menuitem', { name: 'Sua conta' })).toBeInTheDocument();
+    expect(within(menu).getByRole('menuitem', { name: 'Fale com lojista' })).toBeInTheDocument();
+    expect(within(menu).getByRole('menuitem', { name: 'Sair' })).toHaveAttribute('href', '#/entrar');
   });
 
   it('abre e fecha o menu móvel', () => {
@@ -83,8 +118,8 @@ describe('PublicLayout', () => {
   it('no modo overlay esconde favoritos e mantém o restante do cabeçalho', () => {
     renderLayout({ overlay: true });
 
-    expect(screen.queryByRole('link', { name: 'Favoritos' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Favoritos' })).not.toBeInTheDocument();
     expect(screen.getByRole('navigation', { name: 'Navegação principal' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Minha conta' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Minha conta' })).toBeInTheDocument();
   });
 });
