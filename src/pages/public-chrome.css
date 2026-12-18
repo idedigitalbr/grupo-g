@@ -78,22 +78,18 @@
 
 .gph-header .gph-brand-text strong {
   font-family: var(--font-ui);
-  font-size: 14px;
+  font-size: 12.5px;
   font-weight: 800;
-  line-height: 15px;
+  line-height: 14px;
   letter-spacing: .05em;
   color: #FFF6E3;
-}
-
-html[data-theme='light'] .gph-header.gph-header-overlay .gph-brand {
-  border-right-color: rgba(28, 26, 23, .16);
 }
 
 @media (max-width: 480px) {
   .gph-header .gph-brand { padding-right: 0; border-right: 0; gap: 7px; }
   .gph-header .gph-brand-badge { width: 32px; height: 32px; }
   .gph-header .gph-brand img { height: 19px; }
-  .gph-header .gph-brand-text strong { font-size: 12px; line-height: 14px; }
+  .gph-header .gph-brand-text strong { font-size: 11px; line-height: 13px; }
   .gph-header .gph-brand-text small { font-size: 5px; letter-spacing: .6em; }
 }
 
@@ -101,12 +97,8 @@ html[data-theme='light'] .gph-header.gph-header-overlay .gph-brand {
   .gph-header .gph-brand { gap: 6px; }
   .gph-header .gph-brand-badge { width: 28px; height: 28px; }
   .gph-header .gph-brand img { height: 17px; }
-  .gph-header .gph-brand-text strong { font-size: 10px; line-height: 12px; letter-spacing: .03em; }
+  .gph-header .gph-brand-text strong { font-size: 9.5px; line-height: 11px; letter-spacing: .03em; }
   .gph-header .gph-brand-text small { font-size: 4.5px; letter-spacing: .5em; }
-}
-
-html[data-theme='light'] .gph-header.gph-header-overlay .gph-brand-text strong {
-  color: #1C1A17;
 }
 
 .gph-header .gph-nav {
@@ -208,25 +200,29 @@ html[data-theme='light'] .gph-header.gph-header-overlay .gph-brand-text strong {
   gap: 12px;
 }
 
+/* Botão claro/escuro minimalista: quase transparente, só aparece de leve. */
 .gph-theme-toggle {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
   flex: none;
-  width: 46px;
-  height: 24px;
-  padding: 0 5px;
-  border: 1px solid #3A342B;
+  width: 40px;
+  height: 22px;
+  padding: 0 4px;
+  border: 1px solid rgba(255, 255, 255, .08);
   border-radius: 9999px;
-  background: #221F1B;
-  color: #8A8174;
+  background: transparent;
+  color: rgba(255, 255, 255, .3);
   cursor: pointer;
-  transition: background 180ms ease, border-color 180ms ease;
+  opacity: .7;
+  transition: opacity 180ms ease, border-color 180ms ease;
 }
 
-.gph-theme-toggle:hover {
-  border-color: #E5B842;
+.gph-theme-toggle:hover,
+.gph-theme-toggle:focus-visible {
+  opacity: 1;
+  border-color: rgba(229, 184, 66, .35);
 }
 
 .gph-theme-thumb {
@@ -234,16 +230,15 @@ html[data-theme='light'] .gph-header.gph-header-overlay .gph-brand-text strong {
   top: 2px;
   left: 2px;
   z-index: 0;
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
-  background: #F4F0E8;
-  transition: transform 180ms ease, background 180ms ease;
+  background: rgba(255, 255, 255, .1);
+  transition: transform 180ms ease;
 }
 
 .gph-theme-toggle.is-dark .gph-theme-thumb {
-  transform: translateX(22px);
-  background: #E5B842;
+  transform: translateX(18px);
 }
 
 .gph-theme-ico {
@@ -253,28 +248,19 @@ html[data-theme='light'] .gph-header.gph-header-overlay .gph-brand-text strong {
   place-items: center;
   width: 12px;
   height: 12px;
+  color: rgba(255, 255, 255, .3);
+  transition: color 180ms ease;
 }
 
 .gph-theme-ico svg {
   display: block;
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
 }
 
-.gph-theme-sun {
-  color: #141210;
-}
-
-.gph-theme-toggle.is-dark .gph-theme-sun {
-  color: #9A9285;
-}
-
-.gph-theme-moon {
-  color: #9A9285;
-}
-
+.gph-theme-toggle:not(.is-dark) .gph-theme-sun,
 .gph-theme-toggle.is-dark .gph-theme-moon {
-  color: #141210;
+  color: rgba(255, 255, 255, .78);
 }
 
 .gph-header .gph-icon {
