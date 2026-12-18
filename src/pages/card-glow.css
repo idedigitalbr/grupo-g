@@ -62,8 +62,7 @@ html body :is(
   .photo-card, .benefit-card, .event-card, .template-card, .value-card, .portfolio-card,
   .gps-catalog-card, .gps-service-card, .gps-promo-card, .gps-coupon-card, .gps-tip-card,
   .gps-review-card, .gps-feature-card, .gps-purpose-card, .gps-verified-card
-):is(:hover, :focus-within)::before,
-html body .gpd-cat-card.is-active::before {
+):is(:hover, :focus-within)::before {
   opacity: 1;
   animation-play-state: running;
 }

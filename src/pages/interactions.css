@@ -1,0 +1,158 @@
+/*
+ * Padrões de interação Premium Gold: foco das buscas, botões de seleção e
+ * botões de ação dos cards. "html body" garante que vença o CSS antigo.
+ */
+
+/* ---------- Foco dos campos de busca ---------- */
+
+/* O anel fica no campo inteiro, não no <input> de dentro */
+html body :is(.gpd-hs-field, .gpd-dark-input) input:focus-visible {
+  outline: none !important;
+}
+
+html body .gpd-hs-field {
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px transparent;
+  cursor: text;
+  transition: background-color .25s ease, box-shadow .25s ease;
+}
+
+html body .gpd-hs-field:hover {
+  background: rgba(255, 255, 255, .05);
+}
+
+html body .gpd-hs-field:focus-within {
+  background: rgba(229, 184, 66, .08);
+  box-shadow: inset 0 0 0 1px #E5B842, 0 0 0 3px rgba(229, 184, 66, .18);
+}
+
+html body .gpd-dark-input {
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+html body .gpd-dark-input:hover {
+  border-color: #5A4A28;
+}
+
+html body .gpd-dark-input:focus-within {
+  border-color: #E5B842;
+  box-shadow: 0 0 0 3px rgba(229, 184, 66, .18);
+}
+
+html body :is(.gpd-hs-field, .gpd-dark-input) svg {
+  transition: color .25s ease;
+}
+
+html body :is(.gpd-hs-field, .gpd-dark-input):focus-within > svg {
+  color: #E5B842;
+}
+
+html body :is(.gpd-hs-field, .gpd-dark-input) input {
+  caret-color: #E5B842;
+}
+
+/* "x" de limpar a busca em dourado, no lugar do azul do navegador */
+html body :is(.gpd-hs-field, .gpd-dark-input) input[type='search']::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: #E5B842;
+  cursor: pointer;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ---------- Botões de seleção ---------- */
+
+html body .gpd-categories.is-dark .gpd-cat-card {
+  border: 1.5px solid #4A3F2A;
+  transition: transform .3s cubic-bezier(.2, .85, .25, 1), box-shadow .3s ease, border-color .3s ease, background .3s ease, color .3s ease;
+}
+
+html body .gpd-categories.is-dark .gpd-cat-card:hover {
+  transform: scale(1.035);
+  border-color: #C9992E;
+}
+
+html body .gpd-categories.is-dark .gpd-cat-card:active {
+  transform: scale(.98);
+  transition-duration: .1s;
+}
+
+/* Selecionado: dourado cheio, texto escuro e selo de confirmação */
+html body .gpd-categories.is-dark .gpd-cat-card.is-active {
+  border-color: #FFE08A;
+  background: linear-gradient(180deg, #F2CB5C, #D9A92E);
+  color: #0E0D0B;
+  font-weight: 700;
+  box-shadow: 0 0 0 3px rgba(229, 184, 66, .28), 0 14px 30px -12px rgba(201, 153, 46, .75);
+}
+
+html body .gpd-categories.is-dark .gpd-cat-card.is-active .gpd-cat-icon {
+  color: #0E0D0B;
+  filter: none;
+}
+
+html body .gpd-categories .gpd-cat-card.is-active::before {
+  display: none;
+}
+
+html body .gpd-cat-card.is-active::after {
+  content: '✓';
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #0E0D0B;
+  color: #F2CB5C;
+  font-size: 11px;
+  line-height: 1;
+}
+
+html body .gpd-view-toggle button {
+  transition: transform .25s ease, border-color .25s ease, background-color .25s ease, color .25s ease;
+}
+
+html body .gpd-view-toggle button:hover {
+  transform: scale(1.07);
+}
+
+html body .gpd-view-toggle button:active {
+  transform: scale(.95);
+}
+
+/* ---------- Botões de ação dos cards ---------- */
+
+/*
+ * Só com mouse: ficam ocultos e aparecem no hover ou no foco por teclado.
+ * Em toque não há hover, então continuam sempre visíveis.
+ * O espaço é reservado, para o card não pular.
+ */
+@media (hover: hover) and (pointer: fine) {
+  html body :is(.gpd-card .gpd-card-btn, .pg-card-actions, .benefit-card-body > button, .gps-catalog-actions, .gps-service-foot) {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .3s ease, transform .3s cubic-bezier(.2, .85, .25, 1), background-color .2s ease, border-color .2s ease, color .2s ease;
+  }
+
+  html body :is(.gpd-card, .photo-card, .benefit-card, .gps-catalog-card, .gps-service-card):is(:hover, :focus-within) :is(.gpd-card-btn, .pg-card-actions, .benefit-card-body > button, .gps-catalog-actions, .gps-service-foot),
+  /* item já marcado continua à mostra */
+  html body :is(.pg-card-actions, .gps-catalog-actions):has([aria-pressed='true']) {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body :is(.gpd-cat-card, .gpd-view-toggle button, .gpd-card-btn, .pg-card-actions, .benefit-card-body > button, .gps-catalog-actions, .gps-service-foot, .gpd-hs-field, .gpd-dark-input) {
+    transition: none !important;
+  }
+
+  html body .gpd-categories.is-dark .gpd-cat-card:is(:hover, :active) {
+    transform: none;
+  }
+}

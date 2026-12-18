@@ -46,3 +46,7 @@ Dourado é acento, não fundo dominante. Estados de sucesso, aviso e erro utiliz
 ## Acessibilidade e manutenção
 
 Usar HTML semântico, rótulos, alt, estados de foco e botão com ação identificável. A meta é contraste WCAG AA; a auditoria desta versão não equivale a certificação completa. A ordem do CSS é Tailwind compilado → estilos estruturais → tokens Premium Gold. Não adicionar uma segunda identidade visual por módulo. Para produção, validar marca, contraste, teclado e leitores de tela em toda a aplicação e substituir fotos ilustrativas por acervo autorizado.
+
+## Interações
+
+Padrões em `src/pages/interactions.css`: o anel de foco da busca fica no campo inteiro; opção selecionada é dourado cheio com texto escuro e selo; botões de ação dos cards aparecem no hover ou foco por teclado (em toque ficam sempre visíveis). Card novo com botão de ação: incluir a classe nas listas desse arquivo.
