@@ -6,6 +6,8 @@ import { assetUrl, useLegacyData, type LegacyPortfolio, type LegacyProfessional 
 import heroArt from '../assets/professional/hero-art.webp';
 import ctaArt from '../assets/professional/cta-art.webp';
 import { CouponValidity } from '../components/CouponValidity';
+import { EXTRA_COUPONS, EXTRA_SERVICES } from '../data/professionalDemo';
+import { LoadMoreButton, useListLimit } from './LoadMore';
 import './professional-profile.css';
 
 /* ---------- Ícones de linha (SVG local) ---------- */
@@ -151,6 +153,8 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
   const professional = data?.professionals.find((item) => item.id === id);
   const knownTab = TABS.some((item) => item.slug === tab) || tab === 'cupons';
   const activeTab = knownTab ? tab : 'vitrine';
+  const servicesLimit = useListLimit(id);
+  const couponsLimit = useListLimit(id);
 
   if (!data || !professional) {
     return (
@@ -179,7 +183,9 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
   const kicker = professional.role.split(' ')[0].toUpperCase();
   const featured = buildProjects(professional, data.portfolioProjects, 'featured');
   const fullProjects = buildProjects(professional, data.portfolioProjects, 'full');
-  const coupons = data.coupons.filter((item) => item.store === professional.id && item.status === 'Ativo');
+  const ownCoupons = data.coupons.filter((item) => item.store === professional.id && item.status === 'Ativo');
+  const coupons: { id: string; name: string; rule: string; validity: string; code?: string }[] = [...ownCoupons, ...EXTRA_COUPONS.map((item) => ({ ...item, store: professional.id, status: 'Ativo' }))];
+  const allServices = [...SERVICE_ROWS, ...EXTRA_SERVICES.map((item) => ({ ...item, icon: <LayersIcon /> }))];
   const home = `/profissionais/${professional.id}`;
   const portfolioCopy = hasOwnPortfolio
     ? 'Seleção demonstrativa de trabalhos.'
@@ -209,8 +215,9 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
     <>
       <TabHeading kicker="SERVIÇOS" title="Serviços oferecidos" copy="Serviços ilustrativos · condições e disponibilidade sob consulta." />
       <div className="gpa-services-layout">
+        <div>
         <ul className="gpa-service-list">
-          {SERVICE_ROWS.map((service) => (
+          {allServices.slice(0, servicesLimit.limit).map((service) => (
             <li className="gpa-service-row" key={service.label}>
               <span className="gpa-service-row-icon">{service.icon}</span>
               <span className="gpa-service-row-copy">
@@ -223,6 +230,8 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
             </li>
           ))}
         </ul>
+        {allServices.length > servicesLimit.limit && <LoadMoreButton onClick={servicesLimit.more} />}
+        </div>
         <aside className="gpa-service-aside" aria-label="Como contratar">
           <span className="gpa-kicker">COMO FUNCIONA</span>
           <h3>Da conversa à <em>proposta</em></h3>
@@ -256,7 +265,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
       <TabHeading kicker="VANTAGENS" title="Cupons e campanhas" copy="Regras e elegibilidade precisam ser confirmadas." />
       {coupons.length ? (
         <div className="gpa-coupon-tickets">
-          {coupons.map((coupon) => (
+          {coupons.slice(0, couponsLimit.limit).map((coupon) => (
             <article className="gpa-coupon-ticket" key={coupon.id}>
               <div className="gpa-coupon-main">
                 <span className="gpa-kicker">CUPOM DEMONSTRATIVO</span>
@@ -265,10 +274,15 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
               </div>
               <div className="gpa-coupon-side">
                 <CouponValidity value={coupon.validity} className="on-dark" />
-                <button className="gpa-btn-ghost gpa-btn-sm" type="button" data-action="pg-copy-coupon" data-id={coupon.id}>Ver código <ArrowRightIcon /></button>
+                {coupon.code ? (
+                  <code className="gpa-coupon-code">{coupon.code}</code>
+                ) : (
+                  <button className="gpa-btn-ghost gpa-btn-sm" type="button" data-action="pg-copy-coupon" data-id={coupon.id}>Ver código <ArrowRightIcon /></button>
+                )}
               </div>
             </article>
           ))}
+          {coupons.length > couponsLimit.limit && <LoadMoreButton onClick={couponsLimit.more} />}
         </div>
       ) : (
         <div className="gpa-empty">

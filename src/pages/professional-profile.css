@@ -1340,7 +1340,7 @@
 
 /* Cupons: formato ticket */
 .gpa-coupon-tickets { display: grid; gap: 14px; }
-.gpa-coupon-ticket { display: grid; grid-template-columns: minmax(0, 1fr) 210px; border: 1px dashed rgba(229, 184, 66, .4); border-radius: 14px; background: #15120E; overflow: hidden; }
+.gpa-coupon-ticket { display: grid; grid-template-columns: minmax(0, 1fr) 270px; border: 1px dashed rgba(229, 184, 66, .4); border-radius: 14px; background: #15120E; overflow: hidden; }
 .gpa-coupon-main { padding: 20px 22px; }
 .gpa-coupon-main h3 { margin-top: 8px; color: #fff; font-family: var(--gpa-display); font-size: 22px; font-weight: 600; }
 .gpa-coupon-main p { margin-top: 6px; color: #B9B2A6; font-size: 12.5px; line-height: 1.55; }
@@ -1391,3 +1391,5 @@
     transform: none;
   }
 }
+
+.gpa-coupon-code { margin-top: auto; padding: 6px 12px; border: 1px solid rgba(229, 184, 66, .4); border-radius: 8px; color: var(--gpa-gold); font-size: 13px; letter-spacing: .08em; }
