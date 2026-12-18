@@ -17,7 +17,6 @@ const SearchIcon = ({ className }: { className?: string }) => <Ico className={cl
 const PinIcon = ({ className }: { className?: string }) => <Ico className={className}><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></Ico>;
 const StarIcon = ({ className }: { className?: string }) => <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.4l6.5-.9z" /></svg>;
 const GridIcon = ({ className }: { className?: string }) => <Ico className={className}><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></Ico>;
-const ListIcon = ({ className }: { className?: string }) => <Ico className={className}><path d="M8 6h13M8 12h13M8 18h13" /><circle cx="3.5" cy="6" r=".9" fill="currentColor" stroke="none" /><circle cx="3.5" cy="12" r=".9" fill="currentColor" stroke="none" /><circle cx="3.5" cy="18" r=".9" fill="currentColor" stroke="none" /></Ico>;
 const FunnelIcon = ({ className }: { className?: string }) => <Ico className={className}><path d="M3 5h18l-7 8v6l-4 2v-8z" /></Ico>;
 const ArrowRightIcon = ({ className }: { className?: string }) => <Ico className={className}><path d="M4 12h15" /><path d="m13 6 6 6-6 6" /></Ico>;
 const CheckIcon = ({ className }: { className?: string }) => <Ico className={className}><path d="m5 12 4 4 10-10" /></Ico>;
@@ -162,8 +161,6 @@ function StoreCard({ item }: { item: LegacyStore }) {
     <article className="gpd-card gpd-store-card">
       <div className="gpd-card-media">
         <img src={assetUrl(item.img)} alt={`Ambiente da loja ${item.name}`} loading="lazy" />
-      </div>
-      <div className="gpd-card-body">
         <div className="gpd-store-head">
           <span className="gpd-store-logo" aria-hidden="true">
             <b>{badge.initials}</b><i /><small>{badge.sub}</small>
@@ -174,6 +171,8 @@ function StoreCard({ item }: { item: LegacyStore }) {
             {score && <span className="gpd-store-rating"><StarIcon /><strong>{score}</strong></span>}
           </div>
         </div>
+      </div>
+      <div className="gpd-card-body">
         <div className="gpd-store-tags">{tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
         <div className="gpd-store-foot">
           <span className="gpd-card-loc"><PinIcon />{item.city}</span>
@@ -189,21 +188,24 @@ function ProfessionalCard({ item }: { item: LegacyProfessional }) {
   const tags = types.length ? types : [item.specialty];
   return (
     <article className="gpd-card gpd-pro-card">
+      {item.cover && <img className="gpd-pro-bg" src={assetUrl(item.cover)} alt="" aria-hidden="true" loading="lazy" />}
       <div className="gpd-card-media gpd-pro-media">
         <img src={assetUrl(item.img)} alt={`Foto de ${item.name}`} loading="lazy" />
-        <span className="gpd-card-chip is-neutral">Exemplo de perfil</span>
-        <span className="gpd-card-chip is-online">Online</span>
       </div>
       <div className="gpd-card-body">
-        <div className="gpd-pro-top">
-          <h3>{item.name}</h3>
-          <span className="gpd-pro-rating"><StarIcon />{item.score}</span>
+        <span className="gpd-pro-kicker">{item.role}</span>
+        <h3>{item.name}</h3>
+        <p className="gpd-pro-desc">{item.specialty}</p>
+        <div className="gpd-pro-meta">
+          <span><PinIcon />{item.place}</span>
+          <span><MonitorIcon />Presencial e online</span>
+          <span><StarIcon className="is-gold" /><strong>{item.score}</strong> (demonstrativa)</span>
         </div>
-        <span className="gpd-pro-role">{item.role}</span>
-        <p className="gpd-pro-desc">{item.description}</p>
         <div className="gpd-pro-tags">{tags.map((tag) => <span className="gpd-pro-tag" key={tag}>{tag}</span>)}</div>
-        <span className="gpd-card-loc"><PinIcon />{item.place}</span>
-        <a className="gpd-card-btn gpd-pro-btn" href={`#/profissionais/${item.id}`}>Saber mais <ArrowRightIcon /></a>
+        <div className="gpd-pro-actions">
+          <a className="gpd-card-btn gpd-pro-btn" href={`#/profissionais/${item.id}`} aria-label={`Ver perfil de ${item.name}`}>Ver perfil <ArrowRightIcon /></a>
+          <button className="gpd-pro-ghost" type="button" data-action="request-professional" data-id={item.id}>Solicitar contato</button>
+        </div>
       </div>
     </article>
   );
@@ -224,7 +226,6 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
   const [formats, setFormats] = useState<string[]>([]);
   const [attendance, setAttendance] = useState('');
   const [sort, setSort] = useState('relevance');
-  const [view, setView] = useState<'grid' | 'list'>('grid');
   const [page, setPage] = useState(1);
 
   const source = isStore ? data?.stores ?? [] : data?.professionals ?? [];
@@ -466,10 +467,6 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
                   <div className="gpd-toolbar">
                     <p className="gpd-count"><strong>{sorted.length}</strong> {countLabel}</p>
                     <div className="gpd-toolbar-right">
-                      <div className="gpd-view-toggle" role="group" aria-label="Visualização dos resultados">
-                        <button type="button" className={view === 'grid' ? 'is-active' : ''} aria-label="Visualização em grade" aria-pressed={view === 'grid'} onClick={() => setView('grid')}><GridIcon /></button>
-                        <button type="button" className={view === 'list' ? 'is-active' : ''} aria-label="Visualização em lista" aria-pressed={view === 'list'} onClick={() => setView('list')}><ListIcon /></button>
-                      </div>
                       <GSelect variant="toolbar" ariaLabel="Ordenar resultados" options={sortOptions} value={sort} onChange={(next) => { setSort(next); resetPage(); }} />
                     </div>
                   </div>
@@ -482,7 +479,7 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
                     </div>
                   ) : (
                     <>
-                      <PromoGrid placement={kind} className={`gpd-grid${isStore ? ' is-stores' : ''}${view === 'list' ? ' is-list' : ''}`}>
+                      <PromoGrid placement={kind} className={`gpd-grid ${isStore ? 'is-stores' : 'is-pros'}`}>
                         {paged.map((item) => isStore
                           ? <StoreCard key={item.id} item={item as LegacyStore} />
                           : <ProfessionalCard key={item.id} item={item as LegacyProfessional} />)}

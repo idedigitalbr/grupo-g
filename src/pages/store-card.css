@@ -1,37 +1,43 @@
 /*
- * Card de loja do diretório: horizontal, 2 por linha, com selo (logo),
- * avaliação, tags e "Visitar loja". O card inteiro leva à loja.
+ * Cards do diretório.
+ * Lojas: 2 por linha, foto horizontal com degradê escuro e logo + nome por cima.
+ * Arquitetos: lista, card preto com foto à esquerda e dados à direita.
+ * O card inteiro leva ao perfil (o link principal cobre o card).
  */
+
+/* ===================== Lojas ===================== */
 
 html body .gpd-grid.is-stores {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
 
-html body .gpd-grid.is-stores.is-list {
-  grid-template-columns: 1fr;
-}
-
 html body .gpd-store-card {
-  flex-direction: row;
-  min-height: 236px;
   border-radius: 16px;
   box-shadow: 0 10px 28px -18px rgba(14, 13, 11, .35);
+  cursor: pointer;
 }
 
 html body .gpd-store-card .gpd-card-media {
-  width: 38%;
-  flex: none;
-  aspect-ratio: auto;
+  aspect-ratio: 16 / 9;
 }
 
-html body .gpd-store-card .gpd-card-body {
-  gap: 10px;
-  min-width: 0;
-  padding: 22px 24px 20px;
+/* Degradê escuro de baixo para cima, para o texto ler bem */
+html body .gpd-store-card .gpd-card-media::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(0deg, rgba(10, 9, 7, .92) 0%, rgba(10, 9, 7, .55) 38%, rgba(10, 9, 7, 0) 70%);
+  pointer-events: none;
 }
 
 .gpd-store-head {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  left: 18px;
+  z-index: 2;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -43,18 +49,17 @@ html body .gpd-store-card .gpd-card-body {
   align-items: center;
   justify-content: center;
   gap: 3px;
-  width: 58px;
-  height: 58px;
+  width: 60px;
+  height: 60px;
   flex: none;
-  border: 1px solid #ECE5D8;
   border-radius: 12px;
   background: #fff;
-  box-shadow: 0 6px 16px -8px rgba(14, 13, 11, .3);
+  box-shadow: 0 8px 22px -8px rgba(0, 0, 0, .6);
 }
 
 .gpd-store-logo b {
   font-family: var(--font-editorial, Georgia, serif);
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 600;
   line-height: 1;
   color: #141210;
@@ -87,20 +92,22 @@ html body .gpd-store-card .gpd-card-body {
 }
 
 html body .gpd-store-card h3 {
-  display: -webkit-box;
   overflow: hidden;
-  font-size: 17px;
-  line-height: 1.25;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  font-family: var(--font-editorial, Georgia, serif);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #fff;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 html body .gpd-store-card .gpd-card-segment {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 11.5px;
-  color: #635C52;
+  font-size: 12px;
+  color: #E9E1D3;
 }
 
 .gpd-verified {
@@ -115,8 +122,8 @@ html body .gpd-store-card .gpd-card-segment {
   align-items: center;
   gap: 4px;
   font-family: var(--font-ui);
-  font-size: 11.5px;
-  color: #141210;
+  font-size: 12px;
+  color: #fff;
 }
 
 .gpd-store-rating svg {
@@ -125,16 +132,9 @@ html body .gpd-store-card .gpd-card-segment {
   color: #E5B842;
 }
 
-.gpd-store-desc {
-  display: -webkit-box;
-  margin: 2px 0 0;
-  overflow: hidden;
-  font-family: var(--font-ui);
-  font-size: 12px;
-  line-height: 1.55;
-  color: #635C52;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+html body .gpd-store-card .gpd-card-body {
+  gap: 14px;
+  padding: 18px 22px 18px;
 }
 
 .gpd-store-tags {
@@ -159,16 +159,14 @@ html body .gpd-store-card .gpd-card-segment {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  min-height: 34px;
   margin-top: auto;
-  padding-top: 12px;
-  border-top: 1px solid #F0EADF;
 }
 
 html body .gpd-store-card .gpd-card-loc {
   font-size: 11.5px;
 }
 
-/* Botão compacto à direita do rodapé: sem vão quando oculto */
 html body .gpd-store-card .gpd-store-link {
   height: 34px;
   margin-top: 0;
@@ -176,33 +174,11 @@ html body .gpd-store-card .gpd-store-link {
   flex: none;
 }
 
-/* O card inteiro é clicável (o link cobre o card) */
-html body .gpd-store-card .gpd-store-link::after {
+html body :is(.gpd-store-card .gpd-store-link, .gpd-pro-card .gpd-pro-btn)::after {
   content: '';
   position: absolute;
   inset: 0;
   z-index: 1;
-}
-
-html body .gpd-store-card {
-  cursor: pointer;
-}
-
-/* Modo escuro */
-html[data-theme='dark'] .gpd-store-logo {
-  border-color: #2C2720;
-  background: #171512;
-}
-
-html[data-theme='dark'] .gpd-store-logo b,
-html[data-theme='dark'] .gpd-store-rating {
-  color: #F5F0E7;
-}
-
-html[data-theme='dark'] .gpd-store-logo small,
-html[data-theme='dark'] .gpd-store-desc,
-html[data-theme='dark'] body .gpd-store-card .gpd-card-segment {
-  color: #C4BCB0;
 }
 
 html[data-theme='dark'] .gpd-store-tags span {
@@ -211,29 +187,188 @@ html[data-theme='dark'] .gpd-store-tags span {
   color: #E5B842;
 }
 
-html[data-theme='dark'] .gpd-store-foot {
+/* ===================== Arquitetos ===================== */
+
+html body .gpd-grid.is-pros {
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+html body .gpd-pro-card {
+  flex-direction: row;
+  gap: 28px;
+  padding: 16px;
   border-color: #2C2720;
+  border-radius: 18px;
+  background: #0E0D0B;
+  cursor: pointer;
 }
 
-/* Tablet: ainda 2 por linha, foto em cima */
+/* Foto do projeto bem apagada no fundo, à direita */
+.gpd-pro-bg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 0;
+  width: 45%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .28;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 75%);
+  mask: linear-gradient(90deg, transparent, #000 75%);
+  pointer-events: none;
+}
+
+html body .gpd-pro-card .gpd-pro-media {
+  position: relative;
+  z-index: 1;
+  width: 230px;
+  flex: none;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+}
+
+html body .gpd-pro-card .gpd-card-body {
+  position: relative;
+  z-index: 2;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 12px 8px 0;
+}
+
+.gpd-pro-kicker {
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: #E5B842;
+}
+
+html body .gpd-pro-card h3 {
+  font-family: var(--font-editorial, Georgia, serif);
+  font-size: clamp(26px, 2.6vw, 34px);
+  font-weight: 600;
+  line-height: 1.05;
+  color: #fff;
+}
+
+html body .gpd-pro-card .gpd-pro-desc {
+  margin: 0;
+  min-height: 0;
+  font-size: 13px;
+  color: #D7CFC3;
+}
+
+.gpd-pro-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: #C4BCB0;
+}
+
+.gpd-pro-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gpd-pro-meta span + span {
+  padding-left: 18px;
+  border-left: 1px solid #3A342B;
+}
+
+.gpd-pro-meta svg {
+  width: 15px;
+  height: 15px;
+  color: #E5B842;
+}
+
+.gpd-pro-meta strong {
+  color: #fff;
+}
+
+html body .gpd-pro-card .gpd-pro-tag {
+  border-color: #4A3F2A;
+  background: rgba(229, 184, 66, .08);
+  color: #E5B842;
+}
+
+.gpd-pro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+html body .gpd-card.gpd-pro-card .gpd-pro-btn {
+  height: 40px;
+  margin-top: 0;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #F2CB5C, #D9A92E);
+  color: #0E0D0B;
+  opacity: 1;
+  transform: none;
+}
+
+.gpd-pro-ghost {
+  position: relative;
+  z-index: 2;
+  height: 40px;
+  padding: 0 20px;
+  border: 1px solid #6B5422;
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+
+.gpd-pro-ghost:hover {
+  border-color: #E5B842;
+  background: rgba(229, 184, 66, .1);
+}
+
+/* ===================== Tablet e celular ===================== */
+
 @media (max-width: 1100px) {
-  html body .gpd-store-card {
-    flex-direction: column;
-  }
-
-  html body .gpd-store-card .gpd-card-media {
-    width: 100%;
-    aspect-ratio: 16 / 9;
+  html body .gpd-pro-card .gpd-pro-media {
+    width: 180px;
   }
 }
 
-/* Celular: 1 por linha, horizontal de novo não cabe */
 @media (max-width: 640px) {
   html body .gpd-grid.is-stores {
     grid-template-columns: 1fr;
   }
 
-  html body .gpd-store-card .gpd-card-body {
-    padding: 18px 18px 16px;
+  html body .gpd-pro-card {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  html body .gpd-pro-card .gpd-pro-media {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+  }
+
+  html body .gpd-pro-card .gpd-card-body {
+    padding: 0 4px 6px;
+  }
+
+  .gpd-pro-meta span + span {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .gpd-pro-bg {
+    width: 100%;
   }
 }
