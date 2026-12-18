@@ -15,7 +15,7 @@ Atualizado em 18/12/2026, conferido no código. Usar este arquivo para ir marcan
 | Telas públicas | ✅ todas em React |
 | Painéis e prévias | ✔️ todas as telas em React (ações ainda no motor antigo) |
 | Listas com 18 cards e "Ver mais" | ✅ prontas |
-| Técnico | ✔️ falta migrar painéis e adotar React Hook Form, Zod e shadcn/ui |
+| Técnico | ✔️ falta portar as ações dos painéis, terminar React Hook Form e Zod e decidir shadcn/ui |
 | Produção (backend, login, banco etc.) | [ ] não começou |
 | Cliente | ⏳ 14 itens aguardando resposta |
 
@@ -211,7 +211,7 @@ Todas abrem e funcionam como demonstração. Falta passar para React.
 - [ ] Passar para React as ações e janelas dos painéis que ainda usam o motor antigo (`data-action`)
 - [✔️] React Hook Form (já no painel do cliente)
 - [✔️] Zod (já no painel do cliente)
-- [ ] shadcn/ui
+- [ ] shadcn/ui (não adotado: exige Tailwind no build e traria um segundo estilo de componente, que o DESIGN.md não permite)
 - [✔️] Mais testes unitários das telas React
 
 ### Produção
