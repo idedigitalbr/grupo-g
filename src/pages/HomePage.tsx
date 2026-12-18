@@ -13,24 +13,38 @@ export default function HomePage() {
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    const reduceMotion = typeof window.matchMedia === 'function'
-      && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion) {
-      video.pause();
-      return;
-    }
+
+    video.muted = true;
+    video.defaultMuted = true;
+    video.setAttribute('muted', '');
+
     const playVideo = () => {
-      video.muted = true;
+      if (!video.paused) return;
       try {
         const request = video.play();
         if (request) void request.catch(() => {});
       } catch {
-        /* se o navegador bloquear, o poster continua visível */
+        /* se o navegador bloquear, o poster continua visível e a tentativa seguinte insiste */
       }
     };
+
     playVideo();
-    video.addEventListener('canplay', playVideo);
-    return () => video.removeEventListener('canplay', playVideo);
+    const mediaEvents = ['loadedmetadata', 'loadeddata', 'canplay', 'canplaythrough'] as const;
+    mediaEvents.forEach((name) => video.addEventListener(name, playVideo));
+    document.addEventListener('visibilitychange', playVideo);
+    window.addEventListener('pointerdown', playVideo);
+    window.addEventListener('keydown', playVideo);
+    window.addEventListener('touchstart', playVideo);
+    const watchdog = window.setInterval(playVideo, 1500);
+
+    return () => {
+      mediaEvents.forEach((name) => video.removeEventListener(name, playVideo));
+      document.removeEventListener('visibilitychange', playVideo);
+      window.removeEventListener('pointerdown', playVideo);
+      window.removeEventListener('keydown', playVideo);
+      window.removeEventListener('touchstart', playVideo);
+      window.clearInterval(watchdog);
+    };
   }, []);
 
   return <PublicLayout hideFooter><main className="pg-home pg-home-splash">

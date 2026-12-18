@@ -209,7 +209,8 @@ test('home enxuta: só header, vídeo 16:9 no fundo e logo na frente, sem rodap�
   const response = await page.request.head(new URL(src!, page.url()).toString());
   expect(response.status()).toBe(200);
   expect(response.headers()['content-type']).toContain('video/mp4');
-  expect(Number(response.headers()['content-length'])).toBeGreaterThan(3_000_000);
+  expect(Number(response.headers()['content-length'])).toBeGreaterThan(9_000_000);
+  expect(Number(response.headers()['content-length'])).toBeLessThan(12_000_000);
 
   const headerSearch = page.getByRole('searchbox', { name: 'Buscar lojas, produtos e arquitetos' });
   await headerSearch.fill('cadeira');
@@ -217,6 +218,22 @@ test('home enxuta: só header, vídeo 16:9 no fundo e logo na frente, sem rodap�
   await expect(page).toHaveURL(/#\/catalogo\?q=cadeira$/);
   await expect(page.getByRole('heading', { name: 'Encontre a solução ideal.' })).toBeVisible();
   await expect(page.locator('#root > footer.gpf-footer')).toHaveCount(1);
+});
+
+test('vídeo da home toca sozinho mesmo com reduzir movimento ativo', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./#/');
+  const video = page.locator('#root > main.pg-home-splash video.pg-splash-video');
+  await expect(video).toBeVisible();
+  expect(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(true);
+  await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.readyState), { timeout: 15000 }).toBeGreaterThanOrEqual(2);
+  await expect.poll(() => video.evaluate((el: HTMLVideoElement) => ({ paused: el.paused, muted: el.muted, loop: el.loop })), { timeout: 15000 }).toEqual({ paused: false, muted: true, loop: true });
+  await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.currentTime), { timeout: 15000 }).toBeGreaterThan(0.5);
+
+  // se algo pausar o vídeo depois, a home insiste e volta a tocar
+  await video.evaluate((el: HTMLVideoElement) => el.pause());
+  await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.paused), { timeout: 10000 }).toBe(false);
+  await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.currentTime), { timeout: 10000 }).toBeGreaterThan(0.5);
 });
 
 test('paineis internos rodam dentro do React e navegam na SPA', async ({ page }) => {
