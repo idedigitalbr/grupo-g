@@ -408,10 +408,16 @@
   }
 }
 
+/* O premium.css zera animações com "reduzir movimento" do sistema; a pessoa quer este
+   efeito sempre, como o vídeo da home, então ele é mantido de propósito. */
 @media (prefers-reduced-motion: reduce) {
-  .gpf-footer .gpf-brand img { transition: filter .2s ease; }
+  .gpf-footer .gpf-brand img {
+    transition: transform .5s cubic-bezier(.22, 1, .36, 1), filter .5s ease !important;
+  }
   .gpf-footer .gpf-brand:hover img,
-  .gpf-footer .gpf-brand:focus-visible img { transform: none; animation: none; }
+  .gpf-footer .gpf-brand:focus-visible img {
+    animation: gpf-logo-float 2.4s ease-in-out .5s infinite !important;
+  }
 }
 
 .gpf-footer .gpf-socials {
