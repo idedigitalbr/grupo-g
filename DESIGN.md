@@ -1,6 +1,6 @@
 # Grupo G+ — Premium Gold (Design System consolidado)
 
-Referência principal: `grupo_g_design_system.md`, incluído no ZIP do Google Stitch (o arquivo não se chamava literalmente DESIGN.md). Este documento registra os padrões adotados na V3. A implementação canônica fica em `assets/css/premium.css`, sobre os componentes preservados em `assets/css/styles.css` e as utilidades Tailwind compiladas.
+Referência principal: `grupo_g_design_system.md`, incluído no ZIP do Google Stitch (o arquivo não se chamava literalmente DESIGN.md). Este documento registra os padrões adotados na V3. Os tokens ficam em `assets/css/premium.css`, sobre `assets/css/styles.css` e o Tailwind compilado, todos carregados por `src/global-styles.css`. O tema claro/escuro fica em `src/pages/theme.css` e o shadcn/ui em `src/shadcn.css`.
 
 ## Paleta e hierarquia
 
@@ -12,7 +12,7 @@ Referência principal: `grupo_g_design_system.md`, incluído no ZIP do Google St
 | primary-deep | #75570D | Links e textos dourados sobre fundo claro |
 | secondary-card | #171512 | Superfícies escuras |
 | secondary-muted | #242019 | Estados e superfícies de apoio |
-| surface | #FAF8F4 | Alabastro, fundo principal |
+| surface | #F7E7CC | Creme, fundo oficial de todo o site no modo claro (`--gp-page-bg`, em `src/pages/theme.css`) |
 | surface-low | #F4EFE6 | Seções alternadas e filtros |
 | surface-container | #ECE5D8 | Apoio e separação |
 | branco | #FFFFFF | Cards e formulários |
@@ -46,6 +46,19 @@ Dourado é acento, não fundo dominante. Estados de sucesso, aviso e erro utiliz
 ## Acessibilidade e manutenção
 
 Usar HTML semântico, rótulos, alt, estados de foco e botão com ação identificável. A meta é contraste WCAG AA; a auditoria desta versão não equivale a certificação completa. A ordem do CSS é Tailwind compilado → estilos estruturais → tokens Premium Gold. Não adicionar uma segunda identidade visual por módulo. Para produção, validar marca, contraste, teclado e leitores de tela em toda a aplicação e substituir fotos ilustrativas por acervo autorizado.
+
+## Padrões da plataforma (valem para telas novas)
+
+- **shadcn/ui** para botões, campos, janelas e demais controles, com o tema acima. Sem segundo estilo visual.
+- **Sem UI nativa antiga** (select, checkbox, radio, scrollbar, data). Ver `src/native-ui.css` e `GSelect`.
+- **Listas:** 18 cards de início e "Ver mais" (`src/pages/LoadMore.tsx`), nunca paginação. Sem título de seção com contador.
+- **Banners:** um a cada 3 linhas completas (`PromoGrid`), campanhas em `src/data/campaigns.ts`.
+- **Header:** sempre escuro nos dois temas; só a home é transparente sobre o vídeo. Some ao rolar para baixo.
+- **Mega menu:** só no clique, modal centralizado, animação fluida, X no canto, fundo bem escuro com blur.
+- **Hover:** cresce no lugar, borda dourada e sombra, igual no foco por teclado (`src/pages/card-glow.css`, classes `.gp-hover` e `.gp-hover-wide`). Painéis e formulários ficam de fora.
+- **Respiro dos cards:** `src/card-padding.css`.
+- **Arquitetos:** card preto nos dois temas; ao abrir o perfil, o card vira o topo da página.
+- **Lojas:** cards horizontais em 2 colunas, com selo e tags.
 
 ## Interações
 

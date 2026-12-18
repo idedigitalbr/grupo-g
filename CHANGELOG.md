@@ -1,5 +1,14 @@
 # Changelog
 
+## V4.1: tudo em React (18/12/2026)
+
+- Painéis e prévias migrados para React; motor JavaScript antigo removido e dados no Zustand.
+- shadcn/ui (parcial), React Hook Form e Zod.
+- Listas com 18 cards e "Ver mais" e banners promocionais a cada 3 linhas.
+- Fundo creme no modo claro, hover padrão nos cards e controles sem visual nativo antigo.
+- Nova home da loja (barra lateral alternável, tour em vídeo, avaliações em carrossel no Sobre).
+- Lojas em cards horizontais, arquitetos em lista escura e card que vira o topo do perfil.
+
 ## V4.0: React/Vite e publicação no GitHub Pages
 
 - Aplicação reestruturada em React, TypeScript e Vite com `HashRouter`, preservando a experiência legada durante a migração por módulos.

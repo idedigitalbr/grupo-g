@@ -1,0 +1,118 @@
+# Contexto de trabalho: Grupo G+ (GMAIS PLUS)
+
+Documento de passagem para outra pessoa ou outra conta do Claude continuar o trabalho do mesmo jeito. Snapshot de 18/12/2026 (datas e horas dos commits de hoje).
+
+Ler nesta ordem: este arquivo, `CHECKLIST.md`, `DESIGN.md`, `ARCHITECTURE.md`.
+
+## 0. Atenção antes de tudo
+
+1. **O site público está atrasado.** A última publicação que deu certo é a do commit `c03ed6b` (18/12, por volta das 17:00). Tudo que veio depois está na `main`, mas **não está no site**. O workflow de publicação para nos testes de navegador (`npm run test:e2e`), em `tests/e2e/a11y.spec.ts`. Ver seção 5.
+2. **Há trabalho sem commit no PC** (cards da loja abrindo em modal). Quem clonar do GitHub não recebe esses arquivos. Ver seção 6.
+3. A pasta `docs/` é só local (está no `.gitignore`).
+
+## 1. O projeto
+
+- Protótipo web navegável do ecossistema Grupo G+ (plataforma GMAIS PLUS): conecta clientes, arquitetos/profissionais, 24 lojas associadas, parceiros, colaboradores e administração.
+- Não é marketplace transacional: o cliente monta o "Meu Projeto G+", escolhe quem recebe o briefing e a negociação acontece fora da plataforma. Há pontos, estrelas, ranking, Clube de Parceiros, eventos e CRM para lojistas.
+- Tudo é demonstração: sem backend, sem login real, dados no navegador.
+- Stack: React 19, TypeScript, Vite, React Router (`HashRouter`), Zustand, shadcn/ui, React Hook Form, Zod, Vitest, Playwright.
+- Repositório local: `D:\.GITHUB\sistemas\grupo-g` (Windows).
+- Remoto: https://github.com/idedigitalbr/grupo-g (branch `main`, repositório **público**).
+- Site: https://idedigitalbr.github.io/grupo-g/ (publica sozinho a cada push na `main`, se os testes passarem).
+- Servidor local: http://localhost:5173/grupo-g/ (`npm run dev`, rodando oculto).
+
+## 2. Regras permanentes de trabalho
+
+1. **Direto na `main`**: commit e push sem pedir autorização. Não criar branch nem Pull Request, salvo necessidade técnica real. Fluxo: MAIN → desenvolver → validar → commit → push.
+2. Antes de mexer: `git pull --rebase`. Outras conversas mexem na mesma pasta: commitar só os próprios arquivos e nunca descartar o que é dos outros.
+3. Validar antes de commitar: `npm run lint`, `npm run typecheck`, `npm test`.
+4. **Comandos sempre ocultos**: nunca abrir janelas no PC da pessoa.
+5. Toda resposta de trabalho começa com `Tempo estimado: X/Y minutos` (X já andou, Y total), em ritmo de IA. Avisar o progresso no chat principal e quanto falta.
+6. **Uma conversa (thread) por tarefa.** Não reaproveitar conversa de outro assunto.
+7. Fazer o óbvio sem perguntar. Pedido por print: resumir o que entendeu e já fazer. Os prints vêm do Canva, com anotações em post-it; a anotação é a instrução.
+8. **Conferir no navegador de verdade** antes de dizer que terminou.
+9. Português simples e direto.
+10. Depois do push, conferir se a publicação passou (`gh run list`). Hoje isso não foi conferido e o site ficou parado.
+
+## 3. Padrões de design já definidos
+
+Detalhes em `DESIGN.md`.
+
+- **shadcn/ui é o padrão para tudo**, vestido com o tema Premium Gold. Sem segundo estilo visual.
+- **Nada com cara de Windows antigo** (select, checkbox, radio, scrollbar, data): sempre componente ou estilo próprio (`native-ui.css`, `GSelect`).
+- **Listas e diretórios**: 18 cards de início e botão **"Ver mais"** (nunca paginação). `src/pages/LoadMore.tsx`. Com poucos itens, completar com dados de demonstração.
+- Sem título de seção com contador acima das listas; filtros no topo.
+- **Banner promocional a cada 3 linhas** de cards: usar `PromoGrid`; campanhas em `src/data/campaigns.ts`.
+- **Fundo creme `#F7E7CC`** no modo claro do site todo (`--gp-page-bg` em `src/pages/theme.css`).
+- **Hover padrão** dos cards e blocos clicáveis: cresce no lugar, borda dourada e sombra, igual no foco por teclado (`src/pages/card-glow.css`; card novo entra na lista ou usa `.gp-hover` / `.gp-hover-wide`). Painéis e formulários ficam de fora. Não desliga com "reduzir movimento".
+- **Header** sempre escuro em qualquer tema; só a home tem a variação transparente sobre o vídeo. Some ao rolar para baixo, volta ao rolar para cima.
+- **Mega menu**: só no clique, modal centralizado, animação fluida, X no canto, fundo bem escuro com blur.
+- Rodapé: só o logo G+ centralizado, com zoom, flutuação e brilho no hover.
+- Respiro interno dos cards em um lugar só: `src/card-padding.css`.
+
+## 4. O que foi feito hoje (18/12), tudo na `main`
+
+- Base: React + Vite publicado no GitHub Pages, home com vídeo, header e rodapé novos, login/cadastro em tela cheia, menus do header (cotação, favoritos, conta).
+- Listas com 18 cards e "Ver mais" em lojas, arquitetos, catálogo, dicas, campanhas, benefícios, eventos, Connect, cupons, avaliações e perfis.
+- **Painéis e prévias migrados para React** (`src/panels/`) e **motor antigo removido**; dados no Zustand (`src/stores/demoStore.ts`, `src/data/demo/`).
+- shadcn/ui (parcial, ver seção 7), React Hook Form e Zod.
+- Banners promocionais globais.
+- Busca, seleção de categorias e botões dos cards no hover.
+- **Loja one page**: home da loja no layout do print; barra lateral flutuante por padrão que encosta no clique, sem rolagem própria; barra de abas branca; tour em vídeo com capa escura e janela quase em tela cheia; "Ver mais" no lugar das setas; faixa "Precisa de ajuda" depois do vídeo; "Do material ao projeto" depois dos materiais (fotos recortadas do print, baixa resolução); avaliações só na aba Sobre, em carrossel de 6.
+- Lojas em cards horizontais (2 colunas) com selo e tags; a faixa "Sua loja no G+" virou banner entre os cards de `/lojas`.
+- Arquitetos em lista escura (preta).
+- **Arquiteto one page**: o card do diretório virou o topo do perfil (preto nos dois temas); ao clicar em "Ver perfil" ele sobe crescendo até o topo (`src/components/ProfessionalCard.tsx`, `cardFlight.ts`). Falta a pessoa ver a animação.
+- Hover padrão em todos os cards e blocos.
+
+## 5. Testes e publicação (estado no fim do dia)
+
+| Verificação | Situação |
+|---|---|
+| Lint e typecheck | passaram (com o trabalho sem commit junto) |
+| Testes unitários | 104 passaram, 21 arquivos (rodando tudo, o PC às vezes estoura memória em 2 arquivos que passam sozinhos) |
+| E2E no CI (commit `068861e`) | 29 passaram, **1 falhou** |
+| Falha | `a11y.spec.ts`, "telas públicas": caixas de marcação do shadcn em `/explorar` contadas como "campo sem rótulo" |
+| Ajuste | `da69e29` foi enviado e a publicação **falhou de novo**. Ver o log com `gh run view --log-failed` |
+
+**Primeira tarefa de quem pegar:** `gh run list`. A publicação continua falhando: corrigir o `a11y.spec.ts` (ou o rótulo das caixas) até o site voltar a atualizar.
+
+## 6. Pausado, sem commit (só no PC)
+
+**Cards da loja abrindo em modal** (loja one page):
+
+- Novos: `src/pages/StoreCardModal.tsx`, `src/pages/store-card-modal.css`.
+- Alterados: `StoreProfilePage.tsx`, `StoreVitrine.tsx`, `store-profile.css`, `store-vitrine.css`.
+- Typecheck e lint passam. **Não foi testado no navegador.**
+- Para continuar: abrir `/lojas/breton`, clicar nos cards, conferir o modal (claro, escuro, celular), rodar os testes, commit e push.
+
+## 7. Pendente
+
+- Publicação do site (seções 0 e 5).
+- Terminar os cards da loja em modal (seção 6).
+- **shadcn/ui é parcial**: ainda há dezenas de botões e campos escritos à mão (principalmente na página da loja), o `GSelect` é próprio e algumas opções redondas (radio) seguem nativas. Estimativa para fechar: 15 a 20 minutos.
+- Limpar o estilo antigo do topo do perfil em `professional-profile.css`, que ficou sem uso.
+- Mais prints do perfil do arquiteto devem chegar.
+- Produção (nada feito): backend, login real, banco, e-mail e WhatsApp, chat, pagamentos, logs, backups, domínio e hospedagem.
+
+## 8. Aguardando o cliente
+
+- Vídeo real do tour da loja e fotos em boa resolução.
+- Logo vetorial oficial, manual de marca e logos das lojas.
+- Lista oficial das 24 lojas, autorização de marca e imagens, dados de cada loja e representantes.
+- Regras de pontos, estrelas, missões, ranking, prêmios, rateio, preços e planos, parceiros e colaboradores.
+- Acesso ao CRM antigo, LGPD, cronograma das 12 sprints e ata da reunião de 16/12.
+
+## 9. Como retomar
+
+```bash
+git pull --rebase
+npm ci
+npm run dev        # http://localhost:5173/grupo-g/
+npm run lint
+npm run typecheck
+npm test
+npm run test:e2e
+gh run list        # a publicação passou?
+```
+
+Material interno (só no PC, em `docs/`): `REGRAS-E-PREMISSAS.md`, `PENDENCIAS-PARA-VALIDACAO.md`, `MATRIZ-DE-ESCOPO.md`, `MAPA-DE-TELAS.md`.

@@ -1,6 +1,8 @@
 # Grupo G+ | Protótipo web
 
-Protótipo demonstrativo do ecossistema Grupo G+. A entrada da aplicação usa React, TypeScript, Vite e React Router com `HashRouter`. As telas públicas principais já estão em React (home, Sobre, catálogo, diretórios de lojas e profissionais, perfis de loja e profissional, páginas institucionais e de rede) e os painéis internos são montados dentro da árvore React a partir dos templates do motor legado. As telas e interações que ainda não foram migradas continuam no motor JavaScript legado enquanto a migração por módulos acontece.
+Protótipo demonstrativo do ecossistema Grupo G+. A aplicação usa React, TypeScript, Vite, React Router com `HashRouter`, Zustand, shadcn/ui, React Hook Form e Zod. Todas as telas e painéis estão em React.
+
+**Para continuar o trabalho, comece pelo [CONTEXTO.md](CONTEXTO.md)** e acompanhe o avanço no [CHECKLIST.md](CHECKLIST.md).
 
 ## Requisitos
 
@@ -29,7 +31,7 @@ O teste de fumaça verifica 264 rotas, 29 modais e 24 registros demonstrativos d
 
 ## Limites desta etapa
 
-Esta etapa não conclui a migração das telas para componentes React. O motor legado ainda usa JavaScript, `localStorage` e dados demonstrativos. A camada React já usa Zustand com persistência versionada (`src/stores/appStore.ts`) e serviços mockados (`src/services/`). Não há autenticação real, backend, envio externo de mensagens ou sincronização entre dispositivos. O login e as permissões são apenas demonstrações locais.
+É um protótipo com dados demonstrativos no navegador: Zustand com persistência versionada (`src/stores/`) e serviços mockados (`src/services/`). Não há autenticação real, backend, envio externo de mensagens ou sincronização entre dispositivos. O login e as permissões são apenas demonstrações locais.
 
 O diretório `docs/` contém material de trabalho e fontes internas do projeto. Ele não deve ser publicado no repositório público sem revisão. A autorização de uso da marca e das imagens também precisa ser conferida antes da publicação do site.
 

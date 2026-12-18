@@ -1,6 +1,8 @@
 # GRUPO G+ | CHECKLIST DO PROJETO
 
-Atualizado em 18/12/2026, conferido no código. Usar este arquivo para ir marcando o avanço.
+Atualizado em 18/12/2026, conferido no código. Usar este arquivo para ir marcando o avanço. Para continuar o trabalho, ler antes o [CONTEXTO.md](CONTEXTO.md).
+
+> **Atenção:** o site online está atrasado. A última publicação que deu certo é a do commit `c03ed6b` (18/12, por volta das 17:00). O que veio depois está na `main`, mas ainda não aparece nos links abaixo, até os testes de navegador passarem.
 
 - **Site online:** https://idedigitalbr.github.io/grupo-g/
 - **Local:** `npm run dev` e abrir http://localhost:5173/grupo-g/
@@ -15,9 +17,10 @@ Atualizado em 18/12/2026, conferido no código. Usar este arquivo para ir marcan
 | Telas públicas | ✅ todas em React |
 | Painéis e prévias | ✔️ telas e ações em React |
 | Listas com 18 cards e "Ver mais" | ✅ prontas |
-| Técnico | ✅ pronto |
+| Publicação do site | ✔️ parada nos testes de navegador |
+| Técnico | ✔️ falta fechar shadcn/ui e o teste de acessibilidade |
 | Produção (backend, login, banco etc.) | [ ] não começou |
-| Cliente | ⏳ 14 itens aguardando resposta |
+| Cliente | ⏳ 15 itens aguardando resposta |
 
 ---
 
@@ -56,6 +59,7 @@ Atualizado em 18/12/2026, conferido no código. Usar este arquivo para ir marcan
 - [✅] [`/profissionais/:nome/portfolio`](https://idedigitalbr.github.io/grupo-g/#/profissionais/marina-cavalcante/portfolio) Portfólio em galeria
 - [✅] [`/profissionais/:nome/dicas`](https://idedigitalbr.github.io/grupo-g/#/profissionais/marina-cavalcante/dicas) Dicas
 - [✅] [`/profissionais/:nome/sobre`](https://idedigitalbr.github.io/grupo-g/#/profissionais/marina-cavalcante/sobre) Sobre o profissional
+- [✔️] [`/profissionais/:nome`](https://idedigitalbr.github.io/grupo-g/#/profissionais/marina-cavalcante) Card do diretório sobe e vira o topo do perfil (falta ver a animação no navegador)
 
 ### Catálogo e seleção
 - [✅] [`/catalogo`](https://idedigitalbr.github.io/grupo-g/#/catalogo) Catálogo com filtros e categorias
@@ -89,33 +93,27 @@ Atualizado em 18/12/2026, conferido no código. Usar este arquivo para ir marcan
 - [✅] React 19 + TypeScript + Vite + HashRouter, com rotas no React Router
 - [✅] Zustand com persistência e serviços simulados (`src/services/`)
 - [✅] Design system Premium Gold e tema claro/escuro
-- [✅] 107 testes unitários e teste de rotas (264 rotas, 29 modais, 24 lojas)
-- [✅] Testes E2E no navegador e auditorias de acessibilidade e layout
-- [✅] CI e publicação automática no GitHub Pages
+- [✅] 104 testes unitários (21 arquivos)
+- [✔️] Testes E2E no navegador: 29 passam, falta a auditoria de acessibilidade das telas públicas
+- [✔️] CI e publicação automática no GitHub Pages (configuradas, paradas no teste acima)
+- [✅] Destaque de hover e foco em todos os cards e blocos clicáveis
+- [✅] Banners promocionais a cada 3 linhas, com campanhas em `src/data/campaigns.ts`
 - [✅] Documentos de QA e assets atualizados (em `docs/`, só no PC)
 
 ---
 
-## 2. FAZENDO AGORA
+## 2. PAUSADO (continuar daqui)
 
-Nada em andamento no momento.
+- [ ] **Publicar o site:** fazer passar `tests/e2e/a11y.spec.ts` (telas públicas). O ajuste `da69e29` não resolveu
+- [✔️] Cards da [loja](https://idedigitalbr.github.io/grupo-g/#/lojas/breton) abrindo em modal: **sem commit, só no PC**, sem teste no navegador
+- [✔️] shadcn/ui: faltam botões e campos escritos à mão (principalmente a página da loja), o `GSelect` e opções redondas (radio)
+- [ ] Limpar o estilo antigo do topo do perfil do arquiteto (`professional-profile.css`)
 
 ---
 
 ## 3. PENDENTE
 
-### Painéis e prévias (0 telas, falta só as ações)
-Todas abrem e funcionam como demonstração. Falta passar para React.
-
-| Painel | Telas |
-|---|---|
-| Cliente | 0 (pronto) |
-| Arquiteto | 0 (pronto) |
-| Lojista | 0 (pronto) |
-| Parceiro | 0 (pronto) |
-| Colaborador | 0 (pronto) |
-| Admin G+ | 0 (pronto) |
-| Prévias pós-lançamento | 0 (pronto) |
+Os painéis e as prévias abaixo já estão todos em React, como demonstração. O que falta é a parte de Produção.
 
 ### PAINEL DO CLIENTE (em React)
 - [✅] [`/cliente`](https://idedigitalbr.github.io/grupo-g/#/cliente) Visão geral
@@ -213,7 +211,7 @@ Todas abrem e funcionam como demonstração. Falta passar para React.
 - [✅] Ações e janelas dos painéis em React
 - [✅] React Hook Form
 - [✅] Zod
-- [✅] shadcn/ui (botões, campos, rótulos, tabelas, cartões, etiquetas e janelas, com o tema Premium Gold)
+- [✔️] shadcn/ui (painéis e telas principais; falta o restante, ver seção 2)
 - [✅] Mais testes unitários das telas React
 
 ### Produção
@@ -233,6 +231,7 @@ Todas abrem e funcionam como demonstração. Falta passar para React.
 ## 4. AGUARDANDO O CLIENTE ⏳
 
 Detalhes em `docs/PENDENCIAS-PARA-VALIDACAO.md`.
+- [⏳] Vídeo real do tour da loja e fotos em boa resolução
 - [⏳] Logo vetorial oficial e manual de marca
 - [⏳] Lista oficial das 24 lojas e autorização de marca e imagens
 - [⏳] Dados de cada loja (endereço, WhatsApp, Instagram, catálogo)

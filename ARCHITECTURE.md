@@ -1,6 +1,20 @@
-# Arquitetura atual e migração
+# Arquitetura atual
 
-## O que já mudou
+A migração para React terminou: o motor JavaScript antigo foi removido.
+
+## Onde fica cada coisa
+
+| Pasta | Conteúdo |
+|---|---|
+| `src/pages/` | Telas públicas e seus estilos |
+| `src/panels/` | Painéis por perfil, orçamento, cupom e prévias |
+| `src/components/` | Componentes do projeto (`GSelect`, `PromoGrid`, `ProfessionalCard`) e `ui/` (shadcn) |
+| `src/stores/`, `src/services/` | Estado (Zustand) e serviços simulados |
+| `src/data/` | Dados de demonstração e campanhas |
+| `src/lib/` | Regras de banners, tema e armazenamento seguro |
+| `tests/e2e/` | Testes de navegador (Playwright) |
+
+## Base
 
 - React inicializa a aplicação em `src/main.tsx`.
 - `HashRouter` mantém a navegação compatível com GitHub Pages.
@@ -18,6 +32,10 @@ Padrão de componentes do projeto, em `src/components/ui/` (configuração em `c
 ## Dados de demonstração
 
 Os exemplos ficam em `src/data/demo/` (JSON). O estado é guardado pelo Zustand em `src/stores/demoStore.ts`, na mesma chave do navegador de antes. `src/panels/demoEngine.ts` reúne consultas e regras; `actions.ts`, `modals.ts`, `Overlays.tsx` e `PublicActions.tsx` tratam botões e janelas.
+
+## Publicação
+
+Push na `main` dispara `ci.yml` e `deploy-pages.yml` (lint, typecheck, testes unitários, testes de navegador e build). Se um passo falhar, o site não é atualizado.
 
 ## Dados e segurança
 
