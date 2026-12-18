@@ -173,9 +173,11 @@ export default function HeaderUserMenu() {
             <strong>{profile.name}</strong>
           </span>
         </div>
-        <p className="ghp-role" aria-label={`Você entrou como ${profile.label}`}>
-          <Icon name={profile.icon} /><span>Você entrou como <b>{profile.label}</b></span>
-        </p>
+        <div className="ghp-role">
+          <Icon name={profile.icon} />
+          <span aria-label={`Você entrou como ${profile.label}`}>Você entrou como <b>{profile.label}</b></span>
+          <button type="button" className="ghp-switch" role="menuitem" data-action="role-menu" onClick={close}><Icon name="users" />Trocar perfil</button>
+        </div>
 
         <a className="ghp-panel-link" role="menuitem" href={`#/${role}`} onClick={close}>
           <span className="ghp-panel-icon"><Icon name={profile.icon} /></span>
@@ -189,10 +191,6 @@ export default function HeaderUserMenu() {
 
         <div className="ghp-group">
           {profile.links.map((item) => <Row key={item.href} {...item} onClick={close} />)}
-        </div>
-
-        <div className="ghp-group">
-          <Row href="#/entrar" icon="users" label="Trocar de perfil" onClick={close} />
         </div>
 
         <a className="ghp-logout" role="menuitem" href="#/" onClick={() => { setDemoRole(null); close(); }}><Icon name="logout" />Sair</a>

@@ -331,7 +331,28 @@ html[data-theme='dark'] {
   font-size: 13px;
 }
 
-.ghp-role svg { width: 18px; height: 18px; flex: none; color: var(--ghp-gold-deep); }
+.ghp-role > svg { width: 18px; height: 18px; flex: none; color: var(--ghp-gold-deep); }
+.ghp-role > span { flex: 1; min-width: 0; }
+
+.ghp-switch {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 1px solid #0E0D0B;
+  border-radius: 9999px;
+  background: #0E0D0B;
+  color: #E5B842;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 150ms ease-out, color 150ms ease-out;
+}
+
+.ghp-switch:hover { background: #E5B842; color: #0E0D0B; }
+.ghp-switch svg { width: 13px; height: 13px; }
 .ghp-role b {
   color: var(--ghp-gold-deep);
   font-weight: 800;

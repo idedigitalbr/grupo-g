@@ -78,6 +78,7 @@ describe('PublicLayout', () => {
     expect(within(menu).getByLabelText('Você entrou como Lojista')).toBeInTheDocument();
     expect(within(menu).getByRole('menuitem', { name: /Painel da loja/ })).toHaveAttribute('href', '#/lojista');
     expect(within(menu).getByRole('menuitem', { name: 'Leads e CRM' })).toHaveAttribute('href', '#/lojista/leads');
+    expect(within(menu).getByRole('menuitem', { name: 'Trocar perfil' })).toHaveAttribute('data-action', 'role-menu');
 
     fireEvent.click(within(menu).getByRole('menuitem', { name: 'Sair' }));
     expect(localStorage.getItem('gplus:demo-role')).toBeNull();
