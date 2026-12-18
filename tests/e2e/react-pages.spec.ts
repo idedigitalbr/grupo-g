@@ -195,7 +195,7 @@ test('home segue o print: header transparente, vídeo de fundo tocando, logo e E
   await expect(header.locator('a[href="#/entrar"]')).toBeVisible();
   const headerLogo = header.locator('.gph-brand img');
   await expect(headerLogo).toHaveAttribute('src', /\/grupo-g\/assets\/img\/gmais-plus-logo\.png$/);
-  await expect.poll(() => headerLogo.evaluate((el: HTMLImageElement) => ({ w: el.naturalWidth, h: el.naturalHeight })), { timeout: 10000 }).toEqual({ w: 176, h: 176 });
+  await expect.poll(() => headerLogo.evaluate((el: HTMLImageElement) => ({ w: el.naturalWidth, h: el.naturalHeight })), { timeout: 10000 }).toEqual({ w: 256, h: 256 });
   expect(await headerLogo.evaluate((el) => { const r = el.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height) }; })).toEqual({ w: 46, h: 46 });
   const navStyle = await nav.locator('a').first().evaluate((el) => {
     const cs = getComputedStyle(el);
@@ -427,8 +427,8 @@ test('paineis internos rodam dentro do React e navegam na SPA', async ({ page })
   await expect(host).toBeVisible();
   const panelLogo = page.locator('#root .react-panel-host .pg-brand-mark').first();
   await expect(panelLogo).toBeVisible();
-  await expect(panelLogo).toHaveAttribute('src', /assets\/img\/gplus-logo-gold\.webp$/);
-  await expect.poll(() => panelLogo.evaluate((el: HTMLImageElement) => el.naturalWidth), { timeout: 10000 }).toBe(595);
+  await expect(panelLogo).toHaveAttribute('src', /assets\/img\/gmais-plus-logo\.png$/);
+  await expect.poll(() => panelLogo.evaluate((el: HTMLImageElement) => el.naturalWidth), { timeout: 10000 }).toBe(256);
 });
 
 test('sub-rotas dos paineis renderizam dentro do React em cada perfil', async ({ page }) => {
@@ -465,7 +465,7 @@ test('cabeçalho e rodapé públicos seguem o visual compacto com busca e links 
   await expect(header.getByRole('link', { name: 'Grupo G+ — Início' })).toHaveAttribute('href', '#/');
   const headerLogo = header.locator('.gph-brand img');
   await expect(headerLogo).toHaveAttribute('src', /\/grupo-g\/assets\/img\/gmais-plus-logo\.png$/);
-  await expect.poll(() => headerLogo.evaluate((el: HTMLImageElement) => ({ w: el.naturalWidth, h: el.naturalHeight })), { timeout: 10000 }).toEqual({ w: 176, h: 176 });
+  await expect.poll(() => headerLogo.evaluate((el: HTMLImageElement) => ({ w: el.naturalWidth, h: el.naturalHeight })), { timeout: 10000 }).toEqual({ w: 256, h: 256 });
   const headerLogoSize = await headerLogo.evaluate((el) => { const r = el.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height) }; });
   expect(headerLogoSize).toEqual({ w: 46, h: 46 });
   await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', /\/grupo-g\/assets\/img\/gplus-favicon\.png$/);
@@ -499,10 +499,10 @@ test('cabeçalho e rodapé públicos seguem o visual compacto com busca e links 
   await expect(header).toBeVisible();
   const footer = page.locator('#root > footer.gpf-footer');
   const footerLogo = footer.locator('.gpf-brand img');
-  await expect(footerLogo).toHaveAttribute('src', /\/grupo-g\/assets\/img\/gplus-logo-gold\.webp$/);
-  await expect.poll(() => footerLogo.evaluate((el: HTMLImageElement) => ({ w: el.naturalWidth, h: el.naturalHeight })), { timeout: 10000 }).toEqual({ w: 595, h: 653 });
+  await expect(footerLogo).toHaveAttribute('src', /\/grupo-g\/assets\/img\/gmais-plus-logo\.png$/);
+  await expect.poll(() => footerLogo.evaluate((el: HTMLImageElement) => ({ w: el.naturalWidth, h: el.naturalHeight })), { timeout: 10000 }).toEqual({ w: 256, h: 256 });
   await expect(footerLogo).toBeVisible();
-  await expect.poll(() => footerLogo.evaluate((el) => Math.round(el.getBoundingClientRect().height)), { timeout: 10000 }).toBe(40);
+  await expect.poll(() => footerLogo.evaluate((el) => Math.round(el.getBoundingClientRect().height)), { timeout: 10000 }).toBe(64);
   await expect(footer.getByText('Plataforma oficial')).toBeVisible();
   await expect(footer.getByRole('link', { name: 'Termos de Uso' })).toHaveAttribute('href', '#/termos');
   await expect(footer.getByRole('link', { name: 'Privacidade (LGPD)' })).toHaveAttribute('href', '#/privacidade');
