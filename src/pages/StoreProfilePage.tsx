@@ -124,6 +124,30 @@ const HIGHLIGHTS = [
   },
 ] as const;
 
+/* Itens demonstrativos para a aba Produtos & Serviços abrir com a lista cheia (18 + "Ver mais") */
+const DEMO_CATALOG = [
+  { title: 'Mesa de Jantar Lâmina Natural', category: 'Mobiliário', photo: '05', description: 'Tampo em lâmina de madeira e base escultural.' },
+  { title: 'Sofá Modular Linho', category: 'Mobiliário', photo: '04', description: 'Módulos combináveis com tecido de toque natural.' },
+  { title: 'Poltrona Leitura Couro', category: 'Mobiliário', photo: '03', description: 'Estrutura em madeira maciça e couro curtido.' },
+  { title: 'Aparador Ripado', category: 'Mobiliário', photo: '18', description: 'Peça em madeira com portas ripadas e puxador embutido.' },
+  { title: 'Cozinha Planejada Gourmet', category: 'Planejados', photo: '07', description: 'Ilha central, torre quente e ferragens com amortecimento.' },
+  { title: 'Closet Sob Medida', category: 'Planejados', photo: '12', description: 'Módulos abertos, gaveteiros e iluminação em LED.' },
+  { title: 'Painel de TV Ripado', category: 'Planejados', photo: '10', description: 'Painel com nichos, rack suspenso e passagem de fiação.' },
+  { title: 'Home Office Planejado', category: 'Planejados', photo: '11', description: 'Bancada, prateleiras e gaveteiro sob medida.' },
+  { title: 'Porcelanato Grande Formato', category: 'Acabamentos', photo: '14', description: 'Placas de grande formato com poucas juntas.' },
+  { title: 'Mármore Branco Polido', category: 'Acabamentos', photo: '15', description: 'Pedra natural para bancadas, pisos e painéis.' },
+  { title: 'Revestimento 3D Parede', category: 'Acabamentos', photo: '13', description: 'Textura em relevo para paredes de destaque.' },
+  { title: 'Piso Vinílico Amadeirado', category: 'Acabamentos', photo: '19', description: 'Instalação rápida, conforto térmico e acústico.' },
+  { title: 'Consultoria de Interiores', category: 'Serviço', photo: '09', description: 'Visita técnica, moodboard e lista de compras.' },
+  { title: 'Projeto Luminotécnico', category: 'Serviço', photo: '01', description: 'Estudo de cenas de luz e especificação de luminárias.' },
+  { title: 'Projeto de Paisagismo', category: 'Serviço', photo: '02', description: 'Jardins, varandas e áreas externas com espécies adequadas.' },
+  { title: 'Reforma de Banheiro', category: 'Reformas', photo: '08', description: 'Troca de revestimentos, louças e metais com equipe própria.' },
+  { title: 'Reforma de Cozinha', category: 'Reformas', photo: '06', description: 'Demolição, instalações e montagem dos planejados.' },
+  { title: 'Retrofit de Apartamento', category: 'Reformas', photo: '00', description: 'Atualização completa de instalações e acabamentos.' },
+  { title: 'Luminária Pendente Design', category: 'Decoração', photo: '17', description: 'Pendente em metal escovado para mesas e bancadas.' },
+  { title: 'Cortina e Persiana Sob Medida', category: 'Decoração', photo: '16', description: 'Tecidos e sistemas de acionamento manual ou motorizado.' },
+] as const;
+
 const GOOGLE_REVIEWS = [
   {
     initials: 'MS',
@@ -529,6 +553,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
   const [slideIndex, setSlideIndex] = useState(0);
   const [selectedCategory, setSelectedCategory] = useState('Todos');
   const catalogLimit = useListLimit(`${id}|${selectedCategory}`);
+  const tipsLimit = useListLimit(id);
   const [copiedCode, setCopiedCode] = useState('');
   const [cashbackActive, setCashbackActive] = useState(false);
 
@@ -662,6 +687,13 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
       category: item.category,
       description: item.description,
       image: item.image,
+    })),
+    ...DEMO_CATALOG.map((item, index) => ({
+      id: `${store.id}-demo-${index}`,
+      title: item.title,
+      category: item.category,
+      description: `${item.description} Atendimento sob consulta pela loja ${store.name}.`,
+      image: `assets/img/stitch/photo-${item.photo}.webp`,
     })),
   ];
   const categoryOptions = ['Todos', ...Array.from(new Set(allCatalogItems.map((item) => item.category)))];
@@ -1113,10 +1145,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                   />
                 </div>
 
-                <div className="gps-section-head">
-                  <h2 id="gps-cupons-heading">Cupons de Desconto Ativos</h2>
-                  <span className="gps-reviews-count">{couponCards.length} cupons disponíveis</span>
-                </div>
+                <h2 id="gps-cupons-heading" className="sr-only">Cupons de Desconto Ativos</h2>
 
                 <div className="gps-coupon-grid">
                   {couponCards.map((coupon) => (
@@ -1148,16 +1177,10 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
 
             {activeTab === 'dicas' && (
               <section className="gps-tab-panel" aria-labelledby="gps-dicas-heading">
-                <div className="gps-section-head">
-                  <h2 id="gps-dicas-heading">Dicas e conteúdos</h2>
-                  <a className="gps-link-all" href="#/dicas">
-                    <span>Ver todas as dicas</span>
-                    <ArrowRightIcon />
-                  </a>
-                </div>
+                <h2 id="gps-dicas-heading" className="sr-only">Dicas e conteúdos</h2>
 
                 <div className="gps-tips-list">
-                  {tips.map((tip) => (
+                  {tips.slice(0, tipsLimit.limit).map((tip) => (
                     <article className="gps-tip-card" key={tip.id}>
                       <img className="gps-tip-img" src={photoUrl(tip.photo)} alt={tip.title} />
                       <div className="gps-tip-body">
@@ -1169,6 +1192,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                     </article>
                   ))}
                 </div>
+                {tips.length > tipsLimit.limit && <LoadMoreButton onClick={tipsLimit.more} />}
               </section>
             )}
 

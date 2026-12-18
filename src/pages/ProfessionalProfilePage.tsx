@@ -121,14 +121,9 @@ function buildProjects(item: LegacyProfessional, projects: LegacyPortfolio[], va
 
 /* ---------- Blocos ---------- */
 
-function TabHeading({ kicker, title, copy }: { kicker: string; title: string; copy?: string }) {
-  return (
-    <header className="gpa-tab-head">
-      <span className="gpa-kicker">{kicker}</span>
-      <h2 className="gpa-h2">{title}</h2>
-      {copy && <p className="gpa-tab-copy">{copy}</p>}
-    </header>
-  );
+/* Padrão da plataforma: abas de lista sem título visível (o título fica só para leitor de tela) */
+function TabHeading({ title }: { kicker?: string; title: string; copy?: string }) {
+  return <h2 className="sr-only">{title}</h2>;
 }
 
 function CtaBanner({ id }: { id: string }) {
