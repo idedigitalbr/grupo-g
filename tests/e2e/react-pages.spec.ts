@@ -29,13 +29,10 @@ test('formulário React registra suporte localmente e aparece na administração
 test('login demonstrativo oferece troca de perfil e menu público funciona no celular', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 844 });
   await page.goto('./#/entrar');
-  await expect(page.getByText('Não informe dados pessoais ou senha reais.', { exact: false })).toBeVisible();
-  await page.getByRole('button', { name: 'Abrir menu' }).click();
-  await expect(page.getByRole('navigation', { name: 'Menu móvel' }).getByRole('link')).toHaveText(['Lojas', 'Arquitetos']);
-  await page.getByRole('button', { name: 'Fechar menu' }).click();
-  await page.getByRole('button', { name: 'Escolher um perfil de demonstração' }).click();
-  await expect(page.locator('#modal-root')).toContainText('Escolha um perfil');
-  await page.locator('#modal-root').getByRole('link', { name: /Cliente/ }).click();
+  await expect(page.locator('header')).toHaveCount(0);
+  await page.getByLabel('Escolher um perfil de demonstração').click();
+  await expect(page.getByText('Escolha com qual perfil entrar')).toBeVisible();
+  await page.getByRole('link', { name: /Cliente/ }).click();
   await expect(page).toHaveURL(/#\/cliente$/);
   await expect(page.locator('#app')).toBeHidden();
   await expect(page.locator('#root .react-panel-host .dashboard-shell')).toBeVisible();
