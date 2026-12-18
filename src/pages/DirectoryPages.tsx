@@ -1,4 +1,5 @@
-import { Fragment, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useMemo, useRef, useState, type ReactNode } from 'react';
+import PromoGrid from '../components/PromoGrid';
 import PublicLayout from './PublicLayout';
 import { assetUrl, useLegacyData, type LegacyProfessional, type LegacyStore } from './useLegacyData';
 import { LIST_PAGE_SIZE, LoadMoreButton } from './LoadMore';
@@ -183,50 +184,6 @@ function ProfessionalCard({ item }: { item: LegacyProfessional }) {
   );
 }
 
-/* ---------- Banners promocionais entre as linhas de lojas ---------- */
-
-const ROWS_PER_BANNER = 3;
-
-/* Demonstração: textos genéricos até as lojas enviarem as ofertas reais */
-const STORE_BANNERS = [
-  { image: 'assets/img/stitch/photo-05.webp', title: 'Semana dos revestimentos', text: 'Condições especiais em pisos e paredes nas lojas participantes.' },
-  { image: 'assets/img/stitch/photo-03.webp', title: 'Planejados sob medida', text: 'Projeto e orçamento com vantagens para quem chega pelo G+.' },
-  { image: 'assets/img/stitch/photo-14.webp', title: 'Luz que valoriza', text: 'Seleção de luminárias em destaque para renovar os ambientes.' },
-];
-
-/* Mesmos cortes de colunas do .gpd-grid em directory.css */
-const ONE_COLUMN = '(max-width: 640px)';
-const TWO_COLUMNS = '(max-width: 1120px)';
-
-function matches(media: string): boolean {
-  return typeof window.matchMedia === 'function' && window.matchMedia(media).matches;
-}
-
-function readColumns(): number {
-  if (matches(ONE_COLUMN)) return 1;
-  return matches(TWO_COLUMNS) ? 2 : 3;
-}
-
-function watchColumns(onChange: () => void): () => void {
-  window.addEventListener('resize', onChange);
-  return () => window.removeEventListener('resize', onChange);
-}
-
-function StoreBanner({ index }: { index: number }) {
-  const banner = STORE_BANNERS[index % STORE_BANNERS.length];
-  return (
-    <aside className="gpd-banner" aria-label={`Oferta: ${banner.title}`}>
-      <img src={assetUrl(banner.image)} alt="" loading="lazy" />
-      <div className="gpd-banner-copy">
-        <span className="gpd-banner-tag">Oferta da loja</span>
-        <strong>{banner.title}</strong>
-        <p>{banner.text}</p>
-      </div>
-      <a className="gpd-banner-btn" href="#/campanhas">Ver ofertas <ArrowRightIcon /></a>
-    </aside>
-  );
-}
-
 /* ---------- Página ---------- */
 
 function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profissionais' }) {
@@ -244,7 +201,6 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
   const [sort, setSort] = useState('relevance');
   const [view, setView] = useState<'grid' | 'list'>('grid');
   const [page, setPage] = useState(1);
-  const columns = useSyncExternalStore(watchColumns, readColumns);
 
   const source = isStore ? data?.stores ?? [] : data?.professionals ?? [];
 
@@ -280,7 +236,6 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
   /* "Ver mais": `page` conta quantos blocos de 18 já foram carregados */
   const paged = sorted.slice(0, page * PAGE_SIZE);
   const hasMore = sorted.length > paged.length;
-  const cardsPerBanner = ROWS_PER_BANNER * (view === 'list' ? 1 : columns);
 
   const resetPage = () => setPage(1);
   const updateQuery = (value: string) => { setQuery(value); resetPage(); };
@@ -502,16 +457,11 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
                     </div>
                   ) : (
                     <>
-                      <div className={`gpd-grid${view === 'list' ? ' is-list' : ''}`}>
-                        {paged.map((item, index) => isStore
-                          ? (
-                            <Fragment key={item.id}>
-                              {index > 0 && index % cardsPerBanner === 0 && <StoreBanner index={index / cardsPerBanner - 1} />}
-                              <StoreCard item={item as LegacyStore} />
-                            </Fragment>
-                          )
+                      <PromoGrid placement={kind} className={`gpd-grid${view === 'list' ? ' is-list' : ''}`}>
+                        {paged.map((item) => isStore
+                          ? <StoreCard key={item.id} item={item as LegacyStore} />
                           : <ProfessionalCard key={item.id} item={item as LegacyProfessional} />)}
-                      </div>
+                      </PromoGrid>
                       {hasMore && <LoadMoreButton onClick={() => setPage(page + 1)} />}
                     </>
                   )}

@@ -4,6 +4,7 @@ import { LoadMoreButton, useLoadMore } from './LoadMore';
 import PublicLayout from './PublicLayout';
 import { assetUrl, useLegacyData } from './useLegacyData';
 import GSelect from '../components/GSelect';
+import PromoGrid from '../components/PromoGrid';
 
 export default function CatalogPage({ ready }: { ready: boolean }) {
   const location = useLocation();
@@ -31,7 +32,7 @@ export default function CatalogPage({ ready }: { ready: boolean }) {
         <button className="pill-btn pill-outline w-full mt-4" type="button" onClick={() => { setQuery(''); setCategory(''); setStoreId(''); }}>Limpar filtros</button>
       </aside>
       <div><div className="results-toolbar"><span className="sr-only">{visible.length} {visible.length === 1 ? 'solução' : 'soluções'}</span><div className="flex flex-wrap gap-2 ml-auto"><a className="pill-btn pill-outline" href="#/comparar">Comparar ({data.compareItems.length})</a><a className="pill-btn pill-primary" href="#/selecao">Minha seleção ({data.quoteSelection.length})</a></div></div>
-        <div className="grid-cards-3">{pager.shown.map((item) => {
+        <PromoGrid placement="catalogo" className="grid-cards-3">{pager.shown.map((item) => {
           const selected = data.quoteSelection.includes(item.id);
           const compared = data.compareItems.includes(item.id);
           const storeName = stores.find((store) => store.id === item.store)?.name ?? 'Loja';
@@ -41,7 +42,7 @@ export default function CatalogPage({ ready }: { ready: boolean }) {
               <div className="pg-card-actions"><a className="pill-btn pill-outline" href={`#/produto/${item.id}`}>Ver detalhes</a><button className={`pg-icon-button${selected ? ' selected' : ''}`} type="button" data-action="pg-add" data-id={item.id} aria-pressed={selected} aria-label={`${selected ? 'Remover' : 'Adicionar'} ${item.name} ${selected ? 'da' : 'à'} seleção`}>{selected ? '✓' : '+'}</button><button className={`pg-icon-button${compared ? ' selected' : ''}`} type="button" data-action="pg-compare" data-id={item.id} aria-pressed={compared} aria-label={`${compared ? 'Remover' : 'Adicionar'} ${item.name} ${compared ? 'da' : 'à'} comparação`}>⚖</button></div>
             </div>
           </article>;
-        })}</div>
+        })}</PromoGrid>
         {pager.hasMore && <LoadMoreButton onClick={pager.more} />}
         {visible.length === 0 && <p className="empty-panel">Nenhuma solução encontrada. Experimente outros filtros.</p>}
         {query && <div className="pg-search-alternatives">Também procure por <a href={`#/lojas?q=${encodeURIComponent(query)}`}>lojas</a> e <a href={`#/profissionais?q=${encodeURIComponent(query)}`}>profissionais</a>.</div>}

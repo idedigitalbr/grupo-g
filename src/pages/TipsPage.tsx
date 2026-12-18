@@ -1,6 +1,7 @@
 import { useParams } from 'react-router-dom';
 import { LoadMoreButton, useLoadMore } from './LoadMore';
 import PublicLayout from './PublicLayout';
+import PromoGrid from '../components/PromoGrid';
 
 export const tips = [
   { id: 'acabamentos', title: 'Como escolher o acabamento ideal para sua cozinha', photo: '07', text: 'Compare resistência, limpeza e manutenção. Leve amostras ao ambiente, observe a luz natural e consulte um profissional para especificar o material adequado.' },
@@ -35,10 +36,10 @@ export default function TipsPage() {
     {!id ? <>
       <div className="pg-heading"><div className="section-kicker">G+ MARKETPLACE</div><h1 className="display-title">Inspiração e conhecimento.</h1><p className="section-copy">Conteúdo editorial para apoiar suas decisões.</p></div>
       <h2 className="sr-only">Artigos de inspiração e conhecimento</h2>
-      <div className="grid-cards-3">{pager.shown.map((item) => <article className="photo-card" key={item.id}>
+      <PromoGrid placement="dicas" className="grid-cards-3">{pager.shown.map((item) => <article className="photo-card" key={item.id}>
         <a href={`#/dicas/${item.id}`} className="pg-product-photo"><img loading="lazy" src={photoUrl(item.photo)} alt="Referência visual de arquitetura" /></a>
         <div className="photo-card-body"><div className="eyebrow">GUIA G+</div><h3>{item.title}</h3><p className="section-copy">{item.text.slice(0, 92)}…</p><a className="text-link" href={`#/dicas/${item.id}`}>Ler artigo ↗</a></div>
-      </article>)}</div>
+      </article>)}</PromoGrid>
       {pager.hasMore && <LoadMoreButton onClick={pager.more} />}
     </> : tip ? <article className="pg-article">
       <a className="text-link" href="#/dicas">← Todas as dicas</a><h1 className="display-title">{tip.title}</h1>
