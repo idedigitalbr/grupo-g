@@ -1,8 +1,6 @@
 import { createRoot } from 'react-dom/client';
 import App from './App';
-import '../assets/css/tailwind.css';
-import '../assets/css/styles.css';
-import '../assets/css/premium.css';
+import './global-styles.css';
 
 const rootElement = document.getElementById('root');
 
