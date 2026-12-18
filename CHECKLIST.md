@@ -2,7 +2,7 @@
 
 Atualizado em 18/12/2026, conferido no código. Usar este arquivo para ir marcando o avanço. Para continuar o trabalho, ler antes o [CONTEXTO.md](CONTEXTO.md).
 
-> **Atenção:** o site online está atrasado. A última publicação que deu certo é a do commit `c03ed6b` (18/12, por volta das 17:00). O que veio depois está na `main`, mas ainda não aparece nos links abaixo, até os testes de navegador passarem.
+> **Atenção:** o site online está atrasado. A última publicação que deu certo é a do commit `c03ed6b` (18/12, por volta das 17:00). O que veio depois está na `main`, mas ainda não aparece nos links abaixo, até o último teste de navegador (`react-pages.spec.ts:141`) acompanhar o modal da loja.
 
 - **Site online:** https://idedigitalbr.github.io/grupo-g/
 - **Local:** `npm run dev` e abrir http://localhost:5173/grupo-g/
@@ -94,8 +94,9 @@ Atualizado em 18/12/2026, conferido no código. Usar este arquivo para ir marcan
 - [✅] Zustand com persistência e serviços simulados (`src/services/`)
 - [✅] Design system Premium Gold e tema claro/escuro
 - [✅] 104 testes unitários (21 arquivos)
-- [✔️] Testes E2E no navegador: 29 passam, falta a auditoria de acessibilidade das telas públicas
-- [✔️] CI e publicação automática no GitHub Pages (configuradas, paradas no teste acima)
+- [✅] Auditoria de acessibilidade das telas públicas passa (`f48de47`)
+- [✔️] Testes E2E no navegador: falta ajustar `react-pages.spec.ts:141` ao card de produto que agora abre modal
+- [✔️] CI verde; publicação no GitHub Pages volta quando o teste acima for ajustado
 - [✅] Destaque de hover e foco em todos os cards e blocos clicáveis
 - [✅] Banners promocionais a cada 3 linhas, com campanhas em `src/data/campaigns.ts`
 - [✅] Documentos de QA e assets atualizados (em `docs/`, só no PC)
@@ -104,7 +105,7 @@ Atualizado em 18/12/2026, conferido no código. Usar este arquivo para ir marcan
 
 ## 2. PAUSADO (continuar daqui)
 
-- [ ] **Publicar o site:** fazer passar `tests/e2e/a11y.spec.ts` (telas públicas). O ajuste `da69e29` não resolveu
+- [ ] **Publicar o site:** o `a11y.spec.ts` já passa; falta o teste `react-pages.spec.ts:141` acompanhar o modal da loja
 - [✔️] Cards da [loja](https://idedigitalbr.github.io/grupo-g/#/lojas/breton) abrindo em modal (Seleção especial, materiais, produtos, serviços e dicas): **feito, testado no navegador (claro, escuro e celular) e enviado**. Página da loja liberada para o shadcn/ui
 - [✔️] shadcn/ui: faltam botões e campos escritos à mão (principalmente a página da loja), o `GSelect` e opções redondas (radio)
 - [ ] Limpar o estilo antigo do topo do perfil do arquiteto (`professional-profile.css`)

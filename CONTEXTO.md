@@ -6,7 +6,7 @@ Ler nesta ordem: este arquivo, `CHECKLIST.md`, `DESIGN.md`, `ARCHITECTURE.md`.
 
 ## 0. Atenção antes de tudo
 
-1. **O site público está atrasado.** A última publicação que deu certo é a do commit `c03ed6b` (18/12, por volta das 17:00). Tudo que veio depois está na `main`, mas **não está no site**. O workflow de publicação para nos testes de navegador (`npm run test:e2e`), em `tests/e2e/a11y.spec.ts`. Ver seção 5.
+1. **O site público está atrasado.** A última publicação que deu certo é a do commit `c03ed6b` (18/12, por volta das 17:00). Tudo que veio depois está na `main`, mas **não está no site**. O `a11y.spec.ts` já foi consertado (`f48de47`), mas a publicação ainda pode parar em outro teste de navegador (`npm run test:e2e`) por causa dos cards da loja em modal. Ver seção 5.
 2. Os cards da loja abrindo em modal já estão na `main` (ver seção 6).
 3. A pasta `docs/` é só local (está no `.gitignore`).
 
@@ -70,11 +70,12 @@ Detalhes em `DESIGN.md`.
 |---|---|
 | Lint e typecheck | passaram (com o trabalho sem commit junto) |
 | Testes unitários | 104 passaram, 21 arquivos (rodando tudo, o PC às vezes estoura memória em 2 arquivos que passam sozinhos) |
-| E2E no CI (commit `068861e`) | 29 passaram, **1 falhou** |
-| Falha | `a11y.spec.ts`, "telas públicas": caixas de marcação do shadcn em `/explorar` contadas como "campo sem rótulo" |
-| Ajuste | `da69e29` foi enviado e a publicação **falhou de novo**. Ver o log com `gh run view --log-failed` |
+| E2E no CI (commit `f48de47`) | 30 passaram, CI verde |
+| Causa real da falha do a11y | `/entrar` e `/cadastro` estouravam 7px na lateral em 320px (título com `white-space: nowrap`); o teste também levava ~25s, perto do limite de 30s |
+| Conserto | `f48de47`: `auth.css` com título que quebra linha, cartões de perfil menores e `overflow-x: clip` no celular; `a11y.spec.ts` com `test.setTimeout(120_000)` e mensagem de estouro que aponta o elemento |
+| Depois disso | o commit `50a43b3` (cards da loja em modal) quebrou `react-pages.spec.ts:141` ("abas de loja e profissional..."): o teste espera um link de produto e agora o card abre modal. Quem mexe na loja atualiza esse teste |
 
-**Primeira tarefa de quem pegar:** `gh run list`. A publicação continua falhando: corrigir o `a11y.spec.ts` (ou o rótulo das caixas) até o site voltar a atualizar.
+**Primeira tarefa de quem pegar:** `gh run list`. Se a publicação falhar, `gh run view --log-failed`.
 
 ## 6. Cards da loja em modal (feito)
 
