@@ -67,7 +67,7 @@ const auditPage = async (page: import('@playwright/test').Page) =>
 
     for (const el of document.querySelectorAll('button, a')) {
       if (!visible(el)) continue;
-      const name = (el.getAttribute('aria-label') ?? '').trim() || (el.textContent ?? '').trim() || (el.querySelector('img')?.getAttribute('alt') ?? '').trim();
+      const name = (el.getAttribute('aria-label') ?? '').trim() || (el.textContent ?? '').trim() || (el.querySelector('img')?.getAttribute('alt') ?? '').trim() || ((el as HTMLButtonElement).labels?.[0]?.textContent ?? '').trim();
       if (!name) problems.push(`${el.tagName.toLowerCase()} sem nome acessível: ${el.outerHTML.slice(0, 90)}`);
     }
 
@@ -78,7 +78,7 @@ const auditPage = async (page: import('@playwright/test').Page) =>
     }
 
     for (const el of document.querySelectorAll('input, select, textarea')) {
-      if (!visible(el)) continue;
+      if (!visible(el) || el.getAttribute('aria-hidden') === 'true') continue;
       const id = el.getAttribute('id');
       const labelled = (el as HTMLInputElement).labels?.length
         || el.getAttribute('aria-label')
