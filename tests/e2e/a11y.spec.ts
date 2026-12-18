@@ -92,11 +92,20 @@ const auditPage = async (page: import('@playwright/test').Page) =>
 
 const auditOverflow = async (page: import('@playwright/test').Page) =>
   page.evaluate(() => {
-    const overflow = document.documentElement.scrollWidth - document.documentElement.clientWidth;
-    return overflow > 1 ? [`estouro lateral de ${overflow}px`] : [];
+    const width = document.documentElement.clientWidth;
+    const overflow = document.documentElement.scrollWidth - width;
+    if (overflow <= 1) return [];
+    // Aponta quem passa da borda direita, para o log da CI dizer onde está o estouro
+    const culprits = [...document.querySelectorAll('body *')]
+      .filter((el) => el.getBoundingClientRect().right > width + 1)
+      .slice(0, 3)
+      .map((el) => `${el.tagName.toLowerCase()}.${String(el.getAttribute('class') ?? '').split(' ')[0]}`);
+    return [`estouro lateral de ${overflow}px${culprits.length ? ` (${culprits.join(', ')})` : ''}`];
   });
 
 test('telas públicas passam na auditoria de acessibilidade e responsividade', async ({ page }) => {
+  // Percorre 28 rotas em 4 tamanhos de tela: leva ~25s na CI, perto do limite padrão de 30s
+  test.setTimeout(120_000);
   const issues: Issue[] = [];
 
   for (const route of publicRoutes) {

@@ -314,3 +314,32 @@ html[data-theme='dark'] .auth-full .auth-form-wrap {
     left: 20px;
   }
 }
+
+/* Celular: nada pode empurrar a página para os lados (títulos quebram, cartões de perfil encolhem) */
+@media (max-width: 900px) {
+  .auth-page.auth-full {
+    overflow-x: clip;
+  }
+  .auth-full .auth-form h1.auth-title {
+    white-space: normal;
+    text-wrap: balance;
+  }
+  .auth-role > span:last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 380px) {
+  .auth-roles-grid {
+    gap: 6px;
+  }
+  .auth-role {
+    gap: 8px;
+    padding: 8px;
+  }
+  .auth-role-icon {
+    width: 30px;
+    height: 30px;
+  }
+}
