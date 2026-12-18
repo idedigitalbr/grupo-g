@@ -28,17 +28,36 @@
 .gph-header .gph-brand {
   display: inline-flex;
   flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
   justify-self: start;
   line-height: 0;
+  text-decoration: none;
 }
 
-/* Marca oficial: círculo preto com G+ dourado e "GMAIS PLUS" em creme */
 .gph-header .gph-brand img {
   display: block;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
+  width: auto;
+  height: 32px;
   object-fit: contain;
+}
+
+/* Nome "GMAIS PLUS" pequeno, em caixa alta, abaixo do G+ */
+.gph-header .gph-brand-name {
+  font-family: var(--font-ui);
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 9px;
+  letter-spacing: .28em;
+  margin-right: -.28em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #F6EFDD;
+}
+
+html[data-theme='light'] .gph-header.gph-header-overlay .gph-brand-name {
+  color: #4A4642;
 }
 
 .gph-header .gph-nav {
