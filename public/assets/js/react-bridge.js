@@ -2,7 +2,33 @@
    As ações continuam sendo executadas pelo motor existente até a migração dos fluxos. */
 (() => {
   const notify = () => window.dispatchEvent(new Event('gplus:legacy-change'));
+  /* Rotas cujas telas já são React: o motor legado não as desenha mais. */
+  const migrated = [/^\/validar-cupom$/, /^\/orcamento$/, /^\/cliente\/projetos\/novo$/];
+  const isMigrated = () => migrated.some((pattern) => pattern.test(route()));
+  const legacyRender = renderApp;
+  const clearApp = () => { const app = document.getElementById('app'); if (app) app.innerHTML = ''; };
+  window.renderApp = () => {
+    if (!isMigrated()) { legacyRender(); return; }
+    clearApp();
+    notify();
+  };
+  if (isMigrated()) clearApp();
+
+  const engine = {
+    get state() { return state; },
+    professionals,
+    roleInfo,
+    currentStoreName: () => currentStore().name,
+    icon: (name, className) => icon(name, className),
+    toast,
+    addAudit,
+    addNotification,
+    validateBenefitCode: (code, partner) => { const result = validateBenefitCode(code, partner); notify(); return result; },
+    commit: () => { save(); notify(); },
+  };
+
   window.gplusLegacyBridge = {
+    engine,
     snapshot: () => ({
       stores: allStores(),
       professionals,

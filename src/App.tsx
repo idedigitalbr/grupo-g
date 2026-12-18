@@ -14,6 +14,8 @@ import ProfessionalProfilePage from './pages/ProfessionalProfilePage';
 import { ComparePage, ProductDetailPage, SelectionPage } from './pages/ProductPages';
 import HomePage from './pages/HomePage';
 import PanelPage from './pages/PanelPage';
+import ValidateCouponPage from './pages/ValidateCouponPage';
+import ProjectWizardPage from './panels/ProjectWizardPage';
 import { useTheme } from './lib/theme';
 import './pages/theme.css';
 
@@ -119,8 +121,9 @@ function LegacyExperience() {
         <Route path="/selecao" element={<SelectionPage ready={legacyReady} />} />
         <Route path="/carrinho" element={<SelectionPage ready={legacyReady} />} />
         <Route path="/checkout" element={<SelectionPage ready={legacyReady} />} />
-        <Route path="/orcamento" element={<PanelPage ready={legacyReady} />} />
-        <Route path="/validar-cupom" element={<PanelPage ready={legacyReady} />} />
+        <Route path="/orcamento" element={<ProjectWizardPage ready={legacyReady} />} />
+        <Route path="/cliente/projetos/novo" element={<ProjectWizardPage ready={legacyReady} />} />
+        <Route path="/validar-cupom" element={<ValidateCouponPage ready={legacyReady} />} />
         <Route path="/evolucao/*" element={<PanelPage ready={legacyReady} />} />
         <Route path="/cliente/*" element={<PanelPage ready={legacyReady} />} />
         <Route path="/profissional/*" element={<PanelPage ready={legacyReady} />} />

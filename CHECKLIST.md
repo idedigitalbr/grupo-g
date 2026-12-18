@@ -12,8 +12,8 @@ Atualizado em 18/12/2026, conferido no código. Usar este arquivo para ir marcan
 
 | Parte | Situação |
 |---|---|
-| Telas públicas | ✅ 35 itens em React, ✔️ 2 no motor antigo |
-| Painéis e prévias | ✔️ 77 telas funcionando, ainda no motor antigo |
+| Telas públicas | ✅ todas em React |
+| Painéis e prévias | ✔️ 76 telas funcionando no motor antigo, 1 já em React |
 | Listas com 18 cards e "Ver mais" | ✅ prontas |
 | Técnico | ✔️ falta migrar painéis e adotar React Hook Form, Zod e shadcn/ui |
 | Produção (backend, login, banco etc.) | [ ] não começou |
@@ -70,6 +70,8 @@ Atualizado em 18/12/2026, conferido no código. Usar este arquivo para ir marcan
 - [✅] [`/eventos`](https://idedigitalbr.github.io/grupo-g/#/eventos) Agenda G+
 - [✅] [`/connect`](https://idedigitalbr.github.io/grupo-g/#/connect) G+ Connect
 - [✅] Tema claro/escuro com alternador no cabeçalho
+- [✅] [`/orcamento`](https://idedigitalbr.github.io/grupo-g/#/orcamento) Briefing do projeto (também em `/cliente/projetos/novo`)
+- [✅] [`/validar-cupom`](https://idedigitalbr.github.io/grupo-g/#/validar-cupom) Validação de voucher pelo parceiro
 
 ### Listas com 18 cards e "Ver mais"
 - [✅] [Lojas](https://idedigitalbr.github.io/grupo-g/#/lojas), [profissionais](https://idedigitalbr.github.io/grupo-g/#/profissionais), [catálogo](https://idedigitalbr.github.io/grupo-g/#/catalogo) e [dicas](https://idedigitalbr.github.io/grupo-g/#/dicas)
@@ -100,16 +102,12 @@ Nada em andamento no momento.
 
 ## 3. PENDENTE
 
-### Telas públicas ainda no motor antigo
-- [✔️] [`/orcamento`](https://idedigitalbr.github.io/grupo-g/#/orcamento) Briefing do projeto
-- [✔️] [`/validar-cupom`](https://idedigitalbr.github.io/grupo-g/#/validar-cupom) Validação de voucher pelo parceiro
-
-### Painéis e prévias ainda no motor antigo (77 telas)
+### Painéis e prévias ainda no motor antigo (76 telas)
 Todas abrem e funcionam como demonstração. Falta passar para React.
 
 | Painel | Telas |
 |---|---|
-| Cliente | 11 |
+| Cliente | 10 |
 | Arquiteto | 15 |
 | Lojista | 11 |
 | Parceiro | 5 |
@@ -120,7 +118,7 @@ Todas abrem e funcionam como demonstração. Falta passar para React.
 ### PAINEL DO CLIENTE
 - [✔️] [`/cliente`](https://idedigitalbr.github.io/grupo-g/#/cliente) Visão geral
 - [✔️] [`/cliente/projetos`](https://idedigitalbr.github.io/grupo-g/#/cliente/projetos) Lista de projetos
-- [✔️] [`/cliente/projetos/novo`](https://idedigitalbr.github.io/grupo-g/#/cliente/projetos/novo) Meu Projeto G+ (briefing em 3 etapas)
+- [✅] [`/cliente/projetos/novo`](https://idedigitalbr.github.io/grupo-g/#/cliente/projetos/novo) Meu Projeto G+ (briefing em 3 etapas)
 - [✔️] `/cliente/projetos/:id` Detalhe e linha do tempo
 - [✔️] [`/cliente/solicitacoes`](https://idedigitalbr.github.io/grupo-g/#/cliente/solicitacoes) Solicitações e propostas
 - [✔️] [`/cliente/orcamentos`](https://idedigitalbr.github.io/grupo-g/#/cliente/orcamentos) Acompanhamento da seleção enviada

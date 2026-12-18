@@ -18,10 +18,6 @@ export type LegacySnapshot = {
   heroSlide: number;
 };
 
-declare global {
-  interface Window { gplusLegacyBridge?: { snapshot: () => LegacySnapshot } }
-}
-
 export function useLegacyData(ready: boolean): LegacySnapshot | null {
   const [, refresh] = useReducer((value: number) => value + 1, 0);
   useEffect(() => {
