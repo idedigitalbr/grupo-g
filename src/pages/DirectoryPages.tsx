@@ -4,6 +4,7 @@ import { assetUrl, useLegacyData, type LegacyProfessional, type LegacyStore } fr
 import { LIST_PAGE_SIZE, LoadMoreButton } from './LoadMore';
 import GSelect, { type GSelectMega, type GSelectOption } from '../components/GSelect';
 import './directory.css';
+import './card-glow.css';
 
 /* ---------- Ícones de linha (SVG local) ---------- */
 
@@ -284,7 +285,7 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
 
   /* Opções dos dropdowns e mega menus, com contadores reais do diretório */
   const placeOf = (item: LegacyStore | LegacyProfessional) => isStore ? (item as LegacyStore).city : (item as LegacyProfessional).place;
-  const heroVariant = isStore ? 'hero-light' : 'hero-dark';
+  const heroVariant = 'hero-dark';
   const categoryOptions: GSelectOption[] = [
     { value: '', label: 'Todas as categorias' },
     ...STORE_CATEGORIES.map((category) => ({
@@ -367,7 +368,7 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
             <h1 className="gpd-title">{hero.title}</h1>
             <p className="gpd-subtitle">{hero.subtitle}</p>
 
-            <form className={`gpd-hero-search ${isStore ? 'is-light' : 'is-dark'}`} role="search" onSubmit={(event) => { event.preventDefault(); goToResults(); }}>
+            <form className="gpd-hero-search is-dark" role="search" onSubmit={(event) => { event.preventDefault(); goToResults(); }}>
               <label className="gpd-hs-field gpd-hs-grow">
                 <SearchIcon />
                 <input
@@ -382,11 +383,11 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
               {isStore ? (
                 <>
                   <div className="gpd-hs-select">
-                    <GSelect variant={heroVariant} ariaLabel="Categoria" options={categoryOptions} mega={categoryMega} value={categories.length === 1 ? categories[0] : ''} onChange={(next) => { setCategories(next ? [next as StoreCategory] : []); resetPage(); }} />
+                    <GSelect variant={heroVariant} lead={<GridIcon />} ariaLabel="Categoria" options={categoryOptions} mega={categoryMega} value={categories.length === 1 ? categories[0] : ''} onChange={(next) => { setCategories(next ? [next as StoreCategory] : []); resetPage(); }} />
                   </div>
                   <span className="gpd-hs-divider" aria-hidden="true" />
                   <div className="gpd-hs-select">
-                    <GSelect variant={heroVariant} ariaLabel="Região" options={regionOptions} mega={regionMega} value={region} onChange={(next) => { setRegion(next); resetPage(); }} />
+                    <GSelect variant={heroVariant} lead={<PinIcon />} ariaLabel="Região" options={regionOptions} mega={regionMega} value={region} onChange={(next) => { setRegion(next); resetPage(); }} />
                   </div>
                 </>
               ) : (
@@ -408,7 +409,7 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
           </div>
         </section>
 
-        <section className={`gpd-categories${isStore ? '' : ' is-dark'}`} aria-label={isStore ? 'Categorias de lojas' : 'Tipos de projeto'}>
+        <section className="gpd-categories is-dark" aria-label={isStore ? 'Categorias de lojas' : 'Tipos de projeto'}>
           <div className="gpd-categories-grid">
             {tiles.map((tile) => (
               <button
