@@ -25,7 +25,7 @@ npm run build
 npm run preview
 ```
 
-O teste de fumaça verifica 264 rotas, 29 modais e 24 registros demonstrativos de lojas. Os testes E2E do Playwright cobrem a home em desktop e celular (incluindo o vídeo de fundo), `/sobre`, diretórios de lojas e arquitetos, perfis de loja e profissional, catálogo, dicas, benefícios, campanhas, Connect, painéis internos, menu público e os ativos sob a base `/grupo-g/`. Instale Chromium com `npx playwright install chromium`.
+O teste de fumaça verifica 264 rotas, 29 modais e 24 registros demonstrativos de lojas. Os testes E2E do Playwright cobrem a home em desktop e celular (incluindo o vídeo de fundo), `/sobre`, diretórios de lojas e arquitetos, perfis de loja e profissional, catálogo, dicas, benefícios, campanhas, Connect, painéis internos (com sub-rota de cada perfil), menu público e os ativos sob a base `/grupo-g/`. Também rodam auditorias automáticas de acessibilidade (título único e em ordem, imagens com texto alternativo, campos rotulados, marcos de página) e de estouro lateral em 320, 390 e 768 px, além da verificação dos links internos e dos erros de console nas telas principais. Instale Chromium com `npx playwright install chromium`.
 
 ## Limites desta etapa
 
