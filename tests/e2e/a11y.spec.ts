@@ -23,6 +23,12 @@ const publicRoutes = [
   '/ajuda',
   '/termos',
   '/privacidade',
+  '/selecao',
+  '/comparar',
+  '/carrinho',
+  '/checkout',
+  '/orcamento',
+  '/validar-cupom',
 ];
 
 type Issue = { route: string; viewport: string; problem: string };
