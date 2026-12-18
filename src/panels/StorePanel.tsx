@@ -1,0 +1,297 @@
+import GSelect from '../components/GSelect';
+import { LoadMoreButton, useLoadMore } from '../pages/LoadMore';
+import { assetUrl } from '../pages/useLegacyData';
+import type { Engine, StoreRecord } from './engine';
+import ProfileForm from './ProfileForm';
+import RolePanel, { type ScreenProps } from './RolePanel';
+import { ChartPanel } from './shared';
+import { Icon, Kpi, PageHeading, Panel, Pill, QuickLink, StatusChip, Table, Validity } from './ui';
+
+const activeStore = (engine: Engine): StoreRecord => engine.stores.find((store) => store.id === engine.state.activeStoreId) ?? engine.stores[0];
+
+const action = (engine: Engine, name: string, label: string, icon = 'plus', variant = 'primary', id?: string) => (
+  <button type="button" className={`pill-btn pill-${variant}`} data-action={name} data-id={id}>{label} <Icon engine={engine} name={icon} /></button>
+);
+
+function Home({ engine }: ScreenProps) {
+  const store = activeStore(engine);
+  const own = engine.state.leads.filter((lead) => lead.store === store.id);
+  return (
+    <>
+      <PageHeading title={`Olá, ${store.name}. Sua vitrine está em movimento.`} subtitle="Acompanhe contatos, campanhas, pontuação e desempenho da sua loja." action={<a className="pill-btn pill-primary" href="#/lojista/vitrine">Atualizar vitrine <Icon engine={engine} name="arrow-up-right" /></a>} />
+      <div className="store-context-strip"><div><span>LOJA ATIVA</span><strong>{store.name}</strong><small>{store.segment} · Representante: {store.rep}</small></div><a href="#/lojista/lojas">Trocar loja <Icon engine={engine} name="chevrons-up-down" /></a></div>
+      <div className="grid md:grid-cols-4 gap-4">
+        <Kpi engine={engine} label="Visualizações" value="1.284" delta="+12% no período" icon="eye" />
+        <Kpi engine={engine} label="Contatos recebidos" value={String(own.length)} delta="Leads demonstrativos" icon="users" tone="green" />
+        <Kpi engine={engine} label="Solicitações" value="24" delta="Novas oportunidades" icon="file-text" tone="yellow" />
+        <Kpi engine={engine} label="Campanhas ativas" value={String(engine.state.campaigns.filter((item) => item.store === store.id && item.status === 'Ativa').length)} delta="No ar nesta loja" icon="megaphone" tone="plum" />
+      </div>
+      <div className="grid xl:grid-cols-[1.15fr_.85fr] gap-5 mt-5">
+        <div className="space-y-5">
+          <Panel title="Leads recentes" sub="Contatos e oportunidades vinculados à loja" action={<a className="pill-btn pill-outline" href="#/lojista/leads">Abrir CRM</a>}>
+            <div className="activity-list">
+              {(own.length ? own : engine.state.leads).slice(0, 3).map((lead) => (
+                <div className="activity-row" key={lead.id}><span className="activity-icon"><Icon engine={engine} name="user-round" /></span><div><strong>{lead.name}</strong><small>{lead.detail} · {lead.value}</small></div><StatusChip status={lead.stage} /></div>
+              ))}
+            </div>
+          </Panel>
+          <ChartPanel title="Desempenho da loja" sub="Visualizações, contatos e campanhas — dados ilustrativos" />
+        </div>
+        <div className="space-y-5">
+          <Panel title="Ações da loja">
+            <div className="quick-links">
+              <QuickLink engine={engine} href="/lojista/catalogo" icon="package" label="Gerenciar catálogo" />
+              <QuickLink engine={engine} href="/lojista/campanhas" icon="megaphone" label="Criar campanha" />
+              <QuickLink engine={engine} href="/lojista/cupons" icon="ticket" label="Gerenciar cupons" />
+              <QuickLink engine={engine} href="/lojista/pontuacao" icon="award" label="Lançar pontuação" />
+            </div>
+          </Panel>
+          <div className="store-tip"><strong>Relacionamento também é resultado.</strong><p>Registre as pontuações em dia para manter o histórico e a experiência dos profissionais atualizados.</p><a href="#/lojista/pontuacao">Registrar agora <Icon engine={engine} name="arrow-up-right" /></a></div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+function Stores({ engine }: ScreenProps) {
+  const pager = useLoadMore(engine.stores);
+  return (
+    <>
+      <PageHeading title="Minhas lojas" subtitle="Alterne o contexto de trabalho sem misturar vitrines, pontuações ou leads." />
+      <div className="store-context-strip"><div><span>REPRESENTAÇÃO MULTILOJA</span><strong>Paulo Lopes · exemplo de acesso</strong><small>O documento do cliente indica Paulo Lopes em Bontempo e Uniflex; Jogi Mutó em Belém Shopping Vidros, GlassSystem e Voraus Door.</small></div><Pill text="Vínculos demonstrativos" kind="info" /></div>
+      <div className="grid-cards-3">
+        {pager.shown.map((store) => {
+          const selected = store.id === engine.state.activeStoreId;
+          return (
+            <article className={`store-switch-card card-glow${selected ? ' selected' : ''}`} key={store.id}>
+              <img src={assetUrl(store.img)} alt="" />
+              <div><span className="eyebrow">{store.segment}</span><h3>{store.name}</h3><p>Representante: {store.rep}</p><small>{selected ? 'Contexto ativo' : 'Contexto demonstrativo'}</small><button type="button" className={`pill-btn ${selected ? 'pill-dark' : 'pill-outline'} w-full mt-4`} data-action="switch-store" data-id={store.id}>{selected ? 'Loja selecionada' : 'Abrir painel desta loja'}</button></div>
+            </article>
+          );
+        })}
+      </div>
+      {pager.hasMore && <LoadMoreButton onClick={pager.more} />}
+      <div className="detail-side-note mt-6">Acesso multi-loja deve ser explicitamente vinculado por usuário e organização em produção. O seletor desta demonstração permite visualizar todos os registros.</div>
+    </>
+  );
+}
+
+function Window({ engine }: ScreenProps) {
+  const store = activeStore(engine);
+  const save = (data: Record<string, string>) => {
+    engine.state.storeOverrides = { ...engine.state.storeOverrides, [store.id]: { name: data.name, segment: data.segment, rep: data.rep, instagram: data.instagram, city: data.city, description: data.description, img: data.image || store.img } };
+    engine.addAudit(`Atualizou vitrine de ${data.name}`, 'Vitrine');
+    engine.commit();
+    engine.toast('Vitrine atualizada neste navegador.');
+  };
+  return (
+    <>
+      <PageHeading title="Minha vitrine" subtitle="Edite a apresentação pública da loja associada." action={action(engine, 'open-store-public', 'Ver vitrine pública', 'external-link', 'outline', store.id)} />
+      <div className="grid xl:grid-cols-[1fr_.7fr] gap-5">
+        <ProfileForm key={`${store.id}-${store.name}-${store.img}`} engine={engine} type="store-profile" submitLabel="Salvar alterações" onSave={save} fields={[
+          { name: 'name', label: 'Nome público', value: store.name, required: true },
+          { name: 'segment', label: 'Segmento', value: store.segment, options: [...new Set(engine.stores.map((item) => item.segment))] },
+          { name: 'rep', label: 'Representante', value: store.rep },
+          { name: 'instagram', label: 'Instagram', value: store.instagram },
+          { name: 'city', label: 'Cidade', value: store.city },
+          { name: 'description', label: 'Apresentação', type: 'textarea', value: store.description },
+          { name: 'image', label: 'URL da imagem de capa', value: store.img },
+        ]} />
+        <div className="space-y-5">
+          <div className="store-live-preview"><img src={assetUrl(store.img)} alt="" /><div><span className="eyebrow">PRÉVIA DA VITRINE</span><h3>{store.name}</h3><p>{store.segment} · {store.city}</p></div></div>
+          <Panel title="Checklist de publicação">
+            <div className="checklist-rows"><div>Nome e segmento <Pill text="Conferir" kind="warning" /></div><div>Logo e fotos oficiais <Pill text="Pendente" kind="warning" /></div><div>Endereço e contatos <Pill text="Pendente" kind="warning" /></div><div>Produtos e soluções <Pill text="Em andamento" kind="info" /></div><div>Promoções ativas <Pill text="Conferir" kind="warning" /></div></div>
+          </Panel>
+        </div>
+      </div>
+    </>
+  );
+}
+
+function Catalog({ engine }: ScreenProps) {
+  const items = engine.state.products.filter((item) => item.store === engine.state.activeStoreId);
+  return (
+    <>
+      <PageHeading title="Catálogo e soluções" subtitle="Cadastre produtos, serviços e soluções para compor sua vitrine." action={action(engine, 'new-product', 'Adicionar item')} />
+      <div className="panel"><Table headers={['Item', 'Categoria', 'Descrição', 'Status', 'Ação']} rows={items.map((item) => [item.name, item.category, item.description, <StatusChip status={item.status} />, <button type="button" className="text-link" data-action="edit-product" data-id={item.id}>Editar</button>])} /></div>
+      <div className="detail-side-note mt-5">O G+ funciona como vitrine e origem de contato. Não há carrinho, checkout ou pagamento intermediado nesta proposta.</div>
+    </>
+  );
+}
+
+const LEAD_STAGES = ['Novo contato', 'Em atendimento', 'Proposta enviada', 'Concluído'];
+
+function Leads({ engine }: ScreenProps) {
+  const leads = engine.state.leads.filter((lead) => lead.store === engine.state.activeStoreId);
+  const move = (id: string, stage: string) => {
+    const lead = engine.state.leads.find((item) => item.id === id);
+    if (!lead) return;
+    lead.stage = stage;
+    engine.addAudit(`Moveu lead ${lead.id} para ${stage}`, 'CRM');
+    engine.commit();
+    engine.toast('Etapa do lead atualizada.');
+  };
+  return (
+    <>
+      <PageHeading title="Leads e CRM" subtitle="Acompanhe contatos e oportunidades da sua loja em um fluxo simples." action={action(engine, 'new-lead', 'Registrar contato')} />
+      <div className="kanban-board">
+        {LEAD_STAGES.map((stage) => {
+          const column = leads.filter((lead) => lead.stage === stage);
+          return (
+            <section className="kanban-column" key={stage}>
+              <div className="kanban-column-head"><strong>{stage}</strong><span>{column.length}</span></div>
+              {column.map((lead) => (
+                <article className="kanban-card" key={lead.id}>
+                  <span className="eyebrow">{lead.id}</span><h3>{lead.name}</h3><p>{lead.detail}</p>
+                  <div className="kanban-card-foot"><strong>{lead.value}</strong><GSelect ariaLabel={`Etapa de ${lead.name}`} value={lead.stage} options={LEAD_STAGES.map((item) => ({ value: item, label: item }))} onChange={(next) => move(lead.id, next)} /></div>
+                </article>
+              ))}
+              {!column.length && <div className="kanban-empty">Nenhum lead nesta etapa.</div>}
+            </section>
+          );
+        })}
+      </div>
+      <div className="detail-side-note mt-5">Cada loja deve visualizar somente seus próprios leads, exceto representantes explicitamente vinculados a múltiplas lojas.</div>
+    </>
+  );
+}
+
+function Campaigns({ engine }: ScreenProps) {
+  const items = engine.state.campaigns.filter((item) => item.store === engine.state.activeStoreId);
+  return (
+    <>
+      <PageHeading title="Campanhas da loja" subtitle="Crie promoções e ações que podem ser distribuídas nos canais do G+." action={action(engine, 'new-campaign', 'Criar campanha')} />
+      <div className="grid md:grid-cols-3 gap-4">
+        <Kpi engine={engine} label="Campanhas cadastradas" value={String(items.length)} delta="Nesta loja" icon="megaphone" />
+        <Kpi engine={engine} label="Alcance demonstrativo" value="1.240" delta="Visualizações de exemplo" icon="eye" tone="green" />
+        <Kpi engine={engine} label="Canais conectados" value="03" delta="Portal, Instagram e WhatsApp" icon="share-2" tone="yellow" />
+      </div>
+      <div className="panel mt-5"><Table headers={['Campanha', 'Público', 'Período', 'Canais', 'Status']} rows={items.map((item) => [item.name, item.audience, item.period, (item.channels ?? []).join(' · '), <StatusChip status={item.status} />])} /></div>
+      <div className="omni-strip mt-5"><div><strong>Uma campanha, uma mensagem.</strong><p>O cadastro central organiza a versão para portal, Instagram, WhatsApp e e-mail. Publicação real depende de integração e revisão.</p></div><a href="#/admin/crm">Ver central omnichannel <Icon engine={engine} name="arrow-up-right" /></a></div>
+    </>
+  );
+}
+
+function Coupons({ engine }: ScreenProps) {
+  const items = engine.state.coupons.filter((item) => item.store === engine.state.activeStoreId);
+  return (
+    <>
+      <PageHeading title="Promoções e cupons" subtitle="Crie condições exclusivas, defina validade e acompanhe utilizações." action={action(engine, 'new-store-coupon', 'Novo cupom')} />
+      <div className="panel">
+        <Table headers={['Cupom', 'Código', 'Regra', 'Validade', 'Usos', 'Status', 'Ação']} rows={items.map((item) => [item.name, <code>{item.code}</code>, item.rule, <Validity engine={engine} value={item.validity} />, String(item.uses), <StatusChip status={item.status} />, <button type="button" className="text-link" data-action="validate-store-coupon" data-id={item.id}>Validar código</button>])} />
+      </div>
+      <div className="detail-side-note mt-5">A validação pode ocorrer por QR ou código. Regras de validade, limite de uso e antifraude devem ser configuradas no sistema real.</div>
+    </>
+  );
+}
+
+function Points({ engine }: ScreenProps) {
+  const store = activeStore(engine);
+  const own = engine.state.points.filter((item) => item.store === store.id);
+  const requests = engine.state.pointRequests.filter((item) => item.store === store.id);
+
+  const launch = (data: Record<string, string>) => {
+    const points = Number(data.points);
+    if (!points || points < 0) { engine.toast('Informe a quantidade de pontos conforme a regra vigente.', 'error'); return; }
+    engine.state.points.unshift({ id: `PT-${Date.now().toString().slice(-5)}`, professional: data.professional, store: store.id, amount: data.amount, points, date: data.date || new Date().toLocaleDateString('pt-BR'), status: 'Confirmada' });
+    engine.addNotification('Pontuação registrada para o profissional', `${data.professional} recebeu ${points} pontos de ${store.name}.`);
+    engine.addNotification('Lançamento confirmado para a loja', `${points} pontos foram registrados por ${store.name}.`);
+    engine.addNotification('Novo lançamento para acompanhamento', `${store.name} registrou pontos para ${data.professional}.`);
+    engine.addAudit(`Lançou ${points} pontos para ${data.professional}`, 'Pontuação');
+    engine.commit();
+    engine.toast('Pontuação registrada. Comprovantes e notificações simulados.');
+  };
+
+  return (
+    <>
+      <PageHeading title="Lançamento de pontuação" subtitle="Registre compras e pontuações conforme a regra vigente do programa." action={action(engine, 'point-correction', 'Solicitar correção / estorno', 'rotate-ccw', 'outline')} />
+      <div className="grid xl:grid-cols-[.8fr_1fr] gap-5">
+        <ProfileForm engine={engine} type="launch-points" submitLabel="Registrar pontuação" onSave={launch}
+          header={<div><span className="section-kicker">NOVA PONTUAÇÃO</span><h2 className="display text-2xl mt-2 text-gplus-plum">Registrar compra</h2><p className="panel-subtitle">A confirmação gera comprovante para a loja, o profissional e a administração.</p></div>}
+          footer={<label className="consent-row"><input type="checkbox" required /> Confirmo que os dados do lançamento foram conferidos.</label>}
+          fields={[
+            { name: 'professional', label: 'Profissional', value: 'Marina Cavalcante', options: engine.professionals.map((item) => item.name) },
+            { name: 'amount', label: 'Valor da compra', placeholder: 'R$ 0,00', required: true },
+            { name: 'points', label: 'Pontos a lançar', placeholder: 'Conforme regra vigente', type: 'number', required: true, help: 'A conversão de valor em pontos não foi definida nas fontes. Informe o resultado calculado pela regra autorizada.' },
+            { name: 'date', label: 'Data da compra', type: 'date' },
+            { name: 'reference', label: 'Referência / documento', placeholder: 'Número da nota ou pedido' },
+          ]} />
+        <div className="space-y-5">
+          <Panel title="Últimos lançamentos" sub="Histórico da loja">
+            <Table headers={['Registro', 'Profissional', 'Valor', 'Pontos', 'Data', 'Status']} rows={own.map((item) => [item.id, item.professional, item.amount, String(item.points), item.date, <StatusChip status={item.status} />])} />
+          </Panel>
+          <Panel title="Comprovantes enviados por arquitetos" sub="Solicitações para conferência">
+            <Table headers={['Profissional', 'Valor', 'Arquivo', 'Status', 'Ação']} rows={requests.map((item) => [item.professional, item.amount, item.file, <StatusChip status={item.status} />, <button type="button" className="text-link" data-action="review-point-request" data-id={item.id}>Analisar</button>])} />
+          </Panel>
+        </div>
+      </div>
+      <div className="detail-side-note mt-5">Cada lançamento, correção ou estorno deve gerar aviso para a loja e o profissional. A administração recebe alertas de lojas sem pontuação no período.</div>
+    </>
+  );
+}
+
+function Team({ engine }: ScreenProps) {
+  const store = activeStore(engine);
+  return (
+    <>
+      <PageHeading title="Equipe e acessos" subtitle="Gerencie vendedores e representantes vinculados à loja." />
+      <div className="panel">
+        <Table headers={['Pessoa', 'Papel', 'Lojas vinculadas', 'Permissão', 'Status']} rows={[
+          ['Paulo Lopes', 'Representante', 'Bontempo · Uniflex Belém', 'Gestão multi-loja', <Pill text="Ativo" kind="success" />],
+          ['Equipe comercial', 'Atendimento', store.name, 'Leads e contatos', <Pill text="Ativo" kind="success" />],
+          ['Novo colaborador', 'A convidar', store.name, 'Definir acesso', <Pill text="Convite pendente" kind="warning" />],
+        ]} />
+        <button type="button" className="pill-btn pill-primary mt-5" data-action="invite-member">Convidar pessoa <Icon engine={engine} name="plus" /></button>
+      </div>
+      <div className="detail-side-note mt-5">Vínculos de referência do documento do cliente: Jogi Mutó representa Belém Shopping Vidros, GlassSystem e Voraus Door; Paulo Lopes representa Bontempo e Uniflex Belém. A permissão precisa ser concedida por loja.</div>
+    </>
+  );
+}
+
+function Gamification({ engine }: ScreenProps) {
+  const rows: [string, string, string][] = [['Vitrine atualizada', 'Conferir', 'warning'], ['Pontuações lançadas em dia', 'Em acompanhamento', 'info'], ['Campanhas ativas', 'Participando', 'success'], ['Cupons e benefícios', 'Ativo', 'success'], ['Equipe com acesso revisado', 'Pendente', 'warning']];
+  return (
+    <>
+      <PageHeading title="Participação G+" subtitle="Acompanhe a contribuição da loja para o ecossistema e as campanhas." />
+      <div className="grid md:grid-cols-3 gap-4">
+        <Kpi engine={engine} label="Pontuações registradas" value="24" delta="Neste ciclo demonstrativo" icon="award" />
+        <Kpi engine={engine} label="Campanhas participantes" value="03" delta="Ações cadastradas" icon="megaphone" tone="green" />
+        <Kpi engine={engine} label="Cupons validados" value="18" delta="Utilizações demonstrativas" icon="ticket" tone="yellow" />
+      </div>
+      <div className="grid xl:grid-cols-2 gap-5 mt-5">
+        <Panel title="Participação da loja" sub="Indicadores de atividade — sem fórmula de premiação definida">
+          <div className="participation-list">{rows.map(([label, text, kind]) => <div key={label}><strong>{label}</strong><Pill text={text} kind={kind} /></div>)}</div>
+        </Panel>
+        <Panel title="Selo de participação">
+          <div className="store-seal"><span>G+</span><strong>LOJA ASSOCIADA</strong><small>{activeStore(engine).name}</small></div>
+          <p className="text-xs text-gray-500 mt-4">A proposta do Edmundo inclui gamificação inicial para lojistas. A fórmula de pontos, níveis e recompensas deve ser configurada após decisão comercial.</p>
+        </Panel>
+      </div>
+    </>
+  );
+}
+
+function Indicators({ engine }: ScreenProps) {
+  const funnel = [['Novos contatos', '86'], ['Em atendimento', '52'], ['Propostas enviadas', '24'], ['Conversões declaradas', '12']];
+  return (
+    <>
+      <PageHeading title="Indicadores da loja" subtitle="Entenda a visibilidade e a geração de oportunidades da sua empresa." />
+      <div className="grid md:grid-cols-4 gap-4">
+        <Kpi engine={engine} label="Visualizações" value="1.284" delta="Exemplo" icon="eye" />
+        <Kpi engine={engine} label="Contatos" value="86" delta="Exemplo" icon="users" tone="green" />
+        <Kpi engine={engine} label="Propostas" value="24" delta="Exemplo" icon="file-check" tone="yellow" />
+        <Kpi engine={engine} label="Conversões declaradas" value="12" delta="Não são vendas verificadas" icon="trending-up" tone="plum" />
+      </div>
+      <div className="grid xl:grid-cols-2 gap-5 mt-5">
+        <ChartPanel title="Origem dos contatos" />
+        <Panel title="Funil comercial" sub="Dados fictícios"><div className="funnel-list">{funnel.map(([label, value]) => <div key={label}><span>{label}</span><strong>{value}</strong></div>)}</div></Panel>
+      </div>
+    </>
+  );
+}
+
+const screens = { lojas: Stores, vitrine: Window, catalogo: Catalog, leads: Leads, campanhas: Campaigns, cupons: Coupons, pontuacao: Points, equipe: Team, gamificacao: Gamification, indicadores: Indicators };
+
+export default function StorePanel({ ready }: { ready: boolean }) {
+  return <RolePanel ready={ready} role="lojista" screens={screens} home={Home} />;
+}

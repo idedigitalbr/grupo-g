@@ -13,7 +13,7 @@ Atualizado em 18/12/2026, conferido no código. Usar este arquivo para ir marcan
 | Parte | Situação |
 |---|---|
 | Telas públicas | ✅ todas em React |
-| Painéis e prévias | ✔️ 51 telas no motor antigo, 26 já em React |
+| Painéis e prévias | ✔️ 31 telas no motor antigo, 46 já em React |
 | Listas com 18 cards e "Ver mais" | ✅ prontas |
 | Técnico | ✔️ falta migrar painéis e adotar React Hook Form, Zod e shadcn/ui |
 | Produção (backend, login, banco etc.) | [ ] não começou |
@@ -102,16 +102,16 @@ Nada em andamento no momento.
 
 ## 3. PENDENTE
 
-### Painéis e prévias ainda no motor antigo (51 telas)
+### Painéis e prévias ainda no motor antigo (31 telas)
 Todas abrem e funcionam como demonstração. Falta passar para React.
 
 | Painel | Telas |
 |---|---|
 | Cliente | 0 (pronto) |
 | Arquiteto | 0 (pronto) |
-| Lojista | 11 |
-| Parceiro | 5 |
-| Colaborador | 4 |
+| Lojista | 0 (pronto) |
+| Parceiro | 0 (pronto) |
+| Colaborador | 0 (pronto) |
 | Admin G+ | 23 |
 | Prévias pós-lançamento | 8 |
 
@@ -145,31 +145,31 @@ Todas abrem e funcionam como demonstração. Falta passar para React.
 - [✅] [`/profissional/pesquisas`](https://idedigitalbr.github.io/grupo-g/#/profissional/pesquisas) NPS
 - [✅] [`/profissional/selo`](https://idedigitalbr.github.io/grupo-g/#/profissional/selo) Selo digital SVG
 
-### PAINEL DO LOJISTA
-- [✔️] [`/lojista`](https://idedigitalbr.github.io/grupo-g/#/lojista) Painel comercial
-- [✔️] [`/lojista/lojas`](https://idedigitalbr.github.io/grupo-g/#/lojista/lojas) Trocar de loja (multi-loja)
-- [✔️] [`/lojista/vitrine`](https://idedigitalbr.github.io/grupo-g/#/lojista/vitrine) Editar minissite
-- [✔️] [`/lojista/catalogo`](https://idedigitalbr.github.io/grupo-g/#/lojista/catalogo) Produtos e serviços
-- [✔️] [`/lojista/leads`](https://idedigitalbr.github.io/grupo-g/#/lojista/leads) CRM Kanban
-- [✔️] [`/lojista/campanhas`](https://idedigitalbr.github.io/grupo-g/#/lojista/campanhas) Campanhas
-- [✔️] [`/lojista/cupons`](https://idedigitalbr.github.io/grupo-g/#/lojista/cupons) Cupons e limites
-- [✔️] [`/lojista/pontuacao`](https://idedigitalbr.github.io/grupo-g/#/lojista/pontuacao) Lançar pontos e comprovantes
-- [✔️] [`/lojista/equipe`](https://idedigitalbr.github.io/grupo-g/#/lojista/equipe) Representantes e acessos
-- [✔️] [`/lojista/gamificacao`](https://idedigitalbr.github.io/grupo-g/#/lojista/gamificacao) Participação da loja
-- [✔️] [`/lojista/indicadores`](https://idedigitalbr.github.io/grupo-g/#/lojista/indicadores) Funil e indicadores
+### PAINEL DO LOJISTA (em React)
+- [✅] [`/lojista`](https://idedigitalbr.github.io/grupo-g/#/lojista) Painel comercial
+- [✅] [`/lojista/lojas`](https://idedigitalbr.github.io/grupo-g/#/lojista/lojas) Trocar de loja (multi-loja)
+- [✅] [`/lojista/vitrine`](https://idedigitalbr.github.io/grupo-g/#/lojista/vitrine) Editar minissite
+- [✅] [`/lojista/catalogo`](https://idedigitalbr.github.io/grupo-g/#/lojista/catalogo) Produtos e serviços
+- [✅] [`/lojista/leads`](https://idedigitalbr.github.io/grupo-g/#/lojista/leads) CRM Kanban
+- [✅] [`/lojista/campanhas`](https://idedigitalbr.github.io/grupo-g/#/lojista/campanhas) Campanhas
+- [✅] [`/lojista/cupons`](https://idedigitalbr.github.io/grupo-g/#/lojista/cupons) Cupons e limites
+- [✅] [`/lojista/pontuacao`](https://idedigitalbr.github.io/grupo-g/#/lojista/pontuacao) Lançar pontos e comprovantes
+- [✅] [`/lojista/equipe`](https://idedigitalbr.github.io/grupo-g/#/lojista/equipe) Representantes e acessos
+- [✅] [`/lojista/gamificacao`](https://idedigitalbr.github.io/grupo-g/#/lojista/gamificacao) Participação da loja
+- [✅] [`/lojista/indicadores`](https://idedigitalbr.github.io/grupo-g/#/lojista/indicadores) Funil e indicadores
 
-### PAINEL DO PARCEIRO
-- [✔️] [`/parceiro`](https://idedigitalbr.github.io/grupo-g/#/parceiro) Dashboard
-- [✔️] [`/parceiro/beneficios`](https://idedigitalbr.github.io/grupo-g/#/parceiro/beneficios) Vantagens oferecidas
-- [✔️] [`/parceiro/resgates`](https://idedigitalbr.github.io/grupo-g/#/parceiro/resgates) Validar códigos
-- [✔️] [`/parceiro/relatorios`](https://idedigitalbr.github.io/grupo-g/#/parceiro/relatorios) Relatórios de resgates
-- [✔️] [`/parceiro/perfil`](https://idedigitalbr.github.io/grupo-g/#/parceiro/perfil) Dados do estabelecimento
+### PAINEL DO PARCEIRO (em React)
+- [✅] [`/parceiro`](https://idedigitalbr.github.io/grupo-g/#/parceiro) Dashboard
+- [✅] [`/parceiro/beneficios`](https://idedigitalbr.github.io/grupo-g/#/parceiro/beneficios) Vantagens oferecidas
+- [✅] [`/parceiro/resgates`](https://idedigitalbr.github.io/grupo-g/#/parceiro/resgates) Validar códigos
+- [✅] [`/parceiro/relatorios`](https://idedigitalbr.github.io/grupo-g/#/parceiro/relatorios) Relatórios de resgates
+- [✅] [`/parceiro/perfil`](https://idedigitalbr.github.io/grupo-g/#/parceiro/perfil) Dados do estabelecimento
 
-### PAINEL DO COLABORADOR
-- [✔️] [`/colaborador`](https://idedigitalbr.github.io/grupo-g/#/colaborador) Visão geral
-- [✔️] [`/colaborador/beneficios`](https://idedigitalbr.github.io/grupo-g/#/colaborador/beneficios) Educação, saúde, gastronomia e serviços
-- [✔️] [`/colaborador/voucher`](https://idedigitalbr.github.io/grupo-g/#/colaborador/voucher) Voucher temporário
-- [✔️] [`/colaborador/perfil`](https://idedigitalbr.github.io/grupo-g/#/colaborador/perfil) Vínculo empresarial
+### PAINEL DO COLABORADOR (em React)
+- [✅] [`/colaborador`](https://idedigitalbr.github.io/grupo-g/#/colaborador) Visão geral
+- [✅] [`/colaborador/beneficios`](https://idedigitalbr.github.io/grupo-g/#/colaborador/beneficios) Educação, saúde, gastronomia e serviços
+- [✅] [`/colaborador/voucher`](https://idedigitalbr.github.io/grupo-g/#/colaborador/voucher) Voucher temporário
+- [✅] [`/colaborador/perfil`](https://idedigitalbr.github.io/grupo-g/#/colaborador/perfil) Vínculo empresarial
 
 ### PAINEL ADMIN G+
 - [✔️] [`/admin`](https://idedigitalbr.github.io/grupo-g/#/admin) Dashboard

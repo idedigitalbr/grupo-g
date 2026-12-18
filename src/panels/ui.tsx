@@ -78,3 +78,7 @@ export function EmptyState({ engine, title, copy, action }: { engine: Engine; ti
 export function QuickLink({ engine, href, icon, label, end }: { engine: Engine; href: string; icon: string; label: string; end?: ReactNode }) {
   return <a href={`#${href}`}><Icon engine={engine} name={icon} /><span>{label}</span>{end ?? <Icon engine={engine} name="chevron-right" />}</a>;
 }
+
+export function Validity({ engine, value }: { engine: Engine; value: string }) {
+  return <span style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: engine.validity(value) }} />;
+}

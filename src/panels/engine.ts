@@ -31,7 +31,18 @@ export type ActiveCoupon = { code: string; name: string; partner: string; rule: 
 export type Mission = { star: number; title: string; detail: string; progress: number; target: number; status: string; kind?: string };
 export type PortfolioItem = { id: string; title: string; category: string; year?: string; image: string; description?: string };
 
+export type Campaign = { id: string; name: string; audience: string; period: string; channels?: string[]; status: string; store: string };
+export type StoreCoupon = { id: string; name: string; code: string; rule: string; validity: string; uses: number; status: string; store: string };
+
 export type EngineState = {
+  activeStoreId: string;
+  campaigns: Campaign[];
+  coupons: StoreCoupon[];
+  products: { id: string; name: string; category: string; description: string; status: string; store: string }[];
+  storeOverrides?: Record<string, Record<string, string>>;
+  redemptions: { code: string; benefit: string; benefitName: string; professional: string; date: string; status: string; audience?: string }[];
+  employeeBenefits: (Benefit & { limit: number })[];
+  activeEmployeeVoucher?: ActiveCoupon | null;
   events: EventRecord[];
   points: PointRecord[];
   pointRequests: { id: string; professional: string; store: string; amount: string; file: string; status: string }[];
@@ -61,6 +72,8 @@ export type EngineState = {
   projectDraft?: ProjectDraft;
 };
 
+export type StoreRecord = { id: string; name: string; segment: string; img: string; rep: string; instagram: string; city: string; description: string };
+
 export type Engine = {
   state: EngineState;
   professionals: (LegacyProfessional & { stars?: number; points?: number })[];
@@ -68,7 +81,8 @@ export type Engine = {
   currentStoreName: () => string;
   storeName: (id: string) => string;
   productName: (id: string) => string;
-  stores: { id: string; name: string; segment: string; img: string }[];
+  stores: StoreRecord[];
+  validity: (value: string) => string;
   images: Record<string, string>;
   icon: (name: string, className?: string) => string;
   toast: (message: string, type?: 'success' | 'error') => void;
