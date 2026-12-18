@@ -491,3 +491,79 @@
     height: 48px;
   }
 }
+
+/* ---------- Acabamento igual ao print: cards da seleção e faixa de serviços ---------- */
+
+.gps-page .gpv-product,
+.gps-page .gpv-services {
+  background: color-mix(in srgb, var(--gps-surface-lowest) 62%, var(--gps-surface));
+  border-color: color-mix(in srgb, var(--gps-surface-lowest) 80%, var(--gps-outline));
+  border-radius: 18px;
+  box-shadow: 0 16px 30px rgba(122, 88, 28, 0.18);
+}
+
+.gps-page .gpv-product-photo {
+  height: auto;
+  aspect-ratio: 3 / 2;
+}
+
+.gps-page .gpv-product-body {
+  padding: 12px 14px 14px;
+}
+
+.gps-page .gpv-product-body h3 {
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.gps-page .gpv-product-body strong {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.gps-page .gpv-product .gps-btn-soft {
+  min-height: 36px;
+  border-color: color-mix(in srgb, var(--gps-primary) 35%, transparent);
+  background: color-mix(in srgb, var(--gps-primary) 16%, var(--gps-surface-lowest));
+  color: var(--gps-on-surface);
+  font-weight: 700;
+}
+
+.gps-page .gpv-services {
+  padding: 6px 6px 18px;
+}
+
+.gps-page .gpv-services img {
+  height: auto;
+  aspect-ratio: 2 / 1;
+  border-radius: 13px;
+}
+
+.gps-page .gpv-services h2 {
+  margin-block: 2px;
+}
+
+.gps-page .gpv-services > div p:last-child {
+  color: var(--gps-on-surface);
+}
+
+.gps-page .gpv-outline-btn {
+  padding: 11px 20px;
+  border: 1.5px solid #c9a15a;
+  color: var(--gps-on-surface);
+  font-size: 13px;
+}
+
+@media (min-width: 720px) {
+  .gps-page .gpv-services {
+    grid-template-columns: 32% minmax(0, 1fr) auto;
+    gap: 24px;
+    padding: 6px 18px 6px 6px;
+  }
+
+  .gps-page .gpv-services img {
+    height: 100%;
+    min-height: 150px;
+    aspect-ratio: auto;
+  }
+}
