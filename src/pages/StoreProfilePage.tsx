@@ -5,7 +5,9 @@ import { photoUrl, tips } from './TipsPage';
 import { assetUrl, useLegacyData, type LegacyCoupon, type LegacyProduct, type LegacyStore } from './useLegacyData';
 import { LoadMoreButton, useListLimit } from './LoadMore';
 import PromoGrid from '../components/PromoGrid';
-import { EXTRA_PROMOS } from '../data/storeDemo';
+import { Button } from '../components/ui/button';
+import StoreVitrine from './StoreVitrine';
+import { PanelRight } from 'lucide-react';
 import { CouponValidity } from '../components/CouponValidity';
 import './store-profile.css';
 
@@ -43,9 +45,7 @@ const ClockIcon = () => <Ico><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 
 const PhoneIcon = () => <Ico><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z" /></Ico>;
 const MailIcon = () => <Ico><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></Ico>;
 const DesignIcon = () => <Ico><path d="m14.5 5.5 4 4" /><path d="M5 19l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L9 18l-4 1Z" /><path d="m7 7-3 3 4 4" /><path d="m14 14 3 3 3-3-3-3" /></Ico>;
-const LayersIcon = () => <Ico><path d="m12 3 9 5-9 5-9-5z" /><path d="m3 13 9 5 9-5" /><path d="m3 17 9 5 9-5" /></Ico>;
 const ShieldCheckIcon = () => <Ico><path d="M12 3 5 6v6c0 4.5 3 8.3 7 9.5 4-1.2 7-5 7-9.5V6l-7-3Z" /><path d="m9.5 12 2 2 3.5-4" /></Ico>;
-const SupportIcon = () => <Ico><path d="M4 13a8 8 0 0 1 16 0" /><rect x="3" y="12" width="3.5" height="6" rx="1.5" /><rect x="17.5" y="12" width="3.5" height="6" rx="1.5" /><path d="M18 18a4 4 0 0 1-4 4h-2" /></Ico>;
 const CopyIcon = () => <Ico><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></Ico>;
 const BoltIcon = () => <Ico><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" /></Ico>;
 const ApartmentIcon = () => <Ico><rect x="4" y="3" width="16" height="18" rx="1.5" /><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2" /><path d="M10 21v-3h4v3" /></Ico>;
@@ -455,6 +455,18 @@ function unitsForStore(store: LegacyStore): StoreUnit[] {
   ];
 }
 
+const PERKS = ['Projetos personalizados', 'Produtos selecionados', 'Suporte especializado', 'Qualidade e procedência', 'Atendimento consultivo'];
+
+const SIDEBAR_KEY = 'gplus-store-sidebar';
+
+function readSidebarMode(): 'integrada' | 'flutuante' {
+  try {
+    return localStorage.getItem(SIDEBAR_KEY) === 'flutuante' ? 'flutuante' : 'integrada';
+  } catch {
+    return 'integrada';
+  }
+}
+
 function couponCodeOf(coupon: LegacyCoupon): string {
   const withCode = coupon as LegacyCoupon & { code?: string };
   return withCode.code || coupon.id;
@@ -717,6 +729,18 @@ function StoreSidebar({ store }: { store: LegacyStore }) {
         </button>
       </div>
 
+      <button type="button" className="gps-btn-gold gps-sidebar-cta" data-action="request-store-contact" data-id={store.id}>
+        <span>Solicitar orçamento</span>
+        <ArrowRightIcon />
+      </button>
+
+      <div className="gps-perks">
+        <h3>Diferenciais da loja</h3>
+        <ul>
+          {PERKS.map((perk) => <li key={perk}>{perk}</li>)}
+        </ul>
+      </div>
+
       <a className="gps-verified-card" href={`#/lojas/${store.id}/sobre`}>
         <div className="gps-verified-left">
           <VerifiedBadgeIcon className="gps-verified-badge" />
@@ -741,10 +765,10 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
   const catalogLimit = useListLimit(`${id}|${tab}|${selectedCategory}`);
   const tipsLimit = useListLimit(id);
   const couponsLimit = useListLimit(id);
-  const promosLimit = useListLimit(id);
   const reviewsLimit = useListLimit(id);
   const [copiedCode, setCopiedCode] = useState('');
   const [cashbackActive, setCashbackActive] = useState(false);
+  const [sidebarMode, setSidebarMode] = useState(readSidebarMode);
 
   const activeTab: StoreTab = TABS.some((item) => item.slug === tab) ? (tab as StoreTab) : 'vitrine';
   const store = data?.stores.find((item) => item.id === id);
@@ -817,41 +841,6 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
     }
   };
 
-  /* Destaques da aba Vitrine: 4 cards alinhados ao print */
-  type FeaturedCardItem = {
-    id: string;
-    title: string;
-    subtitle: string;
-    image: string;
-    productId?: string;
-  };
-  const baseHighlights: FeaturedCardItem[] = HIGHLIGHTS.map((h) => ({
-    id: h.id,
-    title: h.title,
-    subtitle: h.subtitle,
-    image: h.image,
-  }));
-  const productHighlights: FeaturedCardItem[] = storeProducts.slice(0, 3).map((item) => ({
-    id: item.id,
-    title: item.name,
-    subtitle: item.category,
-    image: item.img,
-    productId: item.id,
-  }));
-  const featuredCards: FeaturedCardItem[] = [
-    ...productHighlights,
-    ...baseHighlights.slice(0, Math.max(0, 3 - productHighlights.length)),
-    storeProducts[3]
-      ? {
-          id: storeProducts[3].id,
-          title: storeProducts[3].name,
-          subtitle: storeProducts[3].category,
-          image: storeProducts[3].img,
-          productId: storeProducts[3].id,
-        }
-      : baseHighlights[3],
-  ];
-
   /* Itens da aba Produtos & Serviços */
   type CatalogRow = {
     id: string;
@@ -912,6 +901,16 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
     ...ALL_DEMO_COUPONS,
   ];
   const shownCoupons = couponCards.slice(0, couponsLimit.limit);
+
+  const toggleSidebar = () => {
+    const next = sidebarMode === 'integrada' ? 'flutuante' : 'integrada';
+    setSidebarMode(next);
+    try {
+      localStorage.setItem(SIDEBAR_KEY, next);
+    } catch {
+      // sem armazenamento: a escolha vale só nesta visita
+    }
+  };
 
   const tabHref = (slug: StoreTab) => (slug === 'vitrine' ? `#/lojas/${store.id}` : `#/lojas/${store.id}/${slug}`);
 
@@ -1002,7 +1001,8 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
           </div>
         </section>
 
-        {/* BARRA DE 5 ABAS */}
+        <div className={`gps-body is-${sidebarMode}`}>
+        {/* BARRA DE ABAS */}
         <div className="gps-tabs-bar">
           <div className="gps-container">
             <nav className="gps-tabs-nav" aria-label="Seções da loja">
@@ -1048,121 +1048,21 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
           <div className="gps-main-col">
             {activeTab === 'vitrine' && (
               <>
-                {/* 1. Banner secundário + 4 diferenciais */}
-                <section className="gps-feature-card" aria-label={`Diferenciais ${store.name}`}>
-                  <div className="gps-feature-banner">
-                    <img
-                      src={assetUrl('assets/img/stitch/photo-05.webp')}
-                      alt="Sala de jantar contemporânea com painel ripado em madeira e iluminação acolhedora"
-                    />
-                    <div className="gps-feature-scrim" aria-hidden="true" />
-                    <div className="gps-feature-copy">
-                      <h2>
-                        Soluções completas para construir ou reformar <span>com qualidade.</span>
-                      </h2>
-                      <button
-                        type="button"
-                        className="gps-btn-gold"
-                        data-action="request-store-contact"
-                        data-id={store.id}
-                      >
-                        <span>Solicitar cotação</span>
-                        <ArrowRightIcon />
-                      </button>
-                    </div>
-                  </div>
+                <StoreVitrine
+                  storeId={store.id}
+                  storeName={store.name}
+                  products={storeProducts}
+                  favorites={data.favorites}
+                  onCategory={setSelectedCategory}
+                />
 
-                  <div className="gps-props-strip">
-                    <div className="gps-prop-item">
-                      <DesignIcon />
-                      <span>Projetos<br />Personalizados</span>
-                    </div>
-                    <div className="gps-prop-item">
-                      <LayersIcon />
-                      <span>Execução<br />Completa</span>
-                    </div>
-                    <div className="gps-prop-item">
-                      <ShieldCheckIcon />
-                      <span>Qualidade<br />Garantida</span>
-                    </div>
-                    <div className="gps-prop-item">
-                      <SupportIcon />
-                      <span>Suporte<br />Especializado</span>
-                    </div>
-                  </div>
-                </section>
-
-                {/* 2. Produtos e Serviços em Destaque */}
-                <section aria-labelledby="gps-destaque-heading">
-                  <div className="gps-section-head">
-                    <h2 id="gps-destaque-heading">Produtos e Serviços em Destaque</h2>
-                    <a className="gps-link-all" href={`#/lojas/${store.id}/produtos`}>
-                      <span>Ver todos</span>
-                      <ArrowRightIcon />
-                    </a>
-                  </div>
-
-                  <div className="gps-featured-grid">
-                    {featuredCards.map((card, index) => {
-                      const isFourth = index === 3;
-                      return (
-                        <article className="gps-service-card" key={card.id}>
-                          {card.productId ? (
-                            <a className="gps-service-photo" href={`#/produto/${card.productId}`}>
-                              <img src={assetUrl(card.image)} alt={`Referência ilustrativa de ${card.title}`} />
-                            </a>
-                          ) : (
-                            <div className="gps-service-photo">
-                              <img src={assetUrl(card.image)} alt={card.title} />
-                            </div>
-                          )}
-
-                          <div className="gps-service-body">
-                            <h3>
-                              {card.productId ? <a href={`#/produto/${card.productId}`}>{card.title}</a> : card.title}
-                            </h3>
-                            <p>{card.subtitle}</p>
-                            <div className="gps-service-foot">
-                              {isFourth ? (
-                                <a
-                                  className="gps-btn-dark"
-                                  href={card.productId ? `#/produto/${card.productId}` : `#/lojas/${store.id}/produtos`}
-                                >
-                                  <span>Ver opções</span>
-                                  <ArrowRightIcon />
-                                </a>
-                              ) : (
-                                <button
-                                  type="button"
-                                  className="gps-btn-soft"
-                                  data-action="request-store-contact"
-                                  data-id={store.id}
-                                >
-                                  <span>Solicitar orçamento</span>
-                                  <ArrowRightIcon />
-                                </button>
-                              )}
-                            </div>
-                          </div>
-                        </article>
-                      );
-                    })}
-                  </div>
-                </section>
-
-                {/* 3. Cupons & Cashback */}
-                <section aria-label="Cupons e Cashback">
-                <PromoGrid placement="loja-perfil" className="gps-promos-grid">
+                <section className="gps-promos-grid" aria-label="Cupons e Cashback">
                   <div className="gps-promo-card">
                     <div className="gps-promo-copy">
                       <span className="gps-promo-title">Cupom de Boas-Vindas</span>
                       <strong className="gps-promo-value">5% OFF</strong>
                       <span className="gps-promo-sub">em serviços selecionados</span>
-                      <button
-                        type="button"
-                        className="gps-promo-btn"
-                        onClick={() => handleCopyCoupon(primaryCouponCode)}
-                      >
+                      <button type="button" className="gps-promo-btn" onClick={() => handleCopyCoupon(primaryCouponCode)}>
                         {copiedCode === primaryCouponCode ? `Copiado: ${primaryCouponCode}` : 'Pegar cupom'}
                       </button>
                     </div>
@@ -1178,33 +1078,9 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                         Saiba mais
                       </a>
                     </div>
-                    <img
-                      className="gps-promo-coins"
-                      src={assetUrl('assets/img/stitch/photo-16.webp')}
-                      alt="Moedas douradas de cashback"
-                    />
+                    <img className="gps-promo-coins" src={assetUrl('assets/img/stitch/photo-16.webp')} alt="Moedas douradas de cashback" />
                   </div>
-
-                  {/* cupom de boas-vindas e cashback contam entre os 18 */}
-                  {EXTRA_PROMOS.slice(0, promosLimit.limit - 2).map(([title, value, sub]) => {
-                    const code = `${title}-GPLUS`.normalize('NFD').replace(/[^A-Za-z]/g, '').toUpperCase();
-                    return (
-                      <div className="gps-promo-card" key={title}>
-                        <div className="gps-promo-copy">
-                          <span className="gps-promo-title">{title}</span>
-                          <strong className="gps-promo-value">{value}</strong>
-                          <span className="gps-promo-sub">{sub}</span>
-                          <button type="button" className="gps-promo-btn" onClick={() => handleCopyCoupon(code)}>
-                            {copiedCode === code ? `Copiado: ${code}` : 'Pegar cupom'}
-                          </button>
-                        </div>
-                        <CouponTicketSvg />
-                      </div>
-                    );
-                  })}
-                </PromoGrid>
                 </section>
-                {EXTRA_PROMOS.length + 2 > promosLimit.limit && <LoadMoreButton onClick={promosLimit.more} />}
 
                 {/* 4. Avaliações no Google */}
                 <section className="gps-reviews" aria-labelledby="gps-avaliacoes-heading">
@@ -1517,7 +1393,23 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
             )}
           </div>
 
-          <StoreSidebar store={store} />
+        </div>
+
+          <div className="gps-aside">
+            <div className="gps-aside-inner">
+              <Button
+                type="button"
+                className="gps-sidebar-toggle"
+                onClick={toggleSidebar}
+                aria-pressed={sidebarMode === 'integrada'}
+                aria-label="Barra lateral integrada"
+                title={sidebarMode === 'integrada' ? 'Deixar a barra flutuante' : 'Fixar a barra na coluna direita'}
+              >
+                <PanelRight aria-hidden="true" />
+              </Button>
+              <StoreSidebar store={store} />
+            </div>
+          </div>
         </div>
       </main>
     </PublicLayout>

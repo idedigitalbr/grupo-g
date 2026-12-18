@@ -1,0 +1,421 @@
+/* Seções da aba Vitrine da loja. Usa os tokens --gps-* de store-profile.css. */
+
+.gps-page .gpv-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.gps-page .gpv-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gps-primary-deep);
+}
+
+.gps-page .gpv-head h2,
+.gps-page .gpv-services h2 {
+  font-family: var(--gps-display);
+  font-size: clamp(25px, 3.2vw, 34px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--gps-on-surface);
+}
+
+.gps-page .gpv-card {
+  background: var(--gps-surface-lowest);
+  border: 1px solid var(--gps-outline);
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(92, 66, 18, 0.14);
+}
+
+/* ---------- Categorias ---------- */
+
+.gps-page .gpv-categories {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.gps-page .gpv-category {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  overflow: hidden;
+  padding-bottom: 14px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.gps-page .gpv-category:hover,
+.gps-page .gpv-category:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 30px rgba(92, 66, 18, 0.22);
+}
+
+.gps-page .gpv-category img {
+  width: 100%;
+  height: 112px;
+  object-fit: cover;
+  margin-bottom: 4px;
+}
+
+.gps-page .gpv-category svg {
+  width: 22px;
+  height: 22px;
+  color: var(--gps-primary-deep);
+}
+
+/* ---------- Faixa de ajuda ---------- */
+
+.gps-page .gpv-help {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: 14px;
+  align-items: center;
+  justify-items: start;
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: #100E0B;
+  color: #FFFFFF;
+  box-shadow: 0 12px 26px rgba(14, 13, 11, 0.2);
+}
+
+.gps-page .gpv-help img {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 36%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 70%);
+  mask-image: linear-gradient(90deg, transparent, #000 70%);
+}
+
+.gps-page .gpv-help > :not(img) {
+  position: relative;
+}
+
+.gps-page .gpv-help h2 {
+  font-family: var(--gps-display);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.12;
+  color: #FFFFFF;
+}
+
+.gps-page .gpv-help h2 em {
+  color: var(--gps-primary);
+}
+
+.gps-page .gpv-help p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #E8E1D5;
+}
+
+/* ---------- Estrutura / tour ---------- */
+
+.gps-page .gpv-arrows {
+  display: flex;
+  gap: 10px;
+}
+
+.gps-page .gpv-arrows button {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  border: 1px solid var(--gps-outline);
+  background: var(--gps-surface-lowest);
+  color: var(--gps-on-surface);
+  box-shadow: 0 6px 14px rgba(92, 66, 18, 0.16);
+}
+
+.gps-page .gpv-arrows button:hover {
+  background: var(--gps-primary);
+  color: var(--gps-on-primary);
+}
+
+.gps-page .gpv-tour {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--gps-secondary);
+  box-shadow: 0 14px 30px rgba(92, 66, 18, 0.24);
+}
+
+.gps-page .gpv-tour img,
+.gps-page .gpv-tour video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gps-page .gpv-tour-title {
+  position: absolute;
+  left: 24px;
+  bottom: 20px;
+  max-width: 220px;
+  font-family: var(--gps-display);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.05;
+  color: #FFFFFF;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+}
+
+.gps-page .gpv-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  border: 2px solid #FFFFFF;
+  background: rgba(14, 13, 11, 0.45);
+  color: #FFFFFF;
+}
+
+.gps-page .gpv-play:hover {
+  background: var(--gps-primary);
+  color: var(--gps-on-primary);
+}
+
+/* ---------- Seleção especial ---------- */
+
+.gps-page .gpv-products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.gps-page .gpv-product {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.gps-page .gpv-product-photo {
+  position: relative;
+  height: 130px;
+}
+
+.gps-page .gpv-product-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gps-page .gpv-heart {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  color: #141210;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.gps-page .gpv-heart svg {
+  width: 15px;
+  height: 15px;
+}
+
+.gps-page .gpv-heart.is-on svg {
+  fill: #C49B2A;
+  color: #C49B2A;
+}
+
+.gps-page .gpv-product-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px 12px;
+}
+
+.gps-page .gpv-product-body h3 {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 17px;
+}
+
+.gps-page .gpv-product-body strong {
+  margin: auto 0 6px;
+  padding-top: 4px;
+  font-size: 13px;
+}
+
+/* ---------- Serviços ---------- */
+
+.gps-page .gpv-services {
+  display: grid;
+  gap: 16px;
+  align-items: center;
+  overflow: hidden;
+  padding-bottom: 18px;
+}
+
+.gps-page .gpv-services img {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+}
+
+.gps-page .gpv-services > div,
+.gps-page .gpv-outline-btn {
+  margin-inline: 18px;
+}
+
+.gps-page .gpv-services > div p:last-child {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--gps-on-surface-muted);
+}
+
+.gps-page .gpv-outline-btn {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border: 1px solid var(--gps-primary-border);
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.gps-page .gpv-outline-btn:hover {
+  background: var(--gps-primary-soft);
+}
+
+/* ---------- Mosaico de materiais ---------- */
+
+.gps-page .gpv-mosaic {
+  display: grid;
+  grid-auto-rows: 170px;
+  gap: 12px;
+}
+
+.gps-page .gpv-material {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--gps-secondary);
+  color: #FFFFFF;
+  box-shadow: 0 10px 24px rgba(92, 66, 18, 0.2);
+}
+
+.gps-page .gpv-material img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 300ms ease;
+}
+
+.gps-page .gpv-material:hover img {
+  transform: scale(1.04);
+}
+
+.gps-page .gpv-material-copy {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  padding: 34px 60px 14px 16px;
+  font-size: 12px;
+  background: linear-gradient(transparent, rgba(14, 13, 11, 0.9) 60%);
+}
+
+.gps-page .gpv-material-copy .gpv-kicker {
+  color: var(--gps-primary);
+}
+
+.gps-page .gpv-material-copy strong {
+  font-size: 16px;
+}
+
+.gps-page .gpv-material-go {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #FFFFFF;
+  border-radius: 9999px;
+}
+
+.gps-page .gpv-material-go svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- Telas maiores ---------- */
+
+@media (min-width: 720px) {
+  .gps-page .gpv-categories,
+  .gps-page .gpv-products {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .gps-page .gpv-help {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr) auto;
+  }
+
+  .gps-page .gpv-help p {
+    padding-left: 18px;
+    border-left: 1px solid rgba(229, 184, 66, 0.6);
+  }
+
+  .gps-page .gpv-tour {
+    aspect-ratio: 25 / 9;
+    min-height: 260px;
+  }
+
+  .gps-page .gpv-services {
+    grid-template-columns: 200px minmax(0, 1fr) auto;
+    padding: 0 18px 0 0;
+  }
+
+  .gps-page .gpv-services img {
+    height: 100%;
+    min-height: 130px;
+  }
+
+  .gps-page .gpv-services > div,
+  .gps-page .gpv-outline-btn {
+    margin: 0;
+  }
+
+  .gps-page .gpv-mosaic {
+    grid-template-columns: 1.2fr 1fr;
+    grid-auto-rows: 150px;
+  }
+
+  .gps-page .gpv-material:first-child {
+    grid-row: span 2;
+  }
+}

@@ -27,10 +27,30 @@ html[data-theme='dark'] body {
 
 /* A home fica sempre igual ao modo escuro: o tema claro não muda o vídeo nem o header. */
 
+/* ---------- Fundo oficial do modo claro (creme), para os cards brancos se destacarem ---------- */
+
+html[data-theme='light'] {
+  --gp-page-bg: #F7E7CC;
+  --surface: var(--gp-page-bg);
+  --cream: var(--gp-page-bg);
+}
+
+html[data-theme='light'] body,
+html[data-theme='light'] .public-page,
+html[data-theme='light'] .dashboard-shell,
+html[data-theme='light'] .gpd-page {
+  background-color: var(--gp-page-bg);
+}
+
+html[data-theme='light'] .gps-page {
+  --gps-surface: var(--gp-page-bg);
+  --gps-outline: #E6D6B8;
+}
+
 /* ---------- Perfil do Arquiteto no modo claro ---------- */
 
 html[data-theme='light'] .gpa-page {
-  --gpa-bg: #FAF8F4;
+  --gpa-bg: var(--gp-page-bg);
   --gpa-gold: #8A6510;
   --gpa-line: #E2DACB;
   --gpa-panel: #FFFFFF;

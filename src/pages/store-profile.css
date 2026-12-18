@@ -501,7 +501,6 @@
 .gps-tabs-bar {
   width: 100%;
   min-height: 48px;
-  background: var(--gps-surface-lowest);
   border-bottom: 1px solid var(--gps-outline);
 }
 
@@ -562,17 +561,10 @@
   align-items: start;
 }
 
-@media (min-width: 1024px) {
-  .gps-main-grid {
-    grid-template-columns: minmax(0, 1fr) 300px;
-    gap: var(--gp-sidebar-gap, 56px);
-  }
-}
-
 .gps-main-col {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 34px;
   min-width: 0;
 }
 
@@ -2254,4 +2246,171 @@
 
 .gps-hero-arrow-next {
   right: max(24px, calc((100% - 1240px) / 2));
+}
+/* ---------- Barra lateral: integrada (coluna direita) ou flutuante ---------- */
+
+.gps-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.gps-body > * {
+  min-width: 0;
+}
+
+.gps-aside {
+  width: min(1240px, calc(100% - 34px));
+  margin: 0 auto 40px;
+}
+
+.gps-aside-inner {
+  position: relative;
+}
+
+.gps-page .gps-sidebar-toggle {
+  display: none;
+}
+
+.gps-sidebar-cta {
+  width: 100%;
+  min-height: 36px;
+  flex: none;
+}
+
+.gps-perks h3 {
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.gps-perks li {
+  padding: 3px 0;
+  font-size: 12px;
+  color: var(--gps-on-dark-muted);
+}
+
+.gps-perks li::before {
+  content: '✓';
+  margin-right: 8px;
+  color: var(--gps-primary);
+}
+
+@media (min-width: 1024px) {
+  .gps-aside .gps-sidebar {
+    position: static;
+  }
+
+  /* só a flutuante acompanha a rolagem; a integrada fica inteira, como no layout */
+  .is-flutuante .gps-aside-inner {
+    position: sticky;
+    top: 70px;
+  }
+
+  .is-flutuante .gps-sidebar {
+    max-height: calc(100vh - 90px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .is-flutuante .gps-sidebar > * {
+    flex-shrink: 0;
+  }
+
+  .gps-page .gps-sidebar-toggle {
+    position: absolute;
+    top: 10px;
+    left: -18px;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    min-height: 36px;
+    padding: 0;
+    border: 1px solid var(--gps-primary);
+    border-radius: 10px;
+    background: var(--gps-secondary);
+    color: var(--gps-primary);
+    box-shadow: 0 6px 14px rgba(14, 13, 11, 0.28);
+  }
+
+  .gps-page .gps-sidebar-toggle:hover {
+    background: var(--gps-primary);
+    color: var(--gps-on-primary);
+  }
+
+  .gps-sidebar-toggle svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* flutuante: cartão separado, ao lado do conteúdo */
+  .gps-body.is-flutuante {
+    grid-template-columns:
+      minmax(24px, 1fr)
+      minmax(0, calc(940px - var(--gp-sidebar-gap, 56px)))
+      var(--gp-sidebar-gap, 56px)
+      300px
+      minmax(24px, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .is-flutuante > .gps-tabs-bar {
+    grid-column: 1 / -1;
+  }
+
+  .is-flutuante > .gps-main-grid {
+    grid-column: 2;
+    grid-row: 2;
+    width: 100%;
+  }
+
+  .is-flutuante > .gps-aside {
+    grid-column: 4;
+    grid-row: 2;
+    width: 100%;
+    margin: 0;
+    padding: 24px 0 40px;
+  }
+
+  /* integrada: coluna escura encostada na direita, logo abaixo do banner */
+  .gps-body.is-integrada {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-rows: auto 1fr;
+  }
+
+  .is-integrada > .gps-tabs-bar {
+    grid-column: 1;
+  }
+
+  .is-integrada > .gps-main-grid {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .is-integrada > .gps-main-grid,
+  .is-integrada > .gps-tabs-bar > .gps-container {
+    width: min(940px, calc(100% - 64px));
+  }
+
+  .is-integrada > .gps-aside {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    width: 100%;
+    margin: 0;
+    background: var(--gps-secondary);
+  }
+
+  .is-integrada .gps-sidebar {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 56px 18px 24px;
+  }
+
+  .is-integrada .gps-sidebar-toggle {
+    left: 14px;
+  }
 }

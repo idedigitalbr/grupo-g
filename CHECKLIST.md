@@ -40,7 +40,9 @@ Atualizado em 18/12/2026, conferido no código. Usar este arquivo para ir marcan
 ### Lojas
 - [✅] [`/lojas`](https://idedigitalbr.github.io/grupo-g/#/lojas) Diretório das 24 lojas, com busca e filtros
 - [✅] [`/lojas`](https://idedigitalbr.github.io/grupo-g/#/lojas) Banner de publicidade a cada 3 linhas (demonstração) em lojas, arquitetos, catálogo, benefícios, campanhas, agenda, Connect, dicas e nas subpáginas de lojas e arquitetos
-- [✅] [`/lojas/:loja`](https://idedigitalbr.github.io/grupo-g/#/lojas/breton) (vitrine) Página da loja fiel ao Stitch
+- [✅] [`/lojas/:loja`](https://idedigitalbr.github.io/grupo-g/#/lojas/breton) (vitrine) Página da loja no layout de referência: categorias, ajuda, tour em vídeo, seleção, serviços, materiais, cupom e cashback
+- [✅] [`/lojas/:loja`](https://idedigitalbr.github.io/grupo-g/#/lojas/breton) Barra lateral direita com botão: integrada ou flutuante (a escolha fica salva)
+- [✅] Fundo creme como cor oficial do site no modo claro
 - [✅] [`/lojas/:loja/produtos`](https://idedigitalbr.github.io/grupo-g/#/lojas/breton/produtos) Produtos e serviços da loja
 - [✅] [`/lojas/:loja/cupons`](https://idedigitalbr.github.io/grupo-g/#/lojas/breton/cupons) Cupons da loja (cashback fica para depois)
 - [✅] [`/lojas/:loja/dicas`](https://idedigitalbr.github.io/grupo-g/#/lojas/breton/dicas) Dicas da loja
@@ -77,10 +79,10 @@ Atualizado em 18/12/2026, conferido no código. Usar este arquivo para ir marcan
 - [✅] [Lojas](https://idedigitalbr.github.io/grupo-g/#/lojas), [profissionais](https://idedigitalbr.github.io/grupo-g/#/profissionais), [catálogo](https://idedigitalbr.github.io/grupo-g/#/catalogo) e [dicas](https://idedigitalbr.github.io/grupo-g/#/dicas)
 - [✅] [Campanhas](https://idedigitalbr.github.io/grupo-g/#/campanhas), [benefícios](https://idedigitalbr.github.io/grupo-g/#/beneficios) e [eventos](https://idedigitalbr.github.io/grupo-g/#/eventos)
 - [✅] Cupons da [loja](https://idedigitalbr.github.io/grupo-g/#/lojas/breton/cupons), com validade em destaque
-- [✅] Perfil da [loja](https://idedigitalbr.github.io/grupo-g/#/lojas/breton): vitrine, produtos, promoções, avaliações e dicas
+- [✅] Perfil da [loja](https://idedigitalbr.github.io/grupo-g/#/lojas/breton): produtos, cupons, avaliações e dicas
 - [✅] Perfil do [arquiteto](https://idedigitalbr.github.io/grupo-g/#/profissionais/marina-cavalcante): projetos, portfólio e dicas
 - [✅] Cupons e [serviços](https://idedigitalbr.github.io/grupo-g/#/profissionais/marina-cavalcante/produtos) do arquiteto
-- [✅] Promoções e avaliações da loja; projetos, portfólio e dicas do arquiteto
+- [✅] Avaliações da loja; projetos, portfólio e dicas do arquiteto
 - [✅] Agenda do [G+ Connect](https://idedigitalbr.github.io/grupo-g/#/connect)
 
 ### Técnico

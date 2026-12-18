@@ -552,15 +552,25 @@ test('página da loja segue o layout da vitrine do print em desktop e celular', 
   await page.getByRole('button', { name: 'Slide anterior' }).click();
   await expect(page.locator('.gps-hero-headline')).toContainText('Projetos que valorizam');
 
-  // 5 abas da loja
+  // abas da loja
   const tabs = page.getByRole('navigation', { name: 'Seções da loja' });
   await expect(tabs.getByRole('link')).toHaveText(['Vitrine', 'Produtos', 'Serviços', 'Cupons & Cashback', 'Dicas', 'Sobre']);
 
-  // Banner secundário, diferenciais e 4 destaques
-  await expect(page.getByRole('heading', { name: /Soluções completas para construir/i })).toBeVisible();
-  await expect(page.locator('.gps-prop-item')).toHaveCount(4);
-  await expect(page.getByRole('heading', { name: 'Produtos e Serviços em Destaque', level: 2 })).toBeVisible();
-  await expect(page.locator('.gps-service-card')).toHaveCount(4);
+  // Seções da vitrine, na ordem do layout de referência
+  for (const name of ['Explore nossas soluções', /Precisa de ajuda/, 'Veja a nossa estrutura', 'Seleção especial', 'Do material ao projeto.', 'Materiais que valorizam seu projeto']) {
+    await expect(page.getByRole('heading', { name, level: 2 })).toBeVisible();
+  }
+  await expect(page.locator('.gpv-category')).toHaveCount(4);
+  await expect(page.locator('.gpv-product')).toHaveCount(4);
+
+  // Barra lateral: alterna entre integrada e flutuante e guarda a escolha
+  const toggle = page.getByRole('button', { name: 'Barra lateral integrada' });
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await toggle.click();
+  await expect(page.locator('.gps-body')).toHaveClass(/is-flutuante/);
+  expect(await page.evaluate(() => localStorage.getItem('gplus-store-sidebar'))).toBe('flutuante');
+  await toggle.click();
+  await expect(page.locator('.gps-body')).toHaveClass(/is-integrada/);
 
   // Cupons & Cashback
   await expect(page.getByText('Cupom de Boas-Vindas')).toBeVisible();
