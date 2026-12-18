@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import { syncThemeToggleElements, type ThemeMode } from '../lib/theme';
 
 type LegacyWindow = Window & {
   renderApp?: () => void;
@@ -44,6 +45,7 @@ export default function PanelPage({ ready }: { ready: boolean }) {
     const win = window as LegacyWindow;
     win.pgInitPage?.();
     win.lucide?.createIcons?.();
+    syncThemeToggleElements((document.documentElement.dataset.theme as ThemeMode) || 'light');
   }, [html]);
 
   return <div ref={hostRef} className="react-panel-host" dangerouslySetInnerHTML={{ __html: html }} />;

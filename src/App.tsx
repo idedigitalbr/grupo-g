@@ -14,6 +14,8 @@ import ProfessionalProfilePage from './pages/ProfessionalProfilePage';
 import { ComparePage, ProductDetailPage, SelectionPage } from './pages/ProductPages';
 import HomePage from './pages/HomePage';
 import PanelPage from './pages/PanelPage';
+import { useTheme } from './lib/theme';
+import './pages/theme.css';
 
 const legacyScripts = ['icons.js', 'premium.js', 'app.js', 'react-bridge.js'];
 
@@ -21,6 +23,7 @@ function LegacyExperience() {
   const [loadError, setLoadError] = useState('');
   const [legacyReady, setLegacyReady] = useState(false);
   const location = useLocation();
+  useTheme(location.pathname, true);
   const path = location.pathname.replace(/\/+$/, '') || '/';
   const isReactPage = ['/', '/sobre', '/termos', '/privacidade', '/divulgue-sua-marca', '/ajuda', '/contatos', '/entrar', '/cadastro', '/dicas', '/catalogo', '/lojas', '/explorar-lojas', '/profissionais', '/explorar', '/explorar-profissionais', '/beneficios', '/business', '/campanhas', '/eventos', '/connect', '/comparar', '/selecao', '/carrinho', '/checkout'].includes(path)
     || /^\/dicas\/[^/]+$/.test(path)

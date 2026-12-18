@@ -138,6 +138,75 @@
   gap: 12px;
 }
 
+.gph-theme-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  width: 46px;
+  height: 24px;
+  padding: 0 5px;
+  border: 1px solid #3A342B;
+  border-radius: 9999px;
+  background: #221F1B;
+  color: #8A8174;
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.gph-theme-toggle:hover {
+  border-color: #E5B842;
+}
+
+.gph-theme-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  z-index: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #F4F0E8;
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.gph-theme-toggle.is-dark .gph-theme-thumb {
+  transform: translateX(22px);
+  background: #E5B842;
+}
+
+.gph-theme-ico {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 12px;
+  height: 12px;
+}
+
+.gph-theme-ico svg {
+  display: block;
+  width: 12px;
+  height: 12px;
+}
+
+.gph-theme-sun {
+  color: #141210;
+}
+
+.gph-theme-toggle.is-dark .gph-theme-sun {
+  color: #9A9285;
+}
+
+.gph-theme-moon {
+  color: #9A9285;
+}
+
+.gph-theme-toggle.is-dark .gph-theme-moon {
+  color: #141210;
+}
+
 .gph-header .gph-icon {
   position: relative;
   display: grid;
@@ -245,6 +314,12 @@
 @media (max-width: 760px) {
   .gph-header .gph-inner {
     width: calc(100% - 32px);
+  }
+}
+
+@media (max-width: 420px) {
+  .gph-header .gph-actions {
+    gap: 8px;
   }
 }
 

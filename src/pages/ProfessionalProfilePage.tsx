@@ -44,21 +44,14 @@ const TABS = [
   { slug: 'sobre', label: 'Sobre' },
 ] as const;
 
-const SERVICE_TILES: { label: string; icon: ReactNode }[] = [
-  { label: 'Projetos Residenciais', icon: <HomeIcon /> },
-  { label: 'Projetos Comerciais', icon: <BuildingIcon /> },
-  { label: 'Design de Interiores', icon: <SofaIcon /> },
-  { label: 'Reforma e Ampliação', icon: <HardHatIcon /> },
-  { label: 'Projeto Luminotécnico', icon: <BulbIcon /> },
-  { label: 'Consultoria Arquitetônica', icon: <LayersIcon /> },
+const SERVICE_ROWS = [
+  { label: 'Projetos Residenciais', icon: <HomeIcon />, note: 'Casas, apartamentos e áreas externas.' },
+  { label: 'Projetos Comerciais', icon: <BuildingIcon />, note: 'Lojas, escritórios e espaços corporativos.' },
+  { label: 'Design de Interiores', icon: <SofaIcon />, note: 'Ambientes, mobiliário e curadoria.' },
+  { label: 'Reforma e Ampliação', icon: <HardHatIcon />, note: 'Acompanhamento técnico de obra.' },
+  { label: 'Projeto Luminotécnico', icon: <BulbIcon />, note: 'Luz natural e artificial por ambiente.' },
+  { label: 'Consultoria Arquitetônica', icon: <LayersIcon />, note: 'Orientação pontual para o seu projeto.' },
 ];
-
-const SERVICE_CARDS = [
-  { name: 'Projeto arquitetônico', photo: '00' },
-  { name: 'Design de interiores', photo: '05' },
-  { name: 'Consultoria online', photo: '09' },
-  { name: 'Projeto luminotécnico', photo: '08' },
-] as const;
 
 const REFERENCE_PROJECTS = [
   { title: 'Sala integrada', image: 'assets/img/stitch/photo-05.webp' },
@@ -138,25 +131,6 @@ function TabHeading({ kicker, title, copy }: { kicker: string; title: string; co
   );
 }
 
-function ProjectGrid({ projects }: { projects: DisplayProject[] }) {
-  return (
-    <div className="gpa-portfolio-grid">
-      {projects.map((project) => (
-        <article className="gpa-portfolio-card" key={project.id}>
-          <div className="gpa-portfolio-media">
-            <img src={assetUrl(project.image)} alt="" loading="lazy" />
-          </div>
-          <div className="gpa-portfolio-body">
-            <span className="gpa-portfolio-meta">{project.subtitle}</span>
-            <h3>{project.title}</h3>
-            <p>{project.description}</p>
-          </div>
-        </article>
-      ))}
-    </div>
-  );
-}
-
 function CtaBanner({ id }: { id: string }) {
   return (
     <section className="gpa-cta-section" aria-labelledby="gpa-cta-title">
@@ -218,43 +192,84 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
   const tabContent = activeTab === 'projetos' ? (
     <>
       <TabHeading kicker="PROJETOS" title="Todos os projetos" copy={portfolioCopy} />
-      <ProjectGrid projects={fullProjects} />
+      <ol className="gpa-project-index">
+        {fullProjects.map((project, index) => (
+          <li className="gpa-project-row" key={project.id}>
+            <a className="gpa-project-row-link" href={`#${home}/portfolio`}>
+              <span className="gpa-project-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <span className="gpa-project-thumb"><img src={assetUrl(project.image)} alt="" loading="lazy" /></span>
+              <span className="gpa-project-copy">
+                <span className="gpa-portfolio-meta">{project.subtitle}</span>
+                <strong>{project.title}</strong>
+                <span className="gpa-project-desc">{project.description}</span>
+                <span className="gpa-text-link">Ver no portfólio <ArrowRightIcon /></span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
     </>
   ) : activeTab === 'produtos' ? (
     <>
       <TabHeading kicker="SERVIÇOS" title="Serviços oferecidos" copy="Serviços ilustrativos · condições e disponibilidade sob consulta." />
-      <div className="gpa-service-cards">
-        {SERVICE_CARDS.map((service) => (
-          <article className="gpa-service-card" key={service.name}>
-            <div className="gpa-service-media">
-              <img src={photoUrl(service.photo)} alt={`Referência de ${service.name}`} loading="lazy" />
-            </div>
-            <div className="gpa-service-body">
-              <h3>{service.name}</h3>
-              <p>Serviço ilustrativo · Sob consulta</p>
-              <button className="gpa-btn-ghost gpa-btn-sm" type="button" data-action="request-professional" data-id={professional.id}>Solicitar orçamento <ArrowRightIcon /></button>
-            </div>
-          </article>
-        ))}
+      <div className="gpa-services-layout">
+        <ul className="gpa-service-list">
+          {SERVICE_ROWS.map((service) => (
+            <li className="gpa-service-row" key={service.label}>
+              <span className="gpa-service-row-icon">{service.icon}</span>
+              <span className="gpa-service-row-copy">
+                <strong>{service.label}</strong>
+                <span>{service.note}</span>
+              </span>
+              <button className="gpa-service-row-cta" type="button" data-action="request-professional" data-id={professional.id} aria-label={`Solicitar orçamento para ${service.label}`}>
+                Solicitar <ArrowRightIcon />
+              </button>
+            </li>
+          ))}
+        </ul>
+        <aside className="gpa-service-aside" aria-label="Como contratar">
+          <span className="gpa-kicker">COMO FUNCIONA</span>
+          <h3>Da conversa à <em>proposta</em></h3>
+          <ol className="gpa-service-steps">
+            <li><strong>1. Briefing</strong><span>Tu conta o que precisa e o contexto do espaço.</span></li>
+            <li><strong>2. Proposta</strong><span>Escopo, prazo e valor combinados antes de começar.</span></li>
+            <li><strong>3. Execução</strong><span>Acompanhamento do projeto até a entrega.</span></li>
+          </ol>
+          <button className="gpa-btn-gold" type="button" data-action="request-professional" data-id={professional.id}>Solicitar orçamento <ArrowRightIcon /></button>
+          <p className="gpa-aside-note">Perfil demonstrativo · valores sob consulta.</p>
+        </aside>
       </div>
     </>
   ) : activeTab === 'portfolio' ? (
     <>
       <TabHeading kicker="PORTFÓLIO" title="Projetos e referências" copy={portfolioCopy} />
-      <ProjectGrid projects={fullProjects} />
+      <div className="gpa-gallery">
+        {fullProjects.map((project, index) => (
+          <figure className={`gpa-gallery-item${index === 0 ? ' is-wide' : ''}`} key={project.id}>
+            <img src={assetUrl(project.image)} alt={project.title} loading="lazy" />
+            <figcaption>
+              <h3>{project.title}</h3>
+              <span>{project.subtitle}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
     </>
   ) : activeTab === 'cupons' ? (
     <>
       <TabHeading kicker="VANTAGENS" title="Cupons e campanhas" copy="Regras e elegibilidade precisam ser confirmadas." />
       {coupons.length ? (
-        <div className="gpa-service-cards">
+        <div className="gpa-coupon-tickets">
           {coupons.map((coupon) => (
-            <article className="gpa-service-card" key={coupon.id}>
-              <div className="gpa-service-body">
+            <article className="gpa-coupon-ticket" key={coupon.id}>
+              <div className="gpa-coupon-main">
                 <span className="gpa-kicker">CUPOM DEMONSTRATIVO</span>
                 <h3>{coupon.name}</h3>
                 <p>{coupon.rule}</p>
-                <p>Validade: {coupon.validity}</p>
+              </div>
+              <div className="gpa-coupon-side">
+                <span>Validade</span>
+                <strong>{coupon.validity}</strong>
                 <button className="gpa-btn-ghost gpa-btn-sm" type="button" data-action="pg-copy-coupon" data-id={coupon.id}>Ver código <ArrowRightIcon /></button>
               </div>
             </article>
@@ -271,34 +286,58 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
   ) : activeTab === 'dicas' ? (
     <>
       <TabHeading kicker="INSPIRAÇÃO" title="Dicas e conteúdo" copy="Guias editoriais G+; não são autoria da loja ou profissional." />
-      <div className="gpa-tips-grid">
-        {tips.slice(0, 5).map((tip) => (
-          <article className="gpa-tip-card" key={tip.id}>
-            <a className="gpa-tip-media" href={`#/dicas/${tip.id}`}>
-              <img loading="lazy" src={photoUrl(tip.photo)} alt="Referência visual de arquitetura" />
-            </a>
-            <div className="gpa-tip-body">
-              <span className="gpa-kicker">GUIA G+</span>
-              <h3>{tip.title}</h3>
-              <p>{tip.text.slice(0, 110)}…</p>
-              <a className="gpa-text-link" href={`#/dicas/${tip.id}`}>Ler artigo <ArrowUpRightIcon /></a>
-            </div>
-          </article>
-        ))}
+      <div className="gpa-tips-magazine">
+        <a className="gpa-tips-feature" href={`#/dicas/${tips[0].id}`}>
+          <img src={photoUrl(tips[0].photo)} alt="" loading="lazy" />
+          <span className="gpa-tips-feature-shade" aria-hidden="true" />
+          <span className="gpa-tips-feature-copy">
+            <span className="gpa-kicker">GUIA EM DESTAQUE</span>
+            <strong>{tips[0].title}</strong>
+            <span>{tips[0].text.slice(0, 130)}…</span>
+            <span className="gpa-text-link">Ler artigo <ArrowUpRightIcon /></span>
+          </span>
+        </a>
+        <ol className="gpa-tips-list">
+          {tips.slice(1, 5).map((tip, index) => (
+            <li key={tip.id}>
+              <a href={`#/dicas/${tip.id}`}>
+                <span className="gpa-tips-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <span className="gpa-tips-item-copy">
+                  <strong>{tip.title}</strong>
+                  <span>{tip.text.slice(0, 90)}…</span>
+                </span>
+                <ArrowUpRightIcon />
+              </a>
+            </li>
+          ))}
+        </ol>
       </div>
     </>
   ) : activeTab === 'sobre' ? (
     <>
       <TabHeading kicker="INSTITUCIONAL" title={`Sobre ${professional.name}`} copy="Perfil demonstrativo com dados da base histórica G+." />
-      <div className="gpa-panel">
-        <p className="gpa-panel-text">{professional.description}</p>
-        <dl className="gpa-facts">
-          <div><dt>Atuação</dt><dd>{professional.role}</dd></div>
-          <div><dt>Especialidade</dt><dd>{professional.specialty}</dd></div>
-          <div><dt>Região</dt><dd>{professional.place}</dd></div>
-          <div><dt>Projetos cadastrados</dt><dd>{professional.projects}</dd></div>
-        </dl>
-        <p className="gpa-panel-note">Informações oficiais, contatos, registro profissional e materiais precisam de validação antes da publicação.</p>
+      <div className="gpa-about-panel">
+        <figure className="gpa-about-portrait">
+          <img src={assetUrl(professional.img)} alt={`Retrato de ${professional.name}`} />
+          <figcaption>
+            <strong>{professional.name}</strong>
+            <span>{professional.role}</span>
+            <span className="gpa-about-stars"><StarIcon /> {professional.score} <small>avaliação demonstrativa</small></span>
+          </figcaption>
+        </figure>
+        <div className="gpa-about-content">
+          <p className="gpa-panel-text">{professional.description}</p>
+          <ul className="gpa-hero-chips gpa-about-chips" aria-label="Especialidades">
+            {chips.map((chip) => <li key={chip}>{chip}</li>)}
+          </ul>
+          <dl className="gpa-facts gpa-facts-3">
+            <div><dt>Especialidade</dt><dd>{professional.specialty}</dd></div>
+            <div><dt>Região</dt><dd>{professional.place}</dd></div>
+            <div><dt>Projetos cadastrados</dt><dd>{professional.projects}</dd></div>
+          </dl>
+          <p className="gpa-panel-note">Informações oficiais, contatos, registro profissional e materiais precisam de validação antes da publicação.</p>
+          <button className="gpa-btn-ghost" type="button" data-action="request-professional" data-id={professional.id}>Falar com o profissional <ArrowRightIcon /></button>
+        </div>
       </div>
     </>
   ) : null;
@@ -323,10 +362,6 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
                   <li><LaptopIcon /><span>Atendimento presencial e online</span></li>
                   <li className="gpa-meta-sep" aria-hidden="true" />
                   <li><StarIcon /><span><strong>{professional.score}</strong> <small>(avaliação demonstrativa)</small></span></li>
-                </ul>
-                <p className="gpa-hero-spec-label">Especialidades:</p>
-                <ul className="gpa-hero-chips" aria-label="Especialidades">
-                  {chips.map((chip) => <li key={chip}>{chip}</li>)}
                 </ul>
                 <div className="gpa-hero-actions">
                   <button className="gpa-btn-gold" type="button" data-action="request-professional" data-id={professional.id}>Solicitar contato <ArrowRightIcon /></button>
@@ -368,7 +403,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
                   <span className="gpa-kicker">SERVIÇOS</span>
                   <h3 className="gpa-services-title">especialidades</h3>
                   <ul className="gpa-services-grid">
-                    {SERVICE_TILES.map((tile) => (
+                    {SERVICE_ROWS.map((tile) => (
                       <li className="gpa-service-tile" key={tile.label}>
                         <span className="gpa-service-icon">{tile.icon}</span>
                         <span>{tile.label}</span>
