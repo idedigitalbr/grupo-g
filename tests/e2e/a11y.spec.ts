@@ -104,3 +104,21 @@ test('telas públicas passam na auditoria de acessibilidade e responsividade', a
 
   expect(issues).toEqual([]);
 });
+
+test('painéis internos passam na auditoria básica de acessibilidade', async ({ page }) => {
+  const issues: Issue[] = [];
+  const panelRoutes = ['/cliente', '/profissional', '/lojista', '/parceiro', '/colaborador', '/admin'];
+
+  for (const route of panelRoutes) {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(`./#${route}`);
+    await page.locator('#root .react-panel-host .dashboard-shell').waitFor();
+    for (const problem of await auditPage(page)) issues.push({ route, viewport: '1280x900', problem });
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(150);
+    for (const problem of await auditOverflow(page)) issues.push({ route, viewport: '390x844', problem });
+  }
+
+  expect(issues).toEqual([]);
+});
