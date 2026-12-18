@@ -1,5 +1,16 @@
 # Changelog
 
+## V4.0: React/Vite e publicação no GitHub Pages
+
+- Aplicação reestruturada em React, TypeScript e Vite com `HashRouter`, preservando a experiência legada durante a migração por módulos.
+- Home reconstruída no visual Premium Gold, com header transparente, vídeo de fundo, logo dourada animada e texto "EM BREVE...".
+- Diretórios de lojas e arquitetos em React, com filtros e busca.
+- Perfil de loja fiel à vitrine Stitch e perfil de profissional em React.
+- Página Sobre e cabeçalho público unificados no React e no legado.
+- Zustand com persistência versionada e camada de serviços mockados.
+- Testes unitários, smoke de rotas e E2E Playwright ampliados, com CI e deploy automáticos no GitHub Pages.
+- Site publicado em https://idedigitalbr.github.io/grupo-g/.
+
 ## V3.0 — Premium Gold consolidado
 
 - Mantida a estrutura de dados, rotas e módulos de negócio da V2, com nova camada de componentes de catálogo, vitrine e conteúdo.
