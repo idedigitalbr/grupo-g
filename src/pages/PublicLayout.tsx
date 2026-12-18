@@ -4,7 +4,8 @@ import ThemeToggle from '../components/ThemeToggle';
 import { useLegacyData } from './useLegacyData';
 import './public-chrome.css';
 
-const logoUrl = `${import.meta.env.BASE_URL}assets/img/gmais-plus-logo.png`;
+const logoUrl = `${import.meta.env.BASE_URL}assets/img/gplus-logo-gold.webp`;
+const headerLogoUrl = `${import.meta.env.BASE_URL}assets/img/gmais-plus-logo.png`;
 
 const desktopNav = [
   { label: 'Lojas', path: '/lojas' },
@@ -47,7 +48,7 @@ export default function PublicLayout({ children, hideFooter = false, overlay = f
     <header className={`public-header gph-header${overlay ? ' gph-header-overlay' : ''}`}>
       <div className="gph-inner">
         <a href="#/" className="gph-brand" aria-label="Grupo G+ — Início">
-          <img src={logoUrl} alt="GMAIS PLUS" width={46} height={46} />
+          <img src={headerLogoUrl} alt="GMAIS PLUS" width={46} height={46} />
         </a>
 
         <nav className="gph-nav" aria-label="Navegação principal">
@@ -115,7 +116,8 @@ export default function PublicLayout({ children, hideFooter = false, overlay = f
     {!hideFooter && <footer className="public-footer gpf-footer">
       <div className="gpf-main">
         <div className="gpf-brand">
-          <img src={logoUrl} alt="GMAIS PLUS" width={64} height={64} />
+          <img src={logoUrl} alt="G+" />
+          <span>Grupo <span className="gpf-gold">G+</span></span>
         </div>
         <div className="gpf-socials" aria-label="Redes sociais do Grupo G+ (links ilustrativos)">
           <button type="button" className="gpf-social" aria-label="Instagram Grupo G+" title="Rede social ilustrativa">

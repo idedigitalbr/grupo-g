@@ -53,7 +53,7 @@ svg.pg-icon.w-6{width:24px;height:24px}
 .public-header{background:rgba(14,13,11,.96);height:74px;color:#fff;border-bottom:1px solid var(--outline-dark);backdrop-filter:blur(16px)}
 .pg-header-inner{display:flex;align-items:center;justify-content:space-between;gap:22px}
 .brand-lockup{display:inline-flex;align-items:center;gap:10px;flex:none}
-.pg-brand-mark{width:44px;height:44px;border-radius:50%;object-fit:contain}
+.pg-brand-mark{width:38px;height:42px;object-fit:contain}
 .pg-brand-word{display:grid;line-height:1.05;font-family:var(--font-ui);color:var(--on-surface)}
 .pg-brand-word.is-dark{color:#fff}
 .pg-brand-word small{font-size:8px;letter-spacing:.16em;opacity:.72}
@@ -208,7 +208,7 @@ svg.pg-icon.w-6{width:24px;height:24px}
 .sidebar-link .count{font-size:10px;padding:2px 8px}
 .sidebar-user strong{font-size:12px}
 .sidebar-switch,.sidebar-public{color:#DCD5C9;font-size:12px;padding:10px 12px;border-radius:11px}
-.sidebar .pg-brand-mark{width:42px;height:42px}
+.sidebar .pg-brand-mark{width:36px;height:40px}
 .sidebar .pg-brand-word strong{font-size:22px}
 
 .topbar{height:74px;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--outline-hairline);padding:0 34px}
@@ -708,7 +708,7 @@ svg.pg-icon.w-6{width:24px;height:24px}
   .pg-quick svg{width:17px;height:17px}
   .pg-categories a{min-height:92px}
   .pg-header-inner{gap:8px}
-  .pg-brand-mark{width:40px;height:40px}
+  .pg-brand-mark{width:34px;height:38px}
   .pg-brand-word strong{font-size:22px}
   .pg-hero-search .pill-btn svg{display:none}
   .pg-card-actions .pill-btn{width:100%;flex-basis:100%}

@@ -382,9 +382,8 @@
 
 .gpf-footer .gpf-brand img {
   display: block;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
+  width: auto;
+  height: 40px;
   object-fit: contain;
 }
 
