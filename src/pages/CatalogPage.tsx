@@ -1,3 +1,6 @@
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { LoadMoreButton, useLoadMore } from './LoadMore';
@@ -26,12 +29,12 @@ export default function CatalogPage({ ready }: { ready: boolean }) {
     <div className="pg-heading"><div className="section-kicker">G+ MARKETPLACE</div><h1 className="display-title">Encontre a solução ideal.</h1><p className="section-copy">Explore produtos, serviços e referências. Solicite condições diretamente às lojas.</p></div>
     {!data ? <p role="status">Carregando catálogo demonstrativo…</p> : <div className="pg-catalog-layout">
       <aside className="filter-box"><h2>Filtrar resultados</h2>
-        <label className="field-label" htmlFor="react-catalog-query">Buscar</label><input className="input-control" id="react-catalog-query" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Produto ou loja" />
-        <label className="field-label" htmlFor="react-catalog-category">Categoria</label><GSelect id="react-catalog-category" options={[{ value: '', label: 'Todas' }, ...[...new Set(items.map((item) => item.category))].map((item) => ({ value: item, label: item }))]} value={category} onChange={setCategory} />
-        <label className="field-label" htmlFor="react-catalog-store">Loja</label><GSelect id="react-catalog-store" options={[{ value: '', label: 'Todas as lojas' }, ...stores.map((store) => ({ value: String(store.id), label: store.name }))]} value={storeId} onChange={setStoreId} />
-        <button className="pill-btn pill-outline w-full mt-4" type="button" onClick={() => { setQuery(''); setCategory(''); setStoreId(''); }}>Limpar filtros</button>
+        <Label htmlFor="react-catalog-query">Buscar</Label><Input id="react-catalog-query" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Produto ou loja" />
+        <Label htmlFor="react-catalog-category">Categoria</Label><GSelect id="react-catalog-category" options={[{ value: '', label: 'Todas' }, ...[...new Set(items.map((item) => item.category))].map((item) => ({ value: item, label: item }))]} value={category} onChange={setCategory} />
+        <Label htmlFor="react-catalog-store">Loja</Label><GSelect id="react-catalog-store" options={[{ value: '', label: 'Todas as lojas' }, ...stores.map((store) => ({ value: String(store.id), label: store.name }))]} value={storeId} onChange={setStoreId} />
+        <Button variant="outline" className="w-full mt-4" type="button" onClick={() => { setQuery(''); setCategory(''); setStoreId(''); }}>Limpar filtros</Button>
       </aside>
-      <div><div className="results-toolbar"><span className="sr-only">{visible.length} {visible.length === 1 ? 'solução' : 'soluções'}</span><div className="flex flex-wrap gap-2 ml-auto"><a className="pill-btn pill-outline" href="#/comparar">Comparar ({data.compareItems.length})</a><a className="pill-btn pill-primary" href="#/selecao">Minha seleção ({data.quoteSelection.length})</a></div></div>
+      <div><div className="results-toolbar"><span className="sr-only">{visible.length} {visible.length === 1 ? 'solução' : 'soluções'}</span><div className="flex flex-wrap gap-2 ml-auto"><Button asChild variant="outline"><a href="#/comparar">Comparar ({data.compareItems.length})</a></Button><Button asChild><a href="#/selecao">Minha seleção ({data.quoteSelection.length})</a></Button></div></div>
         <PromoGrid placement="catalogo" className="grid-cards-3">{pager.shown.map((item) => {
           const selected = data.quoteSelection.includes(item.id);
           const compared = data.compareItems.includes(item.id);
@@ -39,7 +42,7 @@ export default function CatalogPage({ ready }: { ready: boolean }) {
           return <article className="photo-card pg-product" key={item.id}>
             <a className="pg-product-photo" href={`#/produto/${item.id}`}><img src={assetUrl(item.img)} alt={`Referência ilustrativa de ${item.name}`} /></a>
             <div className="photo-card-body"><div className="eyebrow">{item.category}</div><h3><a href={`#/produto/${item.id}`}>{item.name}</a></h3><p className="muted-line">{storeName}</p><div className="pg-card-price">Sob consulta</div>
-              <div className="pg-card-actions"><a className="pill-btn pill-outline" href={`#/produto/${item.id}`}>Ver detalhes</a><button className={`pg-icon-button${selected ? ' selected' : ''}`} type="button" data-action="pg-add" data-id={item.id} aria-pressed={selected} aria-label={`${selected ? 'Remover' : 'Adicionar'} ${item.name} ${selected ? 'da' : 'à'} seleção`}>{selected ? '✓' : '+'}</button><button className={`pg-icon-button${compared ? ' selected' : ''}`} type="button" data-action="pg-compare" data-id={item.id} aria-pressed={compared} aria-label={`${compared ? 'Remover' : 'Adicionar'} ${item.name} ${compared ? 'da' : 'à'} comparação`}>⚖</button></div>
+              <div className="pg-card-actions"><Button asChild variant="outline"><a href={`#/produto/${item.id}`}>Ver detalhes</a></Button><button className={`pg-icon-button${selected ? ' selected' : ''}`} type="button" data-action="pg-add" data-id={item.id} aria-pressed={selected} aria-label={`${selected ? 'Remover' : 'Adicionar'} ${item.name} ${selected ? 'da' : 'à'} seleção`}>{selected ? '✓' : '+'}</button><button className={`pg-icon-button${compared ? ' selected' : ''}`} type="button" data-action="pg-compare" data-id={item.id} aria-pressed={compared} aria-label={`${compared ? 'Remover' : 'Adicionar'} ${item.name} ${compared ? 'da' : 'à'} comparação`}>⚖</button></div>
             </div>
           </article>;
         })}</PromoGrid>

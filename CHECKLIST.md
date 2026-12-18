@@ -13,9 +13,9 @@ Atualizado em 18/12/2026, conferido no código. Usar este arquivo para ir marcan
 | Parte | Situação |
 |---|---|
 | Telas públicas | ✅ todas em React |
-| Painéis e prévias | ✔️ todas as telas em React (ações ainda no motor antigo) |
+| Painéis e prévias | ✔️ telas e ações em React |
 | Listas com 18 cards e "Ver mais" | ✅ prontas |
-| Técnico | ✔️ falta portar as ações dos painéis, terminar React Hook Form e Zod e decidir shadcn/ui |
+| Técnico | ✔️ falta tirar o estado do motor antigo e terminar React Hook Form e Zod nos formulários públicos |
 | Produção (backend, login, banco etc.) | [ ] não começou |
 | Cliente | ⏳ 14 itens aguardando resposta |
 
@@ -207,11 +207,11 @@ Todas abrem e funcionam como demonstração. Falta passar para React.
 - [✅] [`/evolucao/app`](https://idedigitalbr.github.io/grupo-g/#/evolucao/app)
 
 ### Técnico
-- [✔️] Migrar os painéis para React e remover a ponte com o motor antigo (as telas públicas em React ainda leem os dados dele)
-- [ ] Passar para React as ações e janelas dos painéis que ainda usam o motor antigo (`data-action`)
-- [✔️] React Hook Form (já no painel do cliente)
-- [✔️] Zod (já no painel do cliente)
-- [ ] shadcn/ui (não adotado: exige Tailwind no build e traria um segundo estilo de componente, que o DESIGN.md não permite)
+- [✔️] Painéis migrados para React; falta mover o estado para o Zustand e remover o motor antigo
+- [✅] Ações e janelas dos painéis em React
+- [✔️] React Hook Form (painéis prontos; faltam contato, entrada e seleção)
+- [✔️] Zod (painéis prontos; faltam contato, entrada e seleção)
+- [✅] shadcn/ui (botões, campos, rótulos, tabelas, cartões, etiquetas e janelas, com o tema Premium Gold)
 - [✔️] Mais testes unitários das telas React
 
 ### Produção

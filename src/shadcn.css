@@ -1,0 +1,33 @@
+/*
+ * Base do shadcn/ui. Não há segunda identidade visual: as cores do shadcn apontam para os tokens
+ * Premium Gold (assets/css/premium.css), que já mudam no tema escuro.
+ * Sem preflight (o reset do Tailwind quebraria o CSS existente) e com prefixo `tw:` para não
+ * disputar nomes de classe com o CSS já compilado.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme) prefix(tw);
+@import "tailwindcss/utilities.css" prefix(tw);
+
+@theme inline {
+  --color-background: var(--surface);
+  --color-foreground: var(--on-surface);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--on-surface);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--on-surface);
+  --color-primary: #e5b842;
+  --color-primary-foreground: var(--on-primary);
+  --color-secondary: var(--surface-low);
+  --color-secondary-foreground: var(--on-surface);
+  --color-muted: var(--surface-low);
+  --color-muted-foreground: var(--on-surface-muted);
+  --color-accent: var(--primary-soft);
+  --color-accent-foreground: var(--on-surface);
+  --color-destructive: #b3261e;
+  --color-border: var(--outline);
+  --color-input: var(--outline);
+  --color-ring: var(--primary-deep);
+}
+
+/* Menus do GSelect abertos sobre uma janela. */
+.gs-panel, .gs-modal-layer { pointer-events: auto; z-index: 9999; }

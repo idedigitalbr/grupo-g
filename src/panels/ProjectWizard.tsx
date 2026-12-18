@@ -1,3 +1,7 @@
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
 import { useRef, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import GSelect from '../components/GSelect';
@@ -67,26 +71,26 @@ export default function ProjectWizard({ engine }: { engine: Engine }) {
 
   const select = (label: string, name: keyof ProjectDraft & string, options: string[], value: string) => (
     <div>
-      <label className="field-label" htmlFor={`wizard-${name}`}>{label}</label>
+      <Label htmlFor={`wizard-${name}`}>{label}</Label>
       <GSelect id={`wizard-${name}`} name={name} defaultValue={value} options={options.map((item) => ({ value: item, label: item }))} />
     </div>
   );
   const text = (label: string, name: 'name' | 'deadline' | 'size', placeholder: string, required = false) => (
     <div>
-      <label className="field-label" htmlFor={`wizard-${name}`}>{label}{required ? ' *' : ''}</label>
-      <input className="input-control" id={`wizard-${name}`} name={name} placeholder={placeholder} defaultValue={draft[name] || ''} required={required} />
+      <Label htmlFor={`wizard-${name}`}>{label}{required ? ' *' : ''}</Label>
+      <Input id={`wizard-${name}`} name={name} placeholder={placeholder} defaultValue={draft[name] || ''} required={required} />
     </div>
   );
   const area = (label: string, name: 'description' | 'references', placeholder: string) => (
     <div>
-      <label className="field-label" htmlFor={`wizard-${name}`}>{label}</label>
-      <textarea className="input-control" id={`wizard-${name}`} name={name} rows={4} placeholder={placeholder} defaultValue={draft[name] || ''} />
+      <Label htmlFor={`wizard-${name}`}>{label}</Label>
+      <Textarea id={`wizard-${name}`} name={name} rows={4} placeholder={placeholder} defaultValue={draft[name] || ''} />
     </div>
   );
 
   return (
     <>
-      <PageHeading title="Criar Meu Projeto G+" subtitle="Conte o que você está planejando. Você poderá revisar antes de enviar." action={<a className="pill-btn pill-outline" href="#/cliente/projetos">Voltar aos projetos</a>} />
+      <PageHeading title="Criar Meu Projeto G+" subtitle="Conte o que você está planejando. Você poderá revisar antes de enviar." action={<Button asChild variant="outline"><a href="#/cliente/projetos">Voltar aos projetos</a></Button>} />
       <div className="wizard-layout">
         <aside className="wizard-aside">
           <span className="section-kicker">MEU PROJETO G+</span>
@@ -142,11 +146,11 @@ export default function ProjectWizard({ engine }: { engine: Engine }) {
             </>
           )}
           <div className="wizard-actions">
-            {step > 1 && <button className="pill-btn pill-outline" type="button" onClick={() => goToStep(step - 1)}>Voltar</button>}
+            {step > 1 && <Button variant="outline" type="button" onClick={() => goToStep(step - 1)}>Voltar</Button>}
             <span className="flex-1" />
             {step < 3
-              ? <button key="next" className="pill-btn pill-primary" type="button" onClick={next}>Continuar <Icon engine={engine} name="arrow-right" /></button>
-              : <button key="send" className="pill-btn pill-primary" type="submit">Revisar e enviar solicitação <Icon engine={engine} name="send" /></button>}
+              ? <Button key="next" type="button" onClick={next}>Continuar <Icon engine={engine} name="arrow-right" /></Button>
+              : <Button key="send" type="submit">Revisar e enviar solicitação <Icon engine={engine} name="send" /></Button>}
           </div>
         </form>
       </div>

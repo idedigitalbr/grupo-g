@@ -1,3 +1,6 @@
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
@@ -14,14 +17,14 @@ import { EmptyState, Icon, Kpi, PageHeading, Panel, Pill, QuickLink, StatusChip,
 function PartnerHome({ engine }: ScreenProps) {
   return (
     <>
-      <PageHeading title="Bem-vindo ao Clube de Parceiros G+" subtitle="Gerencie suas vantagens e valide os códigos apresentados pelos participantes." action={<a className="pill-btn pill-primary" href="#/parceiro/resgates">Validar cupom <Icon engine={engine} name="scan-line" /></a>} />
+      <PageHeading title="Bem-vindo ao Clube de Parceiros G+" subtitle="Gerencie suas vantagens e valide os códigos apresentados pelos participantes." action={<Button asChild><a href="#/parceiro/resgates">Validar cupom <Icon engine={engine} name="scan-line" /></a></Button>} />
       <div className="grid md:grid-cols-3 gap-4">
         <Kpi engine={engine} label="Vantagens ativas" value={String(engine.state.benefits.length)} delta="Disponíveis na rede" icon="gift" />
         <Kpi engine={engine} label="Resgates demonstrativos" value="56" delta="No período" icon="ticket" tone="green" />
         <Kpi engine={engine} label="Validações pendentes" value="02" delta="Acompanhar códigos" icon="qr-code" tone="yellow" />
       </div>
       <div className="grid xl:grid-cols-[1fr_.8fr] gap-5 mt-5">
-        <Panel title="Suas vantagens" sub="Benefícios vinculados ao seu estabelecimento" action={<a className="pill-btn pill-outline" href="#/parceiro/beneficios">Gerenciar vantagens</a>}>
+        <Panel title="Suas vantagens" sub="Benefícios vinculados ao seu estabelecimento" action={<Button asChild variant="outline"><a href="#/parceiro/beneficios">Gerenciar vantagens</a></Button>}>
           <div className="activity-list">
             {engine.state.benefits.slice(0, 3).map((item) => (
               <div className="activity-row" key={item.id}><img className="mini-avatar" src={assetUrl(item.img)} alt="" /><div><strong>{item.name}</strong><small>{item.category}</small><Validity engine={engine} value={item.validity} /></div><Pill text="Ativo" kind="success" /></div>
@@ -29,7 +32,7 @@ function PartnerHome({ engine }: ScreenProps) {
           </div>
         </Panel>
         <Panel title="Validar no balcão" sub="O atendente pode consultar o código sem entrar no painel">
-          <div className="validation-callout"><span><Icon engine={engine} name="scan-line" className="w-8 h-8" /></span><h3>Validação simples e segura</h3><p>Consulte o código temporário, confira validade e limite de uso e registre o resgate.</p><a className="pill-btn pill-primary w-full" href="#/parceiro/resgates">Abrir validador</a></div>
+          <div className="validation-callout"><span><Icon engine={engine} name="scan-line" className="w-8 h-8" /></span><h3>Validação simples e segura</h3><p>Consulte o código temporário, confira validade e limite de uso e registre o resgate.</p><Button asChild className="w-full"><a href="#/parceiro/resgates">Abrir validador</a></Button></div>
         </Panel>
       </div>
     </>
@@ -43,7 +46,7 @@ function PartnerBenefits({ engine }: ScreenProps) {
   ]);
   return (
     <>
-      <PageHeading title="Minhas vantagens" subtitle="Cadastre e atualize os benefícios que seu estabelecimento oferece." action={<button type="button" className="pill-btn pill-primary" data-action="new-benefit">Cadastrar vantagem <Icon engine={engine} name="plus" /></button>} />
+      <PageHeading title="Minhas vantagens" subtitle="Cadastre e atualize os benefícios que seu estabelecimento oferece." action={<Button type="button" data-action="new-benefit">Cadastrar vantagem <Icon engine={engine} name="plus" /></Button>} />
       <div className="panel"><Table headers={['Benefício', 'Categoria', 'Elegibilidade', 'Validade', 'Resgates', 'Status']} rows={rows} /></div>
     </>
   );
@@ -57,13 +60,13 @@ function Redemptions({ engine }: ScreenProps) {
   const submit = handleSubmit(({ partner, code }) => setResult(engine.validateBenefitCode(code, partner)));
   return (
     <>
-      <PageHeading title="Validação de cupons" subtitle="Consulte códigos temporários apresentados pelos participantes." action={<button type="button" className="pill-btn pill-outline" data-action="open-public-validator">Abrir validador público <Icon engine={engine} name="external-link" /></button>} />
+      <PageHeading title="Validação de cupons" subtitle="Consulte códigos temporários apresentados pelos participantes." action={<Button type="button" variant="outline" data-action="open-public-validator">Abrir validador público <Icon engine={engine} name="external-link" /></Button>} />
       <div className="grid xl:grid-cols-[.8fr_1fr] gap-5">
         <form className="panel space-y-4" onSubmit={submit} noValidate>
           <span className="section-kicker">VALIDAÇÃO NO BALCÃO</span><h2 className="display text-2xl text-gplus-plum">Conferir código</h2>
-          <div><label className="field-label" htmlFor="partner-name">Estabelecimento</label><Controller control={control} name="partner" render={({ field }) => <GSelect id="partner-name" value={field.value} onChange={field.onChange} options={engine.state.partners.map((item) => ({ value: item.name, label: item.name }))} />} /></div>
-          <div><label className="field-label" htmlFor="partner-code">Código do benefício *</label><input className="input-control" id="partner-code" placeholder="Ex.: GP-7K4P2" {...register('code')} />{errors.code && <p className="form-help" role="alert">{errors.code.message}</p>}</div>
-          <button className="pill-btn pill-primary" type="submit">Validar agora <Icon engine={engine} name="scan-line" /></button>
+          <div><Label htmlFor="partner-name">Estabelecimento</Label><Controller control={control} name="partner" render={({ field }) => <GSelect id="partner-name" value={field.value} onChange={field.onChange} options={engine.state.partners.map((item) => ({ value: item.name, label: item.name }))} />} /></div>
+          <div><Label htmlFor="partner-code">Código do benefício *</Label><Input id="partner-code" placeholder="Ex.: GP-7K4P2" {...register('code')} />{errors.code && <p className="form-help" role="alert">{errors.code.message}</p>}</div>
+          <Button type="submit">Validar agora <Icon engine={engine} name="scan-line" /></Button>
           <div aria-live="polite">{result && <div className={`validation-result ${result.ok ? 'valid' : 'invalid'}`}><Icon engine={engine} name={result.ok ? 'check-circle-2' : 'alert-circle'} /><strong>{result.message}</strong></div>}</div>
         </form>
         <Panel title="Últimos resgates" sub="Histórico demonstrativo">
@@ -86,7 +89,7 @@ function Reports({ engine }: ScreenProps) {
       </div>
       <div className="panel mt-5">
         <Table headers={['Benefício', 'Categoria', 'Resgates demonstrativos', 'Validade']} rows={engine.state.benefits.map((item) => [item.name, item.category, String(engine.state.redemptions.filter((entry) => entry.benefit === item.id).length), <Validity engine={engine} value={item.validity} />])} />
-        <button type="button" className="pill-btn pill-outline mt-5" data-action="export-redemptions">Exportar relatório CSV <Icon engine={engine} name="download" /></button>
+        <Button type="button" variant="outline" className="mt-5" data-action="export-redemptions">Exportar relatório CSV <Icon engine={engine} name="download" /></Button>
       </div>
     </>
   );
@@ -112,14 +115,14 @@ function PartnerProfile({ engine }: ScreenProps) {
 function EmployeeHome({ engine }: ScreenProps) {
   return (
     <>
-      <PageHeading title="Seus benefícios estão aqui" subtitle="Consulte vantagens de educação, saúde, gastronomia e serviços parceiros." action={<a className="pill-btn pill-primary" href="#/colaborador/beneficios">Explorar benefícios <Icon engine={engine} name="arrow-up-right" /></a>} />
+      <PageHeading title="Seus benefícios estão aqui" subtitle="Consulte vantagens de educação, saúde, gastronomia e serviços parceiros." action={<Button asChild><a href="#/colaborador/beneficios">Explorar benefícios <Icon engine={engine} name="arrow-up-right" /></a></Button>} />
       <div className="grid md:grid-cols-3 gap-4">
         <Kpi engine={engine} label="Benefícios disponíveis" value={String(engine.state.employeeBenefits.length)} delta="Conforme vínculo empresarial" icon="gift" />
         <Kpi engine={engine} label="Vouchers utilizados" value={String(engine.state.redemptions.filter((item) => item.audience === 'Colaborador').length)} delta="Histórico demonstrativo" icon="ticket" tone="green" />
         <Kpi engine={engine} label="Vínculo" value="A confirmar" delta="Elegibilidade depende da empresa" icon="building-2" tone="yellow" />
       </div>
       <div className="grid xl:grid-cols-[1fr_.8fr] gap-5 mt-5">
-        <Panel title="Vantagens para colaboradores" sub="Educação, saúde, gastronomia e serviços" action={<a className="pill-btn pill-outline" href="#/colaborador/beneficios">Ver todas</a>}>
+        <Panel title="Vantagens para colaboradores" sub="Educação, saúde, gastronomia e serviços" action={<Button asChild variant="outline"><a href="#/colaborador/beneficios">Ver todas</a></Button>}>
           <div className="activity-list">
             {engine.state.employeeBenefits.slice(0, 3).map((item) => (
               <div className="activity-row" key={item.id}><span className="activity-icon"><Icon engine={engine} name="gift" /></span><div><strong>{item.name}</strong><small>{item.partner} · {item.category}</small></div><Pill text="Disponível" kind="success" /></div>
@@ -148,7 +151,7 @@ function EmployeeBenefits({ engine }: ScreenProps) {
               <div className="flex justify-between"><Pill text={item.category} kind="info" /><Pill text="Elegibilidade por vínculo" /></div>
               <h3>{item.name}</h3><p>{item.partner}</p><div className="benefit-rule">{item.rule}</div>
               <Validity engine={engine} value={item.validity} /><small>Limite: {item.limit} por mês</small>
-              <button type="button" className="pill-btn pill-primary w-full mt-4" data-action="activate-employee-benefit" data-id={item.id}>Ativar vantagem</button>
+              <Button type="button" className="w-full mt-4" data-action="activate-employee-benefit" data-id={item.id}>Ativar vantagem</Button>
             </div>
           </article>
         ))}
@@ -166,7 +169,7 @@ function Voucher({ engine }: ScreenProps) {
     return (
       <>
         <PageHeading title="Meu voucher" subtitle="Ative uma vantagem para gerar um código temporário." />
-        <EmptyState engine={engine} title="Nenhum voucher ativo" copy="Escolha um benefício disponível." action={<a className="pill-btn pill-primary" href="#/colaborador/beneficios">Ver benefícios</a>} />
+        <EmptyState engine={engine} title="Nenhum voucher ativo" copy="Escolha um benefício disponível." action={<Button asChild><a href="#/colaborador/beneficios">Ver benefícios</a></Button>} />
       </>
     );
   }
@@ -187,7 +190,7 @@ function Voucher({ engine }: ScreenProps) {
         <div className="panel">
           <h2 className="panel-title">Como utilizar</h2><p className="panel-subtitle mt-2">A validação verifica parceiro, validade, limite de uso e elegibilidade demonstrativa.</p>
           <div className="detail-side-note mt-5">O voucher é válido por 15 minutos. O vínculo empresarial e a autorização de uso não são verificados por servidor neste protótipo.</div>
-          <button type="button" className="pill-btn pill-outline w-full mt-5" data-action="clear-employee-voucher">Encerrar voucher</button>
+          <Button type="button" variant="outline" className="w-full mt-5" data-action="clear-employee-voucher">Encerrar voucher</Button>
         </div>
       </div>
     </>

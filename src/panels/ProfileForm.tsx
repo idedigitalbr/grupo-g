@@ -1,7 +1,12 @@
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { ReactNode } from 'react';
 import { Controller, useForm, type Resolver } from 'react-hook-form';
 import { z } from 'zod';
+import { Checkbox } from '@/components/ui/checkbox';
 import GSelect from '../components/GSelect';
 import type { Engine } from './engine';
 
@@ -59,19 +64,26 @@ export default function ProfileForm({ engine, type, fields, submitLabel, onSave,
           return (
             <fieldset key={field.name}>
               <legend className="field-label">{field.label}</legend>
-              <div className="check-grid">{field.options?.map((item) => <label key={item}><input type="checkbox" value={item} {...register(field.name)} /> {item}</label>)}</div>
+              <Controller control={control} name={field.name} render={({ field: group }) => (
+                <div className="check-grid">
+                  {field.options?.map((item) => {
+                    const selected = group.value as string[];
+                    return <label key={item}><Checkbox checked={selected.includes(item)} onCheckedChange={(on) => group.onChange(on ? [...selected, item] : selected.filter((value) => value !== item))} /> {item}</label>;
+                  })}
+                </div>
+              )} />
             </fieldset>
           );
         }
         return (
           <div key={field.name}>
-            <label className="field-label" htmlFor={id}>{field.label}{field.required ? ' *' : ''}</label>
+            <Label htmlFor={id}>{field.label}{field.required ? ' *' : ''}</Label>
             {field.options ? (
               <Controller control={control} name={field.name} render={({ field: control_ }) => <GSelect id={id} value={String(control_.value)} onChange={control_.onChange} options={field.options!.map((item) => ({ value: item, label: item }))} />} />
             ) : field.type === 'textarea' ? (
-              <textarea className="input-control" id={id} rows={4} placeholder={field.placeholder} {...register(field.name)} />
+              <Textarea id={id} rows={4} placeholder={field.placeholder} {...register(field.name)} />
             ) : (
-              <input className="input-control" id={id} type={field.type ?? 'text'} placeholder={field.placeholder} aria-invalid={error ? true : undefined} {...register(field.name)} />
+              <Input id={id} type={field.type ?? 'text'} placeholder={field.placeholder} aria-invalid={error ? true : undefined} {...register(field.name)} />
             )}
             {field.help && <p className="form-help">{field.help}</p>}
             {error && <p className="form-help" role="alert">{error}</p>}
@@ -79,7 +91,7 @@ export default function ProfileForm({ engine, type, fields, submitLabel, onSave,
         );
       })}
       {footer}
-      {actions ?? <button className="pill-btn pill-primary" type="submit">{submitLabel}</button>}
+      {actions ?? <Button type="submit">{submitLabel}</Button>}
     </form>
   );
 }

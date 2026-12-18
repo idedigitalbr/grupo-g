@@ -1,3 +1,7 @@
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
 import { useState, type FormEvent, type ReactNode } from 'react';
 import GSelect from '../components/GSelect';
 import { LoadMoreButton, useLoadMore } from '../pages/LoadMore';
@@ -13,7 +17,7 @@ const ME = 'Marina Cavalcante';
 function Home({ engine }: ScreenProps) {
   return (
     <>
-      <PageHeading title="Olá, Marina. Vamos movimentar sua rede?" subtitle="Acompanhe oportunidades, reputação, pontos e relacionamento G+." action={<a className="pill-btn pill-primary" href="#/profissional/oportunidades">Ver oportunidades <Icon engine={engine} name="arrow-up-right" /></a>} />
+      <PageHeading title="Olá, Marina. Vamos movimentar sua rede?" subtitle="Acompanhe oportunidades, reputação, pontos e relacionamento G+." action={<Button asChild><a href="#/profissional/oportunidades">Ver oportunidades <Icon engine={engine} name="arrow-up-right" /></a></Button>} />
       <div className="grid md:grid-cols-4 gap-4">
         <Kpi engine={engine} label="Novas oportunidades" value="08" delta="3 recebidas hoje" icon="inbox" />
         <Kpi engine={engine} label="Em negociação" value="05" delta="Projetos em andamento" icon="messages-square" tone="green" />
@@ -22,7 +26,7 @@ function Home({ engine }: ScreenProps) {
       </div>
       <div className="grid xl:grid-cols-[1.15fr_.85fr] gap-5 mt-5">
         <div className="space-y-5">
-          <Panel title="Oportunidades recentes" sub="Pedidos que podem combinar com seu perfil" action={<a className="pill-btn pill-outline" href="#/profissional/oportunidades">Ver todas</a>}>
+          <Panel title="Oportunidades recentes" sub="Pedidos que podem combinar com seu perfil" action={<Button asChild variant="outline"><a href="#/profissional/oportunidades">Ver todas</a></Button>}>
             <div className="opportunity-list">
               {engine.state.opportunities.slice(0, 3).map((item) => (
                 <div className="opportunity-row" key={item.id}>
@@ -72,10 +76,10 @@ function Opportunities({ engine }: ScreenProps) {
             <div className="opportunity-actions">
               {item.status === 'Nova' ? (
                 <>
-                  <button type="button" className="pill-btn pill-primary" data-action="accept-opportunity" data-id={item.id}>Aceitar</button>
-                  <button type="button" className="pill-btn pill-outline" data-action="decline-opportunity" data-id={item.id}>Recusar</button>
+                  <Button type="button" data-action="accept-opportunity" data-id={item.id}>Aceitar</Button>
+                  <Button type="button" variant="outline" data-action="decline-opportunity" data-id={item.id}>Recusar</Button>
                 </>
-              ) : <a className="pill-btn pill-outline" href="#/profissional/propostas">Acompanhar <Icon engine={engine} name="arrow-up-right" /></a>}
+              ) : <Button asChild variant="outline"><a href="#/profissional/propostas">Acompanhar <Icon engine={engine} name="arrow-up-right" /></a></Button>}
             </div>
           </article>
         ))}
@@ -90,7 +94,7 @@ function Proposals({ engine }: ScreenProps) {
   const total = (statuses: string[]) => String(list.filter((item) => statuses.includes(item.status)).length).padStart(2, '0');
   return (
     <>
-      <PageHeading title="Propostas" subtitle="Organize estimativas e acompanhe o retorno dos clientes." action={<button type="button" className="pill-btn pill-primary" data-action="new-proposal">Nova proposta <Icon engine={engine} name="plus" /></button>} />
+      <PageHeading title="Propostas" subtitle="Organize estimativas e acompanhe o retorno dos clientes." action={<Button type="button" data-action="new-proposal">Nova proposta <Icon engine={engine} name="plus" /></Button>} />
       <div className="grid md:grid-cols-3 gap-4 mb-5">
         <Kpi engine={engine} label="Enviadas" value={String(list.length).padStart(2, '0')} delta="1 visualizada · período atual" icon="file-text" />
         <Kpi engine={engine} label="Em análise" value={total(['Pendente', 'Em conversa', 'Enviada', 'Em análise'])} delta="Aguardando retorno" icon="clock" tone="yellow" />
@@ -110,7 +114,7 @@ function Portfolio({ engine }: ScreenProps) {
   const active = engine.state.portfolioFilter || 'Todos';
   const visible = active === 'Todos' ? items : items.filter((item) => item.category === active);
   const pager = useLoadMore(visible, active);
-  const add = <button type="button" className="pill-btn pill-primary" data-action="add-portfolio">Adicionar projeto <Icon engine={engine} name="plus" /></button>;
+  const add = <Button type="button" data-action="add-portfolio">Adicionar projeto <Icon engine={engine} name="plus" /></Button>;
   return (
     <>
       <PageHeading title="Meu portfólio" subtitle="Apresente projetos, especialidades e repertório." action={add} />
@@ -163,7 +167,7 @@ function Points({ engine }: ScreenProps) {
   const requests = engine.state.pointRequests.filter((item) => item.professional === ME);
   return (
     <>
-      <PageHeading title="Minha pontuação" subtitle="Acompanhe separadamente o histórico legado e a campanha de 2027." action={<button type="button" className="pill-btn pill-primary" data-action="submit-invoice">Enviar nota / comprovante <Icon engine={engine} name="upload" /></button>} />
+      <PageHeading title="Minha pontuação" subtitle="Acompanhe separadamente o histórico legado e a campanha de 2027." action={<Button type="button" data-action="submit-invoice">Enviar nota / comprovante <Icon engine={engine} name="upload" /></Button>} />
       <div className="grid md:grid-cols-3 gap-4">
         <Kpi engine={engine} label="Saldo legado demonstrativo" value="1.280 pts" delta="Histórico anterior importável" icon="database" />
         <Kpi engine={engine} label="Campanha 2027" value="2.840 pts" delta="Pontos de demonstração" icon="award" tone="yellow" />
@@ -216,7 +220,7 @@ function Game({ engine }: ScreenProps) {
                   <div className="mission-row" key={item.title}>
                     <div className={`mission-check${item.progress >= item.target ? ' done' : ''}`}><Icon engine={engine} name={item.progress >= item.target ? 'check' : 'circle'} /></div>
                     <div className="flex-1"><strong>{item.title}</strong><small>{item.detail}</small><Progress value={item.progress} max={item.target} /><small>{item.progress} de {item.target} · {item.status}</small></div>
-                    {item.kind === 'proof' && <button type="button" className="pill-btn pill-outline" data-action="submit-story">Enviar comprovante</button>}
+                    {item.kind === 'proof' && <Button type="button" variant="outline" data-action="submit-story">Enviar comprovante</Button>}
                   </div>
                 ))}
               </section>
@@ -270,7 +274,7 @@ function Coupon({ engine }: ScreenProps) {
     return (
       <>
         <PageHeading title="Meus cupons ativos" subtitle="Ative uma vantagem no Clube de Parceiros para gerar seu código temporário." />
-        <EmptyState engine={engine} title="Nenhum cupom ativo" copy="Acesse o Clube de Parceiros para ativar uma vantagem." action={<a className="pill-btn pill-primary" href="#/profissional/beneficios">Ver benefícios</a>} />
+        <EmptyState engine={engine} title="Nenhum cupom ativo" copy="Acesse o Clube de Parceiros para ativar uma vantagem." action={<Button asChild><a href="#/profissional/beneficios">Ver benefícios</a></Button>} />
       </>
     );
   }
@@ -296,7 +300,7 @@ function Coupon({ engine }: ScreenProps) {
             <div className="timeline-item"><strong>3. Aguarde a validação</strong><small>O parceiro confere validade e limite de uso.</small></div>
           </div>
           <div className="detail-side-note mt-5">Validade temporária de 15 minutos, conforme fluxo proposto no documento do cliente. Esta é uma simulação local.</div>
-          <button type="button" className="pill-btn pill-outline w-full mt-5" data-action="clear-coupon">Encerrar visualização</button>
+          <Button type="button" variant="outline" className="w-full mt-5" data-action="clear-coupon">Encerrar visualização</Button>
         </div>
       </div>
     </>
@@ -343,8 +347,8 @@ function Events({ engine }: ScreenProps) {
               <span className="eyebrow">{event.date} · {event.time}</span><h3>{event.name}</h3><p>{event.place}</p>
               <div className="flex justify-between mt-4"><StatusChip status={event.status} /><small>{event.attendees}/{event.capacity} inscritos</small></div>
               <div className="grid grid-cols-2 gap-2 mt-5">
-                <button type="button" className="pill-btn pill-outline" data-action="event-rsvp" data-id={event.id}>Confirmar presença</button>
-                <button type="button" className="pill-btn pill-soft" data-action="event-user-checkin" data-id={event.id} disabled={!event.checkinOpen}>Check-in QR</button>
+                <Button type="button" variant="outline" data-action="event-rsvp" data-id={event.id}>Confirmar presença</Button>
+                <Button type="button" variant="soft" data-action="event-user-checkin" data-id={event.id} disabled={!event.checkinOpen}>Check-in QR</Button>
               </div>
             </div>
           </article>
@@ -373,7 +377,7 @@ function Community({ engine }: ScreenProps) {
           </Panel>
           <Panel title="Indicações e networking">
             <div className="form-help-box">A estrutura permite registrar indicações, conexões e encaminhamentos entre participantes. Regras de visibilidade, consentimento e moderação devem ser aprovadas antes de liberar a comunidade real.</div>
-            <button type="button" className="pill-btn pill-outline mt-4" data-action="community-intro">Registrar interesse em uma conexão</button>
+            <Button type="button" variant="outline" className="mt-4" data-action="community-intro">Registrar interesse em uma conexão</Button>
           </Panel>
         </div>
         <div className="space-y-4">
@@ -402,7 +406,7 @@ function Surveys({ engine }: ScreenProps) {
     engine.toast('Resposta enviada. Obrigado pela contribuição.');
   };
   const question = (name: string, label: string, placeholder: string): ReactNode => (
-    <div><label className="field-label" htmlFor={`survey-${name}`}>{label}</label><textarea className="input-control" id={`survey-${name}`} name={name} rows={3} placeholder={placeholder} /></div>
+    <div><Label htmlFor={`survey-${name}`}>{label}</Label><Textarea id={`survey-${name}`} name={name} rows={3} placeholder={placeholder} /></div>
   );
   return (
     <>
@@ -415,7 +419,7 @@ function Surveys({ engine }: ScreenProps) {
           {question('positive', 'O que mais agrega valor para você?', 'Conte o que funciona bem.')}
           {question('improve', 'O que podemos melhorar?', 'Compartilhe suas sugestões.')}
           {question('prize', 'Se a premiação anual não fosse uma viagem, o que você gostaria de ganhar?', 'Sua resposta ajuda a avaliar possibilidades.')}
-          <button className="pill-btn pill-primary" type="submit">Enviar resposta <Icon engine={engine} name="send" /></button>
+          <Button type="submit">Enviar resposta <Icon engine={engine} name="send" /></Button>
         </form>
         <Panel title="Suas respostas">
           <div className="empty-panel"><span className="empty-icon"><Icon engine={engine} name="clipboard-check" /></span><strong>Escuta ativa</strong><p>O G+ poderá disparar pesquisas periódicas ou após eventos e acompanhar os resultados agregados.</p></div>
@@ -436,10 +440,10 @@ function Badge({ engine }: ScreenProps) {
         <div className="badge-preview" id="digital-badge"><div className="badge-brand">G+</div><span>REDE DE PROFISSIONAIS</span><div className="badge-stars">{'★'.repeat(Number(stars))}</div><h2>{name}</h2><strong>ARQUITETO G+ · {stars} ESTRELAS</strong><small>GRUPO G+ · BELÉM / PARÁ</small></div>
         <div className="panel">
           <h2 className="panel-title">Personalize seu selo</h2><p className="panel-subtitle mb-5">O selo usa o nome e o nível do perfil demonstrativo.</p>
-          <label className="field-label" htmlFor="badge-name">Nome exibido</label><input className="input-control" id="badge-name" value={name} onChange={(event) => setName(event.target.value)} />
-          <label className="field-label" htmlFor="badge-level">Nível</label><GSelect id="badge-level" value={stars} onChange={setStars} options={['1', '2', '3', '4', '5'].map((item) => ({ value: item, label: item }))} />
+          <Label htmlFor="badge-name">Nome exibido</Label><Input id="badge-name" value={name} onChange={(event) => setName(event.target.value)} />
+          <Label htmlFor="badge-level">Nível</Label><GSelect id="badge-level" value={stars} onChange={setStars} options={['1', '2', '3', '4', '5'].map((item) => ({ value: item, label: item }))} />
           <input type="hidden" id="badge-stars" value={stars} />
-          <button type="button" className="pill-btn pill-primary mt-5" data-action="download-badge"><Icon engine={engine} name="download" /> Baixar selo em SVG</button>
+          <Button type="button" className="mt-5" data-action="download-badge"><Icon engine={engine} name="download" /> Baixar selo em SVG</Button>
           <div className="detail-side-note mt-5">O uso público do selo depende de regras oficiais, validação do nível e identidade visual autorizada pelo G+.</div>
         </div>
       </div>

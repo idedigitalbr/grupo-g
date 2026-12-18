@@ -1,3 +1,6 @@
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import type { ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import GSelect from '../components/GSelect';
@@ -41,7 +44,7 @@ function Home({ engine }: ScreenProps) {
   const activity = [['message-circle', 'Nova mensagem recebida', 'Mariana Costa enviou uma mensagem', 'há 12 min'], ['award', 'Pontuação confirmada', 'Lançamento de pontos por uma loja associada', 'há 1 h'], ['user-check', 'Novo cadastro aprovado', 'Lucas Ferreira · Profissional', 'ontem'], ['megaphone', 'Campanha atualizada', 'Semana dos ambientes', 'ontem']];
   return (
     <>
-      <PageHeading title="Visão geral do ecossistema" subtitle="Acompanhe cadastros, oportunidades, campanhas, participação e governança." action={<a className="pill-btn pill-primary" href="#/admin/relatorios">Ver relatórios <Icon engine={engine} name="arrow-up-right" /></a>} />
+      <PageHeading title="Visão geral do ecossistema" subtitle="Acompanhe cadastros, oportunidades, campanhas, participação e governança." action={<Button asChild><a href="#/admin/relatorios">Ver relatórios <Icon engine={engine} name="arrow-up-right" /></a></Button>} />
       <div className="grid md:grid-cols-4 gap-4">
         <Kpi engine={engine} label="Lojas na base histórica" value={String(engine.stores.length)} delta="Nomes informados pelo cliente" icon="store" />
         <Kpi engine={engine} label="Profissionais" value="186" delta="Cadastros demonstrativos" icon="users" tone="green" />
@@ -315,7 +318,7 @@ const SEGMENTS = ['Todos os arquitetos', 'Sem pontuar há 60 dias', 'Profissiona
 function Choice({ label, name, options, value }: { label: string; name: string; options: string[]; value?: string }) {
   return (
     <div>
-      <label className="field-label" htmlFor={`choice-${name}`}>{label}</label>
+      <Label htmlFor={`choice-${name}`}>{label}</Label>
       <GSelect id={`choice-${name}`} name={name} defaultValue={value ?? options[0]} options={options.map((item) => ({ value: item, label: item }))} />
     </div>
   );
@@ -352,7 +355,7 @@ function Communication({ engine }: ScreenProps) {
             <Choice label="Segmento" name="segment" options={SEGMENTS} value={segment} />
             <Choice label="Loja" name="store" options={engine.stores.map((store) => store.name)} value={engine.currentStoreName()} />
             <Choice label="Período" name="period" options={['Bimestre atual', 'Últimos 30 dias', 'Últimos 60 dias', 'Ano 2027']} />
-            <button className="pill-btn pill-primary w-full" type="submit">Aplicar segmentação <Icon engine={engine} name="filter" /></button>
+            <Button className="w-full" type="submit">Aplicar segmentação <Icon engine={engine} name="filter" /></Button>
           </form>
           <div className="detail-side-note mt-5">A comunicação deve usar domínio oficial, modelos aprovados, link de descadastro e registro de abertura/retorno. Não há disparo real nesta demonstração.</div>
         </div>
@@ -431,15 +434,15 @@ function Migration({ engine }: ScreenProps) {
         <div className="space-y-5">
           <Panel title="Ativos e controles"><Checks items={[['Backup automático mensal', 'A definir', 'warning'], ['Banco sob conta do G+', 'A confirmar', 'warning'], ['Acesso administrativo da direção', 'A confirmar', 'warning'], ['Base legal para dados legados', 'Revisar', 'warning'], ['Novos termos e consentimentos', 'Estruturar', 'info']]} /></Panel>
           <Panel title="Importação demonstrativa" sub="Selecione um arquivo CSV para registrar a etapa (o conteúdo não é enviado a servidor).">
-            <form data-form="import-crm" className="space-y-3"><input type="file" className="input-control" name="file" accept=".csv,.xlsx,.xls" aria-label="Arquivo do CRM" /><button className="pill-btn pill-primary" type="submit">Registrar arquivo selecionado</button></form>
+            <form data-form="import-crm" className="space-y-3"><Input type="file" name="file" accept=".csv,.xlsx,.xls" aria-label="Arquivo do CRM" /><Button type="submit">Registrar arquivo selecionado</Button></form>
           </Panel>
         </div>
       </div>
       <div className="panel mt-5">
         <h2 className="panel-title">Aplicativo legado Grupo G+</h2><p className="panel-subtitle">A investigação complementar identificou aplicativo existente para iOS e Android. A integração ou coexistência com a nova plataforma precisa ser decidida.</p>
         <div className="flex flex-wrap gap-3 mt-4">
-          <a className="pill-btn pill-outline" target="_blank" rel="noopener" href="https://apps.apple.com/br/app/grupo-g/id1535064320">App Store <Icon engine={engine} name="external-link" /></a>
-          <a className="pill-btn pill-outline" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=br.com.grupogmais">Google Play <Icon engine={engine} name="external-link" /></a>
+          <Button asChild variant="outline"><a target="_blank" rel="noopener" href="https://apps.apple.com/br/app/grupo-g/id1535064320">App Store <Icon engine={engine} name="external-link" /></a></Button>
+          <Button asChild variant="outline"><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=br.com.grupogmais">Google Play <Icon engine={engine} name="external-link" /></a></Button>
         </div>
       </div>
       <div className="detail-side-note mt-5">A importação real precisa ser idempotente, autorizada, com trilha de auditoria e conferência amostral de saldos. Não importar dados pessoais reais neste protótipo.</div>
@@ -465,15 +468,15 @@ function Governance({ engine }: ScreenProps) {
         <form className="panel space-y-4" data-form="governance">
           <div><span className="section-kicker">MODELO DE CUSTEIO</span><h2 className="display text-2xl text-gplus-plum mt-2">Simular rateio</h2><p className="panel-subtitle">Valores e pontos abaixo são apenas exemplos para testar a interface.</p></div>
           {options.map(([value, title, text]) => <label className="radio-card" key={value}><input type="radio" name="rateioMethod" value={value} defaultChecked={rules.rateioMethod === value} /><span><strong>{title}</strong><small>{text}</small></span></label>)}
-          <div><label className="field-label" htmlFor="budget">Orçamento total a ratear (R$)</label><input className="input-control" id="budget" name="budget" type="number" placeholder="Ex.: 24000" defaultValue={rules.budget ?? ''} /></div>
-          <div><label className="field-label" htmlFor="awardCap">Teto da peça autoral / prêmio de 5 estrelas</label><input className="input-control" id="awardCap" name="awardCap" placeholder="A definir pela direção" defaultValue={rules.awardCap ?? ''} /></div>
+          <div><Label htmlFor="budget">Orçamento total a ratear (R$)</Label><Input id="budget" name="budget" type="number" placeholder="Ex.: 24000" defaultValue={rules.budget ?? ''} /></div>
+          <div><Label htmlFor="awardCap">Teto da peça autoral / prêmio de 5 estrelas</Label><Input id="awardCap" name="awardCap" placeholder="A definir pela direção" defaultValue={rules.awardCap ?? ''} /></div>
           <Choice label="Alternativa se o profissional não puder viajar" name="annualTripAlternative" options={['A definir', 'Não haverá alternativa em dinheiro', 'Prêmio substituto a definir', 'Converter em valor, sujeito à aprovação']} value={rules.annualTripAlternative || 'A definir'} />
           <Choice label="Validação jurídica" name="legalReview" options={['Pendente', 'Em análise', 'Aprovada', 'Não aprovada']} value={rules.legalReview || 'Pendente'} />
           <div className="form-grid">
             <Choice label="Oca Paisagismo conta como loja?" name="includeOca" options={['A definir', 'Sim', 'Não']} value={yesNo(rules.includeOca)} />
             <Choice label="Lasso Construções conta como loja?" name="includeLasso" options={['A definir', 'Sim', 'Não']} value={yesNo(rules.includeLasso)} />
           </div>
-          <button className="pill-btn pill-primary" type="submit">Salvar premissas e simular <Icon engine={engine} name="calculator" /></button>
+          <Button type="submit">Salvar premissas e simular <Icon engine={engine} name="calculator" /></Button>
         </form>
         <div className="space-y-5">
           <Panel title="Prévia do rateio" sub="Com base em pontos fictícios por loja">
@@ -640,7 +643,7 @@ export function EvolutionPanel({ ready }: { ready: boolean }) {
   const [slug, , icon, , title, copy, detail] = EVOLUTIONS.find((item) => item[0] === pathname.split('/')[2]) ?? EVOLUTIONS[0];
   return (
     <DashboardShell engine={engine} role="admin" path="/admin/roadmap">
-      <PageHeading title={title} subtitle={copy} action={<a className="pill-btn pill-outline" href="#/admin/roadmap">Voltar ao roadmap</a>} />
+      <PageHeading title={title} subtitle={copy} action={<Button asChild variant="outline"><a href="#/admin/roadmap">Voltar ao roadmap</a></Button>} />
       <div className="postlaunch-hero"><div><span className="section-kicker text-yellow-300">EVOLUÇÃO PÓS-LANÇAMENTO</span><h2>{title}</h2><p>{detail}</p><Pill text="Fora do MVP inicial" kind="info" /></div><span className="postlaunch-icon"><Icon engine={engine} name={icon} className="w-12 h-12" /></span></div>
       <div className="grid xl:grid-cols-2 gap-5 mt-5">
         <div className="panel"><h2 className="panel-title">Estrutura prevista</h2><Checks items={[['Experiência e interface dedicadas', 'Planejada', 'info'], ['Regras e permissões', 'A especificar', 'warning'], ['Integrações e dados', 'A especificar', 'warning'], ['Custos, limites e operação', 'A estimar', 'warning'], ['Homologação e aceite', 'Fase futura', 'neutral']]} /></div>

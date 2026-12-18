@@ -1,3 +1,6 @@
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { useState } from 'react';
 import GSelect from '../components/GSelect';
 import './auth.css';
@@ -52,10 +55,10 @@ export default function AuthPage({ register }: { register: boolean; ready?: bool
       >
         <form className="auth-disabled-form" aria-hidden={open} onSubmit={(event) => event.preventDefault()}>
           <fieldset disabled>
-            {register && <div><label className="field-label" htmlFor="auth-name">Nome completo</label><input className="input-control" id="auth-name" name="name" placeholder="Seu nome" /></div>}
-            <div><label className="field-label" htmlFor="auth-email">E-mail</label><input className="input-control" id="auth-email" name="email" type="email" placeholder="voce@email.com" /></div>
-            {register ? <div><label className="field-label" htmlFor="auth-role">Quero participar como</label><GSelect id="auth-role" name="role" options={['Cliente', 'Arquiteto / Profissional', 'Lojista', 'Parceiro de benefícios', 'Colaborador'].map((item) => ({ value: item, label: item }))} /></div> : <div><label className="field-label" htmlFor="auth-password">Senha</label><input className="input-control" id="auth-password" name="password" type="password" placeholder="Sua senha" /></div>}
-            <button className="pill-btn pill-primary w-full" type="submit">{register ? 'Criar conta' : 'Entrar'} ↗</button>
+            {register && <div><Label htmlFor="auth-name">Nome completo</Label><Input id="auth-name" name="name" placeholder="Seu nome" /></div>}
+            <div><Label htmlFor="auth-email">E-mail</Label><Input id="auth-email" name="email" type="email" placeholder="voce@email.com" /></div>
+            {register ? <div><Label htmlFor="auth-role">Quero participar como</Label><GSelect id="auth-role" name="role" options={['Cliente', 'Arquiteto / Profissional', 'Lojista', 'Parceiro de benefícios', 'Colaborador'].map((item) => ({ value: item, label: item }))} /></div> : <div><Label htmlFor="auth-password">Senha</Label><Input id="auth-password" name="password" type="password" placeholder="Sua senha" /></div>}
+            <Button className="w-full" type="submit">{register ? 'Criar conta' : 'Entrar'} ↗</Button>
           </fieldset>
         </form>
         <div className="auth-roles" aria-hidden={!open}>

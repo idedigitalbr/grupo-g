@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button';
 import { useParams } from 'react-router-dom';
 import { LoadMoreButton, useLoadMore } from './LoadMore';
 import PublicLayout from './PublicLayout';
@@ -45,7 +46,7 @@ export default function TipsPage() {
       <a className="text-link" href="#/dicas">← Todas as dicas</a><h1 className="display-title">{tip.title}</h1>
       <img src={photoUrl(tip.photo)} alt="Ilustração do artigo" /><p>{tip.text}</p>
       <p className="detail-side-note">Conteúdo editorial ilustrativo; consulte um profissional para orientações específicas.</p>
-      <a className="pill-btn pill-primary" href="#/profissionais">Encontrar profissionais</a>
+      <Button asChild><a href="#/profissionais">Encontrar profissionais</a></Button>
     </article> : <div className="pg-heading"><h1 className="display-title">Artigo não encontrado</h1><a className="text-link" href="#/dicas">Voltar às dicas</a></div>}
   </div></main></PublicLayout>;
 }

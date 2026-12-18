@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import App from './App';
 import './global-styles.css';
+import './shadcn.css';
 import './pages/card-glow.css';
 
 const rootElement = document.getElementById('root');

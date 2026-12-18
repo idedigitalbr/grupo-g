@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
@@ -74,7 +75,7 @@ export default function Messages({ engine, role }: { engine: Engine; role: 'clie
             <div className="chat-compose-wrap">
               <form className="chat-compose" onSubmit={send} noValidate>
                 <input {...register('message')} placeholder="Escreva uma mensagem..." aria-label="Mensagem" />
-                <button className="pill-btn pill-primary chat-send-btn" type="submit" aria-label="Enviar mensagem"><Icon engine={engine} name="send" /></button>
+                <Button className="chat-send-btn" type="submit" aria-label="Enviar mensagem"><Icon engine={engine} name="send" /></Button>
               </form>
               <div className="chat-privacy"><Icon engine={engine} name="lock" className="w-3 h-3" /> Conversa privada entre os participantes autorizados.</div>
             </div>

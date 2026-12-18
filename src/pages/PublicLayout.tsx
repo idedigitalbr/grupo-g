@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button';
 import { useCallback, useState, type FormEvent, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import ThemeToggle from '../components/ThemeToggle';
@@ -118,7 +119,7 @@ export default function PublicLayout({ children, hideFooter = false, overlay = f
           onClick={() => setMenuOpen(false)}
         >{label}</a>)}
         <div className="gph-mobile-panels">
-          <button className="pill-btn pill-primary" type="button" data-action="role-menu" onClick={() => setMenuOpen(false)}>Acessar painéis</button>
+          <Button type="button" data-action="role-menu" onClick={() => setMenuOpen(false)}>Acessar painéis</Button>
         </div>
       </nav>
     </header>

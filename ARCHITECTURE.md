@@ -11,15 +11,18 @@
 - TypeScript valida todo o código React.
 - CSS e ativos atuais foram mantidos; as telas não foram descartadas.
 
+## shadcn/ui
+
+Padrão de componentes do projeto, em `src/components/ui/` (configuração em `components.json`; adicionar com `npx shadcn@latest add <nome>`). Os componentes são vestidos com o Premium Gold (classes de `assets/css`), sem segunda identidade visual. O Tailwind roda pelo plugin do Vite, sem preflight e com prefixo `tw:` (`src/shadcn.css`). Menus suspensos continuam no `GSelect`. Formulários usam React Hook Form e Zod.
+
 ## Compatibilidade temporária
 
-O motor legado (`assets/js`) ainda é o dono do estado dos painéis. `react-bridge.js` expõe esse estado às telas React (`src/panels/engine.ts`) e impede que o motor desenhe as rotas já migradas. Botões com `data-action`, formulários com `data-form` e as janelas (modais) ainda são tratados pelo motor.
+O motor legado (`assets/js`) ainda guarda o estado. `react-bridge.js` o expõe às telas React (`src/panels/engine.ts`). As ações, janelas e formulários dos painéis já são React (`actions.ts`, `modals.ts`, `Overlays.tsx`).
 
 ## Ainda não migrado
 
-- Ações e janelas dos painéis para React, e o estado para o Zustand, para remover a ponte.
-- React Hook Form e Zod nos formulários públicos e nas janelas.
-- shadcn/ui (exige Tailwind no build; decidir antes, por causa da identidade única do DESIGN.md).
+- Estado e dados de demonstração para o Zustand, para remover o motor antigo e a ponte.
+- Formulários públicos (contato, entrada, seleção) para React Hook Form e Zod.
 
 ## Dados e segurança
 

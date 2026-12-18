@@ -1,3 +1,6 @@
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { useState, type FormEvent } from 'react';
 import GSelect from '../components/GSelect';
 import { Icon } from '../panels/ui';
@@ -26,14 +29,14 @@ export default function ValidateCouponPage({ ready }: { ready: boolean }) {
           {!engine ? <p role="status">Carregando…</p> : (
             <form className="panel mt-8 space-y-4" onSubmit={onSubmit}>
               <div>
-                <label className="field-label" htmlFor="validate-partner">Estabelecimento parceiro</label>
+                <Label htmlFor="validate-partner">Estabelecimento parceiro</Label>
                 <GSelect id="validate-partner" name="partner" defaultValue="Café Exemplo" options={engine.state.partners.map((partner) => ({ value: partner.name, label: partner.name }))} />
               </div>
               <div>
-                <label className="field-label" htmlFor="validate-code">Código do cupom *</label>
-                <input className="input-control" id="validate-code" name="code" placeholder="Ex.: GP-7K4P2" required />
+                <Label htmlFor="validate-code">Código do cupom *</Label>
+                <Input id="validate-code" name="code" placeholder="Ex.: GP-7K4P2" required />
               </div>
-              <button className="pill-btn pill-primary" type="submit">Consultar código <Icon engine={engine} name="scan-line" /></button>
+              <Button type="submit">Consultar código <Icon engine={engine} name="scan-line" /></Button>
               <div aria-live="polite">
                 {result && <div className={`validation-result ${result.ok ? 'valid' : 'invalid'}`}><Icon engine={engine} name={result.ok ? 'check-circle-2' : 'alert-circle'} /><strong>{result.message}</strong></div>}
               </div>

@@ -1,4 +1,8 @@
 import type { ReactNode } from 'react';
+import { Badge, type badgeVariants } from '@/components/ui/badge';
+import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Table as DataTable, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import type { VariantProps } from 'class-variance-authority';
 import type { Engine } from './engine';
 
 /* Peças visuais dos painéis, com as mesmas classes usadas no protótipo. */
@@ -18,10 +22,10 @@ export function PageHeading({ title, subtitle, action }: { title: string; subtit
 
 export function Panel({ title, sub, action, className = '', children }: { title: string; sub?: string; action?: ReactNode; className?: string; children: ReactNode }) {
   return (
-    <section className={`panel ${className}`.trim()}>
-      <div className="panel-head"><div><h2 className="panel-title">{title}</h2>{sub && <p className="panel-subtitle">{sub}</p>}</div>{action}</div>
+    <Card className={className}>
+      <CardHeader><div><CardTitle>{title}</CardTitle>{sub && <CardDescription>{sub}</CardDescription>}</div>{action}</CardHeader>
       {children}
-    </section>
+    </Card>
   );
 }
 
@@ -38,7 +42,7 @@ export function Kpi({ engine, label, value, delta, icon = 'activity', tone = 'la
 }
 
 export function Pill({ text, kind = 'neutral' }: { text: ReactNode; kind?: string }) {
-  return <span className={`chip chip-${kind}`}>{text}</span>;
+  return <Badge variant={kind as VariantProps<typeof badgeVariants>['variant']}>{text}</Badge>;
 }
 
 const STATUS_KINDS: Record<string, string[]> = {
@@ -58,16 +62,14 @@ export function StatusChip({ status }: { status: string }) {
 
 export function Table({ headers, rows, empty = 'Nenhum registro encontrado.' }: { headers: string[]; rows: ReactNode[][]; empty?: string }) {
   return (
-    <div className="table-wrap">
-      <table className="data-table">
-        <thead><tr>{headers.map((header) => <th key={header}>{header}</th>)}</tr></thead>
-        <tbody>
-          {rows.length
-            ? rows.map((row, index) => <tr key={index}>{row.map((cell, column) => <td key={column}>{cell}</td>)}</tr>)
-            : <tr><td colSpan={headers.length} className="empty-cell">{empty}</td></tr>}
-        </tbody>
-      </table>
-    </div>
+    <DataTable>
+      <TableHeader><TableRow>{headers.map((header) => <TableHead key={header}>{header}</TableHead>)}</TableRow></TableHeader>
+      <TableBody>
+        {rows.length
+          ? rows.map((row, index) => <TableRow key={index}>{row.map((cell, column) => <TableCell key={column}>{cell}</TableCell>)}</TableRow>)
+          : <TableRow><TableCell colSpan={headers.length} className="empty-cell">{empty}</TableCell></TableRow>}
+      </TableBody>
+    </DataTable>
   );
 }
 

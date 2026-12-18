@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button';
 import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { LoadMoreButton, useLoadMore } from '../pages/LoadMore';
@@ -14,7 +15,7 @@ const projectImage = (engine: Engine, index: number) => assetUrl(engine.images[[
 function Home({ engine }: { engine: Engine }) {
   return (
     <>
-      <PageHeading title="Seu projeto começa aqui" subtitle="Acompanhe ideias, profissionais e conversas em um só lugar." action={<a className="pill-btn pill-primary" href="#/cliente/projetos/novo">Criar projeto <Icon engine={engine} name="plus" /></a>} />
+      <PageHeading title="Seu projeto começa aqui" subtitle="Acompanhe ideias, profissionais e conversas em um só lugar." action={<Button asChild><a href="#/cliente/projetos/novo">Criar projeto <Icon engine={engine} name="plus" /></a></Button>} />
       <div className="grid md:grid-cols-3 gap-4">
         <Kpi engine={engine} label="Projetos ativos" value="02" delta="Em acompanhamento" icon="folder-kanban" />
         <Kpi engine={engine} label="Propostas recebidas" value="03" delta="De profissionais G+" icon="file-check" tone="green" />
@@ -22,7 +23,7 @@ function Home({ engine }: { engine: Engine }) {
       </div>
       <div className="grid xl:grid-cols-[1.35fr_.8fr] gap-5 mt-5">
         <div className="space-y-5">
-          <Panel title="Seus projetos" sub="Continue de onde parou" action={<a className="pill-btn pill-outline" href="#/cliente/projetos">Ver projetos</a>}>
+          <Panel title="Seus projetos" sub="Continue de onde parou" action={<Button asChild variant="outline"><a href="#/cliente/projetos">Ver projetos</a></Button>}>
             <div className="project-list">
               {engine.state.projects.slice(0, 3).map((project, index) => (
                 <div className="project-row" key={project.id}>
@@ -34,7 +35,7 @@ function Home({ engine }: { engine: Engine }) {
               ))}
             </div>
           </Panel>
-          <Panel title="Uma boa conexão para começar" sub="Profissionais em destaque" action={<a className="pill-btn pill-outline" href="#/profissionais">Explorar profissionais</a>}>
+          <Panel title="Uma boa conexão para começar" sub="Profissionais em destaque" action={<Button asChild variant="outline"><a href="#/profissionais">Explorar profissionais</a></Button>}>
             <div className="mini-prof-list">
               {engine.professionals.slice(0, 3).map((item) => (
                 <div className="mini-prof" key={item.id}><img src={assetUrl(item.img)} alt="" /><div><strong>{item.name}</strong><small>{item.specialty}</small></div><a href={`#/profissionais/${item.id}`}>Ver</a></div>
@@ -62,7 +63,7 @@ function Projects({ engine }: { engine: Engine }) {
   const pager = useLoadMore(engine.state.projects);
   return (
     <>
-      <PageHeading title="Meus projetos" subtitle="Organize suas ideias e acompanhe as solicitações enviadas." action={<a className="pill-btn pill-primary" href="#/cliente/projetos/novo">Novo projeto <Icon engine={engine} name="plus" /></a>} />
+      <PageHeading title="Meus projetos" subtitle="Organize suas ideias e acompanhe as solicitações enviadas." action={<Button asChild><a href="#/cliente/projetos/novo">Novo projeto <Icon engine={engine} name="plus" /></a></Button>} />
       <div className="grid-cards-3">
         {pager.shown.map((project, index) => (
           <article className="project-card card-glow" key={project.id}>
@@ -72,7 +73,7 @@ function Projects({ engine }: { engine: Engine }) {
               <h3>{project.name}</h3>
               <p>{project.description || 'Projeto acompanhado pelo Meu Projeto G+'}</p>
               <div className="flex justify-between items-center mt-4"><StatusChip status={project.status} /><small>{project.recipients} destinatário(s)</small></div>
-              <a className="pill-btn pill-outline w-full mt-5" href={`#/cliente/projetos/${project.id}`}>Acompanhar projeto <Icon engine={engine} name="arrow-up-right" /></a>
+              <Button asChild variant="outline" className="w-full mt-5"><a href={`#/cliente/projetos/${project.id}`}>Acompanhar projeto <Icon engine={engine} name="arrow-up-right" /></a></Button>
             </div>
           </article>
         ))}
@@ -86,7 +87,7 @@ function ProjectDetail({ engine, project }: { engine: Engine; project: Project }
   const facts: [string, React.ReactNode][] = [['Tipo', project.type], ['Data de criação', project.date], ['Profissionais selecionados', project.recipients], ['Status atual', <StatusChip status={project.status} />]];
   return (
     <>
-      <PageHeading title={project.name} subtitle="Acompanhe as etapas e as respostas vinculadas a este projeto." action={<a className="pill-btn pill-outline" href="#/cliente/projetos">Voltar aos projetos</a>} />
+      <PageHeading title={project.name} subtitle="Acompanhe as etapas e as respostas vinculadas a este projeto." action={<Button asChild variant="outline"><a href="#/cliente/projetos">Voltar aos projetos</a></Button>} />
       <div className="grid xl:grid-cols-[1fr_.7fr] gap-5">
         <div className="space-y-5">
           <Panel title="Resumo do projeto" sub={project.id}>
@@ -130,7 +131,7 @@ function Requests({ engine }: { engine: Engine }) {
     ]);
   return (
     <>
-      <PageHeading title="Solicitações e propostas" subtitle="Acompanhe os profissionais que receberam seus pedidos e as respostas." action={<a className="pill-btn pill-primary" href="#/cliente/projetos/novo">Novo projeto</a>} />
+      <PageHeading title="Solicitações e propostas" subtitle="Acompanhe os profissionais que receberam seus pedidos e as respostas." action={<Button asChild><a href="#/cliente/projetos/novo">Novo projeto</a></Button>} />
       <div className="tab-row">
         {REQUEST_TABS.map(([id, label]) => <button type="button" key={id} className={`tab-button${tab === id ? ' active' : ''}`} aria-pressed={tab === id} onClick={() => { engine.state.activeTab = id; engine.commit(); }}>{label}</button>)}
       </div>
@@ -148,7 +149,7 @@ function Quotes({ engine }: { engine: Engine }) {
   ]);
   return (
     <>
-      <PageHeading title="Orçamentos de produtos e serviços" subtitle="Acompanhe as solicitações enviadas às lojas. Não há pedidos pagos pelo G+." action={<a className="pill-btn pill-primary" href="#/catalogo">Explorar catálogo</a>} />
+      <PageHeading title="Orçamentos de produtos e serviços" subtitle="Acompanhe as solicitações enviadas às lojas. Não há pedidos pagos pelo G+." action={<Button asChild><a href="#/catalogo">Explorar catálogo</a></Button>} />
       <Panel title="Minhas solicitações" sub="Registro demonstrativo"><Table headers={['Protocolo', 'Loja', 'Itens', 'Status']} rows={rows} empty="Ainda não há solicitações." /></Panel>
     </>
   );
@@ -254,7 +255,7 @@ function Privacy({ engine }: { engine: Engine }) {
           {setting('consent-share', 'Compartilhar briefing com profissionais selecionados', 'Necessário para responder às solicitações que você enviar.', engine.state.consents.shareBriefing)}
           {setting('consent-transactional', 'Receber atualizações transacionais', 'Status de solicitações, propostas e mensagens.', transactional, setTransactional)}
           {setting('consent-marketing', 'Receber novidades e campanhas', 'Comunicações promocionais, com opção de descadastro.', marketing, setMarketing)}
-          <button type="button" className="pill-btn pill-primary mt-5" onClick={save}>Salvar preferências</button>
+          <Button type="button" className="mt-5" onClick={save}>Salvar preferências</Button>
         </div>
         <Panel title="Seus direitos">
           <div className="quick-links">

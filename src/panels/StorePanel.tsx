@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button';
 import GSelect from '../components/GSelect';
 import { LoadMoreButton, useLoadMore } from '../pages/LoadMore';
 import { assetUrl } from '../pages/useLegacyData';
@@ -18,7 +19,7 @@ function Home({ engine }: ScreenProps) {
   const own = engine.state.leads.filter((lead) => lead.store === store.id);
   return (
     <>
-      <PageHeading title={`Olá, ${store.name}. Sua vitrine está em movimento.`} subtitle="Acompanhe contatos, campanhas, pontuação e desempenho da sua loja." action={<a className="pill-btn pill-primary" href="#/lojista/vitrine">Atualizar vitrine <Icon engine={engine} name="arrow-up-right" /></a>} />
+      <PageHeading title={`Olá, ${store.name}. Sua vitrine está em movimento.`} subtitle="Acompanhe contatos, campanhas, pontuação e desempenho da sua loja." action={<Button asChild><a href="#/lojista/vitrine">Atualizar vitrine <Icon engine={engine} name="arrow-up-right" /></a></Button>} />
       <div className="store-context-strip"><div><span>LOJA ATIVA</span><strong>{store.name}</strong><small>{store.segment} · Representante: {store.rep}</small></div><a href="#/lojista/lojas">Trocar loja <Icon engine={engine} name="chevrons-up-down" /></a></div>
       <div className="grid md:grid-cols-4 gap-4">
         <Kpi engine={engine} label="Visualizações" value="1.284" delta="+12% no período" icon="eye" />
@@ -28,7 +29,7 @@ function Home({ engine }: ScreenProps) {
       </div>
       <div className="grid xl:grid-cols-[1.15fr_.85fr] gap-5 mt-5">
         <div className="space-y-5">
-          <Panel title="Leads recentes" sub="Contatos e oportunidades vinculados à loja" action={<a className="pill-btn pill-outline" href="#/lojista/leads">Abrir CRM</a>}>
+          <Panel title="Leads recentes" sub="Contatos e oportunidades vinculados à loja" action={<Button asChild variant="outline"><a href="#/lojista/leads">Abrir CRM</a></Button>}>
             <div className="activity-list">
               {(own.length ? own : engine.state.leads).slice(0, 3).map((lead) => (
                 <div className="activity-row" key={lead.id}><span className="activity-icon"><Icon engine={engine} name="user-round" /></span><div><strong>{lead.name}</strong><small>{lead.detail} · {lead.value}</small></div><StatusChip status={lead.stage} /></div>
@@ -241,7 +242,7 @@ function Team({ engine }: ScreenProps) {
           ['Equipe comercial', 'Atendimento', store.name, 'Leads e contatos', <Pill text="Ativo" kind="success" />],
           ['Novo colaborador', 'A convidar', store.name, 'Definir acesso', <Pill text="Convite pendente" kind="warning" />],
         ]} />
-        <button type="button" className="pill-btn pill-primary mt-5" data-action="invite-member">Convidar pessoa <Icon engine={engine} name="plus" /></button>
+        <Button type="button" className="mt-5" data-action="invite-member">Convidar pessoa <Icon engine={engine} name="plus" /></Button>
       </div>
       <div className="detail-side-note mt-5">Vínculos de referência do documento do cliente: Jogi Mutó representa Belém Shopping Vidros, GlassSystem e Voraus Door; Paulo Lopes representa Bontempo e Uniflex Belém. A permissão precisa ser concedida por loja.</div>
     </>
