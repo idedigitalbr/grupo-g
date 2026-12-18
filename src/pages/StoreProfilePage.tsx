@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { useParams } from 'react-router-dom';
 import PublicLayout from './PublicLayout';
 import { photoUrl, tips } from './TipsPage';
@@ -755,6 +755,66 @@ function StoreSidebar({ store }: { store: LegacyStore }) {
   );
 }
 
+/* ---------- Avaliações (aba Sobre): carrossel com 6, três por vez ---------- */
+
+function StoreReviews({ storeId }: { storeId: string }) {
+  const track = useRef<HTMLDivElement>(null);
+  const move = (direction: number) => {
+    const element = track.current;
+    element?.scrollBy?.({ left: direction * element.clientWidth, behavior: 'smooth' });
+  };
+
+  return (
+    <section className="gps-reviews" aria-labelledby="gps-avaliacoes-heading">
+      <div className="gps-reviews-head">
+        <p className="gps-reviews-kicker">Avaliações no Google</p>
+        <h2 id="gps-avaliacoes-heading">O que nossos clientes dizem no Google.</h2>
+        <div className="gps-reviews-summary">
+          <div className="gps-stars-row" aria-hidden="true">
+            <StarFilledIcon /><StarFilledIcon /><StarFilledIcon /><StarFilledIcon /><StarFilledIcon />
+          </div>
+          <span className="gps-reviews-score">Classificação 4,9 de 5,0 estrelas</span>
+          <span className="gps-reviews-count">438 avaliações no Google</span>
+        </div>
+      </div>
+
+      <div className="gps-reviews-grid" ref={track} tabIndex={0} role="group" aria-label="Avaliações de clientes">
+        {GOOGLE_REVIEWS.slice(0, 6).map((review) => (
+          <article className="gps-review-card" key={review.name}>
+            <div className="gps-review-author">
+              <div className="gps-review-avatar" aria-hidden="true">{review.initials}</div>
+              <div className="min-w-0">
+                <h3>{review.name}</h3>
+                <p>{review.meta}</p>
+              </div>
+            </div>
+            <div className="gps-review-stars-line">
+              <div className="gps-stars-row" aria-label="5 de 5 estrelas">
+                <StarFilledIcon /><StarFilledIcon /><StarFilledIcon /><StarFilledIcon /><StarFilledIcon />
+              </div>
+              <span className="gps-review-time">{review.time}</span>
+            </div>
+            <p className="gps-review-quote">{review.quote}</p>
+          </article>
+        ))}
+      </div>
+
+      <div className="gps-reviews-cta">
+        <button type="button" className="gps-reviews-arrow" aria-label="Avaliações anteriores" onClick={() => move(-1)}>
+          <ChevronLeftIcon />
+        </button>
+        <button type="button" className="gps-btn-whatsapp" data-action="request-store-contact" data-id={storeId}>
+          <WhatsAppIcon />
+          <span>Pedir orçamento</span>
+        </button>
+        <button type="button" className="gps-reviews-arrow" aria-label="Próximas avaliações" onClick={() => move(1)}>
+          <ChevronRightIcon />
+        </button>
+      </div>
+    </section>
+  );
+}
+
 /* ---------- Página principal ---------- */
 
 export default function StoreProfilePage({ ready }: { ready: boolean }) {
@@ -765,7 +825,6 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
   const catalogLimit = useListLimit(`${id}|${tab}|${selectedCategory}`);
   const tipsLimit = useListLimit(id);
   const couponsLimit = useListLimit(id);
-  const reviewsLimit = useListLimit(id);
   const [copiedCode, setCopiedCode] = useState('');
   const [cashbackActive, setCashbackActive] = useState(false);
   const [sidebarMode, setSidebarMode] = useState(readSidebarMode);
@@ -1083,54 +1142,6 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                   </div>
                 </section>
 
-                {/* 4. Avaliações no Google */}
-                <section className="gps-reviews" aria-labelledby="gps-avaliacoes-heading">
-                  <div className="gps-reviews-head">
-                    <p className="gps-reviews-kicker">Avaliações no Google</p>
-                    <h2 id="gps-avaliacoes-heading">O que nossos clientes dizem no Google.</h2>
-                    <div className="gps-reviews-summary">
-                      <div className="gps-stars-row" aria-hidden="true">
-                        <StarFilledIcon /><StarFilledIcon /><StarFilledIcon /><StarFilledIcon /><StarFilledIcon />
-                      </div>
-                      <span className="gps-reviews-score">Classificação 4,9 de 5,0 estrelas</span>
-                      <span className="gps-reviews-count">438 avaliações no Google</span>
-                    </div>
-                  </div>
-
-                  <div className="gps-reviews-grid">
-                    {GOOGLE_REVIEWS.slice(0, reviewsLimit.limit).map((review) => (
-                      <article className="gps-review-card" key={review.name}>
-                        <div className="gps-review-author">
-                          <div className="gps-review-avatar" aria-hidden="true">{review.initials}</div>
-                          <div className="min-w-0">
-                            <h3>{review.name}</h3>
-                            <p>{review.meta}</p>
-                          </div>
-                        </div>
-                        <div className="gps-review-stars-line">
-                          <div className="gps-stars-row" aria-label="5 de 5 estrelas">
-                            <StarFilledIcon /><StarFilledIcon /><StarFilledIcon /><StarFilledIcon /><StarFilledIcon />
-                          </div>
-                          <span className="gps-review-time">{review.time}</span>
-                        </div>
-                        <p className="gps-review-quote">{review.quote}</p>
-                      </article>
-                    ))}
-                  </div>
-                  {GOOGLE_REVIEWS.length > reviewsLimit.limit && <LoadMoreButton onClick={reviewsLimit.more} />}
-
-                  <div className="gps-reviews-cta">
-                    <button
-                      type="button"
-                      className="gps-btn-whatsapp"
-                      data-action="request-store-contact"
-                      data-id={store.id}
-                    >
-                      <WhatsAppIcon />
-                      <span>Pedir orçamento</span>
-                    </button>
-                  </div>
-                </section>
               </>
             )}
 
@@ -1390,6 +1401,8 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                     </div>
                   </dl>
                 </div>
+
+                <StoreReviews storeId={store.id} />
               </section>
             )}
           </div>

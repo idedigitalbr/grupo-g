@@ -583,10 +583,8 @@ test('página da loja segue o layout da vitrine do print em desktop e celular', 
   await expect(page.getByRole('button', { name: /Copiado:/ })).toBeVisible();
   await expect(page.getByText('até 10%')).toBeVisible();
 
-  // Avaliações no Google e CTA
-  await expect(page.getByRole('heading', { name: 'O que nossos clientes dizem no Google.', level: 2 })).toBeVisible();
-  await expect(page.locator('.gps-review-card')).toHaveCount(18);
-  await expect(page.getByRole('button', { name: 'Pedir orçamento' })).toBeVisible();
+  // Avaliações ficam só na aba Sobre
+  await expect(page.locator('.gps-review-card')).toHaveCount(0);
 
   // Sidebar escura interativa
   const sidebar = page.locator('.gps-sidebar');
@@ -618,6 +616,12 @@ test('página da loja segue o layout da vitrine do print em desktop e celular', 
   await tabs.getByRole('link', { name: 'Sobre' }).click();
   await expect(page).toHaveURL(/#\/lojas\/amx-futura\/sobre$/);
   await expect(page.getByRole('heading', { name: 'Nossa História e Trajetória', level: 2 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'O que nossos clientes dizem no Google.', level: 2 })).toBeVisible();
+  await expect(page.locator('.gps-review-card')).toHaveCount(6);
+  const reviews = page.getByRole('group', { name: 'Avaliações de clientes' });
+  await page.getByRole('button', { name: 'Próximas avaliações' }).click();
+  await expect.poll(() => reviews.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
+  await expect(page.getByRole('button', { name: 'Pedir orçamento' })).toBeVisible();
 
   // Celular sem estouro lateral
   await page.setViewportSize({ width: 390, height: 844 });

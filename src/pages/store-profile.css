@@ -950,16 +950,36 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* carrossel: 1 card no celular, 2 no tablet, 3 no computador; sem barra de rolagem */
 .gps-reviews-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
   gap: 12px;
   align-items: stretch;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: 16px;
 }
 
-@media (min-width: 720px) {
+.gps-reviews-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.gps-reviews-grid > * {
+  scroll-snap-align: start;
+}
+
+@media (min-width: 640px) {
   .gps-reviews-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-columns: calc((100% - 12px) / 2);
+  }
+}
+
+@media (min-width: 900px) {
+  .gps-reviews-grid {
+    grid-auto-columns: calc((100% - 24px) / 3);
   }
 }
 
@@ -1032,9 +1052,28 @@
 }
 
 .gps-reviews-cta {
-  margin-top: 20px;
+  margin-top: 16px;
   display: flex;
+  align-items: center;
   justify-content: center;
+  gap: 14px;
+}
+
+.gps-reviews-arrow {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 9999px;
+  border: 1px solid var(--gps-outline);
+  background: var(--gps-surface-lowest);
+  color: var(--gps-on-surface);
+}
+
+.gps-reviews-arrow:hover {
+  background: var(--gps-primary);
+  color: var(--gps-on-primary);
 }
 
 /* ---------- Sidebar Escura Unificada ---------- */
