@@ -1,8 +1,10 @@
 /* Aba "Vitrine" da loja: segue a ordem de seções do layout de referência. */
 import { useRef, useState, type CSSProperties } from 'react';
 import {
-  ArrowRight, Droplet, Heart, Layers, LayoutGrid, Lamp, Maximize, Pause, Play, Volume2, VolumeX,
+  ArrowRight, Droplet, Heart, Layers, LayoutGrid, Lamp, Maximize, Pause, Play, Volume2, VolumeX, X,
 } from 'lucide-react';
+import { Dialog as DialogPrimitive } from 'radix-ui';
+import { Dialog, DialogClose, DialogTitle, DialogTrigger } from '../components/ui/dialog';
 import { assetUrl, type LegacyProduct } from './useLegacyData';
 import './store-vitrine.css';
 
@@ -36,12 +38,15 @@ const clock = (seconds: number) => {
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
 };
 
-/* Um único vídeo, com controles desenhados na identidade G+ (sem os do navegador). */
-function StoreTour({ storeName }: { storeName: string }) {
+const TOUR_VIDEO = 'assets/video/hero-topo-gmais.mp4';
+
+const TourTitle = () => <span className="gpv-tour-title">Tour pela<br />nossa loja</span>;
+
+/* Tocador da janela, com controles desenhados na identidade G+ (sem os do navegador). */
+function TourPlayer({ storeName }: { storeName: string }) {
   const frame = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
-  const [started, setStarted] = useState(false);
   const [muted, setMuted] = useState(false);
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -54,33 +59,30 @@ function StoreTour({ storeName }: { storeName: string }) {
   };
 
   return (
-    <div className="gpv-tour" ref={frame}>
+    <div className="gpv-player" ref={frame}>
       <video
         ref={video}
-        src={assetUrl('assets/video/hero-topo-gmais.mp4')}
+        src={assetUrl(TOUR_VIDEO)}
         poster={photo('14')}
-        preload="metadata"
+        autoPlay
         playsInline
         muted={muted}
         aria-label={`Tour em vídeo pela loja ${storeName}`}
         onClick={toggle}
-        onPlay={() => { setPlaying(true); setStarted(true); }}
+        onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onTimeUpdate={(event) => setTime(event.currentTarget.currentTime)}
         onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
       />
-      {!started && <p className="gpv-tour-title">Tour pela<br />nossa loja</p>}
       {!playing && (
-        <button type="button" className="gpv-play" aria-label="Reproduzir o tour em vídeo" onClick={toggle}>
+        <button type="button" className="gpv-play" aria-label="Continuar o vídeo" onClick={toggle}>
           <Play aria-hidden="true" />
         </button>
       )}
       <div className="gpv-controls">
-        {started && (
-          <button type="button" aria-label={playing ? 'Pausar' : 'Continuar'} onClick={toggle}>
-            {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
-          </button>
-        )}
+        <button type="button" aria-label={playing ? 'Pausar' : 'Reproduzir'} onClick={toggle}>
+          {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
+        </button>
         <input
           type="range"
           min={0}
@@ -104,6 +106,46 @@ function StoreTour({ storeName }: { storeName: string }) {
         </button>
       </div>
     </div>
+  );
+}
+
+/* Capa do tour: o clique abre o vídeo numa janela quase em tela cheia. */
+function StoreTour({ storeName }: { storeName: string }) {
+  const [duration, setDuration] = useState(0);
+
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <button type="button" className="gpv-tour" aria-label="Reproduzir o tour em vídeo">
+          <video
+            src={assetUrl(TOUR_VIDEO)}
+            poster={photo('14')}
+            preload="metadata"
+            muted
+            tabIndex={-1}
+            aria-hidden="true"
+            onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
+          />
+          <span className="gpv-shade" aria-hidden="true" />
+          <TourTitle />
+          <span className="gpv-play" aria-hidden="true"><Play /></span>
+          <span className="gpv-controls" aria-hidden="true">
+            <span className="gpv-track" />
+            <span>0:00 / {clock(duration)}</span>
+            <Volume2 />
+            <Maximize />
+          </span>
+        </button>
+      </DialogTrigger>
+      <DialogPrimitive.Portal>
+        <DialogPrimitive.Overlay className="gpv-modal-backdrop" />
+        <DialogPrimitive.Content className="gpv-modal" aria-describedby={undefined}>
+          <DialogTitle className="sr-only">Tour pela loja {storeName}</DialogTitle>
+          <DialogClose className="gpv-modal-close" aria-label="Fechar o vídeo"><X aria-hidden="true" /></DialogClose>
+          <TourPlayer storeName={storeName} />
+        </DialogPrimitive.Content>
+      </DialogPrimitive.Portal>
+    </Dialog>
   );
 }
 
