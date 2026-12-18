@@ -1,0 +1,36 @@
+import { expect, test } from '@playwright/test';
+
+const crawlRoutes = ['/', '/sobre', '/lojas', '/profissionais', '/catalogo', '/dicas', '/beneficios', '/eventos', '/connect', '/campanhas', '/business', '/contatos', '/ajuda'];
+
+test('links internos das telas públicas apontam para páginas que renderizam', async ({ page }) => {
+  const seen = new Set<string>();
+  const problems: string[] = [];
+
+  for (const route of crawlRoutes) {
+    await page.goto(`./#${route}`);
+    await page.waitForLoadState('networkidle');
+    const hrefs = await page.evaluate(() =>
+      [...document.querySelectorAll('a[href^="#/"]')]
+        .map((link) => link.getAttribute('href') ?? '')
+        .filter((href) => href.length > 2),
+    );
+    hrefs.forEach((href) => seen.add(href));
+  }
+
+  for (const href of [...seen].sort()) {
+    const errors: string[] = [];
+    const onError = (error: Error) => errors.push(error.message);
+    page.on('pageerror', onError);
+    await page.goto(`./${href}`);
+    await page.waitForLoadState('networkidle');
+    page.off('pageerror', onError);
+
+    const text = (await page.locator('body').innerText()).trim();
+    if (errors.length) problems.push(`${href}: erro de página (${errors[0]})`);
+    if (text.length < 40) problems.push(`${href}: página praticamente vazia`);
+    if (/não encontrad[oa]/i.test(text)) problems.push(`${href}: contém "não encontrado"`);
+  }
+
+  console.log(`Links únicos verificados: ${seen.size}`);
+  expect(problems).toEqual([]);
+});
