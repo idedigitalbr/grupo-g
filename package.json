@@ -10,10 +10,9 @@
     "preview": "vite preview",
     "lint": "eslint src",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run && node tests/smoke-routes.cjs",
+    "test": "vitest run",
     "test:unit": "vitest run",
-    "test:e2e": "playwright test",
-    "serve:legacy": "python -m http.server 5500"
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.22",

@@ -1,3 +1,4 @@
+import { Checkbox } from '@/components/ui/checkbox';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -134,14 +135,14 @@ export default function ProjectWizard({ engine }: { engine: Engine }) {
               <div className="recipient-list">
                 {engine.professionals.slice(0, 4).map((professional) => (
                   <label className="recipient-option" key={professional.id}>
-                    <input type="checkbox" name="recipients" value={professional.id} defaultChecked={draft.recipients?.includes(professional.id)} />
+                    <Checkbox name="recipients" value={professional.id} defaultChecked={draft.recipients?.includes(professional.id)} />
                     <img src={assetUrl(professional.img)} alt="" />
                     <span><strong>{professional.name}</strong><small>{professional.specialty}</small></span>
                     <span className="recipient-stars">{professional.stars} ★</span>
                   </label>
                 ))}
               </div>
-              <label className="consent-row"><input type="checkbox" name="consent" defaultChecked={Boolean(draft.consent)} /> Autorizo o compartilhamento deste briefing com os profissionais selecionados para que possam responder à solicitação.</label>
+              <label className="consent-row"><Checkbox name="consent" defaultChecked={Boolean(draft.consent)} /> Autorizo o compartilhamento deste briefing com os profissionais selecionados para que possam responder à solicitação.</label>
               <div className="detail-side-note">A contratação e a negociação acontecem diretamente entre cliente e profissional. O G+ organiza a conexão e o acompanhamento.</div>
             </>
           )}

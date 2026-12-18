@@ -15,13 +15,9 @@
 
 Padrão de componentes do projeto, em `src/components/ui/` (configuração em `components.json`; adicionar com `npx shadcn@latest add <nome>`). Os componentes são vestidos com o Premium Gold (classes de `assets/css`), sem segunda identidade visual. O Tailwind roda pelo plugin do Vite, sem preflight e com prefixo `tw:` (`src/shadcn.css`). Menus suspensos continuam no `GSelect`. Formulários usam React Hook Form e Zod.
 
-## Compatibilidade temporária
+## Dados de demonstração
 
-O motor legado (`assets/js`) ainda guarda o estado. `react-bridge.js` o expõe às telas React (`src/panels/engine.ts`). As ações, janelas e formulários dos painéis já são React (`actions.ts`, `modals.ts`, `Overlays.tsx`).
-
-## Ainda não migrado
-
-- Estado e dados de demonstração para o Zustand, para remover o motor antigo e a ponte.
+Os exemplos ficam em `src/data/demo/` (JSON). O estado é guardado pelo Zustand em `src/stores/demoStore.ts`, na mesma chave do navegador de antes. `src/panels/demoEngine.ts` reúne consultas e regras; `actions.ts`, `modals.ts`, `Overlays.tsx` e `PublicActions.tsx` tratam botões e janelas.
 
 ## Dados e segurança
 

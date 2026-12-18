@@ -37,7 +37,18 @@ export function modalConfig(engine: Engine, name: string, id: string): ModalConf
   };
 
   switch (name) {
-    case 'new-campaign': return {
+    case 'request-store-contact': {
+      const store = engine.stores.find((item) => item.id === id) ?? engine.stores.find((item) => item.id === state.activeStoreId) ?? engine.stores[0];
+      return {
+        title: 'Solicitar contato da loja', desc: `Envie uma solicitação de contato para ${store.name}. A loja receberá o registro no CRM demonstrativo.`,
+        fields: [required('name', 'Seu nome'), required('contact', 'E-mail ou telefone', { placeholder: 'Como a loja pode retornar?' }), select('subject', 'Assunto', ['Produto ou solução', 'Orçamento', 'Visita ao showroom', 'Informações gerais']), area('message', 'Mensagem', '', 'Conte o que você procura.')],
+        submit: (d) => {
+          state.leads.unshift({ id: stamp('LD'), name: d.name, contact: d.contact, detail: `${d.subject}: ${d.message || 'Solicitação de contato'}`, value: 'A definir', stage: 'Novo contato', store: store.id });
+          engine.addNotification('Solicitação enviada à loja', `Seu pedido de contato para ${store.name} foi registrado.`);
+          save(`Solicitou contato de ${store.name}`, 'Portal público', 'Solicitação de contato enviada à loja.');
+        },
+      };
+    }    case 'new-campaign': return {
       title: 'Criar campanha', desc: 'Configure uma ação comercial e os canais de divulgação.',
       fields: [required('name', 'Nome da campanha', { placeholder: 'Ex.: Semana dos ambientes' }), select('store', 'Loja responsável', storeNames(), engine.currentStoreName()), select('audience', 'Público', ['Arquitetos e clientes', 'Profissionais', 'Clientes', 'Lojistas', 'Todos']), required('period', 'Período', { placeholder: 'Ex.: 01–15 jan, 2027' }), { name: 'channels', label: 'Canais de divulgação', type: 'checks', options: ['Portal', 'Instagram', 'WhatsApp', 'E-mail'], values: ['Portal', 'Instagram'] }, area('description', 'Descrição e regras')],
       submit: (d) => { state.campaigns.unshift({ id: stamp('CMP'), name: d.name, audience: d.audience, period: d.period, status: 'Agendada', reach: '—', store: storeByName(d.store).id, channels: d.channels, description: d.description }); save(`Criou campanha ${d.name}`, 'Campanhas', 'Campanha criada como agendada.'); },

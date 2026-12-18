@@ -2,7 +2,6 @@ import { expect, test } from '@playwright/test';
 
 test('as dicas React abrem o artigo e voltam à lista', async ({ page }) => {
   await page.goto('./#/dicas');
-  await expect(page.locator('#app')).toBeHidden();
   await expect(page.getByRole('heading', { name: 'Inspiração e conhecimento.' })).toBeVisible();
   await page.getByRole('link', { name: 'Ler artigo' }).first().click();
   await expect(page.getByRole('heading', { name: 'Como escolher o acabamento ideal para sua cozinha' })).toBeVisible();
@@ -34,13 +33,11 @@ test('login demonstrativo oferece troca de perfil e menu público funciona no ce
   await expect(page.getByText('Escolha com qual perfil entrar')).toBeVisible();
   await page.getByRole('link', { name: /Cliente/ }).click();
   await expect(page).toHaveURL(/#\/cliente$/);
-  await expect(page.locator('#app')).toBeHidden();
   await expect(page.locator('#root .react-panel-host .dashboard-shell')).toBeVisible();
 });
 
 test('catálogo React filtra e preserva seleção para orçamento', async ({ page }) => {
   await page.goto('./#/catalogo');
-  await expect(page.locator('#app')).toBeHidden();
   await page.getByRole('textbox', { name: 'Buscar' }).fill('Cadeira Aurora');
   await expect(page.getByText('1 solução', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Adicionar Cadeira Aurora à seleção' }).click();
@@ -48,7 +45,6 @@ test('catálogo React filtra e preserva seleção para orçamento', async ({ pag
   await page.reload();
   await expect(page.getByRole('link', { name: 'Minha seleção (1)' })).toBeVisible();
   await page.getByRole('link', { name: 'Minha seleção (1)' }).click();
-  await expect(page.locator('#app')).toBeHidden();
   await expect(page.getByRole('heading', { name: 'Minha seleção de orçamento.' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Cadeira Aurora', exact: true })).toBeVisible();
   await page.getByRole('textbox', { name: 'Seu nome *' }).fill('Cliente Exemplo');
@@ -70,7 +66,6 @@ test('diretório React filtra e abre o perfil da loja', async ({ page }) => {
   await expect(page.getByText('1 loja e showroom encontrado', { exact: true })).toBeVisible();
   await page.getByRole('link', { name: 'Visitar loja' }).first().click();
   await expect(page).toHaveURL(/#\/lojas\/bontempo$/);
-  await expect(page.locator('#app')).toBeHidden();
   await expect(page.getByRole('heading', { name: 'Bontempo Belém', level: 1 })).toBeVisible();
 });
 
@@ -81,7 +76,6 @@ test('diretório de arquitetos filtra por tipo de projeto e abre o perfil', asyn
   await expect(page.locator('.gpd-pro-card').first()).toContainText('Pedro Martins');
   await page.getByRole('link', { name: 'Ver perfil de Pedro Martins' }).click();
   await expect(page).toHaveURL(/#\/profissionais\/pedro-martins$/);
-  await expect(page.locator('#app')).toBeHidden();
   await expect(page.getByRole('heading', { name: 'Pedro Martins', level: 1 })).toBeVisible();
 });
 
@@ -113,7 +107,6 @@ test('benefícios, campanhas e Connect aparecem no React', async ({ page }) => {
     ['business', 'Mais oportunidades para quem projeta, fornece e realiza.'],
   ]) {
     await page.goto(`./#/${path}`);
-    await expect(page.locator('#app')).toBeHidden();
     await expect(page.getByRole('heading', { name: heading })).toBeVisible();
   }
 });
@@ -122,7 +115,7 @@ test('perfil React registra contato que aparece no CRM legado', async ({ page })
   await page.goto('./#/lojas/bontempo');
   await expect(page.getByRole('heading', { name: 'Bontempo Belém', level: 1 })).toBeVisible();
   await page.getByRole('button', { name: /Solicitar cotação/i }).first().click();
-  const modal = page.locator('#modal-root');
+  const modal = page.getByRole('dialog');
   await expect(modal.getByRole('heading', { name: 'Solicitar contato da loja' })).toBeVisible();
   await modal.getByLabel('Seu nome').fill('Cliente Teste');
   await modal.getByLabel('E-mail ou telefone').fill('cliente@example.com');
@@ -159,7 +152,6 @@ test('abas de loja e profissional preservam navegação para produtos e portfól
 test('home segue o print: header transparente, vídeo de fundo tocando, logo e EM BREVE menores', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('./#/');
-  await expect(page.locator('#app')).toBeHidden();
 
   const main = page.locator('#root > main.pg-home-splash');
   await expect(main).toBeVisible();
@@ -407,7 +399,6 @@ test('paineis internos rodam dentro do React e navegam na SPA', async ({ page })
   const routes = ['/cliente', '/profissional', '/lojista', '/parceiro', '/colaborador', '/admin', '/orcamento'];
   for (const route of routes) {
     await page.goto(`./#${route}`);
-    await expect(page.locator('#app')).toBeHidden();
     const host = page.locator('#root .react-panel-host');
     await expect(host).toBeVisible();
     await expect
@@ -436,7 +427,6 @@ test('sub-rotas dos paineis renderizam dentro do React em cada perfil', async ({
 
   for (const route of deepRoutes) {
     await page.goto(`./#${route}`);
-    await expect(page.locator('#app')).toBeHidden();
     const host = page.locator('#root .react-panel-host');
     await expect(host).toBeVisible();
     await expect
@@ -509,7 +499,6 @@ test('cabeçalho e rodapé públicos seguem o visual compacto com busca e links 
 test('página do arquiteto segue layout editorial com menu único e troca de abas', async ({ page }) => {
   await page.setViewportSize({ width: 1022, height: 1491 });
   await page.goto('./#/profissionais/marina-cavalcante');
-  await expect(page.locator('#app')).toBeHidden();
   await expect(page.getByRole('heading', { name: 'Marina Cavalcante', level: 1 })).toBeVisible();
 
   const headerNav = page.locator('#root > header.gph-header').getByRole('navigation', { name: 'Navegação principal' });
@@ -528,7 +517,6 @@ test('página do arquiteto segue layout editorial com menu único e troca de aba
 test('página sobre usa cabeçalho padrão com menu único', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('./#/sobre');
-  await expect(page.locator('#app')).toBeHidden();
   await expect(page.getByRole('heading', { name: 'Sobre o G+', level: 1 })).toBeVisible();
   const headerNav = page.locator('#root > header.gph-header').getByRole('navigation', { name: 'Navegação principal' });
   await expect(headerNav.getByRole('link')).toHaveText(['Lojas', 'Arquitetos']);
@@ -540,7 +528,6 @@ test('página da loja segue o layout da vitrine do print em desktop e celular', 
 
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('./#/lojas/amx-futura');
-  await expect(page.locator('#app')).toBeHidden();
   await expect(page.getByRole('heading', { name: 'AMX Futura', level: 1 })).toBeVisible();
 
   const headerNav = page.locator('#root > header.gph-header').getByRole('navigation', { name: 'Navegação principal' });

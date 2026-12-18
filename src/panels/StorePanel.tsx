@@ -1,3 +1,4 @@
+import { Checkbox } from '@/components/ui/checkbox';
 import { Button } from '@/components/ui/button';
 import GSelect from '../components/GSelect';
 import { LoadMoreButton, useLoadMore } from '../pages/LoadMore';
@@ -209,7 +210,7 @@ function Points({ engine }: ScreenProps) {
       <div className="grid xl:grid-cols-[.8fr_1fr] gap-5">
         <ProfileForm engine={engine} type="launch-points" submitLabel="Registrar pontuação" onSave={launch}
           header={<div><span className="section-kicker">NOVA PONTUAÇÃO</span><h2 className="display text-2xl mt-2 text-gplus-plum">Registrar compra</h2><p className="panel-subtitle">A confirmação gera comprovante para a loja, o profissional e a administração.</p></div>}
-          footer={<label className="consent-row"><input type="checkbox" required /> Confirmo que os dados do lançamento foram conferidos.</label>}
+          footer={<label className="consent-row"><Checkbox required /> Confirmo que os dados do lançamento foram conferidos.</label>}
           fields={[
             { name: 'professional', label: 'Profissional', value: 'Marina Cavalcante', options: engine.professionals.map((item) => item.name) },
             { name: 'amount', label: 'Valor da compra', placeholder: 'R$ 0,00', required: true },

@@ -1,4 +1,6 @@
+import { Checkbox } from '@/components/ui/checkbox';
 import { useMemo, useRef, useState, type ReactNode } from 'react';
+import ProfessionalCard from '../components/ProfessionalCard';
 import PromoGrid from '../components/PromoGrid';
 import PublicLayout from './PublicLayout';
 import { assetUrl, useLegacyData, type LegacyProfessional, type LegacyStore } from './useLegacyData';
@@ -19,7 +21,6 @@ const StarIcon = ({ className }: { className?: string }) => <svg className={clas
 const GridIcon = ({ className }: { className?: string }) => <Ico className={className}><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></Ico>;
 const FunnelIcon = ({ className }: { className?: string }) => <Ico className={className}><path d="M3 5h18l-7 8v6l-4 2v-8z" /></Ico>;
 const ArrowRightIcon = ({ className }: { className?: string }) => <Ico className={className}><path d="M4 12h15" /><path d="m13 6 6 6-6 6" /></Ico>;
-const CheckIcon = ({ className }: { className?: string }) => <Ico className={className}><path d="m5 12 4 4 10-10" /></Ico>;
 const SofaIcon = ({ className }: { className?: string }) => <Ico className={className}><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3" /><path d="M3 11a2 2 0 0 1 2 2v3h14v-3a2 2 0 0 1 2-2" /><path d="M5 19v-3M19 19v-3" /></Ico>;
 const TileIcon = ({ className }: { className?: string }) => <Ico className={className}><rect x="3" y="3" width="8" height="8" rx="1" /><rect x="13" y="3" width="8" height="8" rx="1" /><rect x="3" y="13" width="8" height="8" rx="1" /><rect x="13" y="13" width="8" height="8" rx="1" /></Ico>;
 const StoneIcon = ({ className }: { className?: string }) => <Ico className={className}><path d="m12 3 9 6-9 12L3 9z" /><path d="M3 9h18M12 3v18M7.5 9 12 21l4.5-12" /></Ico>;
@@ -177,34 +178,6 @@ function StoreCard({ item }: { item: LegacyStore }) {
         <div className="gpd-store-foot">
           <span className="gpd-card-loc"><PinIcon />{item.city}</span>
           <a className="gpd-card-btn gpd-store-link" href={`#/lojas/${item.id}`} aria-label={`Visitar loja ${item.name}`}>Visitar loja <ArrowRightIcon /></a>
-        </div>
-      </div>
-    </article>
-  );
-}
-
-function ProfessionalCard({ item }: { item: LegacyProfessional }) {
-  const types = projectTypesOf(item);
-  const tags = types.length ? types : [item.specialty];
-  return (
-    <article className="gpd-card gpd-pro-card">
-      {item.cover && <img className="gpd-pro-bg" src={assetUrl(item.cover)} alt="" aria-hidden="true" loading="lazy" />}
-      <div className="gpd-card-media gpd-pro-media">
-        <img src={assetUrl(item.img)} alt={`Foto de ${item.name}`} loading="lazy" />
-      </div>
-      <div className="gpd-card-body">
-        <span className="gpd-pro-kicker">{item.role}</span>
-        <h3>{item.name}</h3>
-        <p className="gpd-pro-desc">{item.specialty}</p>
-        <div className="gpd-pro-meta">
-          <span><PinIcon />{item.place}</span>
-          <span><MonitorIcon />Presencial e online</span>
-          <span><StarIcon className="is-gold" /><strong>{item.score}</strong> (demonstrativa)</span>
-        </div>
-        <div className="gpd-pro-tags">{tags.map((tag) => <span className="gpd-pro-tag" key={tag}>{tag}</span>)}</div>
-        <div className="gpd-pro-actions">
-          <a className="gpd-card-btn gpd-pro-btn" href={`#/profissionais/${item.id}`} aria-label={`Ver perfil de ${item.name}`}>Ver perfil <ArrowRightIcon /></a>
-          <button className="gpd-pro-ghost" type="button" data-action="request-professional" data-id={item.id}>Solicitar contato</button>
         </div>
       </div>
     </article>
@@ -523,8 +496,7 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
                     <div className="gpd-check-list">
                       {STORE_CATEGORIES.map((category) => (
                         <label className="gpd-check" key={category}>
-                          <input type="checkbox" checked={categories.includes(category)} onChange={() => toggleCategory(category)} />
-                          <span className="gpd-check-box"><CheckIcon /></span>
+                          <Checkbox className="gpd-check-box" checked={categories.includes(category)} onCheckedChange={() => toggleCategory(category)} />
                           <span>{category}</span>
                         </label>
                       ))}
@@ -549,14 +521,12 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
                     <div className="gpd-field-label">Tipo de projeto</div>
                     <div className="gpd-check-list">
                       <label className="gpd-check">
-                        <input type="checkbox" checked={types.length === 0} onChange={() => { setTypes([]); resetPage(); }} />
-                        <span className="gpd-check-box"><CheckIcon /></span>
+                        <Checkbox className="gpd-check-box" checked={types.length === 0} onCheckedChange={() => { setTypes([]); resetPage(); }} />
                         <span>Todos os tipos</span>
                       </label>
                       {PROJECT_TYPES.map((type) => (
                         <label className="gpd-check" key={type}>
-                          <input type="checkbox" checked={types.includes(type)} onChange={() => toggleType(type)} />
-                          <span className="gpd-check-box"><CheckIcon /></span>
+                          <Checkbox className="gpd-check-box" checked={types.includes(type)} onCheckedChange={() => toggleType(type)} />
                           <span>{type}</span>
                         </label>
                       ))}
@@ -568,13 +538,11 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
                     <div className="gpd-field-label">Formato de atendimento</div>
                     <div className="gpd-check-list">
                       <label className="gpd-check">
-                        <input type="checkbox" checked={formats.includes('presencial')} onChange={() => { setAttendance(''); toggleFormat('presencial'); }} />
-                        <span className="gpd-check-box"><CheckIcon /></span>
+                        <Checkbox className="gpd-check-box" checked={formats.includes('presencial')} onCheckedChange={() => { setAttendance(''); toggleFormat('presencial'); }} />
                         <span>Presencial</span>
                       </label>
                       <label className="gpd-check">
-                        <input type="checkbox" checked={formats.includes('online')} onChange={() => { setAttendance(''); toggleFormat('online'); }} />
-                        <span className="gpd-check-box"><CheckIcon /></span>
+                        <Checkbox className="gpd-check-box" checked={formats.includes('online')} onCheckedChange={() => { setAttendance(''); toggleFormat('online'); }} />
                         <span>Online</span>
                       </label>
                     </div>

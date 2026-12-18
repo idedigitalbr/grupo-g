@@ -1399,3 +1399,8 @@
     transform: none;
   }
 }
+
+/* Caixa de marcar do shadcn/ui nos filtros escuros. */
+.gpd-check .gpd-check-box { width: 15px; height: 15px; margin: 0; border-color: #6B6255; background: #0E0D0B; }
+.gpd-check .gpd-check-box[data-state='checked'] { border-color: #E5B842; background: #E5B842; }
+.gpd-check .gpd-check-box svg { width: 10px; height: 10px; color: #0E0D0B; opacity: 1; }

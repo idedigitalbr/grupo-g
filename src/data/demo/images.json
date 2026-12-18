@@ -1,0 +1,22 @@
+{
+ "hero": "assets/img/stitch/photo-00.webp",
+ "room": "assets/img/stitch/photo-05.webp",
+ "living": "assets/img/stitch/photo-15.webp",
+ "kitchen": "assets/img/stitch/photo-07.webp",
+ "interior": "assets/img/stitch/photo-09.webp",
+ "house": "assets/img/stitch/photo-06.webp",
+ "sofa": "assets/img/stitch/photo-02.webp",
+ "detail": "assets/img/stitch/photo-08.webp",
+ "material": "assets/img/stitch/photo-14.webp",
+ "stone": "assets/img/stitch/photo-14.webp",
+ "lights": "assets/img/stitch/photo-08.webp",
+ "wood": "assets/img/stitch/photo-19.webp",
+ "portrait1": "assets/img/stitch/photo-01.webp",
+ "portrait2": "assets/img/stitch/photo-10.webp",
+ "portrait3": "assets/img/stitch/photo-11.webp",
+ "portrait4": "assets/img/stitch/photo-13.webp",
+ "event": "assets/img/stitch/photo-20.webp",
+ "cafe": "assets/img/stitch/photo-05.webp",
+ "flower": "assets/img/stitch/photo-06.webp",
+ "studio": "assets/img/stitch/photo-09.webp"
+}

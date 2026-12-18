@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { CouponValidity } from '@/components/CouponValidity';
 import { Badge, type badgeVariants } from '@/components/ui/badge';
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table as DataTable, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -81,6 +82,6 @@ export function QuickLink({ engine, href, icon, label, end }: { engine: Engine; 
   return <a href={`#${href}`}><Icon engine={engine} name={icon} /><span>{label}</span>{end ?? <Icon engine={engine} name="chevron-right" />}</a>;
 }
 
-export function Validity({ engine, value }: { engine: Engine; value: string }) {
-  return <span style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: engine.validity(value) }} />;
+export function Validity({ value }: { engine: Engine; value: string }) {
+  return <CouponValidity value={value} />;
 }

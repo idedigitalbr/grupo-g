@@ -1,3 +1,4 @@
+import { useDemoStore } from '@/stores/demoStore';
 import '@testing-library/jest-dom/vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
@@ -49,6 +50,8 @@ describe('PublicLayout', () => {
   it('abre o painel de favoritos e fecha com Esc', () => {
     renderLayout();
 
+    useDemoStore.getState().data.favorites = [];
+    useDemoStore.getState().commit();
     fireEvent.click(screen.getByRole('button', { name: 'Favoritos' }));
     expect(screen.getByRole('dialog', { name: 'Favoritos' })).toHaveTextContent('Nenhum favorito ainda');
 

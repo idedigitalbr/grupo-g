@@ -15,7 +15,7 @@ Atualizado em 18/12/2026, conferido no código. Usar este arquivo para ir marcan
 | Telas públicas | ✅ todas em React |
 | Painéis e prévias | ✔️ telas e ações em React |
 | Listas com 18 cards e "Ver mais" | ✅ prontas |
-| Técnico | ✔️ falta tirar o estado do motor antigo |
+| Técnico | ✅ pronto |
 | Produção (backend, login, banco etc.) | [ ] não começou |
 | Cliente | ⏳ 14 itens aguardando resposta |
 
@@ -209,7 +209,7 @@ Todas abrem e funcionam como demonstração. Falta passar para React.
 - [✅] [`/evolucao/app`](https://idedigitalbr.github.io/grupo-g/#/evolucao/app)
 
 ### Técnico
-- [✔️] Painéis migrados para React; falta mover o estado para o Zustand e remover o motor antigo
+- [✅] Tudo em React, dados no Zustand e motor antigo removido
 - [✅] Ações e janelas dos painéis em React
 - [✅] React Hook Form
 - [✅] Zod

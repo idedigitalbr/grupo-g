@@ -1,3 +1,4 @@
+import { Checkbox } from '@/components/ui/checkbox';
 /* eslint-disable @typescript-eslint/no-explicit-any -- registros de demonstração, sem esquema fixo até o backend existir */
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Controller, useForm, type FieldErrors } from 'react-hook-form';
@@ -75,7 +76,7 @@ export function ContactForm({ engine }: { engine: Engine | null }) {
       <div><Label htmlFor="contact-email">E-mail *</Label><Input id="contact-email" type="email" {...register('email')} /><Problem errors={errors} name="email" /></div>
       <div><Label htmlFor="contact-subject">Assunto</Label><Controller control={control} name="subject" render={({ field }) => <GSelect id="contact-subject" value={field.value} onChange={field.onChange} options={SUBJECTS.map((item) => ({ value: item, label: item }))} />} /></div>
       <div><Label htmlFor="contact-message">Mensagem *</Label><Textarea id="contact-message" placeholder="Como podemos ajudar?" rows={5} {...register('message')} /><Problem errors={errors} name="message" /></div>
-      <label className="pg-consent"><input type="checkbox" {...register('consent')} /> Autorizo o tratamento dos dados para responder a esta solicitação.</label>
+      <label className="pg-consent"><Controller control={control} name="consent" render={({ field }) => <Checkbox checked={field.value} onCheckedChange={(value) => field.onChange(value === true)} />} /> Autorizo o tratamento dos dados para responder a esta solicitação.</label>
       <Problem errors={errors} name="consent" />
       <Button type="submit" disabled={!engine}>{engine ? 'Registrar mensagem' : 'Preparando formulário…'}</Button>
     </form>
@@ -84,7 +85,7 @@ export function ContactForm({ engine }: { engine: Engine | null }) {
 
 export function QuoteForm({ engine, items }: { engine: Engine | null; items: { id: string; name: string; store: string }[] }) {
   const navigate = useNavigate();
-  const { register, handleSubmit, formState: { errors } } = useForm({ resolver: zodResolver(quoteSchema), defaultValues: { name: '', contact: '', message: '', consent: false } });
+  const { register, control, handleSubmit, formState: { errors } } = useForm({ resolver: zodResolver(quoteSchema), defaultValues: { name: '', contact: '', message: '', consent: false } });
   const submit = handleSubmit((data) => {
     if (!engine) return;
     if (!items.length) { engine.toast('Selecione itens e autorize o compartilhamento.', 'error'); return; }
@@ -99,7 +100,7 @@ export function QuoteForm({ engine, items }: { engine: Engine | null; items: { i
       <div><Label htmlFor="quote-name">Seu nome *</Label><Input id="quote-name" placeholder="Nome completo" {...register('name')} /><Problem errors={errors} name="name" /></div>
       <div><Label htmlFor="quote-contact">Contato *</Label><Input id="quote-contact" placeholder="Seu e-mail ou telefone" {...register('contact')} /><Problem errors={errors} name="contact" /></div>
       <div><Label htmlFor="quote-message">Descrição do projeto *</Label><Textarea id="quote-message" rows={4} placeholder="Conte o que precisa" {...register('message')} /><Problem errors={errors} name="message" /></div>
-      <label className="pg-consent"><input type="checkbox" {...register('consent')} /> Autorizo compartilhar meus dados com as lojas selecionadas.</label>
+      <label className="pg-consent"><Controller control={control} name="consent" render={({ field }) => <Checkbox checked={field.value} onCheckedChange={(value) => field.onChange(value === true)} />} /> Autorizo compartilhar meus dados com as lojas selecionadas.</label>
       <Problem errors={errors} name="consent" />
       <Button type="submit" className="w-full">Enviar solicitações de orçamento</Button>
       <p className="detail-side-note">Sem checkout, cobrança ou pagamento. O pedido gera leads demonstrativos para as lojas.</p>

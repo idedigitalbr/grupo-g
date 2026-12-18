@@ -1,4 +1,5 @@
-import { useEffect, useReducer } from 'react';
+import { allStores, demoEngine, publishedProducts } from '../panels/demoEngine';
+import { useDemoStore } from '../stores/demoStore';
 
 export type LegacyStore = { id: string; name: string; segment: string; rep: string; instagram: string; img: string; city: string; status: string; description: string; score?: string | number | null };
 export type LegacyProfessional = { id: string; name: string; role: string; specialty: string; place: string; img: string; cover: string; score: string; projects: number; description: string };
@@ -18,15 +19,28 @@ export type LegacySnapshot = {
   heroSlide: number;
 };
 
+/** Retrato dos dados de demonstração para as telas públicas; atualiza a cada gravação. */
 export function useLegacyData(ready: boolean): LegacySnapshot | null {
-  const [, refresh] = useReducer((value: number) => value + 1, 0);
-  useEffect(() => {
-    window.addEventListener('gplus:legacy-change', refresh);
-    return () => window.removeEventListener('gplus:legacy-change', refresh);
-  }, []);
-  return ready ? window.gplusLegacyBridge?.snapshot() ?? null : null;
+  useDemoStore((store) => store.version);
+  if (!ready) return null;
+  const { data } = useDemoStore.getState();
+  return {
+    stores: allStores(),
+    professionals: demoEngine.professionals,
+    products: publishedProducts(),
+    favorites: data.favorites,
+    quoteSelection: data.quoteSelection || [],
+    compareItems: data.compareItems || [],
+    benefits: data.benefits,
+    campaigns: data.campaigns,
+    banners: data.banners,
+    events: data.events,
+    coupons: data.coupons,
+    portfolioProjects: data.portfolioProjects,
+    productGallery: data.productGallery || {},
+    heroSlide: data.heroSlide || 0,
+  };
 }
-
 export function assetUrl(path: string): string {
   if (/^(https?:|data:|blob:|\/)/i.test(path)) return path;
   return `${import.meta.env.BASE_URL}${path}`;

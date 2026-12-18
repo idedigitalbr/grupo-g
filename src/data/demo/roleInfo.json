@@ -1,0 +1,409 @@
+{
+ "cliente": {
+  "label": "Cliente",
+  "sub": "Meu espaço G+",
+  "initials": "MC",
+  "name": "Mariana Costa",
+  "nav": [
+   [
+    "Visão geral",
+    "/cliente",
+    "layout-dashboard",
+    "INÍCIO"
+   ],
+   [
+    "Meus projetos",
+    "/cliente/projetos",
+    "folder-kanban"
+   ],
+   [
+    "Solicitações",
+    "/cliente/solicitacoes",
+    "send"
+   ],
+   [
+    "Orçamentos de lojas",
+    "/cliente/orcamentos",
+    "clipboard-list"
+   ],
+   [
+    "Mensagens",
+    "/cliente/mensagens",
+    "message-circle"
+   ],
+   [
+    "Favoritos",
+    "/cliente/favoritos",
+    "heart"
+   ],
+   [
+    "Benefícios",
+    "/cliente/beneficios",
+    "gift",
+    "EXPERIÊNCIA"
+   ],
+   [
+    "Meu perfil",
+    "/cliente/perfil",
+    "user-round",
+    "CONTA"
+   ],
+   [
+    "Privacidade",
+    "/cliente/privacidade",
+    "shield-check"
+   ]
+  ]
+ },
+ "profissional": {
+  "label": "Arquiteto / Profissional",
+  "sub": "Painel profissional",
+  "initials": "MC",
+  "name": "Marina Cavalcante",
+  "nav": [
+   [
+    "Visão geral",
+    "/profissional",
+    "layout-dashboard",
+    "INÍCIO"
+   ],
+   [
+    "Oportunidades",
+    "/profissional/oportunidades",
+    "inbox"
+   ],
+   [
+    "CRM de projetos",
+    "/profissional/crm",
+    "kanban"
+   ],
+   [
+    "Propostas",
+    "/profissional/propostas",
+    "file-text"
+   ],
+   [
+    "Meu portfólio",
+    "/profissional/portfolio",
+    "images",
+    "PRESENÇA"
+   ],
+   [
+    "Pontuação",
+    "/profissional/pontuacao",
+    "award",
+    "JOGO G+"
+   ],
+   [
+    "Jogo G+",
+    "/profissional/jogo",
+    "trophy"
+   ],
+   [
+    "Ranking",
+    "/profissional/ranking",
+    "medal"
+   ],
+   [
+    "Benefícios",
+    "/profissional/beneficios",
+    "gift"
+   ],
+   [
+    "Eventos",
+    "/profissional/eventos",
+    "calendar-days",
+    "RELACIONAMENTO"
+   ],
+   [
+    "Comunidade",
+    "/profissional/comunidade",
+    "users-round"
+   ],
+   [
+    "Pesquisas G+",
+    "/profissional/pesquisas",
+    "clipboard-list"
+   ],
+   [
+    "Meu selo digital",
+    "/profissional/selo",
+    "badge-check"
+   ],
+   [
+    "Mensagens",
+    "/profissional/mensagens",
+    "message-circle"
+   ],
+   [
+    "Meu perfil",
+    "/profissional/perfil",
+    "user-round",
+    "CONTA"
+   ]
+  ]
+ },
+ "lojista": {
+  "label": "Lojista associado",
+  "sub": "Painel comercial",
+  "initials": "PL",
+  "name": "Paulo Lopes",
+  "nav": [
+   [
+    "Visão geral",
+    "/lojista",
+    "layout-dashboard",
+    "INÍCIO"
+   ],
+   [
+    "Minhas lojas",
+    "/lojista/lojas",
+    "store"
+   ],
+   [
+    "Minha vitrine",
+    "/lojista/vitrine",
+    "panels-top-left",
+    "PRESENÇA"
+   ],
+   [
+    "Catálogo",
+    "/lojista/catalogo",
+    "package"
+   ],
+   [
+    "Leads e CRM",
+    "/lojista/leads",
+    "kanban",
+    "COMERCIAL"
+   ],
+   [
+    "Campanhas",
+    "/lojista/campanhas",
+    "megaphone"
+   ],
+   [
+    "Cupons",
+    "/lojista/cupons",
+    "ticket"
+   ],
+   [
+    "Lançar pontuação",
+    "/lojista/pontuacao",
+    "award",
+    "RELACIONAMENTO"
+   ],
+   [
+    "Equipe e acessos",
+    "/lojista/equipe",
+    "users"
+   ],
+   [
+    "Participação G+",
+    "/lojista/gamificacao",
+    "star"
+   ],
+   [
+    "Indicadores",
+    "/lojista/indicadores",
+    "chart-no-axes-combined",
+    "GESTÃO"
+   ]
+  ]
+ },
+ "parceiro": {
+  "label": "Parceiro de benefícios",
+  "sub": "Clube de Parceiros G+",
+  "initials": "PE",
+  "name": "Parceiro Exemplo",
+  "nav": [
+   [
+    "Visão geral",
+    "/parceiro",
+    "layout-dashboard",
+    "INÍCIO"
+   ],
+   [
+    "Minhas vantagens",
+    "/parceiro/beneficios",
+    "gift"
+   ],
+   [
+    "Validar cupons",
+    "/parceiro/resgates",
+    "qr-code",
+    "OPERAÇÃO"
+   ],
+   [
+    "Relatórios",
+    "/parceiro/relatorios",
+    "chart-no-axes-combined"
+   ],
+   [
+    "Perfil do parceiro",
+    "/parceiro/perfil",
+    "building-2",
+    "CONTA"
+   ]
+  ]
+ },
+ "colaborador": {
+  "label": "Colaborador (subperfil)",
+  "sub": "Benefícios para colaboradores",
+  "initials": "CO",
+  "name": "Colaborador Exemplo",
+  "nav": [
+   [
+    "Visão geral",
+    "/colaborador",
+    "layout-dashboard",
+    "INÍCIO"
+   ],
+   [
+    "Benefícios",
+    "/colaborador/beneficios",
+    "gift",
+    "VANTAGENS"
+   ],
+   [
+    "Meu voucher",
+    "/colaborador/voucher",
+    "qr-code"
+   ],
+   [
+    "Meu perfil",
+    "/colaborador/perfil",
+    "user-round",
+    "CONTA"
+   ]
+  ]
+ },
+ "admin": {
+  "label": "Administração G+",
+  "sub": "Gestão do ecossistema",
+  "initials": "G+",
+  "name": "Equipe G+",
+  "nav": [
+   [
+    "Visão geral",
+    "/admin",
+    "layout-dashboard",
+    "INÍCIO"
+   ],
+   [
+    "Usuários e acessos",
+    "/admin/usuarios",
+    "users"
+   ],
+   [
+    "Empresas e lojas",
+    "/admin/empresas",
+    "store"
+   ],
+   [
+    "Profissionais",
+    "/admin/profissionais",
+    "briefcase-business",
+    "CADASTROS"
+   ],
+   [
+    "Banners e home",
+    "/admin/banners",
+    "images"
+   ],
+   [
+    "Conteúdo e moderação",
+    "/admin/conteudo",
+    "files"
+   ],
+   [
+    "Campanhas",
+    "/admin/campanhas",
+    "megaphone"
+   ],
+   [
+    "Cupons e benefícios",
+    "/admin/cupons",
+    "ticket"
+   ],
+   [
+    "Pontuação",
+    "/admin/pontuacao",
+    "award",
+    "JOGO G+"
+   ],
+   [
+    "Jogo e missões",
+    "/admin/jogo",
+    "trophy"
+   ],
+   [
+    "Eventos",
+    "/admin/eventos",
+    "calendar-days"
+   ],
+   [
+    "Pesquisas e NPS",
+    "/admin/pesquisas",
+    "clipboard-list"
+   ],
+   [
+    "Parceiros",
+    "/admin/parceiros",
+    "handshake",
+    "RELACIONAMENTO"
+   ],
+   [
+    "CRM e comunicação",
+    "/admin/crm",
+    "send"
+   ],
+   [
+    "Funil global",
+    "/admin/leads",
+    "kanban"
+   ],
+   [
+    "Solicitações de suporte",
+    "/admin/suporte",
+    "message-circle"
+   ],
+   [
+    "Relatórios",
+    "/admin/relatorios",
+    "chart-no-axes-combined",
+    "GESTÃO"
+   ],
+   [
+    "CRM legado e migração",
+    "/admin/migracao",
+    "database"
+   ],
+   [
+    "Rateio e governança",
+    "/admin/governanca",
+    "scale"
+   ],
+   [
+    "Roadmap do produto",
+    "/admin/roadmap",
+    "route"
+   ],
+   [
+    "Modelo econômico",
+    "/admin/monetizacao",
+    "coins"
+   ],
+   [
+    "Auditoria",
+    "/admin/auditoria",
+    "shield-check"
+   ],
+   [
+    "Configurações",
+    "/admin/configuracoes",
+    "settings"
+   ]
+  ]
+ }
+}

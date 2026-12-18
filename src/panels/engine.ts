@@ -1,10 +1,10 @@
-import { useEffect, useReducer } from 'react';
-import { useLegacyData, type LegacyProfessional } from '../pages/useLegacyData';
+import type { LegacyProfessional } from '../pages/useLegacyData';
+import { useDemoStore } from '@/stores/demoStore';
+import { demoEngine } from './demoEngine';
 
 /*
- * Acesso tipado ao estado do protótipo para as telas internas em React.
- * Enquanto a migração não termina, o motor legado continua dono do estado:
- * as telas alteram `engine.state` e chamam `engine.commit()` para salvar e redesenhar.
+ * Tipos e acesso aos dados de demonstração. As telas alteram `engine.state` e chamam
+ * `engine.commit()`, que grava no navegador (Zustand) e redesenha.
  */
 
 export type Role = 'cliente' | 'profissional' | 'lojista' | 'parceiro' | 'colaborador' | 'admin';
@@ -97,7 +97,6 @@ export type Engine = {
   storeName: (id: string) => string;
   productName: (id: string) => string;
   stores: StoreRecord[];
-  validity: (value: string) => string;
   images: Record<string, string>;
   icon: (name: string, className?: string) => string;
   toast: (message: string, type?: 'success' | 'error') => void;
@@ -110,12 +109,8 @@ export type Engine = {
   sendSurvey: (answers: Record<string, string>) => void;
 };
 
-/** Devolve o motor quando os scripts legados terminam de carregar e redesenha a cada mudança. */
-export function useEngine(ready: boolean): Engine | null {
-  useLegacyData(ready);
-  const [, refresh] = useReducer((value: number) => value + 1, 0);
-  useEffect(() => {
-    if (ready) refresh();
-  }, [ready]);
-  return ready ? window.gplusLegacyBridge?.engine ?? null : null;
+/** Devolve o acesso aos dados e redesenha a cada gravação. */
+export function useEngine(ready = true): Engine | null {
+  useDemoStore((store) => store.version);
+  return ready ? demoEngine : null;
 }

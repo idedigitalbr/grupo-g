@@ -1,3 +1,4 @@
+import { Checkbox } from '@/components/ui/checkbox';
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
@@ -241,7 +242,7 @@ function Privacy({ engine }: { engine: Engine }) {
   const setting = (id: string, title: string, text: string, checked: boolean, onChange?: (value: boolean) => void) => (
     <label className="consent-setting" htmlFor={id}>
       <div><strong>{title}</strong><small>{text}</small></div>
-      <input id={id} type="checkbox" checked={checked} disabled={!onChange} onChange={(event) => onChange?.(event.target.checked)} />
+      <Checkbox id={id} checked={checked} disabled={!onChange} onCheckedChange={(value) => onChange?.(value === true)} />
     </label>
   );
 

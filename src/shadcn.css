@@ -31,3 +31,11 @@
 
 /* Menus do GSelect abertos sobre uma janela. */
 .gs-panel, .gs-modal-layer { pointer-events: auto; z-index: 9999; }
+
+/* Caixa de marcar. `:where` deixa sem peso, para cada tela poder ajustar com uma classe. */
+:where(.ui-checkbox) { display: inline-grid; place-items: center; flex: none; width: 16px; height: 16px; padding: 0; margin-right: 6px; vertical-align: middle; border: 1px solid var(--outline); border-radius: 4px; background: var(--surface); cursor: pointer; }
+:where(.ui-checkbox[data-state='checked']) { border-color: #e5b842; background: #e5b842; color: #0e0d0b; }
+:where(.ui-checkbox:disabled) { cursor: not-allowed; opacity: .6; }
+.ui-checkbox:focus-visible { outline: 2px solid var(--primary-deep); outline-offset: 2px; }
+.ui-checkbox-mark { display: grid; place-items: center; }
+.ui-checkbox-mark svg { width: 12px; height: 12px; stroke-width: 3; }

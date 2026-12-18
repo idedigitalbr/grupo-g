@@ -1,3 +1,4 @@
+import { Checkbox } from '@/components/ui/checkbox';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -6,6 +7,7 @@ import { useLocation } from 'react-router-dom';
 import GSelect from '../components/GSelect';
 import { LoadMoreButton, useLoadMore } from '../pages/LoadMore';
 import { assetUrl } from '../pages/useLegacyData';
+import { setMigrationStep } from './actions';
 import DashboardShell from './DashboardShell';
 import { useEngine, type Engine } from './engine';
 import ProfileForm from './ProfileForm';
@@ -423,7 +425,7 @@ function Migration({ engine }: ScreenProps) {
           <div className="migration-steps">
             {MIGRATION_STEPS.map(([title, text], index) => (
               <label className={`migration-step${steps[index] ? ' done' : ''}`} key={title}>
-                <input key={String(steps[index])} type="checkbox" data-action-change="migration-step" data-index={index} defaultChecked={steps[index]} />
+                <Checkbox checked={Boolean(steps[index])} onCheckedChange={(value) => setMigrationStep(engine, index, value === true)} />
                 <span className="migration-num">0{index + 1}</span><div><strong>{title}</strong><small>{text}</small></div>
                 <Icon engine={engine} name={steps[index] ? 'check-circle' : 'circle'} className={steps[index] ? 'text-emerald-600' : 'text-gray-300'} />
               </label>
@@ -584,7 +586,7 @@ function Settings({ engine }: ScreenProps) {
           header={<h2 className="panel-title">Dados institucionais</h2>}
           fields={[{ name: 'platform', label: 'Nome da plataforma', value: 'G+ Ecossistema', required: true }, { name: 'city', label: 'Cidade principal', value: 'Belém · PA' }, { name: 'email', label: 'E-mail de contato', placeholder: 'contato@...', value: 'A confirmar' }]} />
         <Panel title="Governança e privacidade">
-          <div className="checklist-rows">{['Revisão de campanhas antes da publicação', 'Registro de ações administrativas', 'Consentimento para dados e comunicações', 'Notificações transacionais', 'Descadastro de comunicação promocional'].map((label) => <label key={label}>{label} <input type="checkbox" defaultChecked /></label>)}</div>
+          <div className="checklist-rows">{['Revisão de campanhas antes da publicação', 'Registro de ações administrativas', 'Consentimento para dados e comunicações', 'Notificações transacionais', 'Descadastro de comunicação promocional'].map((label) => <label key={label}>{label} <Checkbox defaultChecked /></label>)}</div>
           <div className="detail-side-note mt-5">Políticas finais, prazos de retenção e bases legais devem ser aprovados pelo controlador dos dados.</div>
           <Action name="reset-demo" className="pill-btn pill-danger w-full mt-5">Restaurar dados iniciais do protótipo</Action>
         </Panel>

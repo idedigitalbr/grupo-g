@@ -1,6 +1,6 @@
 import { Fragment, useState, type FormEvent, type MouseEvent, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { runAction, runForm, setMigrationStep } from './actions';
+import { runAction, runForm } from './actions';
 import { modalConfig } from './modals';
 import Overlays, { type Overlay } from './Overlays';
 import '../components/coupon-validity.css';
@@ -38,12 +38,16 @@ export default function DashboardShell({ engine, role, path, children }: { engin
     event.preventDefault();
     event.stopPropagation();
   };
-  const onChange = (event: FormEvent<HTMLDivElement>) => {
+  const onSearch = (event: FormEvent<HTMLDivElement>) => {
     const input = event.target as HTMLInputElement;
-    if (input.dataset.actionChange === 'migration-step') setMigrationStep(engine, Number(input.dataset.index), input.checked);
+    if (input.id !== 'dashboard-search') return;
+    const query = input.value.toLowerCase();
+    event.currentTarget.querySelectorAll<HTMLElement>('.data-table tbody tr,.activity-row,.kanban-card,.opportunity-row,.project-card,.photo-card').forEach((row) => {
+      row.style.display = row.textContent?.toLowerCase().includes(query) ? '' : 'none';
+    });
   };
   return (
-    <div className="react-panel-host" onClick={onClick} onSubmit={onSubmit} onChange={onChange}>
+    <div className="react-panel-host" onClick={onClick} onSubmit={onSubmit} onInput={onSearch}>
     <div className="dashboard-shell">
       <aside className={`sidebar${menuOpen ? ' open' : ''}`} id="sidebar">
         <div className="sidebar-brand">
