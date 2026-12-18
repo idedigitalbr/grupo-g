@@ -16,6 +16,6 @@ describe('AboutPage', () => {
       .toBe('#/lojas');
     const nav = screen.getByRole('navigation', { name: 'Navegação principal' });
     expect(within(nav).getAllByRole('link').map((el) => el.textContent))
-      .toEqual(['Lojas', 'Arquitetos', 'Como Funciona']);
+      .toEqual(['Lojas', 'Arquitetos']);
   });
 });

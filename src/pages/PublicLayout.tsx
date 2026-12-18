@@ -8,7 +8,6 @@ const logoUrl = `${import.meta.env.BASE_URL}assets/img/gplus-logo-gold.webp`;
 const desktopNav = [
   { label: 'Lojas', path: '/lojas' },
   { label: 'Arquitetos', path: '/profissionais' },
-  { label: 'Como Funciona', path: '/ajuda' },
 ];
 
 const overlayNav = desktopNav;
@@ -16,7 +15,6 @@ const overlayNav = desktopNav;
 const mobileNav = [
   ['Lojas', '/lojas'],
   ['Arquitetos', '/profissionais'],
-  ['Como Funciona', '/ajuda'],
 ] as const;
 
 const overlayMobileNav = mobileNav;

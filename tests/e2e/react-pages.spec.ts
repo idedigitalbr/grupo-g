@@ -31,7 +31,7 @@ test('login demonstrativo oferece troca de perfil e menu público funciona no ce
   await page.goto('./#/entrar');
   await expect(page.getByText('Não informe dados pessoais ou senha reais.', { exact: false })).toBeVisible();
   await page.getByRole('button', { name: 'Abrir menu' }).click();
-  await expect(page.getByRole('navigation', { name: 'Menu móvel' }).getByRole('link')).toHaveText(['Lojas', 'Arquitetos', 'Como Funciona']);
+  await expect(page.getByRole('navigation', { name: 'Menu móvel' }).getByRole('link')).toHaveText(['Lojas', 'Arquitetos']);
   await page.getByRole('button', { name: 'Fechar menu' }).click();
   await page.getByRole('button', { name: 'Escolher um perfil de demonstração' }).click();
   await expect(page.locator('#modal-root')).toContainText('Escolha um perfil');
@@ -168,10 +168,9 @@ test('home segue o print: header transparente, vídeo de fundo tocando, logo e E
 
   const nav = header.getByRole('navigation', { name: 'Navegação principal' });
   await expect(nav).toBeVisible();
-  await expect(nav.getByRole('link')).toHaveText(['Lojas', 'Arquitetos', 'Como Funciona']);
+  await expect(nav.getByRole('link')).toHaveText(['Lojas', 'Arquitetos']);
   await expect(nav.getByRole('link', { name: 'Lojas' })).toHaveAttribute('href', '#/lojas');
   await expect(nav.getByRole('link', { name: 'Arquitetos' })).toHaveAttribute('href', '#/profissionais');
-  await expect(nav.getByRole('link', { name: 'Como Funciona' })).toHaveAttribute('href', '#/ajuda');
   await expect(header.locator('a[href="#/cliente/favoritos"]')).toHaveCount(0);
   await expect(header.locator('a[href="#/selecao"]')).toBeVisible();
   await expect(header.locator('a[href="#/entrar"]')).toBeVisible();
@@ -305,7 +304,7 @@ test('home segue o print: header transparente, vídeo de fundo tocando, logo e E
   await expect(standardHeader).not.toHaveClass(/gph-header-overlay/);
   await expect(standardHeader).toHaveCSS('height', '52px');
   const standardNav = standardHeader.getByRole('navigation', { name: 'Navegação principal' });
-  await expect(standardNav.locator('a')).toHaveText(['Lojas', 'Arquitetos', 'Como Funciona']);
+  await expect(standardNav.locator('a')).toHaveText(['Lojas', 'Arquitetos']);
   const standardNavStyle = await standardNav.locator('a').first().evaluate((el) => {
     const cs = getComputedStyle(el);
     return { font: cs.fontFamily, size: cs.fontSize, weight: cs.fontWeight, spacing: cs.letterSpacing, height: Math.round(el.getBoundingClientRect().height) };
@@ -331,7 +330,7 @@ test('home no celular: header transparente, menu enxuto, vídeo de fundo e EM BR
   await header.getByRole('button', { name: 'Abrir menu' }).click();
   const mobileMenu = page.locator('#react-public-menu');
   await expect(mobileMenu).toBeVisible();
-  await expect(mobileMenu.locator('a')).toHaveText(['Lojas', 'Arquitetos', 'Como Funciona']);
+  await expect(mobileMenu.locator('a')).toHaveText(['Lojas', 'Arquitetos']);
   await expect(mobileMenu.locator('[data-action="role-menu"]')).toHaveText('Acessar painéis');
   await header.getByRole('button', { name: 'Fechar menu' }).click();
   await expect(mobileMenu).toBeHidden();
@@ -422,7 +421,7 @@ test('cabeçalho e rodapé públicos seguem o visual compacto com busca e links 
   await expect(header).toHaveCSS('background-color', 'rgb(14, 13, 11)');
   const nav = header.getByRole('navigation', { name: 'Navegação principal' });
   await expect(nav).toBeVisible();
-  await expect(nav.getByRole('link')).toHaveText(['Lojas', 'Arquitetos', 'Como Funciona']);
+  await expect(nav.getByRole('link')).toHaveText(['Lojas', 'Arquitetos']);
   await expect(header.locator('.gph-caret')).toHaveCount(0);
   await expect(header.getByRole('button', { name: 'Painéis' })).toHaveCount(0);
   await expect(header.getByRole('link', { name: 'Grupo G+ — Início' })).toHaveAttribute('href', '#/');
@@ -478,7 +477,7 @@ test('página do arquiteto segue layout editorial com menu único e troca de aba
   await expect(page.getByRole('heading', { name: 'Marina Cavalcante', level: 1 })).toBeVisible();
 
   const headerNav = page.locator('#root > header.gph-header').getByRole('navigation', { name: 'Navegação principal' });
-  await expect(headerNav.getByRole('link')).toHaveText(['Lojas', 'Arquitetos', 'Como Funciona']);
+  await expect(headerNav.getByRole('link')).toHaveText(['Lojas', 'Arquitetos']);
 
   await expect(page.getByRole('heading', { name: 'Sobre o profissional', level: 2 })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Conheça alguns projetos', level: 2 })).toBeVisible();
@@ -496,7 +495,7 @@ test('página sobre usa cabeçalho padrão com menu único', async ({ page }) =>
   await expect(page.locator('#app')).toBeHidden();
   await expect(page.getByRole('heading', { name: 'Sobre o G+', level: 1 })).toBeVisible();
   const headerNav = page.locator('#root > header.gph-header').getByRole('navigation', { name: 'Navegação principal' });
-  await expect(headerNav.getByRole('link')).toHaveText(['Lojas', 'Arquitetos', 'Como Funciona']);
+  await expect(headerNav.getByRole('link')).toHaveText(['Lojas', 'Arquitetos']);
 });
 
 test('página da loja segue o layout da vitrine do print em desktop e celular', async ({ page }) => {
@@ -509,7 +508,7 @@ test('página da loja segue o layout da vitrine do print em desktop e celular', 
   await expect(page.getByRole('heading', { name: 'AMX Futura', level: 1 })).toBeVisible();
 
   const headerNav = page.locator('#root > header.gph-header').getByRole('navigation', { name: 'Navegação principal' });
-  await expect(headerNav.getByRole('link')).toHaveText(['Lojas', 'Arquitetos', 'Como Funciona']);
+  await expect(headerNav.getByRole('link')).toHaveText(['Lojas', 'Arquitetos']);
 
   // Hero carousel
   await expect(page.locator('.gps-hero-headline')).toContainText('Projetos que valorizam');
