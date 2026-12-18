@@ -85,6 +85,7 @@ test('diretório de arquitetos filtra por tipo de projeto e abre o perfil', asyn
   await page.getByRole('link', { name: 'Saber mais' }).first().click();
   await expect(page).toHaveURL(/#\/profissionais\/pedro-martins$/);
   await expect(page.locator('#app')).toBeHidden();
+  await expect(page.getByRole('heading', { name: 'Pedro Martins', level: 1 })).toBeVisible();
 });
 
 test('agenda React mantém inscrição demonstrativa após recarregar', async ({ page }) => {
@@ -457,13 +458,43 @@ test('cabeçalho e rodapé públicos seguem o visual compacto com busca e links 
   await search.fill('Bontempo');
   await search.press('Enter');
   await expect(page).toHaveURL(/#\/catalogo\?q=Bontempo$/);
+  await expect(page.getByRole('heading', { name: 'Encontre a solução ideal.' })).toBeVisible();
   await expect(header).toBeVisible();
   const footer = page.locator('#root > footer.gpf-footer');
   const footerLogo = footer.locator('.gpf-brand img');
   await expect(footerLogo).toHaveAttribute('src', /\/grupo-g\/assets\/img\/gplus-logo-gold\.webp$/);
   await expect.poll(() => footerLogo.evaluate((el: HTMLImageElement) => ({ w: el.naturalWidth, h: el.naturalHeight })), { timeout: 10000 }).toEqual({ w: 595, h: 653 });
-  expect(await footerLogo.evaluate((el) => Math.round(el.getBoundingClientRect().height))).toBe(40);
+  await expect(footerLogo).toBeVisible();
+  await expect.poll(() => footerLogo.evaluate((el) => Math.round(el.getBoundingClientRect().height)), { timeout: 10000 }).toBe(40);
   await expect(footer.getByText('Plataforma oficial')).toBeVisible();
   await expect(footer.getByRole('link', { name: 'Termos de Uso' })).toHaveAttribute('href', '#/termos');
   await expect(footer.getByRole('link', { name: 'Privacidade (LGPD)' })).toHaveAttribute('href', '#/privacidade');
+});
+
+test('página do arquiteto segue layout editorial com menu único e troca de abas', async ({ page }) => {
+  await page.setViewportSize({ width: 1022, height: 1491 });
+  await page.goto('./#/profissionais/marina-cavalcante');
+  await expect(page.locator('#app')).toBeHidden();
+  await expect(page.getByRole('heading', { name: 'Marina Cavalcante', level: 1 })).toBeVisible();
+
+  const headerNav = page.locator('#root > header.gph-header').getByRole('navigation', { name: 'Navegação principal' });
+  await expect(headerNav.getByRole('link')).toHaveText(['Lojas', 'Arquitetos', 'Como Funciona']);
+
+  await expect(page.getByRole('heading', { name: 'Sobre o profissional', level: 2 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Conheça alguns projetos', level: 2 })).toBeVisible();
+  await expect(page.locator('.gpa-project-card')).toHaveCount(5);
+  await expect(page.getByRole('button', { name: 'Solicitar orçamento' })).toBeVisible();
+
+  await page.getByRole('navigation', { name: 'Seções do perfil' }).getByRole('link', { name: 'Projetos' }).click();
+  await expect(page).toHaveURL(/#\/profissionais\/marina-cavalcante\/projetos$/);
+  await expect(page.getByRole('heading', { name: 'Todos os projetos', level: 2 })).toBeVisible();
+});
+
+test('página sobre usa cabeçalho padrão com menu único', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('./#/sobre');
+  await expect(page.locator('#app')).toBeHidden();
+  await expect(page.getByRole('heading', { name: 'Sobre o G+', level: 1 })).toBeVisible();
+  const headerNav = page.locator('#root > header.gph-header').getByRole('navigation', { name: 'Navegação principal' });
+  await expect(headerNav.getByRole('link')).toHaveText(['Lojas', 'Arquitetos', 'Como Funciona']);
 });
