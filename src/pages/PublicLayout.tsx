@@ -2,6 +2,7 @@ import { useState, type FormEvent, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import ThemeToggle from '../components/ThemeToggle';
 import { useLegacyData } from './useLegacyData';
+import { useHeaderAutoHide } from './useHeaderAutoHide';
 import './public-chrome.css';
 
 const logoUrl = `${import.meta.env.BASE_URL}assets/img/gplus-logo-gold.webp`;
@@ -34,6 +35,8 @@ export default function PublicLayout({ children, hideFooter = false, overlay = f
   const selectionCount = data?.quoteSelection.length ?? 0;
   const navItems = overlay ? overlayNav : desktopNav;
   const mobileItems = overlay ? overlayMobileNav : mobileNav;
+
+  useHeaderAutoHide(menuOpen);
 
   const isActive = (path: string) => pathname === path || pathname.startsWith(`${path}/`);
 

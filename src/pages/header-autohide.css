@@ -1,0 +1,36 @@
+/* Header público some ao rolar para baixo e volta ao rolar para cima.
+   A classe gp-header-hidden fica no <html> (ver useHeaderAutoHide.ts). */
+
+.public-header.gph-header {
+  transition: transform .32s cubic-bezier(.4, 0, .2, 1);
+  will-change: transform;
+}
+
+html.gp-header-hidden .public-header.gph-header {
+  transform: translateY(-100%);
+}
+
+/* Barras laterais presas: sobem junto quando o header some. */
+.gpd-sidebar,
+.gps-sidebar,
+.gpa-service-aside {
+  transition: top .32s cubic-bezier(.4, 0, .2, 1);
+}
+
+html.gp-header-hidden .gpd-sidebar,
+html.gp-header-hidden .gps-sidebar {
+  top: 18px;
+}
+
+html.gp-header-hidden .gpa-service-aside {
+  top: 32px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .public-header.gph-header,
+  .gpd-sidebar,
+  .gps-sidebar,
+  .gpa-service-aside {
+    transition-duration: .01ms;
+  }
+}
