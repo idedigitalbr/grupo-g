@@ -1,10 +1,24 @@
-import PublicLayout from './PublicLayout';
 import GSelect from '../components/GSelect';
+import './auth.css';
 
+const base = import.meta.env.BASE_URL;
+
+/* Entrar e cadastro ficam em tela cheia, sem header e sem footer do site. */
 export default function AuthPage({ register, ready }: { register: boolean; ready: boolean }) {
-  return <PublicLayout><main className="auth-page">
-    <div className="auth-visual"><img src={`${import.meta.env.BASE_URL}assets/img/stitch/photo-00.webp`} alt="Ambiente de arquitetura" /><div><span className="section-kicker text-yellow-300">G+ ECOSSISTEMA</span><p className="auth-visual-title">Conexões que transformam espaços e oportunidades.</p></div></div>
+  return <main className="auth-page auth-full">
+    <div className="auth-visual">
+      <img src={`${base}assets/img/stitch/photo-00.webp`} alt="Ambiente de arquitetura" />
+      <div>
+        <span className="section-kicker text-yellow-300">G+ ECOSSISTEMA</span>
+        <p className="auth-visual-title">Conexões que transformam espaços e oportunidades.</p>
+      </div>
+    </div>
     <div className="auth-form-wrap"><div className="auth-form">
+      <a href="#/" className="auth-back">← Voltar ao início</a>
+      <a href="#/" className="auth-logo" aria-label="Grupo G+ — Início">
+        <span className="auth-logo-glow" aria-hidden="true" />
+        <img src={`${base}assets/img/gplus-logo-gold.webp`} alt="G+" />
+      </a>
       <span className="section-kicker">BEM-VINDO AO G+</span><h1 className="display-title">{register ? 'Crie sua conta.' : 'Que bom ter você de volta.'}</h1>
       <p>{register ? 'Escolha como deseja participar do ecossistema.' : 'Acesse seu espaço para continuar de onde parou.'}</p>
       <p className="detail-side-note">Acesso de demonstração. Não informe dados pessoais ou senha reais.</p>
@@ -18,5 +32,5 @@ export default function AuthPage({ register, ready }: { register: boolean; ready
       <p className="auth-switch">{register ? 'Já possui conta?' : 'Ainda não tem acesso?'} <a href={register ? '#/entrar' : '#/cadastro'}>{register ? 'Entrar' : 'Criar conta'}</a></p>
       <div className="demo-access"><strong>Acesso rápido para demonstração</strong><button type="button" disabled={!ready} data-action="role-menu">Escolher um perfil de demonstração ↗</button></div>
     </div></div>
-  </main></PublicLayout>;
+  </main>;
 }
