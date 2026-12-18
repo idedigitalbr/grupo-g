@@ -501,7 +501,12 @@
 .gps-tabs-bar {
   width: 100%;
   min-height: 48px;
+  position: relative;
+  z-index: 1;
+  /* faixa branca para não se confundir com o fundo creme */
+  background: var(--gps-surface-lowest);
   border-bottom: 1px solid var(--gps-outline);
+  box-shadow: 0 8px 20px rgba(92, 66, 18, 0.12);
 }
 
 .gps-tabs-nav {
