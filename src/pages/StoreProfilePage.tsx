@@ -87,6 +87,9 @@ const TABS = [
 
 type StoreTab = (typeof TABS)[number]['slug'];
 
+/* Quantos cards a aba Produtos & Serviços mostra por vez ("Ver mais" carrega o próximo bloco) */
+const CATALOG_PAGE_SIZE = 4;
+
 const HIGHLIGHTS = [
   {
     id: 'feat-arq',
@@ -526,6 +529,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
   const data = useLegacyData(ready);
   const [slideIndex, setSlideIndex] = useState(0);
   const [selectedCategory, setSelectedCategory] = useState('Todos');
+  const [catalogLimit, setCatalogLimit] = useState(CATALOG_PAGE_SIZE);
   const [copiedCode, setCopiedCode] = useState('');
   const [cashbackActive, setCashbackActive] = useState(false);
 
@@ -665,6 +669,8 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
   const visibleCatalogItems = selectedCategory === 'Todos'
     ? allCatalogItems
     : allCatalogItems.filter((item) => item.category === selectedCategory);
+  const shownCatalogItems = visibleCatalogItems.slice(0, catalogLimit);
+  const hasMoreCatalog = visibleCatalogItems.length > shownCatalogItems.length;
 
   /* Cupons da aba Cupons & Cashback */
   const couponCards = [
@@ -788,6 +794,32 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
 
         {/* CONTEÚDO PRINCIPAL EM 2 COLUNAS */}
         <div className="gps-container gps-main-grid">
+          {activeTab === 'produtos' && (
+            <div className="gps-filter-chips" role="group" aria-label="Filtrar por categoria">
+              {categoryOptions.map((category) => {
+                const count = category === 'Todos'
+                  ? allCatalogItems.length
+                  : allCatalogItems.filter((item) => item.category === category).length;
+                const active = selectedCategory === category;
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    aria-pressed={active}
+                    className={`gps-chip-btn${active ? ' is-active' : ''}`}
+                    onClick={() => {
+                      setSelectedCategory(category);
+                      setCatalogLimit(CATALOG_PAGE_SIZE);
+                    }}
+                  >
+                    <span>{category}</span>
+                    <span className="gps-chip-count" aria-hidden="true">{count}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
           <div className="gps-main-col">
             {activeTab === 'vitrine' && (
               <>
@@ -980,29 +1012,10 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
 
             {activeTab === 'produtos' && (
               <section className="gps-tab-panel" aria-labelledby="gps-produtos-heading">
-                <div className="gps-section-head">
-                  <h2 id="gps-produtos-heading">Produtos e serviços</h2>
-                  <span className="gps-reviews-count">
-                    {visibleCatalogItems.length} {visibleCatalogItems.length === 1 ? 'opção' : 'opções'}
-                  </span>
-                </div>
-
-                <div className="gps-filter-chips" role="group" aria-label="Filtrar por categoria">
-                  {categoryOptions.map((category) => (
-                    <button
-                      key={category}
-                      type="button"
-                      aria-pressed={selectedCategory === category}
-                      className={`gps-chip-btn${selectedCategory === category ? ' is-active' : ''}`}
-                      onClick={() => setSelectedCategory(category)}
-                    >
-                      {category}
-                    </button>
-                  ))}
-                </div>
+                <h2 id="gps-produtos-heading" className="sr-only">Produtos e serviços</h2>
 
                 <div className="gps-catalog-grid">
-                  {visibleCatalogItems.map((item) => {
+                  {shownCatalogItems.map((item) => {
                     const real = item.realProduct;
                     const selected = real ? data.quoteSelection.includes(real.id) : false;
                     const compared = real ? data.compareItems.includes(real.id) : false;
@@ -1064,6 +1077,19 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                     );
                   })}
                 </div>
+
+                {hasMoreCatalog && (
+                  <div className="gps-load-more">
+                    <button
+                      type="button"
+                      className="gps-load-more-btn"
+                      onClick={() => setCatalogLimit((prev) => prev + CATALOG_PAGE_SIZE)}
+                    >
+                      <span>Ver mais</span>
+                      <ChevronDownIcon />
+                    </button>
+                  </div>
+                )}
               </section>
             )}
 

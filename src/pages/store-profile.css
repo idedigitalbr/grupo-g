@@ -1544,14 +1544,20 @@
   gap: 16px;
 }
 
+/* Filtros da aba Produtos & Serviços: linha inteira acima dos cards e da barra lateral,
+   para os cards e a barra "Lojas mais perto de você" começarem na mesma altura. */
 .gps-filter-chips {
+  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
 .gps-chip-btn {
-  padding: 7px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px 7px 14px;
   border-radius: 9999px;
   border: 1px solid var(--gps-outline);
   background: var(--gps-surface-lowest);
@@ -1559,16 +1565,67 @@
   font-size: 12px;
   font-weight: 600;
   line-height: 16px;
-  transition: border-color 150ms ease-out, background 150ms ease-out;
+  box-shadow: 0 1px 3px rgba(14, 13, 11, 0.04);
+  transition: border-color 150ms ease-out, background 150ms ease-out, color 150ms ease-out;
 }
 
 .gps-chip-btn:hover {
   border-color: var(--gps-primary);
 }
 
+.gps-chip-btn:focus-visible {
+  outline: 2px solid var(--gps-primary);
+  outline-offset: 2px;
+}
+
 .gps-chip-btn.is-active {
   background: var(--gps-primary);
   border-color: var(--gps-primary);
+  color: var(--gps-on-primary);
+}
+
+.gps-chip-count {
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 9999px;
+  background: var(--gps-outline);
+  font-size: 11px;
+  line-height: 14px;
+  text-align: center;
+}
+
+.gps-chip-btn.is-active .gps-chip-count {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* "Ver mais": padrão da plataforma para carregar mais itens abaixo (sem paginação) */
+.gps-load-more {
+  display: flex;
+  justify-content: center;
+  padding-top: 4px;
+}
+
+.gps-load-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 22px;
+  border-radius: 9999px;
+  border: 1px solid var(--gps-primary);
+  background: transparent;
+  color: var(--gps-on-surface);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 150ms ease-out, color 150ms ease-out;
+}
+
+.gps-load-more-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.gps-load-more-btn:hover {
+  background: var(--gps-primary);
   color: var(--gps-on-primary);
 }
 

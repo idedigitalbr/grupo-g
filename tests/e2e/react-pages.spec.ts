@@ -137,9 +137,18 @@ test('perfil React registra contato que aparece no CRM legado', async ({ page })
   await expect(page.locator('#app')).toContainText('Projeto de cozinha demonstrativo');
 });
 
+test('aba Produtos & Serviços da loja usa "Ver mais" em vez de paginação', async ({ page }) => {
+  await page.goto('./#/lojas/breton/produtos');
+  const cards = page.locator('.gps-catalog-card');
+  await expect(cards).toHaveCount(4);
+  await page.getByRole('button', { name: 'Ver mais' }).click();
+  await expect(cards).toHaveCount(5);
+  await expect(page.getByRole('button', { name: 'Ver mais' })).toHaveCount(0);
+});
+
 test('abas de loja e profissional preservam navegação para produtos e portfólio', async ({ page }) => {
   await page.goto('./#/lojas/bontempo/produtos');
-  await expect(page.getByRole('heading', { name: 'Produtos e serviços', level: 2 })).toBeVisible();
+  await expect(page.getByRole('group', { name: 'Filtrar por categoria' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Cozinha planejada Linha Studio', exact: true })).toBeVisible();
   await page.goto('./#/profissionais/marina-cavalcante/portfolio');
   await expect(page.getByRole('heading', { name: 'Projetos e referências', level: 2 })).toBeVisible();
@@ -584,7 +593,7 @@ test('página da loja segue o layout da vitrine do print em desktop e celular', 
   // Navegação pelas outras 4 abas
   await tabs.getByRole('link', { name: 'Produtos & Serviços' }).click();
   await expect(page).toHaveURL(/#\/lojas\/amx-futura\/produtos$/);
-  await expect(page.getByRole('heading', { name: 'Produtos e serviços', level: 2 })).toBeVisible();
+  await expect(page.getByRole('group', { name: 'Filtrar por categoria' })).toBeVisible();
 
   await tabs.getByRole('link', { name: 'Cupons & Cashback' }).click();
   await expect(page).toHaveURL(/#\/lojas\/amx-futura\/cupons$/);
