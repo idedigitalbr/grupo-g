@@ -13,7 +13,7 @@ Atualizado em 18/12/2026, conferido no código. Usar este arquivo para ir marcan
 | Parte | Situação |
 |---|---|
 | Telas públicas | ✅ todas em React |
-| Painéis e prévias | ✔️ 66 telas funcionando no motor antigo, 11 já em React |
+| Painéis e prévias | ✔️ 51 telas no motor antigo, 26 já em React |
 | Listas com 18 cards e "Ver mais" | ✅ prontas |
 | Técnico | ✔️ falta migrar painéis e adotar React Hook Form, Zod e shadcn/ui |
 | Produção (backend, login, banco etc.) | [ ] não começou |
@@ -102,13 +102,13 @@ Nada em andamento no momento.
 
 ## 3. PENDENTE
 
-### Painéis e prévias ainda no motor antigo (66 telas)
+### Painéis e prévias ainda no motor antigo (51 telas)
 Todas abrem e funcionam como demonstração. Falta passar para React.
 
 | Painel | Telas |
 |---|---|
 | Cliente | 0 (pronto) |
-| Arquiteto | 15 |
+| Arquiteto | 0 (pronto) |
 | Lojista | 11 |
 | Parceiro | 5 |
 | Colaborador | 4 |
@@ -128,22 +128,22 @@ Todas abrem e funcionam como demonstração. Falta passar para React.
 - [✅] [`/cliente/perfil`](https://idedigitalbr.github.io/grupo-g/#/cliente/perfil) Dados do cliente
 - [✅] [`/cliente/privacidade`](https://idedigitalbr.github.io/grupo-g/#/cliente/privacidade) Consentimentos (LGPD)
 
-### PAINEL DO ARQUITETO / PROFISSIONAL
-- [✔️] [`/profissional`](https://idedigitalbr.github.io/grupo-g/#/profissional) Dashboard
-- [✔️] [`/profissional/oportunidades`](https://idedigitalbr.github.io/grupo-g/#/profissional/oportunidades) Aceitar ou recusar pedidos
-- [✔️] [`/profissional/propostas`](https://idedigitalbr.github.io/grupo-g/#/profissional/propostas) Propostas e valores
-- [✔️] [`/profissional/portfolio`](https://idedigitalbr.github.io/grupo-g/#/profissional/portfolio) Editar portfólio
-- [✔️] [`/profissional/perfil`](https://idedigitalbr.github.io/grupo-g/#/profissional/perfil) Dados e especialidades
-- [✔️] [`/profissional/mensagens`](https://idedigitalbr.github.io/grupo-g/#/profissional/mensagens) Conversas com clientes
-- [✔️] [`/profissional/pontuacao`](https://idedigitalbr.github.io/grupo-g/#/profissional/pontuacao) Pontos e comprovantes
-- [✔️] [`/profissional/jogo`](https://idedigitalbr.github.io/grupo-g/#/profissional/jogo) Estrelas e missões
-- [✔️] [`/profissional/ranking`](https://idedigitalbr.github.io/grupo-g/#/profissional/ranking) Top 10 bimestral
-- [✔️] [`/profissional/beneficios`](https://idedigitalbr.github.io/grupo-g/#/profissional/beneficios) Clube de Parceiros por nível
-- [✔️] [`/profissional/cupom`](https://idedigitalbr.github.io/grupo-g/#/profissional/cupom) Voucher de 15 minutos
-- [✔️] [`/profissional/eventos`](https://idedigitalbr.github.io/grupo-g/#/profissional/eventos) RSVP e check-in
-- [✔️] [`/profissional/comunidade`](https://idedigitalbr.github.io/grupo-g/#/profissional/comunidade) G+ Connect
-- [✔️] [`/profissional/pesquisas`](https://idedigitalbr.github.io/grupo-g/#/profissional/pesquisas) NPS
-- [✔️] [`/profissional/selo`](https://idedigitalbr.github.io/grupo-g/#/profissional/selo) Selo digital SVG
+### PAINEL DO ARQUITETO / PROFISSIONAL (em React)
+- [✅] [`/profissional`](https://idedigitalbr.github.io/grupo-g/#/profissional) Dashboard
+- [✅] [`/profissional/oportunidades`](https://idedigitalbr.github.io/grupo-g/#/profissional/oportunidades) Aceitar ou recusar pedidos
+- [✅] [`/profissional/propostas`](https://idedigitalbr.github.io/grupo-g/#/profissional/propostas) Propostas e valores
+- [✅] [`/profissional/portfolio`](https://idedigitalbr.github.io/grupo-g/#/profissional/portfolio) Editar portfólio
+- [✅] [`/profissional/perfil`](https://idedigitalbr.github.io/grupo-g/#/profissional/perfil) Dados e especialidades
+- [✅] [`/profissional/mensagens`](https://idedigitalbr.github.io/grupo-g/#/profissional/mensagens) Conversas com clientes
+- [✅] [`/profissional/pontuacao`](https://idedigitalbr.github.io/grupo-g/#/profissional/pontuacao) Pontos e comprovantes
+- [✅] [`/profissional/jogo`](https://idedigitalbr.github.io/grupo-g/#/profissional/jogo) Estrelas e missões
+- [✅] [`/profissional/ranking`](https://idedigitalbr.github.io/grupo-g/#/profissional/ranking) Top 10 bimestral
+- [✅] [`/profissional/beneficios`](https://idedigitalbr.github.io/grupo-g/#/profissional/beneficios) Clube de Parceiros por nível
+- [✅] [`/profissional/cupom`](https://idedigitalbr.github.io/grupo-g/#/profissional/cupom) Voucher de 15 minutos
+- [✅] [`/profissional/eventos`](https://idedigitalbr.github.io/grupo-g/#/profissional/eventos) RSVP e check-in
+- [✅] [`/profissional/comunidade`](https://idedigitalbr.github.io/grupo-g/#/profissional/comunidade) G+ Connect
+- [✅] [`/profissional/pesquisas`](https://idedigitalbr.github.io/grupo-g/#/profissional/pesquisas) NPS
+- [✅] [`/profissional/selo`](https://idedigitalbr.github.io/grupo-g/#/profissional/selo) Selo digital SVG
 
 ### PAINEL DO LOJISTA
 - [✔️] [`/lojista`](https://idedigitalbr.github.io/grupo-g/#/lojista) Painel comercial
@@ -208,6 +208,7 @@ Todas abrem e funcionam como demonstração. Falta passar para React.
 
 ### Técnico
 - [✔️] Migrar os painéis para React e remover a ponte com o motor antigo (as telas públicas em React ainda leem os dados dele)
+- [ ] Passar para React as ações e janelas dos painéis que ainda usam o motor antigo (`data-action`)
 - [✔️] React Hook Form (já no painel do cliente)
 - [✔️] Zod (já no painel do cliente)
 - [ ] shadcn/ui

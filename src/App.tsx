@@ -16,6 +16,7 @@ import HomePage from './pages/HomePage';
 import PanelPage from './pages/PanelPage';
 import ValidateCouponPage from './pages/ValidateCouponPage';
 import ClientPanel from './panels/ClientPanel';
+import ArchitectPanel from './panels/ArchitectPanel';
 import { useTheme } from './lib/theme';
 import './pages/theme.css';
 
@@ -125,7 +126,7 @@ function LegacyExperience() {
         <Route path="/validar-cupom" element={<ValidateCouponPage ready={legacyReady} />} />
         <Route path="/evolucao/*" element={<PanelPage ready={legacyReady} />} />
         <Route path="/cliente/*" element={<ClientPanel ready={legacyReady} />} />
-        <Route path="/profissional/*" element={<PanelPage ready={legacyReady} />} />
+        <Route path="/profissional/*" element={<ArchitectPanel ready={legacyReady} />} />
         <Route path="/lojista/*" element={<PanelPage ready={legacyReady} />} />
         <Route path="/parceiro/*" element={<PanelPage ready={legacyReady} />} />
         <Route path="/colaborador/*" element={<PanelPage ready={legacyReady} />} />

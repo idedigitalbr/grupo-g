@@ -3,7 +3,7 @@
 (() => {
   const notify = () => window.dispatchEvent(new Event('gplus:legacy-change'));
   /* Rotas cujas telas já são React: o motor legado não as desenha mais. */
-  const migrated = [/^\/validar-cupom$/, /^\/orcamento$/, /^\/cliente(\/|$)/];
+  const migrated = [/^\/validar-cupom$/, /^\/orcamento$/, /^\/cliente(\/|$)/, /^\/profissional(\/|$)/];
   const isMigrated = () => migrated.some((pattern) => pattern.test(route()));
   const legacyRender = renderApp;
   const clearApp = () => { const app = document.getElementById('app'); if (app) app.innerHTML = ''; };
@@ -29,6 +29,13 @@
     addNotification,
     validateBenefitCode: (code, partner) => { const result = validateBenefitCode(code, partner); notify(); return result; },
     commit: () => { save(); notify(); },
+    sendSurvey: (answers) => {
+      const survey = state.surveys[0];
+      if (survey) { survey.responses++; survey.score = 8.7; }
+      state.surveyResponses = state.surveyResponses || [];
+      state.surveyResponses.unshift({ ...answers, id: `ANS-${Date.now()}`, date: new Date().toLocaleDateString('pt-BR') });
+      addNotification('Pesquisa recebida', 'Obrigado por compartilhar sua percepção do G+.');
+    },
   };
 
   window.gplusLegacyBridge = {

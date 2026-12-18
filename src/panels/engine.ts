@@ -25,14 +25,30 @@ export type ChatMessage = { id: string; text: string; date: string; fromClient: 
 export type Conversation = { proName: string; proImg?: string; clientName: string; clientInitials?: string; project: string; time: string; unread: boolean; messages: ChatMessage[] };
 export type Benefit = { id: string; name: string; category: string; partner: string; img: string; stars: number; validity: string; rule: string };
 
+export type EventRecord = { id: string; name: string; date: string; time: string; place: string; status: string; attendees: number; capacity: number; checkinOpen?: boolean };
+export type PointRecord = { id: string; professional: string; store: string; amount: string; points: number; date: string; status: string };
+export type ActiveCoupon = { code: string; name: string; partner: string; rule: string; createdAt: number; expiresAt: number; used?: boolean };
+export type Mission = { star: number; title: string; detail: string; progress: number; target: number; status: string; kind?: string };
+export type PortfolioItem = { id: string; title: string; category: string; year?: string; image: string; description?: string };
+
 export type EngineState = {
+  events: EventRecord[];
+  points: PointRecord[];
+  pointRequests: { id: string; professional: string; store: string; amount: string; file: string; status: string }[];
+  activeCoupon?: ActiveCoupon | null;
+  missions: Mission[];
+  portfolioProjects?: PortfolioItem[];
+  portfolioFilter?: string;
+  pendingDeletePortfolio?: string | null;
+  proposals?: { id: string; project: string; client: string; value: string; date?: string; validity?: string; status: string }[];
+  pgCrmMode?: Record<string, string>;
   activeTab?: string;
   benefits: Benefit[];
   favorites: string[];
   consents: { shareBriefing: boolean; transactional: boolean; marketing: boolean };
   privacyRequests: { id: string; user: string; kind: string; date: string; status: string }[];
   quoteRequests?: { id: string; store: string; items: string[] }[];
-  leads: { id: string; stage: string }[];
+  leads: { id: string; stage: string; name: string; detail: string; store: string; value: string }[];
   conversations?: Conversation[];
   selectedConversation?: number;
   messages: { id: string; from: string; to: string; text: string; date: string; mine: boolean }[];
@@ -47,7 +63,7 @@ export type EngineState = {
 
 export type Engine = {
   state: EngineState;
-  professionals: (LegacyProfessional & { stars?: number })[];
+  professionals: (LegacyProfessional & { stars?: number; points?: number })[];
   roleInfo: Record<Role, RoleInfo>;
   currentStoreName: () => string;
   storeName: (id: string) => string;
@@ -60,6 +76,7 @@ export type Engine = {
   addNotification: (title: string, detail: string) => void;
   validateBenefitCode: (code: string, partner?: string) => { ok: boolean; message: string };
   commit: () => void;
+  sendSurvey: (answers: Record<string, string>) => void;
 };
 
 /** Devolve o motor quando os scripts legados terminam de carregar e redesenha a cada mudança. */
