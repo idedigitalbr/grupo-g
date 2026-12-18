@@ -145,16 +145,6 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
         </ul>
       </section>
 
-      <section className="gpv-help" aria-labelledby="gpv-ajuda">
-        <img src={photo('05')} alt="" />
-        <h2 id="gpv-ajuda">Precisa de ajuda para o <em>seu projeto?</em></h2>
-        <p>Fale com nossa equipe e receba uma proposta personalizada, de acordo com suas necessidades.</p>
-        <button type="button" className="gps-btn-gold" data-action="request-store-contact" data-id={storeId}>
-          <span>Solicitar orçamento</span>
-          <ArrowRight aria-hidden="true" />
-        </button>
-      </section>
-
       <section aria-labelledby="gpv-estrutura">
         <div className="gpv-head">
           <div>
@@ -167,6 +157,16 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
           </a>
         </div>
         <StoreTour storeName={storeName} />
+      </section>
+
+      <section className="gpv-help" aria-labelledby="gpv-ajuda">
+        <img src={photo('05')} alt="" />
+        <h2 id="gpv-ajuda">Precisa de ajuda para o <em>seu projeto?</em></h2>
+        <p>Fale com nossa equipe e receba uma proposta personalizada, de acordo com suas necessidades.</p>
+        <button type="button" className="gps-btn-gold" data-action="request-store-contact" data-id={storeId}>
+          <span>Solicitar orçamento</span>
+          <ArrowRight aria-hidden="true" />
+        </button>
       </section>
 
       <section aria-labelledby="gpv-selecao">
