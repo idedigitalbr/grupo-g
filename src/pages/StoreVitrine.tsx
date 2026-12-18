@@ -1,7 +1,7 @@
 /* Aba "Vitrine" da loja: segue a ordem de seções do layout de referência. */
-import { useState } from 'react';
+import { useRef, useState, type CSSProperties } from 'react';
 import {
-  ArrowRight, ChevronLeft, ChevronRight, Droplet, Heart, Layers, LayoutGrid, Lamp, Play,
+  ArrowRight, Droplet, Heart, Layers, LayoutGrid, Lamp, Maximize, Pause, Play, Volume2, VolumeX,
 } from 'lucide-react';
 import { assetUrl, type LegacyProduct } from './useLegacyData';
 import './store-vitrine.css';
@@ -30,11 +30,81 @@ const MATERIALS = [
   { eyebrow: 'Metais', title: 'Torneira Monocomando', text: 'Design moderno e alta durabilidade', image: '08', category: 'Acabamentos' },
 ];
 
-const TOUR = [
-  { kind: 'video', title: 'Tour pela nossa loja', image: '19' },
-  { kind: 'photo', title: 'Nossa fachada', image: '17' },
-  { kind: 'photo', title: 'Showroom de materiais', image: '14' },
-] as const;
+const clock = (seconds: number) => {
+  const total = Number.isFinite(seconds) ? Math.floor(seconds) : 0;
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
+};
+
+/* Um único vídeo, com controles desenhados na identidade G+ (sem os do navegador). */
+function StoreTour({ storeName }: { storeName: string }) {
+  const frame = useRef<HTMLDivElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [started, setStarted] = useState(false);
+  const [muted, setMuted] = useState(false);
+  const [time, setTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+
+  const toggle = () => {
+    const element = video.current;
+    if (!element) return;
+    if (element.paused) void element.play()?.catch(() => undefined);
+    else element.pause();
+  };
+
+  return (
+    <div className="gpv-tour" ref={frame}>
+      <video
+        ref={video}
+        src={assetUrl('assets/video/hero-topo-gmais.mp4')}
+        poster={photo('14')}
+        preload="metadata"
+        playsInline
+        muted={muted}
+        aria-label={`Tour em vídeo pela loja ${storeName}`}
+        onClick={toggle}
+        onPlay={() => { setPlaying(true); setStarted(true); }}
+        onPause={() => setPlaying(false)}
+        onTimeUpdate={(event) => setTime(event.currentTarget.currentTime)}
+        onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
+      />
+      {!started && <p className="gpv-tour-title">Tour pela<br />nossa loja</p>}
+      {!playing && (
+        <button type="button" className="gpv-play" aria-label="Reproduzir o tour em vídeo" onClick={toggle}>
+          <Play aria-hidden="true" />
+        </button>
+      )}
+      <div className="gpv-controls">
+        {started && (
+          <button type="button" aria-label={playing ? 'Pausar' : 'Continuar'} onClick={toggle}>
+            {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
+          </button>
+        )}
+        <input
+          type="range"
+          min={0}
+          max={duration || 1}
+          step="any"
+          value={time}
+          aria-label="Posição do vídeo"
+          style={{ '--gpv-progress': `${duration ? (time / duration) * 100 : 0}%` } as CSSProperties}
+          onChange={(event) => {
+            const next = Number(event.target.value);
+            setTime(next);
+            if (video.current) video.current.currentTime = next;
+          }}
+        />
+        <span>{clock(time)} / {clock(duration)}</span>
+        <button type="button" aria-label={muted ? 'Ativar o som' : 'Desativar o som'} onClick={() => setMuted((value) => !value)}>
+          {muted ? <VolumeX aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
+        </button>
+        <button type="button" aria-label="Tela cheia" onClick={() => void frame.current?.requestFullscreen?.()}>
+          <Maximize aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+  );
+}
 
 type Props = {
   storeId: string;
@@ -45,16 +115,8 @@ type Props = {
 };
 
 export default function StoreVitrine({ storeId, storeName, products, favorites, onCategory }: Props) {
-  const [tourIndex, setTourIndex] = useState(0);
-  const [playing, setPlaying] = useState(false);
   const [liked, setLiked] = useState<string[]>([]);
-  const slide = TOUR[tourIndex];
   const productsHref = `#/lojas/${storeId}/produtos`;
-
-  const moveTour = (step: number) => {
-    setPlaying(false);
-    setTourIndex((index) => (index + step + TOUR.length) % TOUR.length);
-  };
 
   const real = products.slice(0, 4).map((item) => ({
     id: item.id, eyebrow: item.category, title: item.name, price: 'Sob consulta', image: assetUrl(item.img), real: true,
@@ -99,26 +161,12 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
             <p className="gpv-kicker">Conheça mais</p>
             <h2 id="gpv-estrutura">Veja a nossa estrutura</h2>
           </div>
-          <div className="gpv-arrows">
-            <button type="button" aria-label="Mídia anterior" onClick={() => moveTour(-1)}><ChevronLeft aria-hidden="true" /></button>
-            <button type="button" aria-label="Próxima mídia" onClick={() => moveTour(1)}><ChevronRight aria-hidden="true" /></button>
-          </div>
+          <a className="gps-link-all" href={`#/lojas/${storeId}/sobre`}>
+            <span>Ver mais</span>
+            <ArrowRight width={14} height={14} aria-hidden="true" />
+          </a>
         </div>
-        <div className="gpv-tour">
-          {slide.kind === 'video' && playing ? (
-            <video src={assetUrl('assets/video/hero-topo-gmais.mp4')} poster={photo(slide.image)} controls autoPlay playsInline />
-          ) : (
-            <>
-              <img src={photo(slide.image)} alt={`${slide.title} — ${storeName}`} />
-              <p className="gpv-tour-title">{slide.title}</p>
-              {slide.kind === 'video' && (
-                <button type="button" className="gpv-play" aria-label="Reproduzir o tour em vídeo" onClick={() => setPlaying(true)}>
-                  <Play aria-hidden="true" />
-                </button>
-              )}
-            </>
-          )}
-        </div>
+        <StoreTour storeName={storeName} />
       </section>
 
       <section aria-labelledby="gpv-selecao">
@@ -128,7 +176,7 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
             <h2 id="gpv-selecao">Seleção especial</h2>
           </div>
           <a className="gps-link-all" href={productsHref}>
-            <span>Ver todos</span>
+            <span>Ver mais</span>
             <ArrowRight width={14} height={14} aria-hidden="true" />
           </a>
         </div>
