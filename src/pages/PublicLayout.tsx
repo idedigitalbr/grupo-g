@@ -6,16 +6,13 @@ import './public-chrome.css';
 const logoUrl = `${import.meta.env.BASE_URL}assets/img/gplus-logo.webp`;
 
 const desktopNav = [
-  { label: 'Grupo G+', path: '/sobre', caret: true },
-  { label: 'Início', path: '/', caret: false },
-  { label: 'Soluções', path: '/catalogo', caret: false },
-  { label: 'Lojas', path: '/lojas', caret: true },
-  { label: 'Arquitetos', path: '/profissionais', caret: false },
-  { label: 'Como Funciona', path: '/ajuda', caret: false },
+  { label: 'Grupo G+', path: '/sobre' },
+  { label: 'Soluções', path: '/catalogo' },
+  { label: 'Lojas', path: '/lojas' },
+  { label: 'Arquitetos', path: '/profissionais' },
 ];
 
 const mobileNav = [
-  ['Início', '/'],
   ['Soluções', '/catalogo'],
   ['Lojas', '/lojas'],
   ['Arquitetos', '/profissionais'],
@@ -24,10 +21,6 @@ const mobileNav = [
   ['G+ Connect', '/connect'],
   ['Ajuda', '/ajuda'],
 ] as const;
-
-function Caret() {
-  return <svg className="gph-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>;
-}
 
 function SearchIcon() {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg>;
@@ -42,9 +35,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
   const pathname = location.pathname.replace(/\/+$/, '') || '/';
   const selectionCount = data?.quoteSelection.length ?? 0;
 
-  const isActive = (path: string) => path === '/'
-    ? pathname === '/'
-    : pathname === path || pathname.startsWith(`${path}/`);
+  const isActive = (path: string) => pathname === path || pathname.startsWith(`${path}/`);
 
   const submitSearch = (event: FormEvent) => {
     event.preventDefault();
@@ -55,22 +46,18 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
   return <>
     <header className="public-header gph-header">
       <div className="gph-inner">
-        <div className="gph-left">
-          <a href="#/" className="gph-brand" aria-label="Grupo G+ — Início">
-            <img src={logoUrl} alt="G+" />
-          </a>
-          <span className="gph-divider" aria-hidden="true" />
-          <nav className="gph-nav" aria-label="Navegação principal">
-            {desktopNav.map((item) => <a
-              href={`#${item.path}`}
-              key={item.path}
-              className={isActive(item.path) ? 'is-active' : undefined}
-              aria-current={pathname === item.path ? 'page' : undefined}
-            >
-              {item.label}{item.caret && <Caret />}
-            </a>)}
-          </nav>
-        </div>
+        <a href="#/" className="gph-brand" aria-label="Grupo G+ — Início">
+          <img src={logoUrl} alt="G+" />
+        </a>
+
+        <nav className="gph-nav" aria-label="Navegação principal">
+          {desktopNav.map((item) => <a
+            href={`#${item.path}`}
+            key={item.path}
+            className={isActive(item.path) ? 'is-active' : undefined}
+            aria-current={pathname === item.path ? 'page' : undefined}
+          >{item.label}</a>)}
+        </nav>
 
         <div className="gph-right">
           <form className="gph-search" role="search" onSubmit={submitSearch}>
@@ -99,7 +86,6 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
             <a href="#/entrar" className="gph-icon gph-account" aria-label="Minha conta" title="Minha conta">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="10" r="3" /><path d="M7 20.66V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.66" /></svg>
             </a>
-            <button className="gph-panels" type="button" data-action="role-menu">Painéis</button>
             <button
               className="gph-menu-btn"
               type="button"

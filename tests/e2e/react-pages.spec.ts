@@ -176,7 +176,34 @@ test('cabeçalho e rodapé públicos seguem o visual compacto com busca e links 
   await expect(header).toBeVisible();
   await expect(header).toHaveCSS('height', '52px');
   await expect(header).toHaveCSS('background-color', 'rgb(14, 13, 11)');
-  await expect(header.getByRole('navigation', { name: 'Navegação principal' })).toBeVisible();
+  const nav = header.getByRole('navigation', { name: 'Navegação principal' });
+  await expect(nav).toBeVisible();
+  await expect(nav.getByRole('link')).toHaveText(['Grupo G+', 'Soluções', 'Lojas', 'Arquitetos']);
+  await expect(header.locator('.gph-caret')).toHaveCount(0);
+  await expect(header.getByRole('button', { name: 'Painéis' })).toHaveCount(0);
+  await expect(header.getByRole('link', { name: 'Grupo G+ — Início' })).toHaveAttribute('href', '#/');
+  const layout = await header.evaluate((el) => {
+    const rect = (selector: string) => el.querySelector(selector)!.getBoundingClientRect();
+    const inner = el.querySelector('.gph-inner')!;
+    const style = getComputedStyle(inner);
+    const innerRect = inner.getBoundingClientRect();
+    const padLeft = parseFloat(style.paddingLeft);
+    const padRight = parseFloat(style.paddingRight);
+    const brand = rect('.gph-brand');
+    const navRect = rect('.gph-nav');
+    const right = rect('.gph-right');
+    return {
+      brandLeft: Math.round(brand.left),
+      expectedLeft: Math.round(innerRect.left + padLeft),
+      rightEdge: Math.round(right.right),
+      expectedRight: Math.round(innerRect.right - padRight),
+      navCenter: Math.round(navRect.left + navRect.width / 2),
+      containerCenter: Math.round(innerRect.left + innerRect.width / 2),
+    };
+  });
+  expect(layout.brandLeft).toBe(layout.expectedLeft);
+  expect(layout.rightEdge).toBe(layout.expectedRight);
+  expect(layout.navCenter).toBe(layout.containerCenter);
   const search = header.getByRole('searchbox', { name: 'Buscar lojas, produtos e arquitetos' });
   await search.fill('Bontempo');
   await search.press('Enter');
