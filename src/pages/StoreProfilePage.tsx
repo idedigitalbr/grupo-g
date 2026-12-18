@@ -815,6 +815,20 @@ function StoreReviews({ storeId }: { storeId: string }) {
   );
 }
 
+/* Barra flutuante mais alta que a tela: prende pelo pé, para ser vista inteira sem rolagem interna. */
+function stickWhole(element: HTMLDivElement | null) {
+  if (!element) return undefined;
+  const update = () => element.style.setProperty('--gps-aside-top', `${Math.min(70, window.innerHeight - element.offsetHeight - 16)}px`);
+  update();
+  window.addEventListener('resize', update);
+  const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(update) : null;
+  observer?.observe(element);
+  return () => {
+    window.removeEventListener('resize', update);
+    observer?.disconnect();
+  };
+}
+
 /* ---------- Página principal ---------- */
 
 export default function StoreProfilePage({ ready }: { ready: boolean }) {
@@ -1410,7 +1424,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
         </div>
 
           <div className="gps-aside">
-            <div className="gps-aside-inner">
+            <div className="gps-aside-inner" ref={stickWhole}>
               <Button
                 type="button"
                 className="gps-sidebar-toggle"

@@ -2343,16 +2343,8 @@
   /* só a flutuante acompanha a rolagem; a integrada fica inteira, como no layout */
   .is-flutuante .gps-aside-inner {
     position: sticky;
-    top: 70px;
-  }
-
-  .is-flutuante .gps-sidebar {
-    max-height: calc(100vh - 90px);
-    overflow-y: auto;
-  }
-
-  .is-flutuante .gps-sidebar > * {
-    flex-shrink: 0;
+    /* sem rolagem própria: desce junto com a página até o fim dela aparecer */
+    top: var(--gps-aside-top, 70px);
   }
 
   /* botão discreto no canto direito: aparece só com o mouse na barra (ou pelo teclado) */
@@ -2397,15 +2389,6 @@
   .gps-sidebar-toggle svg {
     width: 16px;
     height: 16px;
-  }
-
-  /* rolagem da barra lateral: só aparece com o mouse em cima */
-  .gps-page .gps-sidebar::-webkit-scrollbar-thumb {
-    background-color: transparent;
-  }
-
-  .gps-page .gps-sidebar:hover::-webkit-scrollbar-thumb {
-    background-color: rgba(229, 184, 66, 0.55);
   }
 
   /* flutuante: cartão separado, ao lado do conteúdo */
