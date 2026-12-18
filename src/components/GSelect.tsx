@@ -7,8 +7,8 @@ import './gselect.css';
  * - Modo simples: lista suspensa elegante.
  * - Modo mega menu (prop `mega`): painel grande com cabeçalho "Ver por…",
  *   itens com ícone e contador, card de destaque com imagem e botão,
- *   e fundo escuro com blur para focar no menu. Abre ao clicar e,
- *   em telas com mouse, também ao passar o mouse.
+ *   aberto como modal no centro da tela, só ao clicar. O botão "voa" até o
+ *   canto do modal e vira um chip com X; o fundo fica bem escuro com blur.
  */
 
 export type GSelectOption = {
@@ -61,8 +61,6 @@ const Check = () => <svg className="gs-check" viewBox="0 0 24 24" fill="none" st
 const Arrow = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15" /><path d="m13 6 6 6-6 6" /></svg>;
 const SmallChevron = () => <svg className="gs-mega-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6" /></svg>;
 
-const canHover = () => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
 type Rect = { top: number; left: number; width: number; height: number; bottom: number; right: number };
 
 export default function GSelect({ options, value, defaultValue, onChange, name, id, ariaLabel, variant = 'field', lead, mega, className }: GSelectProps) {
@@ -74,11 +72,12 @@ export default function GSelect({ options, value, defaultValue, onChange, name, 
   const selected = options.find((option) => option.value === current) ?? options[0];
 
   const [open, setOpen] = useState(false);
+  const [closing, setClosing] = useState(false);
   const [active, setActive] = useState(0);
   const [rect, setRect] = useState<Rect | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const hoverOpened = useRef(false);
+  const chipRef = useRef<HTMLButtonElement>(null);
   const timer = useRef<number | undefined>(undefined);
 
   /* No mega menu o item "todos" (valor vazio) vira o link do cabeçalho. */
@@ -93,21 +92,42 @@ export default function GSelect({ options, value, defaultValue, onChange, name, 
 
   const clearTimer = () => { if (timer.current) window.clearTimeout(timer.current); timer.current = undefined; };
 
-  const openMenu = useCallback((byHover = false) => {
+  const openMenu = useCallback(() => {
     clearTimer();
-    hoverOpened.current = byHover;
+    setClosing(false);
     measure();
     const index = items.findIndex((option) => option.value === current);
     setActive(index >= 0 ? index : 0);
     setOpen(true);
   }, [items, current, measure]);
 
+  /* "Voo" do botão: do lugar original até o canto do modal (e de volta ao fechar). */
+  const flyChip = (direction: 'in' | 'out') => {
+    const chip = chipRef.current;
+    const from = triggerRef.current?.getBoundingClientRect();
+    if (!chip || !from || typeof chip.animate !== 'function') return false;
+    /* Animação mantida mesmo com "reduzir movimento" do sistema, a pedido do dono (mesma regra do rodapé). */
+    const to = chip.getBoundingClientRect();
+    const start = { transform: `translate(${from.left - to.left}px, ${from.top - to.top}px)`, width: `${from.width}px`, height: `${from.height}px`, borderRadius: '12px' };
+    const end = { transform: 'translate(0, 0)', width: `${to.width}px`, height: `${to.height}px`, borderRadius: '999px' };
+    chip.animate(direction === 'in' ? [start, end] : [end, start], { duration: direction === 'in' ? 480 : 320, easing: 'cubic-bezier(.2, .85, .25, 1)', fill: 'both' });
+    return true;
+  };
+
   const closeMenu = useCallback((focusTrigger = false) => {
     clearTimer();
-    setOpen(false);
-    hoverOpened.current = false;
-    if (focusTrigger) triggerRef.current?.focus();
-  }, []);
+    const finish = () => {
+      setOpen(false);
+      setClosing(false);
+      if (focusTrigger) triggerRef.current?.focus();
+    };
+    if (mega && flyChip('out')) {
+      setClosing(true);
+      timer.current = window.setTimeout(finish, 300);
+    } else {
+      finish();
+    }
+  }, [mega]);
 
   const choose = (next: string) => {
     if (value === undefined) setInner(next);
@@ -115,28 +135,37 @@ export default function GSelect({ options, value, defaultValue, onChange, name, 
     closeMenu(true);
   };
 
-  /* Reposiciona ao rolar ou redimensionar; fecha com clique fora. */
+  /* Lista simples: reposiciona ao rolar. Mega: trava a rolagem da página. Ambos: fecha com clique fora. */
   useEffect(() => {
     if (!open) return undefined;
     let frame = 0;
     const onMove = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(measure); };
     const onDown = (event: MouseEvent) => {
       const target = event.target as Node;
-      if (triggerRef.current?.contains(target) || panelRef.current?.contains(target)) return;
+      if (triggerRef.current?.contains(target) || panelRef.current?.contains(target) || chipRef.current?.contains(target)) return;
       closeMenu();
     };
+    const root = document.documentElement;
+    const previous = root.style.overflow;
+    if (mega) root.style.overflow = 'hidden';
     window.addEventListener('scroll', onMove, true);
     window.addEventListener('resize', onMove);
     document.addEventListener('mousedown', onDown);
     return () => {
       cancelAnimationFrame(frame);
+      if (mega) root.style.overflow = previous;
       window.removeEventListener('scroll', onMove, true);
       window.removeEventListener('resize', onMove);
       document.removeEventListener('mousedown', onDown);
     };
-  }, [open, measure, closeMenu]);
+  }, [open, mega, measure, closeMenu]);
 
   useEffect(() => () => clearTimer(), []);
+
+  /* Ao abrir o mega menu, o botão "voa" para o canto do modal. */
+  useLayoutEffect(() => {
+    if (open && mega) flyChip('in');
+  }, [open, mega]);
 
   /* Mantém o item ativo visível na lista. */
   useLayoutEffect(() => {
@@ -146,13 +175,16 @@ export default function GSelect({ options, value, defaultValue, onChange, name, 
 
   const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
     const last = items.length - 1;
+    const columns = mega && typeof window !== 'undefined' && window.innerWidth > 760 ? 2 : 1;
     if (!open) {
       if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(event.key)) { event.preventDefault(); openMenu(); }
       return;
     }
     switch (event.key) {
-      case 'ArrowDown': event.preventDefault(); setActive((index) => Math.min(last, index + 1)); break;
-      case 'ArrowUp': event.preventDefault(); setActive((index) => Math.max(0, index - 1)); break;
+      case 'ArrowDown': event.preventDefault(); setActive((index) => Math.min(last, index + columns)); break;
+      case 'ArrowUp': event.preventDefault(); setActive((index) => Math.max(0, index - columns)); break;
+      case 'ArrowRight': if (columns > 1) { event.preventDefault(); setActive((index) => Math.min(last, index + 1)); } break;
+      case 'ArrowLeft': if (columns > 1) { event.preventDefault(); setActive((index) => Math.max(0, index - 1)); } break;
       case 'Home': event.preventDefault(); setActive(0); break;
       case 'End': event.preventDefault(); setActive(last); break;
       case 'Enter':
@@ -161,19 +193,6 @@ export default function GSelect({ options, value, defaultValue, onChange, name, 
       case 'Tab': closeMenu(); break;
       default: break;
     }
-  };
-
-  /* Abrir/fechar pelo mouse (só no mega menu e em telas com mouse). */
-  const hoverEnter = () => {
-    if (!mega || !canHover()) return;
-    clearTimer();
-    if (!open) timer.current = window.setTimeout(() => openMenu(true), 140);
-  };
-  const hoverLeave = () => {
-    if (!mega || !canHover()) return;
-    clearTimer();
-    if (!open) return;
-    if (hoverOpened.current) timer.current = window.setTimeout(() => closeMenu(), 260);
   };
 
   const triggerLabel = selected?.label ?? '';
@@ -190,11 +209,9 @@ export default function GSelect({ options, value, defaultValue, onChange, name, 
       aria-controls={listId}
       aria-label={ariaLabel ? `${ariaLabel}: ${triggerLabel}` : undefined}
       aria-activedescendant={open && items[active] ? `${listId}-${active}` : undefined}
-      className={`gs-trigger gs-${variant}${open ? ' is-open' : ''}${className ? ` ${className}` : ''}`}
+      className={`gs-trigger gs-${variant}${open ? ' is-open' : ''}${open && mega ? ' is-lifted' : ''}${className ? ` ${className}` : ''}`}
       onClick={() => (open ? closeMenu() : openMenu())}
       onKeyDown={onKeyDown}
-      onMouseEnter={hoverEnter}
-      onMouseLeave={hoverLeave}
     >
       {lead && <span className="gs-lead">{lead}</span>}
       {showIcon && <span className="gs-lead gs-lead-gold">{selected.icon}</span>}
@@ -212,69 +229,66 @@ export default function GSelect({ options, value, defaultValue, onChange, name, 
       const card = featured?.image
         ? { image: featured.image, title: featured.label, text: featured.description ?? mega.feature.text, option: featured }
         : { ...mega.feature, option: featured };
-      const width = Math.min(920, vw - 24);
-      const left = Math.max(12, Math.min(rect.left - 24, vw - width - 12));
-      const top = rect.bottom + 10;
-      const pad = 6;
-      /* Recorte arredondado no fundo escuro: o botão continua nítido e clicável. */
-      const x0 = rect.left - pad; const y0 = rect.top - pad; const x1 = rect.right + pad; const y1 = rect.bottom + pad; const r = 14;
-      const hole = `M0 0H${vw}V${vh}H0Z M${x0 + r} ${y0}H${x1 - r}A${r} ${r} 0 0 1 ${x1} ${y0 + r}V${y1 - r}A${r} ${r} 0 0 1 ${x1 - r} ${y1}H${x0 + r}A${r} ${r} 0 0 1 ${x0} ${y1 - r}V${y0 + r}A${r} ${r} 0 0 1 ${x0 + r} ${y0}Z`;
       panel = createPortal(
-        <>
-          <div className="gs-backdrop" style={{ clipPath: `path(evenodd, '${hole}')` } as CSSProperties} onMouseDown={() => closeMenu()} aria-hidden="true" />
-          <div
-            ref={panelRef}
-            className="gs-mega"
-            style={{ top, left, width, maxHeight: Math.max(260, vh - top - 16) }}
-            onMouseEnter={() => { if (hoverOpened.current) clearTimer(); }}
-            onMouseLeave={hoverLeave}
-          >
-            <div className="gs-mega-main">
-              <div className="gs-mega-head">
-                <span className="gs-mega-badge">{mega.icon}</span>
-                <span className="gs-mega-headtext"><small>{mega.kicker}</small><strong>{mega.title}</strong></span>
-                {allOption && (
-                  <button type="button" className={`gs-mega-all${current === '' ? ' is-selected' : ''}`} onClick={() => choose('')}>
-                    {mega.allLabel}{totalCount > 0 ? ` (${totalCount})` : ''} <Arrow />
-                  </button>
-                )}
+        <div className={`gs-modal-layer${closing ? ' is-closing' : ''}`}>
+          <div className="gs-backdrop" onMouseDown={() => closeMenu(true)} aria-hidden="true" />
+          <div ref={panelRef} className="gs-mega-wrap" role="dialog" aria-modal="true" aria-label={`${mega.kicker} ${mega.title}`}>
+            <button ref={chipRef} type="button" className="gs-mega-chip" tabIndex={-1} aria-label={`Fechar ${mega.title}`} onClick={() => closeMenu(true)}>
+              {selected?.icon && selected.value !== '' && <span className="gs-mega-chip-icon">{selected.icon}</span>}
+              <span className="gs-mega-chip-label">{triggerLabel}</span>
+              <span className="gs-mega-chip-x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg></span>
+            </button>
+            <div className="gs-mega">
+            <div className="gs-mega-body">
+              <div className="gs-mega-main">
+                <div className="gs-mega-head">
+                  <span className="gs-mega-badge">{mega.icon}</span>
+                  <span className="gs-mega-headtext"><small>{mega.kicker}</small><strong>{mega.title}</strong></span>
+                  {allOption && (
+                    <button type="button" className={`gs-mega-all${current === '' ? ' is-selected' : ''}`} onClick={() => choose('')}>
+                      {mega.allLabel}{totalCount > 0 ? ` (${totalCount})` : ''} <Arrow />
+                    </button>
+                  )}
+                </div>
+                <ul id={listId} role="listbox" aria-label={ariaLabel} className="gs-mega-list">
+                  {items.map((option, index) => (
+                    <li
+                      key={option.value}
+                      id={`${listId}-${index}`}
+                      data-index={index}
+                      role="option"
+                      aria-selected={option.value === current}
+                      style={{ '--gs-i': index } as CSSProperties}
+                      className={`gs-mega-item${index === active ? ' is-active' : ''}${option.value === current ? ' is-selected' : ''}`}
+                      onMouseEnter={() => setActive(index)}
+                      onMouseDown={(event) => event.preventDefault()}
+                      onClick={() => choose(option.value)}
+                    >
+                      <span className="gs-mega-icon">{option.icon}</span>
+                      <span className="gs-mega-label">{option.label}</span>
+                      {typeof option.count === 'number' && <span className="gs-mega-count">({option.count})</span>}
+                      {option.value === current ? <Check /> : <SmallChevron />}
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <ul id={listId} role="listbox" aria-label={ariaLabel} className="gs-mega-list">
-                {items.map((option, index) => (
-                  <li
-                    key={option.value}
-                    id={`${listId}-${index}`}
-                    data-index={index}
-                    role="option"
-                    aria-selected={option.value === current}
-                    className={`gs-mega-item${index === active ? ' is-active' : ''}${option.value === current ? ' is-selected' : ''}`}
-                    onMouseEnter={() => setActive(index)}
-                    onMouseDown={(event) => event.preventDefault()}
-                    onClick={() => choose(option.value)}
-                  >
-                    <span className="gs-mega-icon">{option.icon}</span>
-                    <span className="gs-mega-label">{option.label}</span>
-                    {typeof option.count === 'number' && <span className="gs-mega-count">({option.count})</span>}
-                    {option.value === current ? <Check /> : <SmallChevron />}
-                  </li>
-                ))}
-              </ul>
+              <aside className="gs-mega-feature" aria-hidden="true">
+                <div className="gs-mega-photo"><img key={card.image} src={card.image} alt="" /></div>
+                <div className="gs-mega-feature-body">
+                  <span className="gs-mega-tag">{mega.featureTag}</span>
+                  <strong>{card.title}</strong>
+                  <p>{card.text}</p>
+                  {card.option && (
+                    <button type="button" tabIndex={-1} className="gs-mega-cta" onClick={() => choose(card.option!.value)}>
+                      {mega.ctaLabel ? mega.ctaLabel(card.option) : `Explorar ${card.option.label}`} <SmallChevron />
+                    </button>
+                  )}
+                </div>
+              </aside>
             </div>
-            <aside className="gs-mega-feature" aria-hidden="true">
-              <div className="gs-mega-photo"><img key={card.image} src={card.image} alt="" /></div>
-              <div className="gs-mega-feature-body">
-                <span className="gs-mega-tag">{mega.featureTag}</span>
-                <strong>{card.title}</strong>
-                <p>{card.text}</p>
-                {card.option && (
-                  <button type="button" tabIndex={-1} className="gs-mega-cta" onClick={() => choose(card.option!.value)}>
-                    {mega.ctaLabel ? mega.ctaLabel(card.option) : `Explorar ${card.option.label}`} <SmallChevron />
-                  </button>
-                )}
-              </div>
-            </aside>
+            </div>
           </div>
-        </>,
+        </div>,
         document.body,
       );
     } else {

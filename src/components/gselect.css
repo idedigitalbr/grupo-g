@@ -266,34 +266,129 @@ html[data-theme='dark'] .gs-panel .gs-option-icon {
 
 /* ---- Mega menu ---- */
 
-.gs-backdrop {
+/* Camada do modal: fundo bem escuro com blur e o mega menu no centro da tela */
+.gs-modal-layer {
   position: fixed;
   inset: 0;
   z-index: 1290;
-  background: rgba(8, 6, 4, .56);
-  backdrop-filter: blur(7px) saturate(.9);
-  -webkit-backdrop-filter: blur(7px) saturate(.9);
-  animation: gs-fade .22s ease;
+  display: grid;
+  place-items: center;
+  padding: 84px 20px 24px;
+}
+
+.gs-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 4, 3, .84);
+  backdrop-filter: blur(12px) saturate(.8);
+  -webkit-backdrop-filter: blur(12px) saturate(.8);
+  animation: gs-fade .3s ease both;
+}
+
+.gs-mega-wrap {
+  position: relative;
+  width: min(940px, 100%);
 }
 
 .gs-mega {
-  position: fixed;
-  z-index: 1300;
+  position: relative;
+  width: 100%;
+  max-height: calc(100vh - 110px);
+  border: 1px solid rgba(229, 184, 66, .24);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 50px 120px -30px rgba(0, 0, 0, .85), 0 0 0 1px rgba(255, 255, 255, .04);
+  font-family: var(--font-ui);
+  color: #141210;
+  animation: gs-modal-in .42s cubic-bezier(.2, .85, .25, 1) both;
+}
+
+.gs-mega-body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 290px;
   gap: 22px;
+  max-height: inherit;
   overflow: auto;
-  padding: 20px;
-  border: 1px solid rgba(229, 184, 66, .22);
-  border-radius: 22px;
-  background: #fff;
-  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .65), 0 2px 10px rgba(0, 0, 0, .08);
-  font-family: var(--font-ui);
+  padding: 22px;
+  border-radius: inherit;
+}
+
+/* O botão que "voou" até o canto superior do modal, agora com X */
+.gs-mega-chip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 14px);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  overflow: hidden;
+  height: 44px;
+  padding: 0 7px 0 16px;
+  border: 1px solid rgba(229, 184, 66, .55);
+  border-radius: 999px;
+  background: #FDF7E3;
+  box-shadow: 0 14px 34px -12px rgba(0, 0, 0, .6);
+  font: 700 13px var(--font-ui);
+  white-space: nowrap;
   color: #141210;
-  animation: gs-drop .24s cubic-bezier(.2, .8, .2, 1);
+  cursor: pointer;
   transform-origin: top left;
 }
 
+.gs-mega-chip-icon {
+  display: inline-flex;
+  color: #75570D;
+}
+
+.gs-mega-chip-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.gs-mega-chip-x {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #0E0D0B;
+  color: #E5B842;
+  transition: transform .2s ease, background-color .2s ease;
+}
+
+.gs-mega-chip-x svg {
+  width: 14px;
+  height: 14px;
+}
+
+.gs-mega-chip:hover .gs-mega-chip-x {
+  transform: rotate(90deg);
+  background: #242019;
+}
+
+.gs-mega-chip:focus-visible {
+  outline: 2px solid #E5B842;
+  outline-offset: 3px;
+}
+
+/* Botão original fica invisível (mantém o espaço) enquanto o modal está aberto */
+.gs-trigger.is-lifted {
+  opacity: 0;
+}
+
+/* Fechando: tudo some de forma suave */
+.gs-modal-layer.is-closing .gs-backdrop {
+  animation: gs-fade-out .3s ease both;
+}
+
+.gs-modal-layer.is-closing .gs-mega {
+  animation: gs-modal-out .26s ease both;
+}
+
+.gs-modal-layer.is-closing .gs-mega-chip {
+  animation: none;
+}
 .gs-mega-main {
   display: flex;
   flex-direction: column;
@@ -395,6 +490,8 @@ html[data-theme='dark'] .gs-panel .gs-option-icon {
   cursor: pointer;
   user-select: none;
   transition: background-color .16s ease;
+  animation: gs-item-in .4s cubic-bezier(.2, .85, .25, 1) both;
+  animation-delay: calc(var(--gs-i, 0) * 28ms + 140ms);
 }
 
 .gs-mega-icon {
@@ -547,6 +644,16 @@ html[data-theme='dark'] .gs-mega-feature {
   color: #F4F0E8;
 }
 
+html[data-theme='dark'] .gs-mega-chip {
+  border-color: rgba(229, 184, 66, .5);
+  background: #242019;
+  color: #F4F0E8;
+}
+
+html[data-theme='dark'] .gs-mega-chip-icon {
+  color: #E5B842;
+}
+
 html[data-theme='dark'] .gs-mega-head {
   background: #0E0D0B;
 }
@@ -587,9 +694,12 @@ html[data-theme='dark'] .gs-mega-feature-body p {
 
 @media (max-width: 760px) {
   .gs-mega {
+    border-radius: 18px;
+  }
+
+  .gs-mega-body {
     grid-template-columns: 1fr;
     padding: 14px;
-    border-radius: 18px;
   }
 
   .gs-mega-feature {
@@ -611,16 +721,27 @@ html[data-theme='dark'] .gs-mega-feature-body p {
   to { opacity: 1; transform: none; }
 }
 
+@keyframes gs-modal-in {
+  from { opacity: 0; transform: translateY(18px) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes gs-modal-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(12px) scale(.98); }
+}
+
+@keyframes gs-item-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes gs-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
 @keyframes gs-fade {
   from { opacity: 0; }
   to { opacity: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .gs-panel,
-  .gs-mega,
-  .gs-backdrop,
-  .gs-mega-photo img {
-    animation: none;
-  }
 }

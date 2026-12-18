@@ -44,6 +44,12 @@ describe('GSelect', () => {
         mega={{ kicker: 'Ver lojas por', title: 'Categorias', allLabel: 'Ver todas', featureTag: 'Destaque', feature: { image: 'x.webp', title: 'Tudo', text: 'Texto' } }}
       />,
     );
+    fireEvent.mouseEnter(screen.getByRole('combobox'));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('combobox'));
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Fechar Categorias' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('combobox'));
     expect(screen.getByText('Categorias')).toBeInTheDocument();
     expect(screen.getByText('(3)')).toBeInTheDocument();
