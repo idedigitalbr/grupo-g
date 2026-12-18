@@ -15,7 +15,7 @@ Atualizado em 18/12/2026, conferido no código. Usar este arquivo para ir marcan
 | Telas públicas | ✅ todas em React |
 | Painéis e prévias | ✔️ telas e ações em React |
 | Listas com 18 cards e "Ver mais" | ✅ prontas |
-| Técnico | ✔️ falta tirar o estado do motor antigo e terminar React Hook Form e Zod nos formulários públicos |
+| Técnico | ✔️ falta tirar o estado do motor antigo |
 | Produção (backend, login, banco etc.) | [ ] não começou |
 | Cliente | ⏳ 14 itens aguardando resposta |
 
@@ -87,7 +87,7 @@ Atualizado em 18/12/2026, conferido no código. Usar este arquivo para ir marcan
 - [✅] React 19 + TypeScript + Vite + HashRouter, com rotas no React Router
 - [✅] Zustand com persistência e serviços simulados (`src/services/`)
 - [✅] Design system Premium Gold e tema claro/escuro
-- [✅] 74 testes unitários e teste de rotas (264 rotas, 29 modais, 24 lojas)
+- [✅] 107 testes unitários e teste de rotas (264 rotas, 29 modais, 24 lojas)
 - [✅] Testes E2E no navegador e auditorias de acessibilidade e layout
 - [✅] CI e publicação automática no GitHub Pages
 - [✅] Documentos de QA e assets atualizados (em `docs/`, só no PC)
@@ -209,10 +209,10 @@ Todas abrem e funcionam como demonstração. Falta passar para React.
 ### Técnico
 - [✔️] Painéis migrados para React; falta mover o estado para o Zustand e remover o motor antigo
 - [✅] Ações e janelas dos painéis em React
-- [✔️] React Hook Form (painéis prontos; faltam contato, entrada e seleção)
-- [✔️] Zod (painéis prontos; faltam contato, entrada e seleção)
+- [✅] React Hook Form
+- [✅] Zod
 - [✅] shadcn/ui (botões, campos, rótulos, tabelas, cartões, etiquetas e janelas, com o tema Premium Gold)
-- [✔️] Mais testes unitários das telas React
+- [✅] Mais testes unitários das telas React
 
 ### Produção
 - [ ] Backend e API

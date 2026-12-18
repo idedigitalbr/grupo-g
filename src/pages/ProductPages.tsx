@@ -1,7 +1,6 @@
+import { useEngine } from '@/panels/engine';
+import { QuoteForm } from './publicForms';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
 import { useParams } from 'react-router-dom';
 import PublicLayout from './PublicLayout';
 import { assetUrl, useLegacyData, type LegacyProduct, type LegacySnapshot } from './useLegacyData';
@@ -45,10 +44,11 @@ export function ComparePage({ ready }: { ready: boolean }) {
 
 export function SelectionPage({ ready }: { ready: boolean }) {
   const data = useLegacyData(ready);
+  const engine = useEngine(ready);
   const items = data?.quoteSelection.map((id) => data.products.find((product) => product.id === id)).filter((item): item is LegacyProduct => Boolean(item)) || [];
   return <PublicLayout><main className="public-page"><div className="container-wide"><PageHead title="Minha seleção de orçamento." copy="Organize as referências e encaminhe um pedido às lojas selecionadas." />
     {!data ? <p role="status">Carregando seleção…</p> : items.length ? <div className="pg-product-detail"><div className="panel">{items.map((item) => <div className="pg-selection-row" key={item.id}><img src={assetUrl(item.img)} alt="" /><div><a href={`#/produto/${item.id}`}><strong>{item.name}</strong></a><p>{data.stores.find((store) => store.id === item.store)?.name || 'Loja'} · Sob consulta</p></div><button className="pg-icon-button" type="button" data-action="pg-add" data-id={item.id} aria-label={`Remover ${item.name}`}>×</button></div>)}</div>
-      <form className="panel pg-product-info" data-pg-form="quote"><h2 className="panel-title">Solicitar condições</h2><div><Label htmlFor="quote-name">Seu nome *</Label><Input id="quote-name" name="name" placeholder="Nome completo" required /></div><div><Label htmlFor="quote-contact">Contato *</Label><Input id="quote-contact" name="contact" placeholder="Seu e-mail ou telefone" required /></div><div><Label htmlFor="quote-message">Descrição do projeto *</Label><Textarea id="quote-message" name="message" rows={4} placeholder="Conte o que precisa" required /></div><label className="pg-consent"><input type="checkbox" name="consent" required /> Autorizo compartilhar meus dados com as lojas selecionadas.</label><Button type="submit" className="w-full">Enviar solicitações de orçamento</Button><p className="detail-side-note">Sem checkout, cobrança ou pagamento. O pedido gera leads demonstrativos para as lojas.</p></form>
+      <QuoteForm engine={engine} items={items} />
     </div> : <div className="empty-panel"><strong>Sua seleção está vazia</strong><p>Adicione itens do catálogo para pedir um orçamento conjunto.</p></div>}
     <div className="mt-6"><Button asChild><a href="#/catalogo">Continuar explorando</a></Button></div>
   </div></main></PublicLayout>;

@@ -22,7 +22,6 @@ O motor legado (`assets/js`) ainda guarda o estado. `react-bridge.js` o expõe �
 ## Ainda não migrado
 
 - Estado e dados de demonstração para o Zustand, para remover o motor antigo e a ponte.
-- Formulários públicos (contato, entrada, seleção) para React Hook Form e Zod.
 
 ## Dados e segurança
 
