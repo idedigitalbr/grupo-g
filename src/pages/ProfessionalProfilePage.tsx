@@ -6,7 +6,7 @@ import { assetUrl, useLegacyData, type LegacyPortfolio, type LegacyProfessional 
 import heroArt from '../assets/professional/hero-art.webp';
 import ctaArt from '../assets/professional/cta-art.webp';
 import { CouponValidity } from '../components/CouponValidity';
-import { EXTRA_COUPONS, EXTRA_SERVICES } from '../data/professionalDemo';
+import { EXTRA_COUPONS, EXTRA_PROJECTS, EXTRA_SERVICES } from '../data/professionalDemo';
 import { LoadMoreButton, useListLimit } from './LoadMore';
 import './professional-profile.css';
 
@@ -155,6 +155,8 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
   const activeTab = knownTab ? tab : 'vitrine';
   const servicesLimit = useListLimit(id);
   const couponsLimit = useListLimit(id);
+  const projectsLimit = useListLimit(`${id}|${tab}`);
+  const tipsLimit = useListLimit(id);
 
   if (!data || !professional) {
     return (
@@ -182,7 +184,18 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
   const chips = chipsFor(professional);
   const kicker = professional.role.split(' ')[0].toUpperCase();
   const featured = buildProjects(professional, data.portfolioProjects, 'featured');
-  const fullProjects = buildProjects(professional, data.portfolioProjects, 'full');
+  const fullProjects = [
+    ...buildProjects(professional, data.portfolioProjects, 'full'),
+    ...EXTRA_PROJECTS.map((item, index) => ({
+      id: `EXTRA-${index + 1}`,
+      title: item.title,
+      subtitle: 'Referência ilustrativa',
+      description: 'Imagem ilustrativa de referência; não integra portfólio validado deste profissional.',
+      image: `assets/img/stitch/photo-${item.photo}.webp`,
+    })),
+  ];
+  const shownProjects = fullProjects.slice(0, projectsLimit.limit);
+  const moreProjects = fullProjects.length > projectsLimit.limit && <LoadMoreButton onClick={projectsLimit.more} />;
   const ownCoupons = data.coupons.filter((item) => item.store === professional.id && item.status === 'Ativo');
   const coupons: { id: string; name: string; rule: string; validity: string; code?: string }[] = [...ownCoupons, ...EXTRA_COUPONS.map((item) => ({ ...item, store: professional.id, status: 'Ativo' }))];
   const allServices = [...SERVICE_ROWS, ...EXTRA_SERVICES.map((item) => ({ ...item, icon: <LayersIcon /> }))];
@@ -195,7 +208,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
     <>
       <TabHeading kicker="PROJETOS" title="Todos os projetos" copy={portfolioCopy} />
       <ol className="gpa-project-index">
-        {fullProjects.map((project, index) => (
+        {shownProjects.map((project, index) => (
           <li className="gpa-project-row" key={project.id}>
             <a className="gpa-project-row-link" href={`#${home}/portfolio`}>
               <span className="gpa-project-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
@@ -210,6 +223,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
           </li>
         ))}
       </ol>
+      {moreProjects}
     </>
   ) : activeTab === 'produtos' ? (
     <>
@@ -249,7 +263,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
     <>
       <TabHeading kicker="PORTFÓLIO" title="Projetos e referências" copy={portfolioCopy} />
       <div className="gpa-gallery">
-        {fullProjects.map((project, index) => (
+        {shownProjects.map((project, index) => (
           <figure className={`gpa-gallery-item${index === 0 ? ' is-wide' : ''}`} key={project.id}>
             <img src={assetUrl(project.image)} alt={project.title} loading="lazy" />
             <figcaption>
@@ -259,6 +273,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
           </figure>
         ))}
       </div>
+      {moreProjects}
     </>
   ) : activeTab === 'cupons' ? (
     <>
@@ -307,7 +322,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
           </span>
         </a>
         <ol className="gpa-tips-list">
-          {tips.slice(1, 5).map((tip, index) => (
+          {tips.slice(1, tipsLimit.limit).map((tip, index) => (
             <li key={tip.id}>
               <a href={`#/dicas/${tip.id}`}>
                 <span className="gpa-tips-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
@@ -321,6 +336,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
           ))}
         </ol>
       </div>
+      {tips.length > tipsLimit.limit && <LoadMoreButton onClick={tipsLimit.more} />}
     </>
   ) : activeTab === 'sobre' ? (
     <>

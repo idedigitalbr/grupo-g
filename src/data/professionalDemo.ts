@@ -49,6 +49,18 @@ const COUPON_SEEDS: [string, string][] = [
   ['Cupom de fim de ano', 'Condição de encerramento de agenda.'],
 ];
 
+/** Projetos e referências ilustrativos: título e número da foto. */
+export const EXTRA_PROJECTS = [
+  'Varanda gourmet|05', 'Suíte master|12', 'Home office compacto|11', 'Cozinha com ilha|06',
+  'Fachada comercial|17', 'Loja conceito|19', 'Lavabo com pedra natural|14', 'Sala de TV|18',
+  'Quarto infantil|12', 'Closet planejado|18', 'Área de piscina|02', 'Escritório corporativo|20',
+  'Cafeteria de bairro|15', 'Hall de entrada|10', 'Lavanderia funcional|07', 'Jardim de inverno|02',
+  'Cobertura integrada|00', 'Consultório médico|09', 'Banheiro de suíte|08', 'Estante sob medida|13',
+].map((item) => {
+  const parts = item.split('|');
+  return { title: parts[0], photo: parts[1] };
+});
+
 export const EXTRA_COUPONS: ProCouponSeed[] = COUPON_SEEDS.map(([name, rule], index) => ({
   id: `pro-demo-${index + 1}`,
   name,

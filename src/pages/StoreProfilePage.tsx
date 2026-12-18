@@ -4,6 +4,7 @@ import PublicLayout from './PublicLayout';
 import { photoUrl, tips } from './TipsPage';
 import { assetUrl, useLegacyData, type LegacyCoupon, type LegacyProduct, type LegacyStore } from './useLegacyData';
 import { LoadMoreButton, useListLimit } from './LoadMore';
+import { EXTRA_PROMOS } from '../data/storeDemo';
 import { CouponValidity } from '../components/CouponValidity';
 import './store-profile.css';
 
@@ -739,6 +740,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
   const catalogLimit = useListLimit(`${id}|${tab}|${selectedCategory}`);
   const tipsLimit = useListLimit(id);
   const couponsLimit = useListLimit(id);
+  const promosLimit = useListLimit(id);
   const reviewsLimit = useListLimit(id);
   const [copiedCode, setCopiedCode] = useState('');
   const [cashbackActive, setCashbackActive] = useState(false);
@@ -1180,7 +1182,26 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                       alt="Moedas douradas de cashback"
                     />
                   </div>
+
+                  {/* cupom de boas-vindas e cashback contam entre os 18 */}
+                  {EXTRA_PROMOS.slice(0, promosLimit.limit - 2).map(([title, value, sub]) => {
+                    const code = `${title}-GPLUS`.normalize('NFD').replace(/[^A-Za-z]/g, '').toUpperCase();
+                    return (
+                      <div className="gps-promo-card" key={title}>
+                        <div className="gps-promo-copy">
+                          <span className="gps-promo-title">{title}</span>
+                          <strong className="gps-promo-value">{value}</strong>
+                          <span className="gps-promo-sub">{sub}</span>
+                          <button type="button" className="gps-promo-btn" onClick={() => handleCopyCoupon(code)}>
+                            {copiedCode === code ? `Copiado: ${code}` : 'Pegar cupom'}
+                          </button>
+                        </div>
+                        <CouponTicketSvg />
+                      </div>
+                    );
+                  })}
                 </section>
+                {EXTRA_PROMOS.length + 2 > promosLimit.limit && <LoadMoreButton onClick={promosLimit.more} />}
 
                 {/* 4. Avaliações no Google */}
                 <section className="gps-reviews" aria-labelledby="gps-avaliacoes-heading">
