@@ -4,6 +4,7 @@ import PublicLayout from './PublicLayout';
 import { photoUrl, tips } from './TipsPage';
 import { assetUrl, useLegacyData, type LegacyCoupon, type LegacyProduct, type LegacyStore } from './useLegacyData';
 import { LoadMoreButton, useListLimit } from './LoadMore';
+import { CouponValidity } from '../components/CouponValidity';
 import './store-profile.css';
 
 /* ---------- Ícones de linha e preenchidos (SVG local) ---------- */
@@ -226,7 +227,50 @@ const DEMO_COUPONS = [
     validity: '31/03/2027',
     code: 'ENTREGAGPLUS',
   },
-] as const;
+];
+
+/* Data relativa a hoje (dd/mm/aaaa), para mostrar cupons perto de vencer na demonstração. */
+function dateFromToday(days: number) {
+  const date = new Date();
+  date.setDate(date.getDate() + days);
+  return date.toLocaleDateString('pt-BR');
+}
+
+const EXTRA_COUPON_SEEDS: [string, string, string][] = [
+  ['Relâmpago', '15% OFF em Porcelanatos', 'Linha de grandes formatos em estoque, retirada ou entrega agendada.'],
+  ['Últimos dias', 'Frete grátis na região', 'Pedidos acima de R$ 2.000 com entrega em Belém e Ananindeua.'],
+  ['Iluminação', '12% OFF em Luminárias', 'Pendentes, perfis de LED e arandelas selecionados pela curadoria.'],
+  ['Metais', '8% OFF em Metais Sanitários', 'Torneiras, misturadores e duchas das linhas premium.'],
+  ['Revestimentos', 'Amostra grátis de revestimento', 'Até 3 amostras por projeto para aprovação com o cliente.'],
+  ['Arquitetos', 'Condição RT para arquitetos', 'Benefício exclusivo para profissionais cadastrados na rede G+.'],
+  ['Marcenaria', '7% OFF em Painéis Ripados', 'Painéis em MDF e madeira natural com instalação inclusa.'],
+  ['Pisos', '10% OFF em Pisos Vinílicos', 'Réguas e mantas vinílicas com assentamento por equipe parceira.'],
+  ['Banheiro', 'Kit Banheiro com 9% OFF', 'Louças, metais e acessórios comprados no mesmo pedido.'],
+  ['Cozinha', 'Cuba gourmet com 6% OFF', 'Cubas em inox e granito para bancadas planejadas.'],
+  ['Área externa', '11% OFF em Deck e Pergolado', 'Materiais para áreas externas, varandas e piscinas.'],
+  ['Pintura', '5% OFF em Tintas Premium', 'Tintas acrílicas e texturas em cores da paleta da estação.'],
+  ['Primeira compra', 'R$ 150 OFF na primeira compra', 'Válido para compras acima de R$ 1.500 em qualquer categoria.'],
+  ['Projeto', 'Visita técnica gratuita', 'Medição e orientação técnica para obras na região metropolitana.'],
+  ['Têxteis', '10% OFF em Cortinas e Persianas', 'Tecidos, persianas rolô e motorização sob medida.'],
+  ['Decoração', '8% OFF em Objetos de Decor', 'Vasos, quadros e peças assinadas da vitrine.'],
+  ['Clube G+', 'Cashback em dobro no fim de semana', 'Compras de sexta a domingo acumulam cashback em dobro.'],
+  ['Atacado', '14% OFF para obras grandes', 'Pedidos para obras acima de 200 m² com o mesmo cronograma.'],
+  ['Mármore', '9% OFF em Pedras Naturais', 'Mármores, granitos e quartzitos para bancadas e escadas.'],
+  ['Aniversário', 'Mês do cliente: 6% OFF', 'Desconto extra para clientes no mês do aniversário.'],
+];
+
+const ALL_DEMO_COUPONS = [
+  ...DEMO_COUPONS,
+  ...EXTRA_COUPON_SEEDS.map(([tag, title, rule], index) => ({
+    id: `demo-extra-${index + 1}`,
+    tag,
+    title,
+    rule,
+    /* os dois primeiros vencem em poucos dias, para mostrar o aviso */
+    validity: index === 0 ? dateFromToday(2) : index === 1 ? dateFromToday(5) : `${String(((index * 3) % 27) + 1).padStart(2, '0')}/${String((index % 12) + 1).padStart(2, '0')}/2027`,
+    code: title.normalize('NFD').replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 12),
+  })),
+];
 
 type StoreUnit = {
   id: string;
@@ -575,6 +619,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
   const [selectedCategory, setSelectedCategory] = useState('Todos');
   const catalogLimit = useListLimit(`${id}|${tab}|${selectedCategory}`);
   const tipsLimit = useListLimit(id);
+  const couponsLimit = useListLimit(id);
   const [copiedCode, setCopiedCode] = useState('');
   const [cashbackActive, setCashbackActive] = useState(false);
 
@@ -741,8 +786,9 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
       validity: coupon.validity,
       code: couponCodeOf(coupon),
     })),
-    ...DEMO_COUPONS,
-  ].slice(0, 4);
+    ...ALL_DEMO_COUPONS,
+  ];
+  const shownCoupons = couponCards.slice(0, couponsLimit.limit);
 
   const tabHref = (slug: StoreTab) => (slug === 'vitrine' ? `#/lojas/${store.id}` : `#/lojas/${store.id}/${slug}`);
 
@@ -1173,12 +1219,12 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                 <h2 id="gps-cupons-heading" className="sr-only">Cupons de Desconto Ativos</h2>
 
                 <div className="gps-coupon-grid">
-                  {couponCards.map((coupon) => (
+                  {shownCoupons.map((coupon) => (
                     <article className="gps-coupon-card" key={coupon.id}>
                       <div>
                         <div className="gps-coupon-top">
                           <span className="gps-coupon-badge">{coupon.tag}</span>
-                          <span className="gps-coupon-valid">Válido até {coupon.validity}</span>
+                          <CouponValidity value={coupon.validity} />
                         </div>
                         <h3>{coupon.title}</h3>
                         <p>{coupon.rule}</p>
@@ -1197,6 +1243,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                     </article>
                   ))}
                 </div>
+                {couponCards.length > couponsLimit.limit && <LoadMoreButton onClick={couponsLimit.more} />}
               </section>
             )}
 
@@ -1230,6 +1277,11 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                       alt={`Showroom ${store.name} com amostras de madeira e mármores`}
                     />
                     <div className="gps-about-scrim" aria-hidden="true" />
+                    <div className="gps-store-badge gps-about-brand" role="img" aria-label={`Marca ${store.name}`}>
+                      <span className="gps-store-badge-mono">{badge.initials}</span>
+                      <span className="gps-store-badge-bar" />
+                      <span className="gps-store-badge-sub">{badge.sub}</span>
+                    </div>
                     <div className="gps-about-head">
                       <span><ApartmentIcon /> {store.city}</span>
                       <h2 id="gps-sobre-heading">Nossa História e Trajetória</h2>

@@ -1968,6 +1968,33 @@
   background: linear-gradient(90deg, rgba(14, 13, 11, 0.88) 0%, rgba(14, 13, 11, 0.45) 60%, transparent 100%);
 }
 
+.gps-about-banner {
+  min-height: 220px;
+  padding-top: 104px;
+}
+
+.gps-about-brand {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  z-index: 2;
+  width: 88px;
+  height: 64px;
+  border-radius: 12px;
+  padding: 6px 8px;
+  gap: 3px;
+}
+
+.gps-about-brand .gps-store-badge-mono { font-size: 24px; }
+.gps-about-brand .gps-store-badge-bar { width: 32px; }
+.gps-about-brand .gps-store-badge-sub { font-size: 8px; }
+
+@media (max-width: 600px) {
+  .gps-about-banner { padding-top: 92px; }
+  .gps-about-brand { top: 16px; left: 16px; width: 76px; height: 56px; }
+  .gps-about-brand .gps-store-badge-mono { font-size: 20px; }
+}
+
 .gps-about-head {
   position: relative;
   z-index: 1;
