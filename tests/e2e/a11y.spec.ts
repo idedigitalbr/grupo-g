@@ -100,6 +100,13 @@ test('telas públicas passam na auditoria de acessibilidade e responsividade', a
     await page.setViewportSize({ width: 390, height: 844 });
     await page.waitForTimeout(150);
     for (const problem of await auditOverflow(page)) issues.push({ route, viewport: '390x844', problem });
+
+    for (const viewport of ['768x1024', '320x568'] as const) {
+      const [width, height] = viewport.split('x').map(Number) as [number, number];
+      await page.setViewportSize({ width, height });
+      await page.waitForTimeout(150);
+      for (const problem of await auditOverflow(page)) issues.push({ route, viewport, problem });
+    }
   }
 
   expect(issues).toEqual([]);
