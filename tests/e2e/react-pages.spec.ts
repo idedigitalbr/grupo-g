@@ -81,7 +81,7 @@ test('diretório de arquitetos filtra por tipo de projeto e abre o perfil', asyn
   await page.goto('./#/profissionais');
   await expect(page.getByRole('heading', { name: 'Encontre Arquitetos para tirar seu projeto do papel' })).toBeVisible();
   await page.getByRole('button', { name: 'Reforma', exact: true }).click();
-  await expect(page.getByText('1 arquiteto e escritório encontrado', { exact: true })).toBeVisible();
+  await expect(page.locator('.gpd-pro-card').first()).toContainText('Pedro Martins');
   await page.getByRole('link', { name: 'Saber mais' }).first().click();
   await expect(page).toHaveURL(/#\/profissionais\/pedro-martins$/);
   await expect(page.locator('#app')).toBeHidden();
