@@ -1,7 +1,6 @@
 import { Checkbox } from '@/components/ui/checkbox';
 import { useMemo, useRef, useState, type ReactNode } from 'react';
 import ProfessionalCard from '../components/ProfessionalCard';
-import ProfessionalCard from '../components/ProfessionalCard';
 import PromoGrid from '../components/PromoGrid';
 import PublicLayout from './PublicLayout';
 import { assetUrl, useLegacyData, type LegacyProfessional, type LegacyStore } from './useLegacyData';
