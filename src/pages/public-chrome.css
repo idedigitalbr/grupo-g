@@ -47,8 +47,10 @@
 }
 
 .gph-header .gph-nav a {
+  position: relative;
   display: inline-flex;
   align-items: center;
+  height: 52px;
   padding: 0;
   font-family: var(--font-ui);
   font-size: 12px;
@@ -61,9 +63,26 @@
   transition: color 150ms ease-out;
 }
 
+.gph-header .gph-nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: #E5B842;
+  opacity: 0;
+  transition: opacity 150ms ease-out;
+}
+
 .gph-header .gph-nav a:hover,
 .gph-header .gph-nav a.is-active {
   color: #E5B842;
+}
+
+.gph-header .gph-nav a.is-active::after {
+  opacity: 1;
 }
 
 .gph-header .gph-right {

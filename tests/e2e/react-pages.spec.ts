@@ -31,7 +31,7 @@ test('login demonstrativo oferece troca de perfil e menu público funciona no ce
   await page.goto('./#/entrar');
   await expect(page.getByText('Não informe dados pessoais ou senha reais.', { exact: false })).toBeVisible();
   await page.getByRole('button', { name: 'Abrir menu' }).click();
-  await expect(page.getByRole('navigation', { name: 'Menu móvel' }).getByRole('link', { name: 'Soluções' })).toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'Menu móvel' }).getByRole('link')).toHaveText(['Lojas', 'Arquitetos', 'Como Funciona']);
   await page.getByRole('button', { name: 'Fechar menu' }).click();
   await page.getByRole('button', { name: 'Escolher um perfil de demonstração' }).click();
   await expect(page.locator('#modal-root')).toContainText('Escolha um perfil');
@@ -65,22 +65,26 @@ test('catálogo React filtra e preserva seleção para orçamento', async ({ pag
   await expect(page.locator('#root .react-panel-host')).toContainText('Cadeira para sala demonstrativa');
 });
 
-test('diretório React filtra, favorita e mantém o mapa e perfil conectados', async ({ page }) => {
+test('diretório React filtra e abre o perfil da loja', async ({ page }) => {
   await page.goto('./#/lojas');
-  await expect(page.getByRole('heading', { name: 'Lojas e soluções' })).toBeVisible();
-  await page.getByLabel('Buscar', { exact: true }).fill('Bontempo');
+  await expect(page.getByRole('heading', { name: 'Encontre lojas e showrooms para sua obra' })).toBeVisible();
+  await page.getByLabel('Buscar lojas no diretório').fill('Bontempo');
   await expect(page.getByRole('heading', { name: 'Bontempo Belém' })).toBeVisible();
-  await page.getByRole('button', { name: 'Favoritar Bontempo Belém' }).click();
-  await expect(page.getByRole('button', { name: 'Remover dos favoritos Bontempo Belém' })).toHaveAttribute('aria-pressed', 'true');
-  await page.reload();
-  await page.getByLabel('Buscar', { exact: true }).fill('Bontempo');
-  await expect(page.getByRole('button', { name: 'Remover dos favoritos Bontempo Belém' })).toBeVisible();
-  await page.getByRole('button', { name: 'Visualizar no mapa' }).click();
-  await expect(page.getByText('Mapa ilustrativo', { exact: false })).toBeVisible();
-  await page.getByRole('link', { name: 'Abrir Bontempo Belém' }).click();
+  await expect(page.getByText('1 loja e showroom encontrado', { exact: true })).toBeVisible();
+  await page.getByRole('link', { name: 'Visitar loja' }).first().click();
   await expect(page).toHaveURL(/#\/lojas\/bontempo$/);
   await expect(page.locator('#app')).toBeHidden();
   await expect(page.getByRole('heading', { name: 'Bontempo Belém', level: 1 })).toBeVisible();
+});
+
+test('diretório de arquitetos filtra por tipo de projeto e abre o perfil', async ({ page }) => {
+  await page.goto('./#/profissionais');
+  await expect(page.getByRole('heading', { name: 'Encontre Arquitetos para tirar seu projeto do papel' })).toBeVisible();
+  await page.getByRole('button', { name: 'Reforma', exact: true }).click();
+  await expect(page.getByText('1 arquiteto e escritório encontrado', { exact: true })).toBeVisible();
+  await page.getByRole('link', { name: 'Saber mais' }).first().click();
+  await expect(page).toHaveURL(/#\/profissionais\/pedro-martins$/);
+  await expect(page.locator('#app')).toBeHidden();
 });
 
 test('agenda React mantém inscrição demonstrativa após recarregar', async ({ page }) => {
@@ -336,7 +340,7 @@ test('cabeçalho e rodapé públicos seguem o visual compacto com busca e links 
   await expect(header).toHaveCSS('background-color', 'rgb(14, 13, 11)');
   const nav = header.getByRole('navigation', { name: 'Navegação principal' });
   await expect(nav).toBeVisible();
-  await expect(nav.getByRole('link')).toHaveText(['Grupo G+', 'Soluções', 'Lojas', 'Arquitetos']);
+  await expect(nav.getByRole('link')).toHaveText(['Lojas', 'Arquitetos', 'Como Funciona']);
   await expect(header.locator('.gph-caret')).toHaveCount(0);
   await expect(header.getByRole('button', { name: 'Painéis' })).toHaveCount(0);
   await expect(header.getByRole('link', { name: 'Grupo G+ — Início' })).toHaveAttribute('href', '#/');

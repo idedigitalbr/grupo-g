@@ -7,7 +7,7 @@ import TipsPage from './pages/TipsPage';
 import ContactPage from './pages/ContactPage';
 import AuthPage from './pages/AuthPage';
 import CatalogPage from './pages/CatalogPage';
-import ExplorePage from './pages/ExplorePage';
+import { ProfessionalsDirectoryPage, StoresDirectoryPage } from './pages/DirectoryPages';
 import { BenefitsPage, BusinessPage, CampaignsPage, ConnectPage, EventsPage } from './pages/NetworkPages';
 import ProfilePage from './pages/ProfilePage';
 import { ComparePage, ProductDetailPage, SelectionPage } from './pages/ProductPages';
@@ -80,11 +80,11 @@ function LegacyExperience() {
         <Route path="/dicas" element={<TipsPage />} />
         <Route path="/dicas/:id" element={<TipsPage />} />
         <Route path="/catalogo" element={<CatalogPage ready={legacyReady} />} />
-        <Route path="/lojas" element={<ExplorePage key="lojas" kind="lojas" ready={legacyReady} />} />
-        <Route path="/explorar-lojas" element={<ExplorePage key="lojas" kind="lojas" ready={legacyReady} />} />
-        <Route path="/profissionais" element={<ExplorePage key="profissionais" kind="profissionais" ready={legacyReady} />} />
-        <Route path="/explorar" element={<ExplorePage key="profissionais" kind="profissionais" ready={legacyReady} />} />
-        <Route path="/explorar-profissionais" element={<ExplorePage key="profissionais" kind="profissionais" ready={legacyReady} />} />
+        <Route path="/lojas" element={<StoresDirectoryPage ready={legacyReady} />} />
+        <Route path="/explorar-lojas" element={<StoresDirectoryPage ready={legacyReady} />} />
+        <Route path="/profissionais" element={<ProfessionalsDirectoryPage ready={legacyReady} />} />
+        <Route path="/explorar" element={<ProfessionalsDirectoryPage ready={legacyReady} />} />
+        <Route path="/explorar-profissionais" element={<ProfessionalsDirectoryPage ready={legacyReady} />} />
         <Route path="/beneficios" element={<BenefitsPage ready={legacyReady} />} />
         <Route path="/business" element={<BusinessPage />} />
         <Route path="/campanhas" element={<CampaignsPage ready={legacyReady} />} />
