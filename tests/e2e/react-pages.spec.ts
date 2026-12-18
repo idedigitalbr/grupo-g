@@ -557,7 +557,7 @@ test('página da loja segue o layout da vitrine do print em desktop e celular', 
 
   // 5 abas da loja
   const tabs = page.getByRole('navigation', { name: 'Seções da loja' });
-  await expect(tabs.getByRole('link')).toHaveText(['Vitrine', 'Produtos & Serviços', 'Cupons & Cashback', 'Dicas', 'Sobre']);
+  await expect(tabs.getByRole('link')).toHaveText(['Vitrine', 'Produtos', 'Serviços', 'Cupons & Cashback', 'Dicas', 'Sobre']);
 
   // Banner secundário, diferenciais e 4 destaques
   await expect(page.getByRole('heading', { name: /Soluções completas para construir/i })).toBeVisible();
@@ -592,7 +592,7 @@ test('página da loja segue o layout da vitrine do print em desktop e celular', 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
   // Navegação pelas outras 4 abas
-  await tabs.getByRole('link', { name: 'Produtos & Serviços' }).click();
+  await tabs.getByRole('link', { name: 'Produtos', exact: true }).click();
   await expect(page).toHaveURL(/#\/lojas\/amx-futura\/produtos$/);
   await expect(page.getByRole('group', { name: 'Filtrar por categoria' })).toBeVisible();
 

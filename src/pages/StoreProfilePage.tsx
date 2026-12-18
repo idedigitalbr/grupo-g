@@ -80,7 +80,8 @@ const CouponTicketSvg = () => (
 
 const TABS = [
   { slug: 'vitrine', label: 'Vitrine' },
-  { slug: 'produtos', label: 'Produtos & Serviços' },
+  { slug: 'produtos', label: 'Produtos' },
+  { slug: 'servicos', label: 'Serviços' },
   { slug: 'cupons', label: 'Cupons & Cashback' },
   { slug: 'dicas', label: 'Dicas' },
   { slug: 'sobre', label: 'Sobre' },
@@ -124,6 +125,8 @@ const HIGHLIGHTS = [
   },
 ] as const;
 
+const SERVICE_CATEGORIES: string[] = ['Serviço', 'Reformas'];
+
 /* Itens demonstrativos para a aba Produtos & Serviços abrir com a lista cheia (18 + "Ver mais") */
 const DEMO_CATALOG = [
   { title: 'Mesa de Jantar Lâmina Natural', category: 'Mobiliário', photo: '05', description: 'Tampo em lâmina de madeira e base escultural.' },
@@ -146,10 +149,28 @@ const DEMO_CATALOG = [
   { title: 'Retrofit de Apartamento', category: 'Reformas', photo: '00', description: 'Atualização completa de instalações e acabamentos.' },
   { title: 'Luminária Pendente Design', category: 'Decoração', photo: '17', description: 'Pendente em metal escovado para mesas e bancadas.' },
   { title: 'Cortina e Persiana Sob Medida', category: 'Decoração', photo: '16', description: 'Tecidos e sistemas de acionamento manual ou motorizado.' },
+  { title: 'Banqueta Alta Estofada', category: 'Mobiliário', photo: '21', description: 'Assento confortável para bancadas e ilhas.' },
+  { title: 'Cama Box Casal Premium', category: 'Mobiliário', photo: '22', description: 'Cabeceira estofada e base com baú.' },
+  { title: 'Estante Modular Metal', category: 'Mobiliário', photo: '23', description: 'Prateleiras reguláveis em metal e madeira.' },
+  { title: 'Lavanderia Planejada', category: 'Planejados', photo: '24', description: 'Armários aéreos, tanque embutido e varal retrátil.' },
+  { title: 'Tapete Artesanal Lã', category: 'Decoração', photo: '25', description: 'Tecelagem manual em fios naturais.' },
+  { title: 'Quadro Decorativo Grande', category: 'Decoração', photo: '26', description: 'Moldura em madeira e impressão fine art.' },
+  { title: 'Projeto de Interiores Completo', category: 'Serviço', photo: '27', description: 'Layout, marcenaria, iluminação e decoração.' },
+  { title: 'Projeto Executivo de Arquitetura', category: 'Serviço', photo: '20', description: 'Plantas, cortes, detalhamentos e compatibilização.' },
+  { title: 'Acompanhamento de Obra', category: 'Serviço', photo: '00', description: 'Visitas técnicas e relatório de andamento.' },
+  { title: 'Aprovação na Prefeitura', category: 'Serviço', photo: '09', description: 'Documentação e protocolo de projetos legais.' },
+  { title: 'Personal Organizer', category: 'Serviço', photo: '12', description: 'Organização de closets, cozinhas e mudanças.' },
+  { title: 'Medição e Levantamento', category: 'Serviço', photo: '11', description: 'Levantamento técnico do imóvel com planta digital.' },
+  { title: 'Instalação de Planejados', category: 'Serviço', photo: '07', description: 'Montagem com equipe treinada e garantia.' },
+  { title: 'Reforma de Fachada', category: 'Reformas', photo: '17', description: 'Revestimentos, pintura e iluminação externa.' },
+  { title: 'Reforma de Área Gourmet', category: 'Reformas', photo: '05', description: 'Churrasqueira, bancadas e revestimentos.' },
+  { title: 'Pintura e Textura', category: 'Reformas', photo: '13', description: 'Preparo de paredes, pintura e efeitos decorativos.' },
+  { title: 'Gesso e Forro Rebaixado', category: 'Reformas', photo: '01', description: 'Sancas, cortineiros e iluminação embutida.' },
+  { title: 'Instalação Elétrica Completa', category: 'Reformas', photo: '19', description: 'Quadros, circuitos e pontos conforme projeto.' },
+  { title: 'Impermeabilização de Lajes', category: 'Reformas', photo: '14', description: 'Mantas e sistemas conforme indicação técnica.' },
 ] as const;
 
-const GOOGLE_REVIEWS = [
-  {
+const GOOGLE_REVIEWS = [  {
     initials: 'MS',
     name: 'Mariana Silva',
     meta: 'Avaliação verificada no Google',
@@ -552,7 +573,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
   const data = useLegacyData(ready);
   const [slideIndex, setSlideIndex] = useState(0);
   const [selectedCategory, setSelectedCategory] = useState('Todos');
-  const catalogLimit = useListLimit(`${id}|${selectedCategory}`);
+  const catalogLimit = useListLimit(`${id}|${tab}|${selectedCategory}`);
   const tipsLimit = useListLimit(id);
   const [copiedCode, setCopiedCode] = useState('');
   const [cashbackActive, setCashbackActive] = useState(false);
@@ -672,7 +693,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
     image: string;
     realProduct?: LegacyProduct;
   };
-  const allCatalogItems: CatalogRow[] = [
+  const catalogAll: CatalogRow[] = [
     ...storeProducts.map((item) => ({
       id: item.id,
       title: item.name,
@@ -696,10 +717,14 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
       image: `assets/img/stitch/photo-${item.photo}.webp`,
     })),
   ];
+  /* Aba Produtos mostra peças e materiais; aba Serviços mostra projetos, reformas e consultorias */
+  const isCatalogTab = activeTab === 'produtos' || activeTab === 'servicos';
+  const allCatalogItems = catalogAll.filter((item) => SERVICE_CATEGORIES.includes(item.category) === (activeTab === 'servicos'));
   const categoryOptions = ['Todos', ...Array.from(new Set(allCatalogItems.map((item) => item.category)))];
-  const visibleCatalogItems = selectedCategory === 'Todos'
+  const activeCategory = categoryOptions.includes(selectedCategory) ? selectedCategory : 'Todos';
+  const visibleCatalogItems = activeCategory === 'Todos'
     ? allCatalogItems
-    : allCatalogItems.filter((item) => item.category === selectedCategory);
+    : allCatalogItems.filter((item) => item.category === activeCategory);
   const catalogPager = {
     shown: visibleCatalogItems.slice(0, catalogLimit.limit),
     hasMore: visibleCatalogItems.length > catalogLimit.limit,
@@ -828,13 +853,13 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
 
         {/* CONTEÚDO PRINCIPAL EM 2 COLUNAS */}
         <div className="gps-container gps-main-grid">
-          {activeTab === 'produtos' && (
+          {isCatalogTab && (
             <div className="gps-filter-chips" role="group" aria-label="Filtrar por categoria">
               {categoryOptions.map((category) => {
                 const count = category === 'Todos'
                   ? allCatalogItems.length
                   : allCatalogItems.filter((item) => item.category === category).length;
-                const active = selectedCategory === category;
+                const active = activeCategory === category;
                 return (
                   <button
                     key={category}
@@ -1041,7 +1066,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
               </>
             )}
 
-            {activeTab === 'produtos' && (
+            {isCatalogTab && (
               <section className="gps-tab-panel" aria-labelledby="gps-produtos-heading">
                 <h2 id="gps-produtos-heading" className="sr-only">Produtos e serviços</h2>
 

@@ -93,13 +93,13 @@
 }
 
 .gps-container {
-  width: min(1024px, calc(100% - 32px));
+  width: min(1240px, calc(100% - 34px));
   margin-inline: auto;
 }
 
 @media (min-width: 640px) {
   .gps-container {
-    width: min(1024px, calc(100% - 48px));
+    width: min(1240px, calc(100% - 48px));
   }
 }
 
@@ -564,7 +564,8 @@
 
 @media (min-width: 1024px) {
   .gps-main-grid {
-    grid-template-columns: minmax(0, 1fr) 264px;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 36px;
   }
 }
 
@@ -1610,6 +1611,12 @@
   }
 }
 
+@media (min-width: 1180px) {
+  .gps-catalog-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .gps-catalog-card {
   background: var(--gps-surface-lowest);
   border: 1px solid var(--gps-outline);
@@ -2185,4 +2192,12 @@
 .gps-fallback p {
   font-size: 14px;
   color: var(--gps-on-surface-muted);
+}
+
+/* Barra lateral presa ao rolar, igual ao diretório (#/lojas) */
+@media (min-width: 1024px) {
+  .gps-sidebar {
+    position: sticky;
+    top: 70px;
+  }
 }
