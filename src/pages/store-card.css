@@ -1,0 +1,239 @@
+/*
+ * Card de loja do diretório: horizontal, 2 por linha, com selo (logo),
+ * avaliação, tags e "Visitar loja". O card inteiro leva à loja.
+ */
+
+html body .gpd-grid.is-stores {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+html body .gpd-grid.is-stores.is-list {
+  grid-template-columns: 1fr;
+}
+
+html body .gpd-store-card {
+  flex-direction: row;
+  min-height: 236px;
+  border-radius: 16px;
+  box-shadow: 0 10px 28px -18px rgba(14, 13, 11, .35);
+}
+
+html body .gpd-store-card .gpd-card-media {
+  width: 38%;
+  flex: none;
+  aspect-ratio: auto;
+}
+
+html body .gpd-store-card .gpd-card-body {
+  gap: 10px;
+  min-width: 0;
+  padding: 22px 24px 20px;
+}
+
+.gpd-store-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.gpd-store-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 58px;
+  height: 58px;
+  flex: none;
+  border: 1px solid #ECE5D8;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 6px 16px -8px rgba(14, 13, 11, .3);
+}
+
+.gpd-store-logo b {
+  font-family: var(--font-editorial, Georgia, serif);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1;
+  color: #141210;
+  letter-spacing: .04em;
+}
+
+.gpd-store-logo i {
+  width: 20px;
+  height: 1.5px;
+  background: #E5B842;
+}
+
+.gpd-store-logo small {
+  max-width: 50px;
+  overflow: hidden;
+  font-family: var(--font-ui);
+  font-size: 6.5px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  color: #635C52;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.gpd-store-id {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+html body .gpd-store-card h3 {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 17px;
+  line-height: 1.25;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+html body .gpd-store-card .gpd-card-segment {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: #635C52;
+}
+
+.gpd-verified {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: #E5B842;
+}
+
+.gpd-store-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  color: #141210;
+}
+
+.gpd-store-rating svg {
+  width: 13px;
+  height: 13px;
+  color: #E5B842;
+}
+
+.gpd-store-desc {
+  display: -webkit-box;
+  margin: 2px 0 0;
+  overflow: hidden;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 1.55;
+  color: #635C52;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.gpd-store-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.gpd-store-tags span {
+  padding: 4px 10px;
+  border: 1px solid #EADDB6;
+  border-radius: 999px;
+  background: #FDF7E3;
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #75570D;
+}
+
+.gpd-store-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid #F0EADF;
+}
+
+html body .gpd-store-card .gpd-card-loc {
+  font-size: 11.5px;
+}
+
+/* Botão compacto à direita do rodapé: sem vão quando oculto */
+html body .gpd-store-card .gpd-store-link {
+  height: 34px;
+  margin-top: 0;
+  padding: 0 14px;
+  flex: none;
+}
+
+/* O card inteiro é clicável (o link cobre o card) */
+html body .gpd-store-card .gpd-store-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+html body .gpd-store-card {
+  cursor: pointer;
+}
+
+/* Modo escuro */
+html[data-theme='dark'] .gpd-store-logo {
+  border-color: #2C2720;
+  background: #171512;
+}
+
+html[data-theme='dark'] .gpd-store-logo b,
+html[data-theme='dark'] .gpd-store-rating {
+  color: #F5F0E7;
+}
+
+html[data-theme='dark'] .gpd-store-logo small,
+html[data-theme='dark'] .gpd-store-desc,
+html[data-theme='dark'] body .gpd-store-card .gpd-card-segment {
+  color: #C4BCB0;
+}
+
+html[data-theme='dark'] .gpd-store-tags span {
+  border-color: #4A3F2A;
+  background: #221C13;
+  color: #E5B842;
+}
+
+html[data-theme='dark'] .gpd-store-foot {
+  border-color: #2C2720;
+}
+
+/* Tablet: ainda 2 por linha, foto em cima */
+@media (max-width: 1100px) {
+  html body .gpd-store-card {
+    flex-direction: column;
+  }
+
+  html body .gpd-store-card .gpd-card-media {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* Celular: 1 por linha, horizontal de novo não cabe */
+@media (max-width: 640px) {
+  html body .gpd-grid.is-stores {
+    grid-template-columns: 1fr;
+  }
+
+  html body .gpd-store-card .gpd-card-body {
+    padding: 18px 18px 16px;
+  }
+}

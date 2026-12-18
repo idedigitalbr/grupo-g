@@ -5,6 +5,7 @@ import { assetUrl, useLegacyData, type LegacyProfessional, type LegacyStore } fr
 import { LIST_PAGE_SIZE, LoadMoreButton } from './LoadMore';
 import GSelect, { type GSelectMega, type GSelectOption } from '../components/GSelect';
 import './directory.css';
+import './store-card.css';
 
 /* ---------- Ícones de linha (SVG local) ---------- */
 
@@ -141,19 +142,43 @@ function scoreOf(item: LegacyProfessional): number {
 
 /* ---------- Cards ---------- */
 
+/* Monograma da loja (mesmo selo do topo da página da loja) */
+function storeMonogram(name: string): { initials: string; sub: string } {
+  const words = name.trim().split(/\s+/).filter((w) => w && !['de', 'da', 'do', 'das', 'dos', 'e', '&'].includes(w.toLowerCase()));
+  const initials = words.length >= 2 ? `${words[0][0]}${words[1][0]}`.toUpperCase() : name.replace(/[^a-zA-Z0-9]/g, '').slice(0, 2).toUpperCase() || 'G+';
+  return { initials, sub: (words[0] || name).slice(0, 9).toUpperCase() };
+}
+
+const VerifiedIcon = () => <svg className="gpd-verified" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="m12 1.8 2.5 1.9 3.1-.2.9 3 2.6 1.7-1 3 1 2.9-2.6 1.8-.9 3-3.1-.2L12 22.2l-2.5-1.9-3.1.2-.9-3-2.6-1.8 1-2.9-1-3 2.6-1.7.9-3 3.1.2Z" /><path d="m8.3 12.2 2.4 2.4 5-5" fill="none" stroke="#0E0D0B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+
 function StoreCard({ item }: { item: LegacyStore }) {
   const confirmed = item.status.startsWith('Vínculo');
+  const badge = storeMonogram(item.name);
+  const category = storeCategoryOf(item.segment);
+  const segment = item.segment === 'A confirmar' ? 'Segmento a confirmar' : item.segment;
+  const tags = [category, 'Showroom', 'Atende arquitetos'].filter(Boolean);
+  const score = item.score ? String(item.score).replace('.', ',') : '';
   return (
     <article className="gpd-card gpd-store-card">
       <div className="gpd-card-media">
         <img src={assetUrl(item.img)} alt={`Ambiente da loja ${item.name}`} loading="lazy" />
-        <span className={`gpd-card-chip ${confirmed ? 'is-confirmed' : 'is-neutral'}`}>{confirmed ? 'Vínculo confirmado' : 'Cadastro histórico'}</span>
       </div>
       <div className="gpd-card-body">
-        <h3>{item.name}</h3>
-        <span className="gpd-card-segment">{item.segment}</span>
-        <span className="gpd-card-loc"><PinIcon />{item.city}</span>
-        <a className="gpd-card-btn" href={`#/lojas/${item.id}`}>Visitar loja <ArrowRightIcon /></a>
+        <div className="gpd-store-head">
+          <span className="gpd-store-logo" aria-hidden="true">
+            <b>{badge.initials}</b><i /><small>{badge.sub}</small>
+          </span>
+          <div className="gpd-store-id">
+            <h3>{item.name}</h3>
+            <span className="gpd-card-segment">{segment}{confirmed && <VerifiedIcon />}{confirmed && <span className="sr-only"> (loja verificada)</span>}</span>
+            {score && <span className="gpd-store-rating"><StarIcon /><strong>{score}</strong></span>}
+          </div>
+        </div>
+        <div className="gpd-store-tags">{tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+        <div className="gpd-store-foot">
+          <span className="gpd-card-loc"><PinIcon />{item.city}</span>
+          <a className="gpd-card-btn gpd-store-link" href={`#/lojas/${item.id}`} aria-label={`Visitar loja ${item.name}`}>Visitar loja <ArrowRightIcon /></a>
+        </div>
       </div>
     </article>
   );
@@ -457,7 +482,7 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
                     </div>
                   ) : (
                     <>
-                      <PromoGrid placement={kind} className={`gpd-grid${view === 'list' ? ' is-list' : ''}`}>
+                      <PromoGrid placement={kind} className={`gpd-grid${isStore ? ' is-stores' : ''}${view === 'list' ? ' is-list' : ''}`}>
                         {paged.map((item) => isStore
                           ? <StoreCard key={item.id} item={item as LegacyStore} />
                           : <ProfessionalCard key={item.id} item={item as LegacyProfessional} />)}

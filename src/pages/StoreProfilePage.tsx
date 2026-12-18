@@ -805,20 +805,21 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
   const storeCoupons = data.coupons.filter((item) => item.store === store.id);
   const primaryCouponCode = storeCoupons[0] ? couponCodeOf(storeCoupons[0]) : 'GPLUS5OFF';
 
+  /* 1º slide = mesma foto do card da loja no diretório */
   const slides = [
-    {
-      image: 'assets/img/stitch/photo-00.webp',
-      alt: `Projeto arquitetônico em destaque na loja ${store.name}`,
-      line1: 'Projetos que valorizam',
-      line2Prefix: 'seu ',
-      line2Accent: 'Espaço.',
-    },
     {
       image: store.img || 'assets/img/stitch/photo-05.webp',
       alt: `Ambiente assinado em curadoria ${store.name}`,
       line1: 'Ambientes pensados',
       line2Prefix: 'para ',
       line2Accent: 'Inspirar.',
+    },
+    {
+      image: 'assets/img/stitch/photo-00.webp',
+      alt: `Projeto arquitetônico em destaque na loja ${store.name}`,
+      line1: 'Projetos que valorizam',
+      line2Prefix: 'seu ',
+      line2Accent: 'Espaço.',
     },
     {
       image: 'assets/img/stitch/photo-19.webp',
