@@ -192,6 +192,125 @@ const GOOGLE_REVIEWS = [  {
     time: '2 meses atrás',
     quote: '“Ótima variedade de revestimentos, orçamento transparente e equipe muito atenciosa do início ao fim.”',
   },
+  {
+    initials: 'CD',
+    name: 'Camila Duarte',
+    meta: 'Local Guide · 5 avaliações',
+    time: '1 mês atrás',
+    quote: '“Atendimento rápido e prazo de entrega cumprido.”',
+  },
+  {
+    initials: 'EP',
+    name: 'Eduardo Paiva',
+    meta: 'Avaliação verificada no Google',
+    time: '2 meses atrás',
+    quote: '“Produtos de ótima qualidade e equipe que entende do assunto.”',
+  },
+  {
+    initials: 'FR',
+    name: 'Fernanda Rocha',
+    meta: 'Avaliação verificada no Google',
+    time: '3 meses atrás',
+    quote: '“Fiz a reforma toda aqui e o resultado ficou ótimo.”',
+  },
+  {
+    initials: 'GN',
+    name: 'Gustavo Nunes',
+    meta: 'Local Guide · 8 avaliações',
+    time: '4 meses atrás',
+    quote: '“Orçamento claro, sem surpresas no final.”',
+  },
+  {
+    initials: 'HM',
+    name: 'Helena Martins',
+    meta: 'Avaliação verificada no Google',
+    time: '5 meses atrás',
+    quote: '“Vendedores atenciosos e showroom muito bem organizado.”',
+  },
+  {
+    initials: 'IB',
+    name: 'Igor Barbosa',
+    meta: 'Avaliação verificada no Google',
+    time: '6 meses atrás',
+    quote: '“Ajudaram a escolher o acabamento ideal para o projeto.”',
+  },
+  {
+    initials: 'JC',
+    name: 'Juliana Costa',
+    meta: 'Local Guide · 11 avaliações',
+    time: '7 meses atrás',
+    quote: '“Entrega bem embalada e instalação sem problemas.”',
+  },
+  {
+    initials: 'LM',
+    name: 'Leandro Moura',
+    meta: 'Avaliação verificada no Google',
+    time: '8 meses atrás',
+    quote: '“Voltarei com certeza nos próximos projetos.”',
+  },
+  {
+    initials: 'PA',
+    name: 'Patrícia Azevedo',
+    meta: 'Avaliação verificada no Google',
+    time: '1 mês atrás',
+    quote: '“Preço justo e boa variedade de modelos.”',
+  },
+  {
+    initials: 'RS',
+    name: 'Renato Siqueira',
+    meta: 'Local Guide · 14 avaliações',
+    time: '2 meses atrás',
+    quote: '“Pós-venda eficiente, resolveram tudo na hora.”',
+  },
+  {
+    initials: 'ST',
+    name: 'Sabrina Teixeira',
+    meta: 'Avaliação verificada no Google',
+    time: '3 meses atrás',
+    quote: '“Atendimento atencioso do início ao fim.”',
+  },
+  {
+    initials: 'TA',
+    name: 'Thiago Almeida',
+    meta: 'Avaliação verificada no Google',
+    time: '4 meses atrás',
+    quote: '“Material conforme o combinado e sem atrasos.”',
+  },
+  {
+    initials: 'VP',
+    name: 'Vanessa Prado',
+    meta: 'Local Guide · 17 avaliações',
+    time: '5 meses atrás',
+    quote: '“Equipe técnica muito preparada para tirar dúvidas.”',
+  },
+  {
+    initials: 'WL',
+    name: 'Wagner Lopes',
+    meta: 'Avaliação verificada no Google',
+    time: '6 meses atrás',
+    quote: '“Loja bonita, organizada e com bom estacionamento.”',
+  },
+  {
+    initials: 'YC',
+    name: 'Yasmin Cardoso',
+    meta: 'Avaliação verificada no Google',
+    time: '7 meses atrás',
+    quote: '“Recomendo para quem busca qualidade e confiança.”',
+  },
+  {
+    initials: 'BF',
+    name: 'Bruno Ferraz',
+    meta: 'Local Guide · 20 avaliações',
+    time: '8 meses atrás',
+    quote: '“Me atenderam super bem mesmo sem hora marcada.”',
+  },
+  {
+    initials: 'DS',
+    name: 'Débora Santana',
+    meta: 'Avaliação verificada no Google',
+    time: '1 mês atrás',
+    quote: '“Ótima experiência de compra, tudo dentro do esperado.”',
+  },
 ] as const;
 
 const DEMO_COUPONS = [
@@ -620,6 +739,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
   const catalogLimit = useListLimit(`${id}|${tab}|${selectedCategory}`);
   const tipsLimit = useListLimit(id);
   const couponsLimit = useListLimit(id);
+  const reviewsLimit = useListLimit(id);
   const [copiedCode, setCopiedCode] = useState('');
   const [cashbackActive, setCashbackActive] = useState(false);
 
@@ -1077,7 +1197,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                   </div>
 
                   <div className="gps-reviews-grid">
-                    {GOOGLE_REVIEWS.map((review) => (
+                    {GOOGLE_REVIEWS.slice(0, reviewsLimit.limit).map((review) => (
                       <article className="gps-review-card" key={review.name}>
                         <div className="gps-review-author">
                           <div className="gps-review-avatar" aria-hidden="true">{review.initials}</div>
@@ -1096,6 +1216,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                       </article>
                     ))}
                   </div>
+                  {GOOGLE_REVIEWS.length > reviewsLimit.limit && <LoadMoreButton onClick={reviewsLimit.more} />}
 
                   <div className="gps-reviews-cta">
                     <button
