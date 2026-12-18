@@ -141,7 +141,15 @@ test('diretório de lojas abre com 18 cards e usa "Ver mais" em vez de paginaç�
 test('abas de loja e profissional preservam navegação para produtos e portfólio', async ({ page }) => {
   await page.goto('./#/lojas/bontempo/produtos');
   await expect(page.getByRole('group', { name: 'Filtrar por categoria' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Cozinha planejada Linha Studio', exact: true })).toBeVisible();
+  // o card do produto abre uma janela (modal) e não troca de página
+  const cardTitle = page.getByRole('button', { name: 'Cozinha planejada Linha Studio', exact: true });
+  await expect(cardTitle).toBeVisible();
+  await cardTitle.click();
+  const modal = page.getByRole('dialog');
+  await expect(modal.getByRole('heading', { name: 'Cozinha planejada Linha Studio' })).toBeVisible();
+  await expect(page).toHaveURL(/#\/lojas\/bontempo\/produtos$/);
+  await page.keyboard.press('Escape');
+  await expect(modal).toHaveCount(0);
   await page.goto('./#/profissionais/marina-cavalcante/portfolio');
   await expect(page.getByRole('heading', { name: 'Projetos e referências', level: 2 })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Apartamento integrado' })).toBeVisible();
