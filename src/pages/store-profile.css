@@ -520,7 +520,7 @@
 @media (min-width: 640px) {
   .gps-tabs-nav {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 0;
     overflow-x: visible;
   }
@@ -2200,4 +2200,31 @@
     position: sticky;
     top: 70px;
   }
+}
+
+/* Conteúdo do banner na mesma margem do container (logo do topo, abas e cards).
+   As setas do carrossel ficam no canto inferior direito, ao lado dos pontos, para não invadir a margem. */
+.gps-hero-inner,
+.gps-hero-inner[class] {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.gps-hero-arrow {
+  top: auto;
+  bottom: 16px;
+  transform: none;
+}
+
+.gps-hero-arrow-prev,
+.gps-hero-arrow-next {
+  left: auto;
+}
+
+.gps-hero-arrow-prev {
+  right: max(64px, calc((100% - 1240px) / 2 + 40px));
+}
+
+.gps-hero-arrow-next {
+  right: max(24px, calc((100% - 1240px) / 2));
 }
