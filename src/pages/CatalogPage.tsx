@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { LoadMoreButton, useLoadMore } from './LoadMore';
 import PublicLayout from './PublicLayout';
 import { assetUrl, useLegacyData } from './useLegacyData';
+import GSelect from '../components/GSelect';
 
 export default function CatalogPage({ ready }: { ready: boolean }) {
   const location = useLocation();
@@ -25,8 +26,8 @@ export default function CatalogPage({ ready }: { ready: boolean }) {
     {!data ? <p role="status">Carregando catálogo demonstrativo…</p> : <div className="pg-catalog-layout">
       <aside className="filter-box"><h2>Filtrar resultados</h2>
         <label className="field-label" htmlFor="react-catalog-query">Buscar</label><input className="input-control" id="react-catalog-query" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Produto ou loja" />
-        <label className="field-label" htmlFor="react-catalog-category">Categoria</label><select className="input-control" id="react-catalog-category" value={category} onChange={(event) => setCategory(event.target.value)}><option value="">Todas</option>{[...new Set(items.map((item) => item.category))].map((item) => <option key={item}>{item}</option>)}</select>
-        <label className="field-label" htmlFor="react-catalog-store">Loja</label><select className="input-control" id="react-catalog-store" value={storeId} onChange={(event) => setStoreId(event.target.value)}><option value="">Todas as lojas</option>{stores.map((store) => <option key={store.id} value={store.id}>{store.name}</option>)}</select>
+        <label className="field-label" htmlFor="react-catalog-category">Categoria</label><GSelect id="react-catalog-category" options={[{ value: '', label: 'Todas' }, ...[...new Set(items.map((item) => item.category))].map((item) => ({ value: item, label: item }))]} value={category} onChange={setCategory} />
+        <label className="field-label" htmlFor="react-catalog-store">Loja</label><GSelect id="react-catalog-store" options={[{ value: '', label: 'Todas as lojas' }, ...stores.map((store) => ({ value: String(store.id), label: store.name }))]} value={storeId} onChange={setStoreId} />
         <button className="pill-btn pill-outline w-full mt-4" type="button" onClick={() => { setQuery(''); setCategory(''); setStoreId(''); }}>Limpar filtros</button>
       </aside>
       <div><div className="results-toolbar"><span className="sr-only">{visible.length} {visible.length === 1 ? 'solução' : 'soluções'}</span><div className="flex flex-wrap gap-2 ml-auto"><a className="pill-btn pill-outline" href="#/comparar">Comparar ({data.compareItems.length})</a><a className="pill-btn pill-primary" href="#/selecao">Minha seleção ({data.quoteSelection.length})</a></div></div>

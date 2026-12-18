@@ -1,4 +1,5 @@
 import PublicLayout from './PublicLayout';
+import GSelect from '../components/GSelect';
 
 export default function ContactPage({ ready }: { ready: boolean }) {
   return <PublicLayout><main className="public-page"><div className="container-wide">
@@ -7,7 +8,7 @@ export default function ContactPage({ ready }: { ready: boolean }) {
       <form className="panel pg-product-info" data-pg-form="contact">
         <div><label className="field-label" htmlFor="contact-name">Nome *</label><input className="input-control" id="contact-name" name="name" required /></div>
         <div><label className="field-label" htmlFor="contact-email">E-mail *</label><input className="input-control" id="contact-email" name="email" type="email" required /></div>
-        <div><label className="field-label" htmlFor="contact-subject">Assunto</label><select className="input-control" id="contact-subject" name="subject"><option>Dúvida geral</option><option>Suporte</option><option>Quero associar minha loja</option><option>Cadastro profissional</option><option>Privacidade</option></select></div>
+        <div><label className="field-label" htmlFor="contact-subject">Assunto</label><GSelect id="contact-subject" name="subject" options={['Dúvida geral', 'Suporte', 'Quero associar minha loja', 'Cadastro profissional', 'Privacidade'].map((item) => ({ value: item, label: item }))} /></div>
         <div><label className="field-label" htmlFor="contact-message">Mensagem *</label><textarea className="input-control" id="contact-message" name="message" placeholder="Como podemos ajudar?" rows={5} required /></div>
         <label className="pg-consent"><input type="checkbox" required /> Autorizo o tratamento dos dados para responder a esta solicitação.</label>
         <button type="submit" className="pill-btn pill-primary" disabled={!ready}>{ready ? 'Registrar mensagem' : 'Preparando formulário…'}</button>

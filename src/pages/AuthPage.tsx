@@ -1,4 +1,5 @@
 import PublicLayout from './PublicLayout';
+import GSelect from '../components/GSelect';
 
 export default function AuthPage({ register, ready }: { register: boolean; ready: boolean }) {
   return <PublicLayout><main className="auth-page">
@@ -10,7 +11,7 @@ export default function AuthPage({ register, ready }: { register: boolean; ready
       <form data-form={register ? 'register' : 'login'} className="space-y-4 mt-7">
         {register && <div><label className="field-label" htmlFor="auth-name">Nome completo *</label><input className="input-control" id="auth-name" name="name" placeholder="Seu nome" required /></div>}
         <div><label className="field-label" htmlFor="auth-email">E-mail *</label><input className="input-control" id="auth-email" name="email" type="email" placeholder="voce@email.com" required /></div>
-        {register ? <div><label className="field-label" htmlFor="auth-role">Quero participar como</label><select className="input-control" id="auth-role" name="role"><option>Cliente</option><option>Arquiteto / Profissional</option><option>Lojista</option><option>Parceiro de benefícios</option><option>Colaborador</option></select></div> : <div><label className="field-label" htmlFor="auth-password">Senha *</label><input className="input-control" id="auth-password" name="password" type="password" placeholder="Senha demonstrativa" required /></div>}
+        {register ? <div><label className="field-label" htmlFor="auth-role">Quero participar como</label><GSelect id="auth-role" name="role" options={['Cliente', 'Arquiteto / Profissional', 'Lojista', 'Parceiro de benefícios', 'Colaborador'].map((item) => ({ value: item, label: item }))} /></div> : <div><label className="field-label" htmlFor="auth-password">Senha *</label><input className="input-control" id="auth-password" name="password" type="password" placeholder="Senha demonstrativa" required /></div>}
         <label className="flex gap-2 text-xs text-gray-500"><input type="checkbox" required /> <span>Concordo com os <a className="text-gplus-plum underline" href="#/termos">termos de uso</a> e a <a className="text-gplus-plum underline" href="#/privacidade">política de privacidade</a>.</span></label>
         <button className="pill-btn pill-primary w-full" type="submit" disabled={!ready}>{ready ? (register ? 'Criar conta' : 'Entrar') : 'Preparando acesso…'} ↗</button>
       </form>

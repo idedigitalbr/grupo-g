@@ -2,6 +2,7 @@ import { useMemo, useRef, useState, type ReactNode } from 'react';
 import PublicLayout from './PublicLayout';
 import { assetUrl, useLegacyData, type LegacyProfessional, type LegacyStore } from './useLegacyData';
 import { LIST_PAGE_SIZE, LoadMoreButton } from './LoadMore';
+import GSelect, { type GSelectMega, type GSelectOption } from '../components/GSelect';
 import './directory.css';
 
 /* ---------- Ícones de linha (SVG local) ---------- */
@@ -15,7 +16,6 @@ const PinIcon = ({ className }: { className?: string }) => <Ico className={class
 const StarIcon = ({ className }: { className?: string }) => <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.4l6.5-.9z" /></svg>;
 const GridIcon = ({ className }: { className?: string }) => <Ico className={className}><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></Ico>;
 const ListIcon = ({ className }: { className?: string }) => <Ico className={className}><path d="M8 6h13M8 12h13M8 18h13" /><circle cx="3.5" cy="6" r=".9" fill="currentColor" stroke="none" /><circle cx="3.5" cy="12" r=".9" fill="currentColor" stroke="none" /><circle cx="3.5" cy="18" r=".9" fill="currentColor" stroke="none" /></Ico>;
-const ChevronDownIcon = ({ className }: { className?: string }) => <Ico className={className}><path d="m6 9 6 6 6-6" /></Ico>;
 const FunnelIcon = ({ className }: { className?: string }) => <Ico className={className}><path d="M3 5h18l-7 8v6l-4 2v-8z" /></Ico>;
 const ArrowRightIcon = ({ className }: { className?: string }) => <Ico className={className}><path d="M4 12h15" /><path d="m13 6 6 6-6 6" /></Ico>;
 const CheckIcon = ({ className }: { className?: string }) => <Ico className={className}><path d="m5 12 4 4 10-10" /></Ico>;
@@ -58,6 +58,49 @@ const PROJECT_TILES: { label: ProjectType; icon: ReactNode }[] = [
   { label: 'Reforma', icon: <HatIcon /> },
   { label: 'Paisagismo', icon: <PlantIcon /> },
   { label: 'Consultoria', icon: <LayersIcon /> },
+];
+
+const STORE_ICONS: Record<StoreCategory, ReactNode> = {
+  'Móveis e planejados': <SofaIcon />,
+  Revestimentos: <TileIcon />,
+  'Pedras e mármores': <StoneIcon />,
+  Decoração: <LampIcon />,
+  Iluminação: <BulbIcon />,
+  'Vidros e esquadrias': <GridIcon />,
+  Construção: <HomeIcon />,
+  Paisagismo: <PlantIcon />,
+};
+
+/* Imagem e texto do card de destaque de cada item do mega menu */
+const CATEGORY_MEDIA: Record<StoreCategory, { image: string; text: string }> = {
+  'Móveis e planejados': { image: 'assets/img/stitch/photo-03.webp', text: 'Marcenaria, planejados e mobiliário assinado para cada ambiente.' },
+  Revestimentos: { image: 'assets/img/stitch/photo-05.webp', text: 'Porcelanatos, cerâmicas e acabamentos para pisos e paredes.' },
+  'Pedras e mármores': { image: 'assets/img/stitch/photo-07.webp', text: 'Mármores, granitos e quartzos para bancadas e superfícies nobres.' },
+  Decoração: { image: 'assets/img/stitch/photo-11.webp', text: 'Tecidos, cortinas, papéis de parede e objetos que dão personalidade.' },
+  Iluminação: { image: 'assets/img/stitch/photo-14.webp', text: 'Luminárias e projetos de luz para valorizar cada espaço.' },
+  'Vidros e esquadrias': { image: 'assets/img/stitch/photo-16.webp', text: 'Vidros, portas e esquadrias com acabamento de alto padrão.' },
+  Construção: { image: 'assets/img/stitch/photo-21.webp', text: 'Materiais, gesso, tintas e automação para tirar a obra do papel.' },
+  Paisagismo: { image: 'assets/img/stitch/photo-24.webp', text: 'Jardins, áreas externas e projetos verdes para respirar melhor.' },
+};
+
+const TYPE_MEDIA: Record<ProjectType, { image: string; text: string }> = {
+  Residencial: { image: 'assets/img/stitch/photo-02.webp', text: 'Casas e apartamentos pensados para o jeito de viver de cada família.' },
+  Comercial: { image: 'assets/img/stitch/photo-06.webp', text: 'Lojas, escritórios e espaços que vendem e recebem bem.' },
+  Interiores: { image: 'assets/img/stitch/photo-10.webp', text: 'Ambientes internos com conforto, função e identidade.' },
+  Reforma: { image: 'assets/img/stitch/photo-15.webp', text: 'Renove sem dor de cabeça, com planejamento e acompanhamento.' },
+  Paisagismo: { image: 'assets/img/stitch/photo-24.webp', text: 'Áreas verdes e externas integradas à arquitetura.' },
+  Consultoria: { image: 'assets/img/stitch/photo-18.webp', text: 'Orientação profissional pontual para decidir com segurança.' },
+};
+
+const REGIONS = [
+  { value: 'Belém', image: 'assets/img/stitch/photo-12.webp', text: 'Parceiros na capital paraense, prontos para atender sua obra.' },
+  { value: 'Ananindeua', image: 'assets/img/stitch/photo-22.webp', text: 'Lojas e profissionais na região metropolitana de Belém.' },
+];
+
+const ATTENDANCE_OPTIONS: GSelectOption[] = [
+  { value: '', label: 'Atendimento online' },
+  { value: 'online', label: 'Online' },
+  { value: 'presencial', label: 'Presencial' },
 ];
 
 const PAGE_SIZE = LIST_PAGE_SIZE;
@@ -239,6 +282,78 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
       image: 'assets/img/stitch/photo-09.webp',
     };
 
+  /* Opções dos dropdowns e mega menus, com contadores reais do diretório */
+  const placeOf = (item: LegacyStore | LegacyProfessional) => isStore ? (item as LegacyStore).city : (item as LegacyProfessional).place;
+  const heroVariant = isStore ? 'hero-light' : 'hero-dark';
+  const categoryOptions: GSelectOption[] = [
+    { value: '', label: 'Todas as categorias' },
+    ...STORE_CATEGORIES.map((category) => ({
+      value: category,
+      label: category,
+      icon: STORE_ICONS[category],
+      count: isStore ? source.filter((item) => storeCategoryOf((item as LegacyStore).segment) === category).length : 0,
+      image: assetUrl(CATEGORY_MEDIA[category].image),
+      description: CATEGORY_MEDIA[category].text,
+    })),
+  ];
+  const typeOptions: GSelectOption[] = [
+    { value: '', label: 'Tipo de projeto' },
+    ...PROJECT_TYPES.map((type) => ({
+      value: type,
+      label: type,
+      icon: PROJECT_TILES.find((tile) => tile.label === type)?.icon,
+      count: isStore ? 0 : source.filter((item) => projectTypesOf(item as LegacyProfessional).includes(type)).length,
+      image: assetUrl(TYPE_MEDIA[type].image),
+      description: TYPE_MEDIA[type].text,
+    })),
+  ];
+  const regionOptions: GSelectOption[] = [
+    { value: '', label: 'Todas as regiões' },
+    ...REGIONS.map((place) => ({
+      value: place.value,
+      label: place.value,
+      icon: <PinIcon />,
+      count: source.filter((item) => placeOf(item).includes(place.value)).length,
+      image: assetUrl(place.image),
+      description: place.text,
+    })),
+  ];
+  const sideRegionOptions: GSelectOption[] = [{ value: '', label: 'Belém e região' }, ...regionOptions.slice(1).map(({ value, label }) => ({ value, label }))];
+  const sortOptions: GSelectOption[] = [
+    { value: 'relevance', label: 'Mais relevantes' },
+    { value: 'name', label: 'Nome A–Z' },
+    ...(isStore ? [] : [{ value: 'rating', label: 'Melhor avaliados' }]),
+  ];
+  const categoryMega: GSelectMega = {
+    kicker: 'Ver lojas por',
+    title: 'Categorias',
+    icon: <GridIcon />,
+    allLabel: 'Ver todas',
+    allCount: source.length,
+    featureTag: 'Showrooms parceiros',
+    feature: { image: assetUrl('assets/img/stitch/photo-19.webp'), title: 'Tudo para sua obra', text: 'Lojas e showrooms de arquitetura, interiores e construção em um só lugar.' },
+  };
+  const typeMega: GSelectMega = {
+    kicker: 'Ver arquitetos por',
+    title: 'Tipo de projeto',
+    icon: <LayersIcon />,
+    allLabel: 'Ver todos',
+    allCount: source.length,
+    featureTag: 'Especialidades',
+    feature: { image: assetUrl('assets/img/stitch/photo-09.webp'), title: 'O profissional certo', text: 'Escolha o tipo de projeto e veja quem tem experiência no que você precisa.' },
+    ctaLabel: (option) => `Ver projetos ${option.label.toLowerCase()}`,
+  };
+  const regionMega: GSelectMega = {
+    kicker: isStore ? 'Ver lojas por' : 'Ver arquitetos por',
+    title: 'Região',
+    icon: <PinIcon />,
+    allLabel: 'Ver todas',
+    allCount: source.length,
+    featureTag: 'Perto de você',
+    feature: { image: assetUrl('assets/img/stitch/photo-12.webp'), title: 'Belém e região', text: 'Encontre parceiros na sua cidade para visitar, conversar e fechar negócio.' },
+    ctaLabel: (option) => `Ver em ${option.label}`,
+  };
+
   const tiles = isStore ? STORE_TILES : PROJECT_TILES;
   const activeTile = (label: string) => isStore ? categories.includes(label as StoreCategory) : types.includes(label as ProjectType);
 
@@ -266,58 +381,27 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
               <span className="gpd-hs-divider" aria-hidden="true" />
               {isStore ? (
                 <>
-                  <label className="gpd-hs-select">
-                    <span className="sr-only">Todas as categorias</span>
-                    <select aria-label="Todas as categorias" value={categories.length === 1 ? categories[0] : ''} onChange={(event) => { setCategories(event.target.value ? [event.target.value as StoreCategory] : []); resetPage(); }}>
-                      <option value="">Todas as categorias</option>
-                      {STORE_CATEGORIES.map((category) => <option key={category} value={category}>{category}</option>)}
-                    </select>
-                    <ChevronDownIcon className="gpd-chevron" />
-                  </label>
+                  <div className="gpd-hs-select">
+                    <GSelect variant={heroVariant} ariaLabel="Categoria" options={categoryOptions} mega={categoryMega} value={categories.length === 1 ? categories[0] : ''} onChange={(next) => { setCategories(next ? [next as StoreCategory] : []); resetPage(); }} />
+                  </div>
                   <span className="gpd-hs-divider" aria-hidden="true" />
-                  <label className="gpd-hs-select">
-                    <span className="sr-only">Todas as regiões</span>
-                    <select aria-label="Todas as regiões" value={region} onChange={(event) => { setRegion(event.target.value); resetPage(); }}>
-                      <option value="">Todas as regiões</option>
-                      <option value="Belém">Belém</option>
-                      <option value="Ananindeua">Ananindeua</option>
-                    </select>
-                    <ChevronDownIcon className="gpd-chevron" />
-                  </label>
+                  <div className="gpd-hs-select">
+                    <GSelect variant={heroVariant} ariaLabel="Região" options={regionOptions} mega={regionMega} value={region} onChange={(next) => { setRegion(next); resetPage(); }} />
+                  </div>
                 </>
               ) : (
                 <>
-                  <label className="gpd-hs-select">
-                    <PinIcon className="gpd-hs-lead" />
-                    <span className="sr-only">Todas as regiões</span>
-                    <select aria-label="Todas as regiões" value={region} onChange={(event) => { setRegion(event.target.value); resetPage(); }}>
-                      <option value="">Todas as regiões</option>
-                      <option value="Belém">Belém</option>
-                      <option value="Ananindeua">Ananindeua</option>
-                    </select>
-                    <ChevronDownIcon className="gpd-chevron" />
-                  </label>
+                  <div className="gpd-hs-select">
+                    <GSelect variant={heroVariant} lead={<PinIcon />} ariaLabel="Região" options={regionOptions} mega={regionMega} value={region} onChange={(next) => { setRegion(next); resetPage(); }} />
+                  </div>
                   <span className="gpd-hs-divider" aria-hidden="true" />
-                  <label className="gpd-hs-select">
-                    <LayersIcon className="gpd-hs-lead" />
-                    <span className="sr-only">Tipo de projeto</span>
-                    <select aria-label="Tipo de projeto" value={types.length === 1 ? types[0] : ''} onChange={(event) => { setTypes(event.target.value ? [event.target.value as ProjectType] : []); resetPage(); }}>
-                      <option value="">Tipo de projeto</option>
-                      {PROJECT_TYPES.map((type) => <option key={type} value={type}>{type}</option>)}
-                    </select>
-                    <ChevronDownIcon className="gpd-chevron" />
-                  </label>
+                  <div className="gpd-hs-select">
+                    <GSelect variant={heroVariant} lead={<LayersIcon />} ariaLabel="Tipo de projeto" options={typeOptions} mega={typeMega} value={types.length === 1 ? types[0] : ''} onChange={(next) => { setTypes(next ? [next as ProjectType] : []); resetPage(); }} />
+                  </div>
                   <span className="gpd-hs-divider" aria-hidden="true" />
-                  <label className="gpd-hs-select">
-                    <MonitorIcon className="gpd-hs-lead" />
-                    <span className="sr-only">Atendimento online</span>
-                    <select aria-label="Atendimento online" value={attendance} onChange={(event) => { const value = event.target.value; setAttendance(value); setFormats(value ? [value] : []); resetPage(); }}>
-                      <option value="">Atendimento online</option>
-                      <option value="online">Online</option>
-                      <option value="presencial">Presencial</option>
-                    </select>
-                    <ChevronDownIcon className="gpd-chevron" />
-                  </label>
+                  <div className="gpd-hs-select">
+                    <GSelect variant={heroVariant} lead={<MonitorIcon />} ariaLabel="Formato de atendimento" options={ATTENDANCE_OPTIONS} value={attendance} onChange={(next) => { setAttendance(next); setFormats(next ? [next] : []); resetPage(); }} />
+                  </div>
                 </>
               )}
             </form>
@@ -360,15 +444,7 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
                         <button type="button" className={view === 'grid' ? 'is-active' : ''} aria-label="Visualização em grade" aria-pressed={view === 'grid'} onClick={() => setView('grid')}><GridIcon /></button>
                         <button type="button" className={view === 'list' ? 'is-active' : ''} aria-label="Visualização em lista" aria-pressed={view === 'list'} onClick={() => setView('list')}><ListIcon /></button>
                       </div>
-                      <label className="gpd-sort">
-                        <span className="sr-only">Ordenar resultados</span>
-                        <select value={sort} onChange={(event) => { setSort(event.target.value); resetPage(); }}>
-                          <option value="relevance">Mais relevantes</option>
-                          <option value="name">Nome A–Z</option>
-                          {!isStore && <option value="rating">Melhor avaliados</option>}
-                        </select>
-                        <ChevronDownIcon />
-                      </label>
+                      <GSelect variant="toolbar" ariaLabel="Ordenar resultados" options={sortOptions} value={sort} onChange={(next) => { setSort(next); resetPage(); }} />
                     </div>
                   </div>
 
@@ -415,23 +491,10 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
                 {isStore ? (
                   <>
                     <label className="gpd-field-label" htmlFor="gpd-side-segment">Segmento</label>
-                    <div className="gpd-dark-select">
-                      <select id="gpd-side-segment" value={categories.length === 1 ? categories[0] : ''} onChange={(event) => { setCategories(event.target.value ? [event.target.value as StoreCategory] : []); resetPage(); }}>
-                        <option value="">Todas as categorias</option>
-                        {STORE_CATEGORIES.map((category) => <option key={category} value={category}>{category}</option>)}
-                      </select>
-                      <ChevronDownIcon />
-                    </div>
+                    <GSelect id="gpd-side-segment" variant="dark" options={categoryOptions} value={categories.length === 1 ? categories[0] : ''} onChange={(next) => { setCategories(next ? [next as StoreCategory] : []); resetPage(); }} />
 
                     <label className="gpd-field-label" htmlFor="gpd-side-region">Localização</label>
-                    <div className="gpd-dark-select">
-                      <select id="gpd-side-region" value={region} onChange={(event) => { setRegion(event.target.value); resetPage(); }}>
-                        <option value="">Belém e região</option>
-                        <option value="Belém">Belém</option>
-                        <option value="Ananindeua">Ananindeua</option>
-                      </select>
-                      <ChevronDownIcon />
-                    </div>
+                    <GSelect id="gpd-side-region" variant="dark" options={sideRegionOptions} value={region} onChange={(next) => { setRegion(next); resetPage(); }} />
 
                     <div className="gpd-field-label">Categorias</div>
                     <div className="gpd-check-list">
@@ -477,14 +540,7 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
                     </div>
 
                     <label className="gpd-field-label" htmlFor="gpd-side-region">Região</label>
-                    <div className="gpd-dark-select">
-                      <select id="gpd-side-region" value={region} onChange={(event) => { setRegion(event.target.value); resetPage(); }}>
-                        <option value="">Todas as regiões</option>
-                        <option value="Belém">Belém</option>
-                        <option value="Ananindeua">Ananindeua</option>
-                      </select>
-                      <ChevronDownIcon />
-                    </div>
+                    <GSelect id="gpd-side-region" variant="dark" options={regionOptions} value={region} onChange={(next) => { setRegion(next); resetPage(); }} />
 
                     <div className="gpd-field-label">Formato de atendimento</div>
                     <div className="gpd-check-list">

@@ -172,7 +172,11 @@
   flex: none;
   gap: 8px;
   min-width: 170px;
-  padding: 9px 14px;
+  padding: 0;
+}
+
+.gpd-hs-select .gs-trigger {
+  width: 100%;
 }
 
 .gpd-hs-select select {
@@ -1317,7 +1321,7 @@
 
   .gpd-hs-select {
     min-width: 0;
-    padding: 10px;
+    padding: 0;
   }
 
   .gpd-hs-divider {
