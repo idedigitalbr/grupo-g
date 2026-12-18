@@ -10,6 +10,11 @@ const demo = { active: true, sponsored: true, demo: true } as const;
 
 export const campaigns: PromotionalCampaign[] = [
   {
+    id: 'gplus-seja-parceiro', type: 'partner', name: 'Sua loja no G+', priority: 40, active: true, placements: ['lojas'],
+    title: 'Sua loja no ecossistema G+', description: 'Mais visibilidade, conexões com arquitetos, geração de demandas e benefícios exclusivos.',
+    desktopImage: photo('14'), imageAlt: 'Placas de pedra natural em um showroom', ctaLabel: 'Quero ser parceiro', destinationUrl: '/cadastro',
+  },
+  {
     ...demo, id: 'demo-revestimentos', type: 'promotion', name: 'Semana dos revestimentos', priority: 30,
     title: 'Semana dos revestimentos', description: 'Condições especiais em pisos e paredes nas lojas participantes.',
     desktopImage: photo('05'), imageAlt: 'Sala com painel de revestimento em madeira', ctaLabel: 'Ver ofertas', destinationUrl: '/campanhas',

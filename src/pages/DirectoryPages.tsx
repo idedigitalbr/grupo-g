@@ -616,14 +616,6 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
               )}
             </aside>
           </div>
-
-          {isStore && (
-            <div className="gpd-cta" style={{ backgroundImage: `linear-gradient(90deg, #14110D 0%, #14110D 42%, rgba(20,17,13,.8) 62%, rgba(20,17,13,.35) 100%), url(${assetUrl('assets/img/stitch/photo-14.webp')})` }}>
-              <h2>Sua loja no<br /><em>ecossistema G+</em></h2>
-              <p>Mais visibilidade, conexões com arquitetos, geração de demandas e benefícios exclusivos.</p>
-              <a className="gpd-cta-btn" href="#/cadastro">Quero ser parceiro <ArrowRightIcon /></a>
-            </div>
-          )}
         </section>
       </main>
     </PublicLayout>
