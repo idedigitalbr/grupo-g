@@ -10,6 +10,7 @@ import CatalogPage from './pages/CatalogPage';
 import { ProfessionalsDirectoryPage, StoresDirectoryPage } from './pages/DirectoryPages';
 import { BenefitsPage, BusinessPage, CampaignsPage, ConnectPage, EventsPage } from './pages/NetworkPages';
 import ProfilePage from './pages/ProfilePage';
+import ProfessionalProfilePage from './pages/ProfessionalProfilePage';
 import { ComparePage, ProductDetailPage, SelectionPage } from './pages/ProductPages';
 import HomePage from './pages/HomePage';
 import PanelPage from './pages/PanelPage';
@@ -92,8 +93,8 @@ function LegacyExperience() {
         <Route path="/connect" element={<ConnectPage ready={legacyReady} />} />
         <Route path="/lojas/:id" element={<ProfilePage kind="lojas" ready={legacyReady} />} />
         <Route path="/lojas/:id/:tab" element={<ProfilePage kind="lojas" ready={legacyReady} />} />
-        <Route path="/profissionais/:id" element={<ProfilePage kind="profissionais" ready={legacyReady} />} />
-        <Route path="/profissionais/:id/:tab" element={<ProfilePage kind="profissionais" ready={legacyReady} />} />
+        <Route path="/profissionais/:id" element={<ProfessionalProfilePage ready={legacyReady} />} />
+        <Route path="/profissionais/:id/:tab" element={<ProfessionalProfilePage ready={legacyReady} />} />
         <Route path="/produto/:id" element={<ProductDetailPage ready={legacyReady} />} />
         <Route path="/comparar" element={<ComparePage ready={legacyReady} />} />
         <Route path="/selecao" element={<SelectionPage ready={legacyReady} />} />

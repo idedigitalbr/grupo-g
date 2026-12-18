@@ -1,28 +1,8 @@
-const directoryLinks = [
-  { label: 'Lojas', href: '#/lojas' },
-  { label: 'Profissionais', href: '#/profissionais' },
-  { label: 'Benefícios', href: '#/beneficios' },
-];
+import PublicLayout from './PublicLayout';
 
 export default function AboutPage() {
   return (
-    <>
-      <header className="public-header">
-        <div className="container-wide pg-header-inner">
-          <a className="brand-lockup" href="#/" aria-label="Grupo G+ início">
-            <span className="logo-mark">G+</span>
-            <span>GRUPO G+</span>
-          </a>
-          <nav className="public-nav" aria-label="Navegação principal">
-            {directoryLinks.map((link) => (
-              <a href={link.href} key={link.href}>{link.label}</a>
-            ))}
-          </nav>
-          <div className="pg-header-actions">
-            <a className="pg-access" href="#/entrar">Acessar</a>
-          </div>
-        </div>
-      </header>
+    <PublicLayout>
       <main className="public-page">
         <div className="container-narrow">
           <div className="breadcrumb"><a href="#/">Início</a> / Sobre o G+</div>
@@ -43,12 +23,6 @@ export default function AboutPage() {
           </section>
         </div>
       </main>
-      <footer className="public-footer">
-        <div className="container-wide">
-          <a href="#/">Grupo G+</a>
-          <span>Conteúdo demonstrativo do protótipo.</span>
-        </div>
-      </footer>
-    </>
+    </PublicLayout>
   );
 }
