@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import { LoadMoreButton, useLoadMore } from './LoadMore';
 import PublicLayout from './PublicLayout';
 import { assetUrl, useLegacyData } from './useLegacyData';
 
@@ -17,6 +18,7 @@ export default function CatalogPage({ ready }: { ready: boolean }) {
     return `${item.name} ${item.category} ${storeName}`.toLocaleLowerCase('pt-BR').includes(query.toLocaleLowerCase('pt-BR'))
       && (!category || item.category === category) && (!storeId || item.store === storeId);
   });
+  const pager = useLoadMore(visible, `${query}|${category}|${storeId}`);
 
   return <PublicLayout><main className="public-page"><div className="container-wide">
     <div className="pg-heading"><div className="section-kicker">G+ MARKETPLACE</div><h1 className="display-title">Encontre a solução ideal.</h1><p className="section-copy">Explore produtos, serviços e referências. Solicite condições diretamente às lojas.</p></div>
@@ -27,8 +29,8 @@ export default function CatalogPage({ ready }: { ready: boolean }) {
         <label className="field-label" htmlFor="react-catalog-store">Loja</label><select className="input-control" id="react-catalog-store" value={storeId} onChange={(event) => setStoreId(event.target.value)}><option value="">Todas as lojas</option>{stores.map((store) => <option key={store.id} value={store.id}>{store.name}</option>)}</select>
         <button className="pill-btn pill-outline w-full mt-4" type="button" onClick={() => { setQuery(''); setCategory(''); setStoreId(''); }}>Limpar filtros</button>
       </aside>
-      <div><div className="results-toolbar"><span>{visible.length} {visible.length === 1 ? 'solução' : 'soluções'}</span><div className="flex flex-wrap gap-2"><a className="pill-btn pill-outline" href="#/comparar">Comparar ({data.compareItems.length})</a><a className="pill-btn pill-primary" href="#/selecao">Minha seleção ({data.quoteSelection.length})</a></div></div>
-        <div className="grid-cards-3">{visible.map((item) => {
+      <div><div className="results-toolbar"><span className="sr-only">{visible.length} {visible.length === 1 ? 'solução' : 'soluções'}</span><div className="flex flex-wrap gap-2 ml-auto"><a className="pill-btn pill-outline" href="#/comparar">Comparar ({data.compareItems.length})</a><a className="pill-btn pill-primary" href="#/selecao">Minha seleção ({data.quoteSelection.length})</a></div></div>
+        <div className="grid-cards-3">{pager.shown.map((item) => {
           const selected = data.quoteSelection.includes(item.id);
           const compared = data.compareItems.includes(item.id);
           const storeName = stores.find((store) => store.id === item.store)?.name ?? 'Loja';
@@ -39,6 +41,7 @@ export default function CatalogPage({ ready }: { ready: boolean }) {
             </div>
           </article>;
         })}</div>
+        {pager.hasMore && <LoadMoreButton onClick={pager.more} />}
         {visible.length === 0 && <p className="empty-panel">Nenhuma solução encontrada. Experimente outros filtros.</p>}
         {query && <div className="pg-search-alternatives">Também procure por <a href={`#/lojas?q=${encodeURIComponent(query)}`}>lojas</a> e <a href={`#/profissionais?q=${encodeURIComponent(query)}`}>profissionais</a>.</div>}
       </div>

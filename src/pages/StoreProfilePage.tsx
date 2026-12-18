@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import PublicLayout from './PublicLayout';
 import { photoUrl, tips } from './TipsPage';
 import { assetUrl, useLegacyData, type LegacyCoupon, type LegacyProduct, type LegacyStore } from './useLegacyData';
+import { LoadMoreButton, useListLimit } from './LoadMore';
 import './store-profile.css';
 
 /* ---------- Ícones de linha e preenchidos (SVG local) ---------- */
@@ -87,8 +88,6 @@ const TABS = [
 
 type StoreTab = (typeof TABS)[number]['slug'];
 
-/* Quantos cards a aba Produtos & Serviços mostra por vez ("Ver mais" carrega o próximo bloco) */
-const CATALOG_PAGE_SIZE = 4;
 
 const HIGHLIGHTS = [
   {
@@ -529,7 +528,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
   const data = useLegacyData(ready);
   const [slideIndex, setSlideIndex] = useState(0);
   const [selectedCategory, setSelectedCategory] = useState('Todos');
-  const [catalogLimit, setCatalogLimit] = useState(CATALOG_PAGE_SIZE);
+  const catalogLimit = useListLimit(`${id}|${selectedCategory}`);
   const [copiedCode, setCopiedCode] = useState('');
   const [cashbackActive, setCashbackActive] = useState(false);
 
@@ -669,8 +668,11 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
   const visibleCatalogItems = selectedCategory === 'Todos'
     ? allCatalogItems
     : allCatalogItems.filter((item) => item.category === selectedCategory);
-  const shownCatalogItems = visibleCatalogItems.slice(0, catalogLimit);
-  const hasMoreCatalog = visibleCatalogItems.length > shownCatalogItems.length;
+  const catalogPager = {
+    shown: visibleCatalogItems.slice(0, catalogLimit.limit),
+    hasMore: visibleCatalogItems.length > catalogLimit.limit,
+    more: catalogLimit.more,
+  };
 
   /* Cupons da aba Cupons & Cashback */
   const couponCards = [
@@ -807,10 +809,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                     type="button"
                     aria-pressed={active}
                     className={`gps-chip-btn${active ? ' is-active' : ''}`}
-                    onClick={() => {
-                      setSelectedCategory(category);
-                      setCatalogLimit(CATALOG_PAGE_SIZE);
-                    }}
+                    onClick={() => setSelectedCategory(category)}
                   >
                     <span>{category}</span>
                     <span className="gps-chip-count" aria-hidden="true">{count}</span>
@@ -1015,7 +1014,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                 <h2 id="gps-produtos-heading" className="sr-only">Produtos e serviços</h2>
 
                 <div className="gps-catalog-grid">
-                  {shownCatalogItems.map((item) => {
+                  {catalogPager.shown.map((item) => {
                     const real = item.realProduct;
                     const selected = real ? data.quoteSelection.includes(real.id) : false;
                     const compared = real ? data.compareItems.includes(real.id) : false;
@@ -1078,18 +1077,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                   })}
                 </div>
 
-                {hasMoreCatalog && (
-                  <div className="gps-load-more">
-                    <button
-                      type="button"
-                      className="gps-load-more-btn"
-                      onClick={() => setCatalogLimit((prev) => prev + CATALOG_PAGE_SIZE)}
-                    >
-                      <span>Ver mais</span>
-                      <ChevronDownIcon />
-                    </button>
-                  </div>
-                )}
+                {catalogPager.hasMore && <LoadMoreButton onClick={catalogPager.more} />}
               </section>
             )}
 

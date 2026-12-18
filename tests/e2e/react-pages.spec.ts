@@ -137,12 +137,13 @@ test('perfil React registra contato que aparece no CRM legado', async ({ page })
   await expect(page.locator('#app')).toContainText('Projeto de cozinha demonstrativo');
 });
 
-test('aba Produtos & Serviços da loja usa "Ver mais" em vez de paginação', async ({ page }) => {
-  await page.goto('./#/lojas/breton/produtos');
-  const cards = page.locator('.gps-catalog-card');
-  await expect(cards).toHaveCount(4);
+test('diretório de lojas abre com 18 cards e usa "Ver mais" em vez de paginação', async ({ page }) => {
+  await page.goto('./#/lojas');
+  const cards = page.locator('.gpd-store-card');
+  await expect(cards).toHaveCount(18);
+  await expect(page.getByRole('navigation', { name: 'Paginação dos resultados' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Ver mais' }).click();
-  await expect(cards).toHaveCount(5);
+  await expect(cards).toHaveCount(24);
   await expect(page.getByRole('button', { name: 'Ver mais' })).toHaveCount(0);
 });
 

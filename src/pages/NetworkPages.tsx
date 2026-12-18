@@ -1,3 +1,4 @@
+import { LoadMoreButton, useLoadMore } from './LoadMore';
 import PublicLayout from './PublicLayout';
 import { assetUrl, useLegacyData, type LegacyEvent } from './useLegacyData';
 
@@ -7,9 +8,10 @@ function EventCard({ event, action }: { event: LegacyEvent; action: boolean }) {
 
 export function BenefitsPage({ ready }: { ready: boolean }) {
   const data = useLegacyData(ready);
+  const pager = useLoadMore(data?.benefits ?? []);
   return <PublicLayout><main className="public-page"><div className="container-wide"><div className="breadcrumb"><a href="#/">Início</a> / Benefícios</div><div className="explore-heading"><div><span className="section-kicker">G+ PARTNER</span><h1 className="display-title">Vantagens que fazem parte da rede.</h1><p className="section-copy">Benefícios demonstrativos de parceiros externos, com regras, validade e elegibilidade por nível.</p></div></div>
     <h2 className="sr-only">Benefícios disponíveis</h2>
-    {!data ? <p role="status">Carregando benefícios…</p> : <div className="grid-cards-3">{data.benefits.map((benefit) => <article className="benefit-card" key={benefit.id}><img src={assetUrl(benefit.img)} alt="" /><div className="benefit-card-body"><div className="flex items-center justify-between"><span className="chip chip-blue">{benefit.stars} estrela(s)</span><span className="chip chip-neutral">{benefit.validity}</span></div><h3>{benefit.name}</h3><p>{benefit.partner} · {benefit.category}</p><div className="benefit-rule">{benefit.rule}</div><button className="pill-btn pill-outline w-full" type="button" data-action="open-role-from-benefit">Acessar benefício ↗</button></div></article>)}</div>}
+    {!data ? <p role="status">Carregando benefícios…</p> : <><div className="grid-cards-3">{pager.shown.map((benefit) => <article className="benefit-card" key={benefit.id}><img src={assetUrl(benefit.img)} alt="" /><div className="benefit-card-body"><div className="flex items-center justify-between"><span className="chip chip-blue">{benefit.stars} estrela(s)</span><span className="chip chip-neutral">{benefit.validity}</span></div><h3>{benefit.name}</h3><p>{benefit.partner} · {benefit.category}</p><div className="benefit-rule">{benefit.rule}</div><button className="pill-btn pill-outline w-full" type="button" data-action="open-role-from-benefit">Acessar benefício ↗</button></div></article>)}</div>{pager.hasMore && <LoadMoreButton onClick={pager.more} />}</>}
     <div className="detail-side-note mt-8">A ativação e validação real dependem de elegibilidade, regras aprovadas, disponibilidade do parceiro e integração de produção. No protótipo, o código é demonstrativo.</div>
   </div></main></PublicLayout>;
 }
@@ -17,18 +19,20 @@ export function BenefitsPage({ ready }: { ready: boolean }) {
 export function CampaignsPage({ ready }: { ready: boolean }) {
   const data = useLegacyData(ready);
   const campaigns = data?.campaigns.filter((campaign) => campaign.status !== 'Encerrada') ?? [];
+  const pager = useLoadMore(campaigns);
   return <PublicLayout><main className="public-page"><div className="container-wide"><div className="breadcrumb"><a href="#/">Início</a> / Campanhas</div><span className="section-kicker">G+ BUSINESS</span><h1 className="display-title">Campanhas e oportunidades.</h1><p className="section-copy mb-8">Acompanhe as ações das lojas da base G+. Consulte as condições diretamente com a empresa responsável.</p>
     <h2 className="sr-only">Campanhas publicadas</h2>
-    {!data ? <p role="status">Carregando campanhas…</p> : campaigns.length ? <div className="grid-cards-3">{campaigns.map((campaign) => <article className="event-card" key={campaign.id}><img src={assetUrl(data.banners[0]?.image || 'assets/img/stitch/photo-00.webp')} alt="Campanha G+" /><div className="event-card-body"><span className="eyebrow">{campaign.period} · {campaign.audience}</span><h3>{campaign.name}</h3><p>{data.stores.find((store) => store.id === campaign.store)?.name || 'Loja'}</p><div className="flex justify-between items-center mt-4"><span className="chip chip-neutral">{campaign.status}</span><a className="text-link" href={`#/lojas/${campaign.store}`}>Ver loja ↗</a></div><small className="block mt-3 text-gray-400">Canais previstos: {(campaign.channels || []).join(' · ')}</small></div></article>)}</div> : <div className="empty-panel"><strong>Nenhuma campanha publicada</strong><p>As campanhas aparecerão aqui quando forem aprovadas e publicadas.</p></div>}
+    {!data ? <p role="status">Carregando campanhas…</p> : campaigns.length ? <><div className="grid-cards-3">{pager.shown.map((campaign) => <article className="event-card" key={campaign.id}><img src={assetUrl(data.banners[0]?.image || 'assets/img/stitch/photo-00.webp')} alt="Campanha G+" /><div className="event-card-body"><span className="eyebrow">{campaign.period} · {campaign.audience}</span><h3>{campaign.name}</h3><p>{data.stores.find((store) => store.id === campaign.store)?.name || 'Loja'}</p><div className="flex justify-between items-center mt-4"><span className="chip chip-neutral">{campaign.status}</span><a className="text-link" href={`#/lojas/${campaign.store}`}>Ver loja ↗</a></div><small className="block mt-3 text-gray-400">Canais previstos: {(campaign.channels || []).join(' · ')}</small></div></article>)}</div>{pager.hasMore && <LoadMoreButton onClick={pager.more} />}</> : <div className="empty-panel"><strong>Nenhuma campanha publicada</strong><p>As campanhas aparecerão aqui quando forem aprovadas e publicadas.</p></div>}
     <div className="detail-side-note mt-8">Ofertas, cupons e campanhas são publicados com condições e validade definidas pela loja. A negociação e a compra acontecem diretamente com a empresa.</div>
   </div></main></PublicLayout>;
 }
 
 export function EventsPage({ ready }: { ready: boolean }) {
   const data = useLegacyData(ready);
+  const pager = useLoadMore(data?.events ?? []);
   return <PublicLayout><main className="public-page"><div className="container-wide"><div className="breadcrumb"><a href="#/">Início</a> / Agenda G+</div><span className="section-kicker">G+ CONNECT</span><h1 className="display-title">Encontros que aproximam.</h1><p className="section-copy mb-8">Agenda demonstrativa de experiências, encontros e ações de relacionamento.</p>
     <h2 className="sr-only">Agenda de eventos</h2>
-    {data ? <div className="grid-cards-3">{data.events.map((event) => <EventCard key={event.id} event={event} action />)}</div> : <p role="status">Carregando eventos…</p>}
+    {data ? <><div className="grid-cards-3">{pager.shown.map((event) => <EventCard key={event.id} event={event} action />)}</div>{pager.hasMore && <LoadMoreButton onClick={pager.more} />}</> : <p role="status">Carregando eventos…</p>}
   </div></main></PublicLayout>;
 }
 

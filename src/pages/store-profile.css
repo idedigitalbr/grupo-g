@@ -1598,37 +1598,6 @@
   background: rgba(255, 255, 255, 0.28);
 }
 
-/* "Ver mais": padrão da plataforma para carregar mais itens abaixo (sem paginação) */
-.gps-load-more {
-  display: flex;
-  justify-content: center;
-  padding-top: 4px;
-}
-
-.gps-load-more-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 10px 22px;
-  border-radius: 9999px;
-  border: 1px solid var(--gps-primary);
-  background: transparent;
-  color: var(--gps-on-surface);
-  font-size: 13px;
-  font-weight: 600;
-  transition: background 150ms ease-out, color 150ms ease-out;
-}
-
-.gps-load-more-btn svg {
-  width: 16px;
-  height: 16px;
-}
-
-.gps-load-more-btn:hover {
-  background: var(--gps-primary);
-  color: var(--gps-on-primary);
-}
-
 .gps-catalog-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

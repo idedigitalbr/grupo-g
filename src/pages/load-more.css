@@ -1,0 +1,32 @@
+/* "Ver mais": padrão da plataforma para carregar mais itens abaixo (sem paginação).
+   Cores fixas no dourado da marca para funcionar no tema claro e no escuro. */
+.g-load-more {
+  display: flex;
+  justify-content: center;
+  padding-top: 20px;
+}
+
+.g-load-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 24px;
+  border-radius: 9999px;
+  border: 1px solid #E5B842;
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 150ms ease-out, color 150ms ease-out;
+}
+
+.g-load-more-btn:hover {
+  background: #E5B842;
+  color: #0E0D0B;
+}
+
+.g-load-more-btn:focus-visible {
+  outline: 2px solid #E5B842;
+  outline-offset: 2px;
+}

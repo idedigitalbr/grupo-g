@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState, type ReactNode } from 'react';
 import PublicLayout from './PublicLayout';
 import { assetUrl, useLegacyData, type LegacyProfessional, type LegacyStore } from './useLegacyData';
+import { LIST_PAGE_SIZE, LoadMoreButton } from './LoadMore';
 import './directory.css';
 
 /* ---------- Ícones de linha (SVG local) ---------- */
@@ -15,8 +16,6 @@ const StarIcon = ({ className }: { className?: string }) => <svg className={clas
 const GridIcon = ({ className }: { className?: string }) => <Ico className={className}><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></Ico>;
 const ListIcon = ({ className }: { className?: string }) => <Ico className={className}><path d="M8 6h13M8 12h13M8 18h13" /><circle cx="3.5" cy="6" r=".9" fill="currentColor" stroke="none" /><circle cx="3.5" cy="12" r=".9" fill="currentColor" stroke="none" /><circle cx="3.5" cy="18" r=".9" fill="currentColor" stroke="none" /></Ico>;
 const ChevronDownIcon = ({ className }: { className?: string }) => <Ico className={className}><path d="m6 9 6 6 6-6" /></Ico>;
-const ChevronLeftIcon = ({ className }: { className?: string }) => <Ico className={className}><path d="m15 18-6-6 6-6" /></Ico>;
-const ChevronRightIcon = ({ className }: { className?: string }) => <Ico className={className}><path d="m9 18 6-6-6-6" /></Ico>;
 const FunnelIcon = ({ className }: { className?: string }) => <Ico className={className}><path d="M3 5h18l-7 8v6l-4 2v-8z" /></Ico>;
 const ArrowRightIcon = ({ className }: { className?: string }) => <Ico className={className}><path d="M4 12h15" /><path d="m13 6 6 6-6 6" /></Ico>;
 const CheckIcon = ({ className }: { className?: string }) => <Ico className={className}><path d="m5 12 4 4 10-10" /></Ico>;
@@ -61,7 +60,7 @@ const PROJECT_TILES: { label: ProjectType; icon: ReactNode }[] = [
   { label: 'Consultoria', icon: <LayersIcon /> },
 ];
 
-const PAGE_SIZE = 9;
+const PAGE_SIZE = LIST_PAGE_SIZE;
 
 function normalize(text: string): string {
   return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -190,9 +189,9 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
     return items;
   }, [filtered, sort, isStore]);
 
-  const pageCount = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
-  const safePage = Math.min(page, pageCount);
-  const paged = sorted.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
+  /* "Ver mais": `page` conta quantos blocos de 18 já foram carregados */
+  const paged = sorted.slice(0, page * PAGE_SIZE);
+  const hasMore = sorted.length > paged.length;
 
   const resetPage = () => setPage(1);
   const updateQuery = (value: string) => { setQuery(value); resetPage(); };
@@ -386,15 +385,7 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
                           ? <StoreCard key={item.id} item={item as LegacyStore} />
                           : <ProfessionalCard key={item.id} item={item as LegacyProfessional} />)}
                       </div>
-                      {pageCount > 1 && (
-                        <nav className="gpd-pagination" aria-label="Paginação dos resultados">
-                          <button type="button" className="gpd-page-arrow" aria-label="Página anterior" disabled={safePage === 1} onClick={() => setPage(Math.max(1, safePage - 1))}><ChevronLeftIcon /></button>
-                          {Array.from({ length: pageCount }, (_, index) => index + 1).map((number) => (
-                            <button type="button" key={number} className={`gpd-page-btn${number === safePage ? ' is-active' : ''}`} aria-current={number === safePage ? 'page' : undefined} onClick={() => setPage(number)}>{number}</button>
-                          ))}
-                          <button type="button" className="gpd-page-arrow" aria-label="Próxima página" disabled={safePage === pageCount} onClick={() => setPage(Math.min(pageCount, safePage + 1))}><ChevronRightIcon /></button>
-                        </nav>
-                      )}
+                      {hasMore && <LoadMoreButton onClick={() => setPage(page + 1)} />}
                     </>
                   )}
                 </>
