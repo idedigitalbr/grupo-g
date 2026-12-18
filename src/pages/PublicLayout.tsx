@@ -12,6 +12,12 @@ const desktopNav = [
   { label: 'Arquitetos', path: '/profissionais' },
 ];
 
+const overlayNav = [
+  { label: 'Lojas', path: '/lojas' },
+  { label: 'Arquitetos', path: '/profissionais' },
+  { label: 'Como Funciona', path: '/ajuda' },
+];
+
 const mobileNav = [
   ['Soluções', '/catalogo'],
   ['Lojas', '/lojas'],
@@ -22,11 +28,17 @@ const mobileNav = [
   ['Ajuda', '/ajuda'],
 ] as const;
 
+const overlayMobileNav = [
+  ['Lojas', '/lojas'],
+  ['Arquitetos', '/profissionais'],
+  ['Como Funciona', '/ajuda'],
+] as const;
+
 function SearchIcon() {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg>;
 }
 
-export default function PublicLayout({ children, hideFooter = false }: { children: ReactNode; hideFooter?: boolean }) {
+export default function PublicLayout({ children, hideFooter = false, overlay = false }: { children: ReactNode; hideFooter?: boolean; overlay?: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [query, setQuery] = useState('');
   const location = useLocation();
@@ -34,6 +46,8 @@ export default function PublicLayout({ children, hideFooter = false }: { childre
   const data = useLegacyData(true);
   const pathname = location.pathname.replace(/\/+$/, '') || '/';
   const selectionCount = data?.quoteSelection.length ?? 0;
+  const navItems = overlay ? overlayNav : desktopNav;
+  const mobileItems = overlay ? overlayMobileNav : mobileNav;
 
   const isActive = (path: string) => pathname === path || pathname.startsWith(`${path}/`);
 
@@ -44,14 +58,14 @@ export default function PublicLayout({ children, hideFooter = false }: { childre
   };
 
   return <>
-    <header className="public-header gph-header">
+    <header className={`public-header gph-header${overlay ? ' gph-header-overlay' : ''}`}>
       <div className="gph-inner">
         <a href="#/" className="gph-brand" aria-label="Grupo G+ — Início">
           <img src={logoUrl} alt="G+" />
         </a>
 
         <nav className="gph-nav" aria-label="Navegação principal">
-          {desktopNav.map((item) => <a
+          {navItems.map((item) => <a
             href={`#${item.path}`}
             key={item.path}
             className={isActive(item.path) ? 'is-active' : undefined}
@@ -71,9 +85,9 @@ export default function PublicLayout({ children, hideFooter = false }: { childre
             />
           </form>
           <div className="gph-actions">
-            <a href="#/cliente/favoritos" className="gph-icon" aria-label="Favoritos" title="Favoritos">
+            {!overlay && <a href="#/cliente/favoritos" className="gph-icon" aria-label="Favoritos" title="Favoritos">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z" /></svg>
-            </a>
+            </a>}
             <a
               href="#/selecao"
               className="gph-icon gph-cart"
@@ -99,7 +113,7 @@ export default function PublicLayout({ children, hideFooter = false }: { childre
       </div>
 
       <nav id="react-public-menu" className={`gph-mobile${menuOpen ? ' open' : ''}`} aria-label="Menu móvel">
-        {mobileNav.map(([label, path]) => <a
+        {mobileItems.map(([label, path]) => <a
           href={`#${path}`}
           key={path}
           className={isActive(path) ? 'is-active' : undefined}

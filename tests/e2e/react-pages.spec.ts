@@ -134,83 +134,121 @@ test('abas de loja e profissional preservam navegação para produtos e portfól
   await expect(page).toHaveURL(/#\/cliente\/projetos\/novo$/);
 });
 
-test('home enxuta: só header, vídeo 16:9 no fundo e logo na frente, sem rodapé', async ({ page }) => {
+test('home segue o print: header transparente sobre o lounge, logo animada no centro e EM BREVE com efeitos dourados', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('./#/');
   await expect(page.locator('#app')).toBeHidden();
 
   const main = page.locator('#root > main.pg-home-splash');
   await expect(main).toBeVisible();
-  await expect(page.locator('#root > header.gph-header')).toBeVisible();
-  await expect(page.locator('#root > header.gph-header')).toHaveCSS('height', '52px');
+  const header = page.locator('#root > header.gph-header');
+  await expect(header).toBeVisible();
+  await expect(header).toHaveClass(/gph-header-overlay/);
   await expect(page.locator('#root > footer.gpf-footer')).toHaveCount(0);
+  await expect(main.locator('video')).toHaveCount(0);
   await expect(main.locator('.pg-categories, .pg-quick, .pg-hero-inner, .pg-carousel-controls')).toHaveCount(0);
   await expect(main.locator('#react-home-search')).toHaveCount(0);
-  await expect(main.getByText(/Seu projeto/)).toHaveCount(0);
 
+  // header transparente por cima do banner, com o menu do print
+  const headerStyle = await header.evaluate((el) => {
+    const cs = getComputedStyle(el);
+    const r = el.getBoundingClientRect();
+    const mainTop = document.querySelector('#root > main.pg-home-splash')!.getBoundingClientRect().top;
+    return { position: cs.position, background: cs.backgroundColor, border: cs.borderBottomColor, height: Math.round(r.height), bottom: Math.round(r.bottom), mainTop: Math.round(mainTop) };
+  });
+  expect(headerStyle.position).toBe('fixed');
+  expect(headerStyle.background).toBe('rgba(0, 0, 0, 0)');
+  expect(headerStyle.border).toBe('rgba(0, 0, 0, 0)');
+  expect(headerStyle.height).toBeGreaterThanOrEqual(80);
+  expect(headerStyle.height).toBeLessThanOrEqual(96);
+  expect(headerStyle.bottom).toBeGreaterThan(headerStyle.mainTop);
+
+  const nav = header.getByRole('navigation', { name: 'Navegação principal' });
+  await expect(nav).toBeVisible();
+  await expect(nav.getByRole('link')).toHaveText(['Lojas', 'Arquitetos', 'Como Funciona']);
+  await expect(nav.getByRole('link', { name: 'Lojas' })).toHaveAttribute('href', '#/lojas');
+  await expect(nav.getByRole('link', { name: 'Arquitetos' })).toHaveAttribute('href', '#/profissionais');
+  await expect(nav.getByRole('link', { name: 'Como Funciona' })).toHaveAttribute('href', '#/ajuda');
+  await expect(header.locator('a[href="#/cliente/favoritos"]')).toHaveCount(0);
+  await expect(header.locator('a[href="#/selecao"]')).toBeVisible();
+  await expect(header.locator('a[href="#/entrar"]')).toBeVisible();
+  const headerLogo = header.locator('.gph-brand img');
+  await expect(headerLogo).toHaveAttribute('src', /\/grupo-g\/assets\/img\/gplus-logo-gold\.webp$/);
+  await expect.poll(() => headerLogo.evaluate((el: HTMLImageElement) => ({ w: el.naturalWidth, h: el.naturalHeight })), { timeout: 10000 }).toEqual({ w: 595, h: 653 });
+  const headerLogoBox = await headerLogo.evaluate((el) => { const r = el.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height) }; });
+  expect(headerLogoBox.h).toBeGreaterThanOrEqual(46);
+  expect(headerLogoBox.h).toBeLessThanOrEqual(52);
+  expect(headerLogoBox.w).toBeGreaterThanOrEqual(40);
+  expect(headerLogoBox.w).toBeLessThanOrEqual(47);
+
+  // fundo do print (limpo), sem vídeo
+  const bg = main.locator('img.pg-splash-bg');
+  await expect(bg).toHaveAttribute('src', /\/grupo-g\/assets\/img\/home-em-breve-bg\.webp$/);
+  await expect.poll(() => bg.evaluate((el: HTMLImageElement) => ({ w: el.naturalWidth, h: el.naturalHeight, done: el.complete })), { timeout: 10000 }).toEqual({ w: 1672, h: 941, done: true });
+  await expect(bg).toHaveCSS('object-fit', 'cover');
+
+  // efeitos dourados em SVG com os dois feixes animados
+  const arcs = main.locator('svg.pg-splash-arcs');
+  await expect(arcs).toBeVisible();
+  await expect(arcs).toHaveAttribute('viewBox', '0 0 1920 1080');
+  await expect(arcs.locator('animateMotion')).toHaveCount(1);
+  await expect(arcs.locator('use[href="#pg-corner"]')).toHaveCount(2);
+  await expect(arcs.locator('#pg-arc')).toHaveCount(1);
+  await expect(arcs.locator('#pg-arc2')).toHaveCount(1);
+
+  // logo dourada animada + EM BREVE...
   const logo = main.locator('.pg-splash-logo img');
   await expect(logo).toBeVisible();
   await expect(logo).toHaveAttribute('src', /\/grupo-g\/assets\/img\/gplus-logo-gold\.webp$/);
-  await expect(main.locator('.pg-splash-logo span')).toContainText('Grupo G+');
-  await expect(main.locator('.pg-splash-logo span')).toBeVisible();
   await expect.poll(() => logo.evaluate((el: HTMLImageElement) => ({ w: el.naturalWidth, h: el.naturalHeight })), { timeout: 10000 }).toEqual({ w: 595, h: 653 });
-
-  const video = main.locator('.pg-splash-stage video.pg-splash-video');
-  await expect(video).toBeVisible();
-  await expect(video).toHaveAttribute('autoplay', '');
-  await expect(video).toHaveAttribute('loop', '');
-  await expect(video).toHaveAttribute('playsinline', '');
-  await expect(video).toHaveAttribute('poster', /\/grupo-g\/assets\/video\/hero-topo-gmais-poster\.webp$/);
-  const source = video.locator('source');
-  await expect(source).toHaveAttribute('src', /\/grupo-g\/assets\/video\/hero-topo-gmais\.mp4$/);
-  await expect(source).toHaveAttribute('type', 'video/mp4');
-
-  await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.readyState), { timeout: 15000 }).toBeGreaterThanOrEqual(2);
-  await expect.poll(() => video.evaluate((el: HTMLVideoElement) => ({ paused: el.paused, muted: el.muted, loop: el.loop })), { timeout: 15000 }).toEqual({ paused: false, muted: true, loop: true });
-  await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.currentTime), { timeout: 10000 }).toBeGreaterThan(0.3);
-  expect(await video.evaluate((el: HTMLVideoElement) => ({ w: el.videoWidth, h: el.videoHeight, duration: el.duration }))).toEqual({ w: 1920, h: 1080, duration: 19.75 });
+  const text = main.locator('.pg-coming-text');
+  await expect(text).toBeVisible();
+  await expect(text).toHaveText('Em breve...');
+  await expect(text).toHaveCSS('text-transform', 'uppercase');
+  const textStyle = await text.evaluate((el) => {
+    const cs = getComputedStyle(el);
+    const r = el.getBoundingClientRect();
+    return { font: cs.fontFamily, spacing: parseFloat(cs.letterSpacing), width: Math.round(r.width), left: Math.round(r.left), right: Math.round(r.right) };
+  });
+  expect(textStyle.font).toMatch(/Cormorant/i);
+  expect(textStyle.spacing).toBeGreaterThan(8);
+  expect(textStyle.left).toBeGreaterThanOrEqual(0);
+  expect(textStyle.right).toBeLessThanOrEqual(1280);
+  await expect(main.locator('.pg-coming-line')).toHaveCount(2);
 
   const layout = await page.evaluate(() => {
     const mainEl = document.querySelector('#root > main.pg-home-splash')!;
     const stage = mainEl.querySelector('.pg-splash-stage')!;
-    const videoEl = stage.querySelector('video.pg-splash-video')!;
+    const bgEl = stage.querySelector('img.pg-splash-bg')!;
     const logoWrap = stage.querySelector('.pg-splash-logo')!;
     const mainRect = mainEl.getBoundingClientRect();
     const stageRect = stage.getBoundingClientRect();
-    const videoRect = videoEl.getBoundingClientRect();
-    const wrapRect = logoWrap.getBoundingClientRect();
-    const center = (r: DOMRect) => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
-    const stageCenter = center(stageRect);
-    const wrapCenter = center(wrapRect);
+    const bgRect = bgEl.getBoundingClientRect();
+    const logoRect = logoWrap.getBoundingClientRect();
+    const textRect = stage.querySelector('.pg-coming-text')!.getBoundingClientRect();
+    const stageCenterX = stageRect.left + stageRect.width / 2;
+    const logoCenterX = logoRect.left + logoRect.width / 2;
+    const logoCenterY = logoRect.top + logoRect.height / 2;
     return {
       mainHeight: Math.round(mainRect.height),
       stageCoversMain: Math.abs(mainRect.width - stageRect.width) < 1 && Math.abs(mainRect.height - stageRect.height) < 1,
-      videoCoversStage: Math.abs(stageRect.width - videoRect.width) < 1 && Math.abs(stageRect.height - videoRect.height) < 1,
-      fit: getComputedStyle(videoEl).objectFit,
-      logoZ: Number(getComputedStyle(logoWrap).zIndex),
-      centerOffsetX: Math.abs(stageCenter.x - wrapCenter.x),
-      centerOffsetY: Math.abs(stageCenter.y - wrapCenter.y),
+      bgCoversStage: Math.abs(stageRect.width - bgRect.width) < 1 && Math.abs(stageRect.height - bgRect.height) < 1,
+      logoCenterOffsetX: Math.abs(stageCenterX - logoCenterX),
+      logoCenterOffsetY: Math.abs(logoCenterY - (stageRect.top + stageRect.height * .47)),
+      textBelowLogo: textRect.top > logoRect.bottom,
       overflowX: document.documentElement.scrollWidth > window.innerWidth,
       scrollHeight: document.documentElement.scrollHeight,
       innerHeight: window.innerHeight,
     };
   });
-  expect(layout.mainHeight).toBe(848);
+  expect(layout.mainHeight).toBe(900);
   expect(layout.stageCoversMain).toBe(true);
-  expect(layout.videoCoversStage).toBe(true);
-  expect(layout.fit).toBe('cover');
-  expect(layout.logoZ).toBeGreaterThan(0);
-  expect(layout.centerOffsetX).toBeLessThan(2);
-  expect(layout.centerOffsetY).toBeLessThan(2);
+  expect(layout.bgCoversStage).toBe(true);
+  expect(layout.logoCenterOffsetX).toBeLessThan(2);
+  expect(layout.logoCenterOffsetY).toBeLessThan(24);
+  expect(layout.textBelowLogo).toBe(true);
   expect(layout.overflowX).toBe(false);
   expect(layout.scrollHeight).toBeLessThanOrEqual(layout.innerHeight);
-
-  const src = await source.getAttribute('src');
-  const response = await page.request.head(new URL(src!, page.url()).toString());
-  expect(response.status()).toBe(200);
-  expect(response.headers()['content-type']).toContain('video/mp4');
-  expect(Number(response.headers()['content-length'])).toBeGreaterThan(9_000_000);
-  expect(Number(response.headers()['content-length'])).toBeLessThan(12_000_000);
 
   const headerSearch = page.getByRole('searchbox', { name: 'Buscar lojas, produtos e arquitetos' });
   await headerSearch.fill('cadeira');
@@ -218,22 +256,49 @@ test('home enxuta: só header, vídeo 16:9 no fundo e logo na frente, sem rodap�
   await expect(page).toHaveURL(/#\/catalogo\?q=cadeira$/);
   await expect(page.getByRole('heading', { name: 'Encontre a solução ideal.' })).toBeVisible();
   await expect(page.locator('#root > footer.gpf-footer')).toHaveCount(1);
+  await expect(page.locator('#root > header.gph-header')).not.toHaveClass(/gph-header-overlay/);
 });
 
-test('vídeo da home toca sozinho mesmo com reduzir movimento ativo', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
+test('home no celular: header transparente, menu enxuto e EM BREVE sem estouro lateral', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('./#/');
-  const video = page.locator('#root > main.pg-home-splash video.pg-splash-video');
-  await expect(video).toBeVisible();
-  expect(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(true);
-  await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.readyState), { timeout: 15000 }).toBeGreaterThanOrEqual(2);
-  await expect.poll(() => video.evaluate((el: HTMLVideoElement) => ({ paused: el.paused, muted: el.muted, loop: el.loop })), { timeout: 15000 }).toEqual({ paused: false, muted: true, loop: true });
-  await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.currentTime), { timeout: 15000 }).toBeGreaterThan(0.5);
+  await expect(page.locator('#root > footer.gpf-footer')).toHaveCount(0);
+  const header = page.locator('#root > header.gph-header');
+  await expect(header).toHaveClass(/gph-header-overlay/);
+  await expect(header).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await expect(header.locator('.gph-brand img')).toBeVisible();
+  await expect(header.getByRole('navigation', { name: 'Navegação principal' })).toBeHidden();
+  await header.getByRole('button', { name: 'Abrir menu' }).click();
+  const mobileMenu = page.locator('#react-public-menu');
+  await expect(mobileMenu).toBeVisible();
+  await expect(mobileMenu.locator('a')).toHaveText(['Lojas', 'Arquitetos', 'Como Funciona']);
+  await expect(mobileMenu.locator('[data-action="role-menu"]')).toHaveText('Acessar painéis');
+  await header.getByRole('button', { name: 'Fechar menu' }).click();
+  await expect(mobileMenu).toBeHidden();
 
-  // se algo pausar o vídeo depois, a home insiste e volta a tocar
-  await video.evaluate((el: HTMLVideoElement) => el.pause());
-  await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.paused), { timeout: 10000 }).toBe(false);
-  await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.currentTime), { timeout: 10000 }).toBeGreaterThan(0.5);
+  const main = page.locator('#root > main.pg-home-splash');
+  await expect(main.locator('.pg-splash-logo img')).toBeVisible();
+  await expect(main.locator('.pg-coming-text')).toBeVisible();
+  await expect(main.locator('.pg-coming-line')).toHaveCount(2);
+  await expect(main.locator('img.pg-splash-bg')).toBeVisible();
+  const layout = await page.evaluate(() => {
+    const stageRect = document.querySelector('#root .pg-splash-stage')!.getBoundingClientRect();
+    const logoRect = document.querySelector('#root .pg-splash-logo')!.getBoundingClientRect();
+    const textRect = document.querySelector('#root .pg-coming-text')!.getBoundingClientRect();
+    return {
+      logoOffsetX: Math.abs((stageRect.left + stageRect.width / 2) - (logoRect.left + logoRect.width / 2)),
+      textLeft: textRect.left,
+      textRight: textRect.right,
+      overflowX: document.documentElement.scrollWidth > window.innerWidth,
+      scrollHeight: document.documentElement.scrollHeight,
+      innerHeight: window.innerHeight,
+    };
+  });
+  expect(layout.logoOffsetX).toBeLessThan(2);
+  expect(layout.textLeft).toBeGreaterThanOrEqual(0);
+  expect(layout.textRight).toBeLessThanOrEqual(390);
+  expect(layout.overflowX).toBe(false);
+  expect(layout.scrollHeight).toBeLessThanOrEqual(layout.innerHeight);
 });
 
 test('paineis internos rodam dentro do React e navegam na SPA', async ({ page }) => {
