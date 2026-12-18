@@ -71,6 +71,7 @@ export default function PublicLayout({ children, hideFooter = false, overlay = f
         </nav>
 
         <div className="gph-right">
+          <ThemeToggle />
           <form className="gph-search" role="search" onSubmit={submitSearch}>
             <SearchIcon />
             <input
@@ -82,7 +83,6 @@ export default function PublicLayout({ children, hideFooter = false, overlay = f
             />
           </form>
           <div className="gph-actions">
-            <ThemeToggle />
             {!overlay && <button type="button" className="gph-icon" aria-label="Favoritos" title="Favoritos" aria-haspopup="dialog" onClick={() => setDrawer('favorites')}>
               <HeartIcon />
             </button>}

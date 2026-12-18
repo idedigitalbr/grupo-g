@@ -52,43 +52,11 @@ html[data-theme='light'] .pg-home-splash .pg-coming-line::after {
   box-shadow: 0 0 8px rgba(138, 101, 16, .45);
 }
 
+/* O header é o mesmo em qualquer tema. Na home clara o vídeo fica claro,
+   então o header usa o mesmo fundo escuro das outras páginas. */
 html[data-theme='light'] .public-header.gph-header.gph-header-overlay {
-  background: rgba(250, 248, 244, .85);
-  border-bottom-color: rgba(20, 18, 16, .08);
-  color: #141210;
-}
-
-html[data-theme='light'] .gph-header.gph-header-overlay .gph-nav a,
-html[data-theme='light'] .gph-header.gph-header-overlay .gph-icon {
-  color: #141210;
-  text-shadow: none;
-  filter: none;
-}
-
-html[data-theme='light'] .gph-header.gph-header-overlay .gph-nav a:hover,
-html[data-theme='light'] .gph-header.gph-header-overlay .gph-nav a.is-active,
-html[data-theme='light'] .gph-header.gph-header-overlay .gph-icon:hover {
-  color: #8A6510;
-}
-
-html[data-theme='light'] .gph-header.gph-header-overlay .gph-search {
-  background: rgba(255, 255, 255, .94);
-  border-color: #E2DACB;
-}
-
-html[data-theme='light'] .gph-header.gph-header-overlay .gph-search input {
-  color: #141210;
-}
-
-html[data-theme='light'] .gph-header.gph-header-overlay .gph-search svg,
-html[data-theme='light'] .gph-header.gph-header-overlay .gph-search input::placeholder {
-  color: #635C52;
-}
-
-html[data-theme='light'] .gph-header.gph-header-overlay .gph-menu-btn {
-  background: #FFFFFF;
-  border-color: #E2DACB;
-  color: #141210;
+  background: #0E0D0B;
+  border-bottom-color: #2C2720;
 }
 
 /* ---------- Perfil do Arquiteto no modo claro ---------- */
