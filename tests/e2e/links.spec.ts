@@ -34,3 +34,11 @@ test('links internos das telas públicas apontam para páginas que renderizam', 
   console.log(`Links únicos verificados: ${seen.size}`);
   expect(problems).toEqual([]);
 });
+
+test('rota desconhecida mostra a página não encontrada com caminho de volta', async ({ page }) => {
+  await page.goto('./#/rota-que-nao-existe');
+  await page.waitForLoadState('networkidle');
+
+  await expect(page.locator('body')).toContainText('Página não encontrada');
+  await expect(page.getByText('Voltar ao início')).toBeVisible();
+});
