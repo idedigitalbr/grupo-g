@@ -114,10 +114,9 @@ export default function PublicLayout({ children, hideFooter = false, overlay = f
     {children}
     {!hideFooter && <footer className="public-footer gpf-footer">
       <div className="gpf-main">
-        <div className="gpf-brand">
+        <a href="#/" className="gpf-brand" aria-label="Grupo G+ — voltar ao início">
           <img src={logoUrl} alt="G+" />
-          <span>Grupo <span className="gpf-gold">G+</span></span>
-        </div>
+        </a>
         <div className="gpf-socials" aria-label="Redes sociais do Grupo G+ (links ilustrativos)">
           <button type="button" className="gpf-social" aria-label="Instagram Grupo G+" title="Rede social ilustrativa">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>

@@ -23,7 +23,7 @@ describe('PublicLayout', () => {
   it('mostra o cabeçalho público com menu principal e atalhos', () => {
     renderLayout();
 
-    expect(screen.getByRole('link', { name: /Grupo G\+/ })).toHaveAttribute('href', '#/');
+    expect(screen.getByRole('link', { name: 'Grupo G+ — Início' })).toHaveAttribute('href', '#/');
     const nav = screen.getByRole('navigation', { name: 'Navegação principal' });
     expect(within(nav).getAllByRole('link').map((link) => link.textContent)).toEqual(['Lojas', 'Arquitetos']);
     expect(within(nav).getByRole('link', { name: 'Lojas' })).toHaveAttribute('aria-current', 'page');

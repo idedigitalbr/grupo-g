@@ -372,10 +372,13 @@
   padding: 32px 16px;
 }
 
+/* Rodapé: só o G+ centralizado, com zoom e brilho dourado suaves no hover */
 .gpf-footer .gpf-brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  border-radius: 12px;
+  outline-offset: 6px;
 }
 
 .gpf-footer .gpf-brand img {
@@ -383,21 +386,32 @@
   width: auto;
   height: 40px;
   object-fit: contain;
+  transition: transform .5s cubic-bezier(.22, 1, .36, 1), filter .5s ease;
 }
 
-.gpf-footer .gpf-brand span {
-  font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 26px;
-  letter-spacing: -.15px;
-  color: #FFFFFF;
-  white-space: nowrap;
+/* Hover: cresce, sobe e fica flutuando com glow dourado pulsando */
+.gpf-footer .gpf-brand:hover img,
+.gpf-footer .gpf-brand:focus-visible img {
+  transform: translateY(-6px) scale(1.14);
+  filter: drop-shadow(0 0 12px rgba(229, 184, 66, .7)) drop-shadow(0 6px 18px rgba(229, 184, 66, .35)) brightness(1.15);
+  animation: gpf-logo-float 2.4s ease-in-out .5s infinite;
 }
 
-.gpf-footer .gpf-brand .gpf-gold {
-  color: #E5B842;
-  font-weight: 400;
+@keyframes gpf-logo-float {
+  0%, 100% {
+    transform: translateY(-6px) scale(1.14);
+    filter: drop-shadow(0 0 12px rgba(229, 184, 66, .7)) drop-shadow(0 6px 18px rgba(229, 184, 66, .35)) brightness(1.15);
+  }
+  50% {
+    transform: translateY(-11px) scale(1.16);
+    filter: drop-shadow(0 0 20px rgba(229, 184, 66, .9)) drop-shadow(0 10px 26px rgba(229, 184, 66, .45)) brightness(1.22);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gpf-footer .gpf-brand img { transition: filter .2s ease; }
+  .gpf-footer .gpf-brand:hover img,
+  .gpf-footer .gpf-brand:focus-visible img { transform: none; animation: none; }
 }
 
 .gpf-footer .gpf-socials {
