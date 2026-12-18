@@ -1,5 +1,5 @@
 /* Home no visual do print "Elegância Dourada em Breve": header transparente sobre o
-   fundo do lounge, arcos de luz dourada animados, logo G+ no centro e EM BREVE... */
+   vídeo do lounge, arcos de luz dourada animados, logo G+ no centro e EM BREVE... */
 
 .pg-home-splash {
   position: relative;
@@ -16,7 +16,7 @@
   background: #0B0806;
 }
 
-.pg-home-splash .pg-splash-bg {
+.pg-home-splash .pg-splash-video {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -27,13 +27,13 @@
   pointer-events: none;
 }
 
+/* Só uma escurecida leve no vídeo + scrim no topo pro header ficar legível, sem blur atrás da logo. */
 .pg-home-splash .pg-splash-shade {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(to bottom, rgba(7, 5, 3, .78) 0%, rgba(7, 5, 3, .42) 9%, rgba(7, 5, 3, 0) 20%),
-    linear-gradient(to bottom, rgba(7, 5, 3, 0) 68%, rgba(7, 5, 3, .34) 100%),
-    radial-gradient(ellipse 82% 78% at 50% 48%, rgba(7, 5, 3, 0) 38%, rgba(7, 5, 3, .46) 100%);
+    linear-gradient(to bottom, rgba(7, 5, 3, .52) 0%, rgba(7, 5, 3, .22) 8%, rgba(7, 5, 3, 0) 16%),
+    linear-gradient(rgba(7, 5, 3, .42), rgba(7, 5, 3, .42));
   pointer-events: none;
 }
 
@@ -45,13 +45,6 @@
   pointer-events: none;
 }
 
-.pg-home-splash .pg-splash-glow {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 25vmin 28vmin at 50% 45.5%, rgba(7, 5, 3, .8) 0%, rgba(7, 5, 3, .52) 45%, rgba(7, 5, 3, 0) 74%);
-  pointer-events: none;
-}
-
 .pg-home-splash .pg-splash-content {
   position: absolute;
   inset: 0;
@@ -60,18 +53,18 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(16px, 3vh, 34px);
-  padding: clamp(18px, 2.8vh, 32px) 20px 0;
+  gap: clamp(10px, 1.7vh, 20px);
+  padding: 0 20px;
   pointer-events: none;
 }
 
 .pg-home-splash .pg-splash-logo img {
   display: block;
   width: auto;
-  height: clamp(150px, 26vh, 290px);
+  height: clamp(112px, 18vh, 188px);
   object-fit: contain;
   user-select: none;
-  filter: drop-shadow(0 12px 30px rgba(0, 0, 0, .55)) drop-shadow(0 0 34px rgba(255, 176, 64, .34));
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, .45));
 }
 
 .pg-home-splash .pg-coming-soon {
@@ -79,27 +72,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(12px, 1.7vw, 26px);
+  gap: clamp(10px, 1.3vw, 20px);
   max-width: 100%;
-}
-
-.pg-home-splash .pg-coming-soon::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: min(120%, 620px);
-  height: 84px;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(closest-side, rgba(7, 5, 3, .62) 0%, rgba(7, 5, 3, .32) 55%, rgba(7, 5, 3, 0) 100%);
-  pointer-events: none;
 }
 
 .pg-home-splash .pg-coming-text {
   position: relative;
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(21px, 2.3vw, 37px);
+  font-size: clamp(15px, 1.5vw, 24px);
   font-weight: 500;
   line-height: 1.1;
   letter-spacing: .38em;
@@ -107,7 +88,7 @@
   text-transform: uppercase;
   color: #F7F0E2;
   white-space: nowrap;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, .62), 0 0 28px rgba(255, 186, 92, .24);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .62), 0 0 20px rgba(255, 186, 92, .18);
   animation: pg-coming-breathe 4.8s ease-in-out infinite;
 }
 
@@ -118,10 +99,10 @@
 .pg-home-splash .pg-coming-line {
   position: relative;
   flex: none;
-  width: clamp(48px, 11vw, 220px);
+  width: clamp(44px, 8.5vw, 168px);
   height: 1px;
   background: linear-gradient(90deg, rgba(255, 180, 70, 0) 0%, rgba(255, 196, 100, .5) 55%, rgba(255, 238, 196, .95) 100%);
-  box-shadow: 0 0 10px rgba(255, 172, 58, .7);
+  box-shadow: 0 0 8px rgba(255, 172, 58, .65);
 }
 
 .pg-home-splash .pg-coming-line:last-child {
@@ -133,150 +114,58 @@
   position: absolute;
   right: -2px;
   top: 50%;
-  width: 5px;
-  height: 5px;
+  width: 4px;
+  height: 4px;
   border-radius: 999px;
   transform: translateY(-50%);
   background: #FFE9B8;
-  box-shadow: 0 0 12px 3px rgba(255, 186, 86, .85);
+  box-shadow: 0 0 10px 2px rgba(255, 186, 86, .8);
 }
 
 @keyframes pg-coming-breathe {
-  0%, 100% { text-shadow: 0 2px 14px rgba(0, 0, 0, .62), 0 0 24px rgba(255, 186, 92, .18); }
-  50% { text-shadow: 0 2px 14px rgba(0, 0, 0, .62), 0 0 34px rgba(255, 196, 110, .42); }
+  0%, 100% { text-shadow: 0 2px 10px rgba(0, 0, 0, .62), 0 0 18px rgba(255, 186, 92, .14); }
+  50% { text-shadow: 0 2px 10px rgba(0, 0, 0, .62), 0 0 26px rgba(255, 196, 110, .34); }
 }
 
-/* Header transparente por cima do banner da home */
+/* Header transparente por cima do vídeo da home: mesma altura, container,
+   tipografia e tamanhos do header padrão; muda só o fundo e a borda. */
 
-.gph-header.gph-header-overlay {
+.public-header.gph-header.gph-header-overlay {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  height: clamp(64px, 9.5vh, 96px);
   background: transparent;
   border-bottom-color: transparent;
   backdrop-filter: none;
 }
 
-.gph-header.gph-header-overlay .gph-inner {
-  width: min(1500px, calc(100% - clamp(32px, 7vw, 104px)));
-  padding: 0;
-}
-
-.gph-header.gph-header-overlay .gph-brand img {
-  height: clamp(36px, 5.4vh, 52px);
-  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, .45));
-}
-
-.gph-header.gph-header-overlay .gph-nav {
-  gap: clamp(24px, 2.8vw, 46px);
-}
-
 .gph-header.gph-header-overlay .gph-nav a {
-  font-size: clamp(15px, 1.28vw, 19px);
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: .1px;
-  color: rgba(255, 255, 255, .96);
-  text-shadow: 0 1px 12px rgba(0, 0, 0, .55);
-}
-
-.gph-header.gph-header-overlay .gph-nav a:hover,
-.gph-header.gph-header-overlay .gph-nav a.is-active {
-  color: #F6CE7C;
-}
-
-.gph-header.gph-header-overlay .gph-search {
-  width: clamp(210px, 18vw, 286px);
-  height: clamp(38px, 5vh, 48px);
-  padding: 0 clamp(14px, 1.3vw, 20px);
-  gap: 10px;
-  background: rgba(12, 9, 6, .24);
-  border: 1px solid rgba(255, 255, 255, .82);
-  backdrop-filter: blur(5px);
-  box-shadow: 0 6px 22px rgba(0, 0, 0, .22);
-}
-
-.gph-header.gph-header-overlay .gph-search svg {
-  width: 18px;
-  height: 18px;
-  color: rgba(255, 255, 255, .95);
-}
-
-.gph-header.gph-header-overlay .gph-search input {
-  font-size: 13px;
-  font-weight: 500;
-  color: #FFFFFF;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, .4);
-}
-
-.gph-header.gph-header-overlay .gph-search input::placeholder {
-  color: rgba(255, 255, 255, .9);
-}
-
-.gph-header.gph-header-overlay .gph-right {
-  gap: clamp(12px, 1.3vw, 20px);
-}
-
-.gph-header.gph-header-overlay .gph-actions {
-  gap: clamp(12px, 1.3vw, 20px);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .5);
 }
 
 .gph-header.gph-header-overlay .gph-icon {
-  color: #FFFFFF;
-  filter: drop-shadow(0 1px 8px rgba(0, 0, 0, .5));
-}
-
-.gph-header.gph-header-overlay .gph-icon:hover {
-  color: #F6CE7C;
-}
-
-.gph-header.gph-header-overlay .gph-icon svg {
-  width: 26px;
-  height: 26px;
-}
-
-.gph-header.gph-header-overlay .gph-account svg {
-  width: 29px;
-  height: 29px;
-}
-
-.gph-header.gph-header-overlay .gph-menu-btn {
-  width: 38px;
-  height: 38px;
-  border-color: rgba(255, 255, 255, .6);
-  background: rgba(12, 9, 6, .3);
-  color: #FFFFFF;
-}
-
-.gph-header.gph-header-overlay .gph-mobile {
-  top: clamp(64px, 9.5vh, 96px);
+  filter: drop-shadow(0 1px 6px rgba(0, 0, 0, .45));
 }
 
 @media (max-width: 520px) {
-  .pg-home-splash .pg-splash-glow {
-    background: radial-gradient(ellipse 34vmin 34vmin at 50% 44.5%, rgba(7, 5, 3, .8) 0%, rgba(7, 5, 3, .5) 46%, rgba(7, 5, 3, 0) 74%);
-  }
-
   .pg-home-splash .pg-splash-content {
-    gap: clamp(14px, 2.4vh, 26px);
-    padding-left: 12px;
-    padding-right: 12px;
+    gap: clamp(10px, 1.8vh, 18px);
+    padding: 0 12px;
   }
 
   .pg-home-splash .pg-coming-soon {
-    gap: 10px;
+    gap: 9px;
   }
 
   .pg-home-splash .pg-coming-text {
-    font-size: clamp(18px, 5.2vw, 26px);
-    letter-spacing: .28em;
-    padding-left: .28em;
+    font-size: clamp(13px, 3.5vw, 16px);
+    letter-spacing: .26em;
+    padding-left: .26em;
   }
 
   .pg-home-splash .pg-coming-line {
-    width: clamp(28px, 7.5vw, 56px);
+    width: clamp(24px, 6.5vw, 44px);
   }
 }
 
