@@ -79,8 +79,8 @@ const CATEGORY_MEDIA: Record<StoreCategory, { image: string; text: string }> = {
   Decoração: { image: 'assets/img/stitch/photo-11.webp', text: 'Tecidos, cortinas, papéis de parede e objetos que dão personalidade.' },
   Iluminação: { image: 'assets/img/stitch/photo-14.webp', text: 'Luminárias e projetos de luz para valorizar cada espaço.' },
   'Vidros e esquadrias': { image: 'assets/img/stitch/photo-16.webp', text: 'Vidros, portas e esquadrias com acabamento de alto padrão.' },
-  Construção: { image: 'assets/img/stitch/photo-21.webp', text: 'Materiais, gesso, tintas e automação para tirar a obra do papel.' },
-  Paisagismo: { image: 'assets/img/stitch/photo-24.webp', text: 'Jardins, áreas externas e projetos verdes para respirar melhor.' },
+  Construção: { image: 'assets/img/stitch/photo-14.webp', text: 'Materiais, gesso, tintas e automação para tirar a obra do papel.' },
+  Paisagismo: { image: 'assets/img/stitch/photo-06.webp', text: 'Jardins, áreas externas e projetos verdes para respirar melhor.' },
 };
 
 const TYPE_MEDIA: Record<ProjectType, { image: string; text: string }> = {
@@ -88,13 +88,13 @@ const TYPE_MEDIA: Record<ProjectType, { image: string; text: string }> = {
   Comercial: { image: 'assets/img/stitch/photo-06.webp', text: 'Lojas, escritórios e espaços que vendem e recebem bem.' },
   Interiores: { image: 'assets/img/stitch/photo-10.webp', text: 'Ambientes internos com conforto, função e identidade.' },
   Reforma: { image: 'assets/img/stitch/photo-15.webp', text: 'Renove sem dor de cabeça, com planejamento e acompanhamento.' },
-  Paisagismo: { image: 'assets/img/stitch/photo-24.webp', text: 'Áreas verdes e externas integradas à arquitetura.' },
+  Paisagismo: { image: 'assets/img/stitch/photo-06.webp', text: 'Áreas verdes e externas integradas à arquitetura.' },
   Consultoria: { image: 'assets/img/stitch/photo-18.webp', text: 'Orientação profissional pontual para decidir com segurança.' },
 };
 
 const REGIONS = [
   { value: 'Belém', image: 'assets/img/stitch/photo-12.webp', text: 'Parceiros na capital paraense, prontos para atender sua obra.' },
-  { value: 'Ananindeua', image: 'assets/img/stitch/photo-22.webp', text: 'Lojas e profissionais na região metropolitana de Belém.' },
+  { value: 'Ananindeua', image: 'assets/img/stitch/photo-03.webp', text: 'Lojas e profissionais na região metropolitana de Belém.' },
 ];
 
 const ATTENDANCE_OPTIONS: GSelectOption[] = [
