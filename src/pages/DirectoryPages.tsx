@@ -4,7 +4,6 @@ import { assetUrl, useLegacyData, type LegacyProfessional, type LegacyStore } fr
 import { LIST_PAGE_SIZE, LoadMoreButton } from './LoadMore';
 import GSelect, { type GSelectMega, type GSelectOption } from '../components/GSelect';
 import './directory.css';
-import './card-glow.css';
 
 /* ---------- Ícones de linha (SVG local) ---------- */
 
