@@ -1392,3 +1392,94 @@
 }
 
 .gpa-coupon-code { margin-top: auto; padding: 6px 12px; border: 1px solid rgba(229, 184, 66, .4); border-radius: 8px; color: var(--gpa-gold); font-size: 13px; letter-spacing: .08em; }
+
+/* ---------- Topo do perfil: o próprio card do diretório, maior (preto nos dois temas) ---------- */
+
+.gpa-top {
+  padding: 24px 0;
+}
+
+html body .gpd-card.gpd-pro-card.gpd-pro-hero {
+  z-index: 3;
+  padding: 22px;
+  gap: 36px;
+  cursor: default;
+  transform: none;
+  transform-origin: top left;
+  box-shadow: 0 18px 40px rgba(14, 13, 11, .22);
+}
+
+html body .gpd-pro-hero .gpd-pro-media {
+  width: 320px;
+  align-self: center;
+}
+
+html body .gpd-pro-hero:hover .gpd-pro-media img {
+  transform: none;
+}
+
+html body .gpd-pro-hero .gpd-card-body {
+  gap: 14px;
+}
+
+html body .gpd-pro-hero h1.gpd-pro-name {
+  margin: 0;
+  font-family: var(--font-editorial, Georgia, serif);
+  font-size: clamp(30px, 4vw, 52px);
+  font-weight: 600;
+  line-height: 1.05;
+  color: #fff;
+}
+
+html body .gpd-pro-hero .gpd-pro-desc {
+  font-size: 15px;
+}
+
+html body .gpd-pro-hero :is(.gpd-pro-btn, .gpd-pro-ghost) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 26px;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+html body .gpd-pro-hero :is(.gpd-pro-btn, .gpd-pro-ghost) svg {
+  width: 16px;
+  height: 16px;
+}
+
+html body .gpd-pro-hero .gpd-pro-btn::after {
+  content: none;
+}
+
+/* Quando o card chega voando, o resto da página entra logo atrás */
+.gpa-arriving .gpa-tabs,
+.gpa-arriving .gpa-about,
+.gpa-arriving .gpa-projects,
+.gpa-arriving .gpa-tab-section,
+.gpa-arriving .gpa-cta-section {
+  animation: gpa-arrive .6s cubic-bezier(.22, 1, .36, 1) .3s both;
+}
+
+.gpa-arriving .gpd-pro-hero .gpd-card-body > * {
+  animation: gpa-arrive .55s cubic-bezier(.22, 1, .36, 1) .12s both;
+}
+
+@keyframes gpa-arrive {
+  from { opacity: 0; transform: translateY(22px); }
+}
+
+@media (max-width: 1100px) {
+  html body .gpd-pro-hero .gpd-pro-media { width: 230px; }
+}
+
+@media (max-width: 640px) {
+  html body .gpd-pro-hero .gpd-pro-media { width: 100%; }
+}
+
+
+html body .gpd-pro-hero .gpd-card-body > * {
+  flex-shrink: 0;
+}

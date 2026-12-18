@@ -3,11 +3,11 @@ import { useParams } from 'react-router-dom';
 import PublicLayout from './PublicLayout';
 import { photoUrl, tips } from './TipsPage';
 import { assetUrl, useLegacyData, type LegacyPortfolio, type LegacyProfessional } from './useLegacyData';
-import heroArt from '../assets/professional/hero-art.webp';
 import ctaArt from '../assets/professional/cta-art.webp';
 import { CouponValidity } from '../components/CouponValidity';
 import { EXTRA_COUPONS, EXTRA_PROJECTS, EXTRA_SERVICES } from '../data/professionalDemo';
 import { LoadMoreButton, useListLimit } from './LoadMore';
+import ProfessionalCard from '../components/ProfessionalCard';
 import PromoGrid from '../components/PromoGrid';
 import './professional-profile.css';
 
@@ -17,8 +17,6 @@ function Ico({ children, className }: { children: ReactNode; className?: string 
   return <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{children}</svg>;
 }
 
-const PinIcon = () => <Ico><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></Ico>;
-const LaptopIcon = () => <Ico><rect x="4" y="4.5" width="16" height="11" rx="1.6" /><path d="M2.5 19h19" /></Ico>;
 const StarIcon = () => (
   <Ico>
     <path d="M12 2.8l2.8 5.7 6.3.9-4.5 4.4 1.1 6.3L12 17.1 6.3 20.1l1.1-6.3-4.5-4.4 6.3-.9z" />
@@ -26,7 +24,6 @@ const StarIcon = () => (
 );
 const ArrowRightIcon = () => <Ico><path d="M4 12h15" /><path d="m13 6 6 6-6 6" /></Ico>;
 const ArrowUpRightIcon = () => <Ico><path d="M7 17 17 7" /><path d="M8 7h9v9" /></Ico>;
-const BookmarkIcon = ({ filled }: { filled?: boolean }) => <Ico><path d="M6 4.6A1.6 1.6 0 0 1 7.6 3h8.8A1.6 1.6 0 0 1 18 4.6V21l-6-3.8L6 21z" fill={filled ? 'currentColor' : 'none'} /></Ico>;
 const HomeIcon = () => <Ico><path d="m3 10 9-7 9 7" /><path d="M5 9v11h14V9" /><path d="M10 20v-6h4v6" /></Ico>;
 const BuildingIcon = () => <Ico><rect x="4" y="3" width="16" height="18" rx="1.5" /><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2" /><path d="M10 21v-3h4v3" /></Ico>;
 const SofaIcon = () => <Ico><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3" /><path d="M3 11a2 2 0 0 1 2 2v3h14v-3a2 2 0 0 1 2-2" /><path d="M5 19v-3M19 19v-3" /></Ico>;
@@ -183,7 +180,6 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
   const favorite = data.favorites.includes(professional.id);
   const hasOwnPortfolio = professional.id === OWN_PORTFOLIO_ID && data.portfolioProjects.length > 0;
   const chips = chipsFor(professional);
-  const kicker = professional.role.split(' ')[0].toUpperCase();
   const featured = buildProjects(professional, data.portfolioProjects, 'featured');
   const fullProjects = [
     ...buildProjects(professional, data.portfolioProjects, 'full'),
@@ -373,32 +369,9 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
   return (
     <PublicLayout>
       <main className="gpa-page">
-        <section className="gpa-hero">
-          <div className="gpa-hero-stage">
-            <img className="gpa-hero-art" src={heroArt} alt="" aria-hidden="true" />
-            <div className="gpa-hero-inner">
-              <figure className="gpa-portrait">
-                <img src={assetUrl(professional.img)} alt={`Retrato de ${professional.name}`} />
-              </figure>
-              <div className="gpa-hero-info">
-                <span className="gpa-hero-kicker">{kicker}</span>
-                <h1 className="gpa-hero-name">{professional.name}</h1>
-                <p className="gpa-hero-role">{professional.role} · {professional.specialty}</p>
-                <ul className="gpa-hero-meta" aria-label="Informações do profissional">
-                  <li><PinIcon /><span>{professional.place}</span></li>
-                  <li className="gpa-meta-sep" aria-hidden="true" />
-                  <li><LaptopIcon /><span>Atendimento presencial e online</span></li>
-                  <li className="gpa-meta-sep" aria-hidden="true" />
-                  <li><StarIcon /><span><strong>{professional.score}</strong> <small>(avaliação demonstrativa)</small></span></li>
-                </ul>
-                <div className="gpa-hero-actions">
-                  <button className="gpa-btn-gold" type="button" data-action="request-professional" data-id={professional.id}>Solicitar contato <ArrowRightIcon /></button>
-                  <button className={`gpa-btn-ghost${favorite ? ' is-saved' : ''}`} type="button" data-action="favorite" data-id={professional.id} aria-pressed={favorite}>
-                    <BookmarkIcon filled={favorite} /> {favorite ? 'Perfil salvo' : 'Salvar perfil'}
-                  </button>
-                </div>
-              </div>
-            </div>
+        <section className="gpa-top">
+          <div className="gpa-container">
+            <ProfessionalCard item={professional} hero favorite={favorite} key={professional.id} />
           </div>
         </section>
 
