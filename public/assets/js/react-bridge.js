@@ -32,6 +32,7 @@
     addNotification,
     validateBenefitCode: (code, partner) => { const result = validateBenefitCode(code, partner); notify(); return result; },
     commit: () => { save(); notify(); },
+    reset: () => { localStorage.removeItem(STORE_KEY); location.reload(); },
     sendSurvey: (answers) => {
       const survey = state.surveys[0];
       if (survey) { survey.responses++; survey.score = 8.7; }

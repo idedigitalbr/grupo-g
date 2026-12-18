@@ -105,6 +105,8 @@ export type Engine = {
   addNotification: (title: string, detail: string) => void;
   validateBenefitCode: (code: string, partner?: string) => { ok: boolean; message: string };
   commit: () => void;
+  /** Apaga os dados salvos e recarrega com os exemplos iniciais. */
+  reset: () => void;
   sendSurvey: (answers: Record<string, string>) => void;
 };
 

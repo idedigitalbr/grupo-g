@@ -1,4 +1,8 @@
-import { Fragment, type ReactNode } from 'react';
+import { Fragment, useState, type FormEvent, type MouseEvent, type ReactNode } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { runAction, runForm, setMigrationStep } from './actions';
+import { modalConfig } from './modals';
+import Overlays, { type Overlay } from './Overlays';
 import '../components/coupon-validity.css';
 import type { Engine, Role } from './engine';
 import { Icon } from './ui';
@@ -13,10 +17,35 @@ export default function DashboardShell({ engine, role, path, children }: { engin
   const info = engine.roleInfo[role];
   const unread = engine.state.notifications.filter((item) => !item.read).length;
   const photo = role === 'profissional' ? engine.professionals[0]?.img : undefined;
+  const navigate = useNavigate();
+  const [overlay, setOverlay] = useState<Overlay | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  /* Botões, formulários e caixas dos painéis: tratados aqui para o clique não chegar ao motor legado. */
+  const onClick = (event: MouseEvent<HTMLDivElement>) => {
+    const target = (event.target as HTMLElement).closest<HTMLElement>('[data-action]');
+    if (!target || !event.currentTarget.contains(target)) { setMenuOpen(false); return; }
+    const name = target.dataset.action ?? '';
+    const id = target.dataset.id ?? '';
+    if (name === 'mobile-menu') setMenuOpen((open) => !open);
+    else if (name === 'role-menu' || name === 'notifications' || modalConfig(engine, name, id)) setOverlay({ name, id });
+    else if (!runAction(engine, name, id, navigate)) return;
+    event.stopPropagation();
+  };
+  const onSubmit = (event: FormEvent<HTMLDivElement>) => {
+    const form = event.target as HTMLFormElement;
+    if (!form.dataset.form || !runForm(engine, form)) return;
+    event.preventDefault();
+    event.stopPropagation();
+  };
+  const onChange = (event: FormEvent<HTMLDivElement>) => {
+    const input = event.target as HTMLInputElement;
+    if (input.dataset.actionChange === 'migration-step') setMigrationStep(engine, Number(input.dataset.index), input.checked);
+  };
   return (
-    <div className="react-panel-host">
+    <div className="react-panel-host" onClick={onClick} onSubmit={onSubmit} onChange={onChange}>
     <div className="dashboard-shell">
-      <aside className="sidebar" id="sidebar">
+      <aside className={`sidebar${menuOpen ? ' open' : ''}`} id="sidebar">
         <div className="sidebar-brand">
           <a href="#/" className="brand-lockup" aria-label="Grupo G+ — Início"><img className="pg-brand-mark" src={logoUrl} alt="G+" /><span className="pg-brand-word is-dark"><small>GRUPO</small><strong>G+</strong></span></a>
           <span className="sidebar-tag">PLATAFORMA</span>
@@ -67,6 +96,7 @@ export default function DashboardShell({ engine, role, path, children }: { engin
         </main>
       </div>
     </div>
+    <Overlays engine={engine} overlay={overlay} go={navigate} onClose={() => setOverlay(null)} />
     </div>
   );
 }
