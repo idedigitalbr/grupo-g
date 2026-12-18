@@ -14,7 +14,7 @@ Atualizado em 18/12/2026, conferido no código. Usar este arquivo para ir marcan
 |---|---|
 | Telas públicas | ✅ 35 itens em React, ✔️ 2 no motor antigo |
 | Painéis e prévias | ✔️ 77 telas funcionando, ainda no motor antigo |
-| Listas com 18 cards e "Ver mais" | ✅ prontas (falta só conferir o G+ Connect) |
+| Listas com 18 cards e "Ver mais" | ✅ prontas |
 | Técnico | ✔️ falta migrar painéis e adotar React Hook Form, Zod e shadcn/ui |
 | Produção (backend, login, banco etc.) | [ ] não começou |
 | Cliente | ⏳ 14 itens aguardando resposta |
@@ -78,6 +78,7 @@ Atualizado em 18/12/2026, conferido no código. Usar este arquivo para ir marcan
 - [✅] Perfil do [arquiteto](https://idedigitalbr.github.io/grupo-g/#/profissionais/marina-cavalcante): projetos, portfólio e dicas
 - [✅] Cupons e [serviços](https://idedigitalbr.github.io/grupo-g/#/profissionais/marina-cavalcante/produtos) do arquiteto
 - [✅] Promoções e avaliações da loja; projetos, portfólio e dicas do arquiteto
+- [✅] Agenda do [G+ Connect](https://idedigitalbr.github.io/grupo-g/#/connect)
 
 ### Técnico
 - [✅] React 19 + TypeScript + Vite + HashRouter, com rotas no React Router
@@ -97,9 +98,6 @@ Nada em andamento no momento.
 ---
 
 ## 3. PENDENTE
-
-### Listas
-- [ ] Aplicar 18 cards e "Ver mais" na agenda do [G+ Connect](https://idedigitalbr.github.io/grupo-g/#/connect)
 
 ### Telas públicas ainda no motor antigo
 - [✔️] [`/orcamento`](https://idedigitalbr.github.io/grupo-g/#/orcamento) Briefing do projeto
