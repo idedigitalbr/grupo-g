@@ -48,7 +48,6 @@ export default function PublicLayout({ children, hideFooter = false, overlay = f
       <div className="gph-inner">
         <a href="#/" className="gph-brand" aria-label="Grupo G+ — Início">
           <img src={logoUrl} alt="G+" />
-          <span className="gph-brand-name" aria-hidden="true">GMAIS PLUS</span>
         </a>
 
         <nav className="gph-nav" aria-label="Navegação principal">
