@@ -88,6 +88,15 @@ test('diretório de arquitetos filtra por tipo de projeto e abre o perfil', asyn
   await expect(page.getByRole('heading', { name: 'Pedro Martins', level: 1 })).toBeVisible();
 });
 
+test('card inteiro é clicável: clique fora do botão abre o detalhe', async ({ page }) => {
+  await page.goto('./#/profissionais');
+  const card = page.locator('.gpd-pro-card').first();
+  await expect(card).toBeVisible();
+  await card.locator('h3').click();
+  await expect(page).toHaveURL(/#\/profissionais\/marina-cavalcante$/);
+  await expect(page.getByRole('heading', { name: 'Marina Cavalcante', level: 1 })).toBeVisible();
+});
+
 test('agenda React mantém inscrição demonstrativa após recarregar', async ({ page }) => {
   await page.goto('./#/eventos');
   await expect(page.getByRole('heading', { name: 'Encontros que aproximam.' })).toBeVisible();

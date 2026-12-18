@@ -63,6 +63,22 @@ function LegacyExperience() {
     };
   }, []);
 
+  useEffect(() => {
+    const openCard = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      if (!target || target.closest('a, button, input, select, textarea, label, summary, [role="button"], [contenteditable="true"]')) return;
+      const card = target.closest<HTMLElement>('article, .card');
+      if (!card) return;
+      const link = card.querySelector<HTMLAnchorElement>('a[href^="#/"]');
+      const href = link?.getAttribute('href');
+      if (!href) return;
+      window.location.hash = href.slice(1);
+    };
+    document.addEventListener('click', openCard);
+    return () => document.removeEventListener('click', openCard);
+  }, []);
+
   return (
     <>
       <div id="app" hidden={isReactPage} />
