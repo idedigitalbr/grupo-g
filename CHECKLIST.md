@@ -51,7 +51,7 @@ Atualizado em 18/12/2026. Usar este arquivo para ir marcando o avanço.
 - [✅] [`/comparar`](https://idedigitalbr.github.io/grupo-g/#/comparar) Comparar até 4 soluções
 - [✅] [`/selecao`](https://idedigitalbr.github.io/grupo-g/#/selecao) Minha seleção, envio às lojas (sem pagamento)
 - [✅] [`/carrinho`](https://idedigitalbr.github.io/grupo-g/#/carrinho) e [`/checkout`](https://idedigitalbr.github.io/grupo-g/#/checkout) Atalhos que levam à seleção
-- [✔] [`/orcamento`](https://idedigitalbr.github.io/grupo-g/#/orcamento) Briefing do projeto (ainda legado; corrigir estouro de 12 px em 768 px)
+- [✔] [`/orcamento`](https://idedigitalbr.github.io/grupo-g/#/orcamento) Briefing do projeto (ainda legado; estouro de 12 px em 768 px corrigido)
 
 ### Conteúdo e rede
 - [✅] [`/dicas`](https://idedigitalbr.github.io/grupo-g/#/dicas) e [`/dicas/:id`](https://idedigitalbr.github.io/grupo-g/#/dicas/acabamentos) Conteúdo editorial
@@ -61,7 +61,7 @@ Atualizado em 18/12/2026. Usar este arquivo para ir marcando o avanço.
 - [✅] [`/eventos`](https://idedigitalbr.github.io/grupo-g/#/eventos) Agenda G+
 - [✅] [`/connect`](https://idedigitalbr.github.io/grupo-g/#/connect) G+ Connect
 - [✔] [`/validar-cupom`](https://idedigitalbr.github.io/grupo-g/#/validar-cupom) Validação de voucher pelo parceiro (ainda legado)
-- [✔] Tema claro/escuro: revisar, corrigir o teste E2E que falhou e commitar
+- [✅] Tema claro/escuro com alternador no cabeçalho
 
 ---
 
@@ -166,14 +166,14 @@ Atualizado em 18/12/2026. Usar este arquivo para ir marcando o avanço.
 - [✅] Teste de rotas (264 rotas, 29 modais, 24 lojas)
 - [✅] E2E Playwright e auditorias de acessibilidade e layout
 - [✅] CI e deploy automático no GitHub Pages
-- [✔] Commitar o tema claro/escuro (depois de revisar)
-- [ ] Corrigir o E2E "abas de loja e profissional" (título do portfólio)
-- [✔] Corrigir o estouro de 12 px no `/orcamento` e voltar a rota para a auditoria
+- [✅] Tema claro/escuro commitado e publicado
+- [✅] E2E "abas de loja e profissional" corrigido (título do portfólio virou heading)
+- [✅] Estouro de 12 px no `/orcamento` corrigido e rota de volta na auditoria
 - [✔] Migrar os painéis para React e remover a ponte com o legado
 - [✔] Rotas declarativas no React Router para cada tela
 - [ ] React Hook Form + Zod + shadcn/ui
-- [✔] Mais testes unitários dos componentes React
-- [ ] Atualizar `VALIDACAO-QA.md` e `ASSETS-E-DEPENDENCIAS.md` (ainda falam da versão pré-React)
+- [✔] Mais testes unitários dos componentes React (hoje: 67 unitários + 29 E2E)
+- [✅] `VALIDACAO-QA.md` e `ASSETS-E-DEPENDENCIAS.md` atualizados para React/Vite (ficam em `docs/`, só local)
 
 ## 10. PRODUÇÃO (não começou)
 - [ ] Backend e API
