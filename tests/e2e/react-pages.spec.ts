@@ -147,6 +147,54 @@ test('home React busca do hero até o catálogo e preserva a vitrine', async ({ 
   await expect(page.locator('#root #react-catalog-query')).toHaveValue('cadeira');
 });
 
+test('home abre com vídeo de fundo no hero tocando sozinho, mudo e em loop', async ({ page }) => {
+  await page.goto('./#/');
+  const video = page.locator('#root > main.pg-home .pg-hero video.pg-hero-video');
+  await expect(video).toBeVisible();
+  await expect(video).toHaveAttribute('autoplay', '');
+  await expect(video).toHaveAttribute('loop', '');
+  await expect(video).toHaveAttribute('playsinline', '');
+  await expect(video).toHaveAttribute('poster', /\/grupo-g\/assets\/video\/hero-topo-gmais-poster\.webp$/);
+  const source = video.locator('source');
+  await expect(source).toHaveAttribute('src', /\/grupo-g\/assets\/video\/hero-topo-gmais\.mp4$/);
+  await expect(source).toHaveAttribute('type', 'video/mp4');
+
+  await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.readyState), { timeout: 15000 }).toBeGreaterThanOrEqual(2);
+  await expect.poll(() => video.evaluate((el: HTMLVideoElement) => ({ paused: el.paused, muted: el.muted, loop: el.loop })), { timeout: 15000 }).toEqual({ paused: false, muted: true, loop: true });
+  await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.currentTime), { timeout: 10000 }).toBeGreaterThan(0.3);
+  expect(await video.evaluate((el: HTMLVideoElement) => ({ w: el.videoWidth, h: el.videoHeight, duration: el.duration }))).toEqual({ w: 1920, h: 1080, duration: 19.75 });
+
+  const layout = await page.evaluate(() => {
+    const hero = document.querySelector('#root > main.pg-home .pg-hero')!;
+    const videoEl = hero.querySelector('video.pg-hero-video')!;
+    const inner = hero.querySelector('.pg-hero-inner')!;
+    const heroRect = hero.getBoundingClientRect();
+    const videoRect = videoEl.getBoundingClientRect();
+    const videoStyle = getComputedStyle(videoEl);
+    return {
+      coversHero: Math.abs(heroRect.width - videoRect.width) < 1 && Math.abs(heroRect.height - videoRect.height) < 1,
+      fit: videoStyle.objectFit,
+      videoZ: Number(videoStyle.zIndex),
+      overlay: getComputedStyle(hero, '::before').backgroundImage,
+      overlayZ: Number(getComputedStyle(hero, '::before').zIndex),
+      contentZ: Number(getComputedStyle(inner).zIndex),
+      overflowX: document.documentElement.scrollWidth > window.innerWidth,
+    };
+  });
+  expect(layout.coversHero).toBe(true);
+  expect(layout.fit).toBe('cover');
+  expect(layout.overlay).toContain('linear-gradient');
+  expect(layout.overlayZ).toBeGreaterThan(layout.videoZ);
+  expect(layout.contentZ).toBeGreaterThan(layout.overlayZ);
+  expect(layout.overflowX).toBe(false);
+
+  const src = await source.getAttribute('src');
+  const response = await page.request.head(new URL(src!, page.url()).toString());
+  expect(response.status()).toBe(200);
+  expect(response.headers()['content-type']).toContain('video/mp4');
+  expect(Number(response.headers()['content-length'])).toBeGreaterThan(3_000_000);
+});
+
 test('paineis internos rodam dentro do React e navegam na SPA', async ({ page }) => {
   const routes = ['/cliente', '/profissional', '/lojista', '/parceiro', '/colaborador', '/admin', '/orcamento', '/validar-cupom'];
   for (const route of routes) {

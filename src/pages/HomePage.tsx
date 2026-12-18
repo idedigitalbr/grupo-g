@@ -1,8 +1,12 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import PublicLayout from './PublicLayout';
 import { assetUrl, useLegacyData } from './useLegacyData';
 import { photoUrl, tips } from './TipsPage';
+import './home-hero.css';
+
+const heroVideo = assetUrl('assets/video/hero-topo-gmais.mp4');
+const heroPoster = assetUrl('assets/video/hero-topo-gmais-poster.webp');
 
 const slides = [
   { title: ['Seu projeto,', 'novas possibilidades.'], text: 'Encontre lojas, arquitetos e soluções para transformar seus espaços.', photo: '00', to: '/catalogo', label: 'Explorar soluções' },
@@ -21,6 +25,30 @@ export default function HomePage({ ready }: { ready: boolean }) {
   const [slide, setSlide] = useState(0);
   const [query, setQuery] = useState('');
   const current = slides[slide % slides.length];
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const reduceMotion = typeof window.matchMedia === 'function'
+      && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
+      video.pause();
+      return;
+    }
+    const playVideo = () => {
+      video.muted = true;
+      try {
+        const request = video.play();
+        if (request) void request.catch(() => {});
+      } catch {
+        /* se o navegador bloquear, o poster continua visível */
+      }
+    };
+    playVideo();
+    video.addEventListener('canplay', playVideo);
+    return () => video.removeEventListener('canplay', playVideo);
+  }, []);
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -33,7 +61,21 @@ export default function HomePage({ ready }: { ready: boolean }) {
   const banners = (data?.banners ?? []).filter((banner) => banner.status === 'Publicado').slice(0, 3);
 
   return <PublicLayout><main className="pg-home">
-    <section className="pg-hero" style={{ ['--hero-image' as string]: `url('${photoUrl(current.photo)}')` }}>
+    <section className="pg-hero" style={{ ['--hero-image' as string]: `url('${heroPoster}')` }}>
+      <video
+        ref={videoRef}
+        className="pg-hero-video"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        poster={heroPoster}
+        aria-hidden="true"
+        tabIndex={-1}
+      >
+        <source src={heroVideo} type="video/mp4" />
+      </video>
       <div className="container-wide pg-hero-inner">
         <div className="pg-kicker"><span /> ARQUITETURA · DESIGN · NEGÓCIOS</div>
         <h1>{current.title[0]}<br /><em>{current.title[1]}</em></h1>
