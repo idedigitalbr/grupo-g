@@ -114,7 +114,7 @@ test('benefícios, campanhas e Connect aparecem no React', async ({ page }) => {
 test('perfil React registra contato que aparece no CRM legado', async ({ page }) => {
   await page.goto('./#/lojas/bontempo');
   await expect(page.getByRole('heading', { name: 'Bontempo Belém', level: 1 })).toBeVisible();
-  await page.getByRole('button', { name: 'Solicitar contato' }).click();
+  await page.getByRole('button', { name: /Solicitar cotação/i }).first().click();
   const modal = page.locator('#modal-root');
   await expect(modal.getByRole('heading', { name: 'Solicitar contato da loja' })).toBeVisible();
   await modal.getByLabel('Seu nome').fill('Cliente Teste');
@@ -497,4 +497,85 @@ test('página sobre usa cabeçalho padrão com menu único', async ({ page }) =>
   await expect(page.getByRole('heading', { name: 'Sobre o G+', level: 1 })).toBeVisible();
   const headerNav = page.locator('#root > header.gph-header').getByRole('navigation', { name: 'Navegação principal' });
   await expect(headerNav.getByRole('link')).toHaveText(['Lojas', 'Arquitetos', 'Como Funciona']);
+});
+
+test('página da loja segue o layout da vitrine do print em desktop e celular', async ({ page }) => {
+  const pageErrors: string[] = [];
+  page.on('pageerror', (error) => pageErrors.push(error.message));
+
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('./#/lojas/amx-futura');
+  await expect(page.locator('#app')).toBeHidden();
+  await expect(page.getByRole('heading', { name: 'AMX Futura', level: 1 })).toBeVisible();
+
+  const headerNav = page.locator('#root > header.gph-header').getByRole('navigation', { name: 'Navegação principal' });
+  await expect(headerNav.getByRole('link')).toHaveText(['Lojas', 'Arquitetos', 'Como Funciona']);
+
+  // Hero carousel
+  await expect(page.locator('.gps-hero-headline')).toContainText('Projetos que valorizam');
+  await page.getByRole('button', { name: 'Próximo slide' }).click();
+  await expect(page.locator('.gps-hero-headline')).toContainText('Ambientes pensados');
+  await page.getByRole('button', { name: 'Slide anterior' }).click();
+  await expect(page.locator('.gps-hero-headline')).toContainText('Projetos que valorizam');
+
+  // 5 abas da loja
+  const tabs = page.getByRole('navigation', { name: 'Seções da loja' });
+  await expect(tabs.getByRole('link')).toHaveText(['Vitrine', 'Produtos & Serviços', 'Cupons & Cashback', 'Dicas', 'Sobre']);
+
+  // Banner secundário, diferenciais e 4 destaques
+  await expect(page.getByRole('heading', { name: /Soluções completas para construir/i })).toBeVisible();
+  await expect(page.locator('.gps-prop-item')).toHaveCount(4);
+  await expect(page.getByRole('heading', { name: 'Produtos e Serviços em Destaque', level: 2 })).toBeVisible();
+  await expect(page.locator('.gps-service-card')).toHaveCount(4);
+
+  // Cupons & Cashback
+  await expect(page.getByText('Cupom de Boas-Vindas')).toBeVisible();
+  await expect(page.getByText('5% OFF')).toBeVisible();
+  await page.getByRole('button', { name: 'Pegar cupom' }).click();
+  await expect(page.getByRole('button', { name: /Copiado:/ })).toBeVisible();
+  await expect(page.getByText('até 10%')).toBeVisible();
+
+  // Avaliações no Google e CTA
+  await expect(page.getByRole('heading', { name: 'O que nossos clientes dizem no Google.', level: 2 })).toBeVisible();
+  await expect(page.locator('.gps-review-card')).toHaveCount(3);
+  await expect(page.getByRole('button', { name: 'Pedir orçamento' })).toBeVisible();
+
+  // Sidebar escura interativa
+  const sidebar = page.locator('.gps-sidebar');
+  await expect(sidebar.getByRole('heading', { name: 'Lojas mais perto de você', level: 2 })).toBeVisible();
+  await sidebar.getByRole('button', { name: /Ananindeua – Centro/i }).click();
+  await expect(sidebar.locator('.gps-unit-active')).toContainText('Ananindeua – Centro');
+  await expect(sidebar.getByRole('heading', { name: 'Loja Verificada', level: 3 })).toBeVisible();
+
+  // Imagens carregadas e zero overflow no desktop
+  await expect.poll(async () => page.evaluate(() => {
+    const imgs = Array.from(document.querySelectorAll<HTMLImageElement>('#root .gps-page img'));
+    return imgs.length > 0 && imgs.every((img) => img.complete && img.naturalWidth > 0);
+  }), { timeout: 10000 }).toBe(true);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+
+  // Navegação pelas outras 4 abas
+  await tabs.getByRole('link', { name: 'Produtos & Serviços' }).click();
+  await expect(page).toHaveURL(/#\/lojas\/amx-futura\/produtos$/);
+  await expect(page.getByRole('heading', { name: 'Produtos e serviços', level: 2 })).toBeVisible();
+
+  await tabs.getByRole('link', { name: 'Cupons & Cashback' }).click();
+  await expect(page).toHaveURL(/#\/lojas\/amx-futura\/cupons$/);
+  await expect(page.getByRole('heading', { name: 'Cupons de Desconto Ativos', level: 2 })).toBeVisible();
+
+  await tabs.getByRole('link', { name: 'Dicas' }).click();
+  await expect(page).toHaveURL(/#\/lojas\/amx-futura\/dicas$/);
+  await expect(page.getByRole('heading', { name: 'Dicas e conteúdos', level: 2 })).toBeVisible();
+
+  await tabs.getByRole('link', { name: 'Sobre' }).click();
+  await expect(page).toHaveURL(/#\/lojas\/amx-futura\/sobre$/);
+  await expect(page.getByRole('heading', { name: 'Nossa História e Trajetória', level: 2 })).toBeVisible();
+
+  // Celular sem estouro lateral
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./#/lojas/amx-futura');
+  await expect(page.getByRole('heading', { name: 'AMX Futura', level: 1 })).toBeVisible();
+  await expect(page.locator('.gps-sidebar')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= 390)).toBe(true);
+  expect(pageErrors).toEqual([]);
 });
