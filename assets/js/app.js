@@ -89,6 +89,10 @@ const missionDefaults = [
   {id:'M5-01',star:5,title:'Pontuar em 20 das 24 lojas',detail:'Missão proposta com janela fixa de janeiro a junho de 2027.',progress:4,target:20,kind:'points-stores',status:'Pendente de validação'}
 ];
 
+// Itens de demonstração para as listas públicas abrirem com 18 cards + "Ver mais".
+const DEMO_BENEFITS=[['Vinho na compra do jantar','Restaurante Exemplo','Gastronomia'],['Lavagem completa','Estética Automotiva Exemplo','Automotivo'],['Day use em hotel','Hotel Exemplo','Hospedagem'],['Avaliação física','Academia Exemplo','Bem-estar'],['Corte e escova','Salão Exemplo','Beleza'],['Ingresso de cinema','Cinema Exemplo','Lazer'],['Sessão de massagem','Spa Exemplo','Bem-estar'],['Brunch para dois','Café Exemplo','Gastronomia'],['Aula de vinhos','Adega Exemplo','Gastronomia'],['Check-up de bike','Bike Exemplo','Esporte'],['Revisão de óculos','Ótica Exemplo','Saúde'],['Kit de plantas','Garden Exemplo','Floricultura'],['Aula de cerâmica','Ateliê Exemplo','Arte'],['Mentoria de carreira','Escola Exemplo','Educação'],['Desconto em livros','Livraria Exemplo','Cultura'],['Sobremesa cortesia','Doceria Exemplo','Gastronomia']].map(([name,partner,category],i)=>({id:'BEN-'+String(i+6).padStart(2,'0'),name,partner,category,stars:1+i%5,rule:'Condição demonstrativa; confirme regras e disponibilidade com o parceiro.',validity:'31/12/2027',img:GOLD_PHOTO((i*3)%27),limit:1}));
+const DEMO_EVENTS=[['Talk — Iluminação residencial','12 mar, 2027'],['Workshop — Pedras naturais','26 mar, 2027'],['Happy hour G+ Arquitetos','09 abr, 2027'],['Visita — Showroom de planejados','23 abr, 2027'],['Palestra — Paisagismo tropical','07 mai, 2027'],['Encontro — Revestimentos 2027','21 mai, 2027'],['Café com lojistas G+','04 jun, 2027'],['Tour — Obras em andamento','18 jun, 2027'],['Workshop — Fotografia de interiores','02 jul, 2027'],['Talk — Automação residencial','16 jul, 2027'],['Encontro — Sustentabilidade na obra','30 jul, 2027'],['Feira G+ de materiais','13 ago, 2027'],['Mesa redonda — Retrofit','27 ago, 2027'],['Visita — Fábrica de móveis','10 set, 2027'],['Premiação G+ 2027','24 set, 2027'],['Confraternização G+','10 dez, 2027']].map(([name,date],i)=>({id:'EVT-'+(20+i),name,date,time:i%2?'19h':'16h',place:'Belém · local a confirmar',status:i<4?'Inscrições abertas':'Em planejamento',capacity:40,attendees:i<4?8+i*3:0,host:'G+ Connect'}));
+const DEMO_CAMPAIGNS=['Mês da cozinha planejada','Liquida iluminação','Semana dos revestimentos','Black Friday G+','Especial pedras naturais','Festival de cortinas','Mês do paisagismo','Condição para arquitetos','Semana do colchão','Portas sob medida','Tintas em promoção','Vidros e espelhos','Móveis de varanda','Closet dos sonhos','Decoração de fim de ano','Volta às aulas home office','Semana do piso vinílico','Especial banheiros'].map((name,i)=>{const s=['bontempo','lighting','forma-home-boutique','breton','art-pedras','chamsi-brunini','oca-paisagismo','casa-bela','simmons','voraus-door','studio-tintas','belem-shopping-vidros','new-moveis','starflex','actual-home','muiraquita','uniflex-belem','utilitta'][i];return {id:'CMP-'+(50+i),name,audience:i%2?'Profissionais':'Arquitetos e clientes',period:'2027',status:i%3?'Agendada':'Ativa',reach:'—',store:s,channels:['Portal','Instagram']};});
 const initialState = {
   activeStoreId:'bontempo',
   storeOverrides:{},
@@ -136,7 +140,8 @@ const initialState = {
   campaigns:[
     {id:'CMP-041',name:'Semana dos ambientes',audience:'Arquitetos e clientes',period:'10–22 dez, 2026',status:'Ativa',reach:'1.240',store:'bontempo',channels:['Portal','Instagram','WhatsApp']},
     {id:'CMP-042',name:'Condição especial em revestimentos',audience:'Profissionais',period:'01–31 jan, 2027',status:'Agendada',reach:'—',store:'forma-home-boutique',channels:['Portal','E-mail']},
-    {id:'CMP-039',name:'Novidades da coleção 2027',audience:'Todos',period:'01–15 nov, 2026',status:'Encerrada',reach:'860',store:'breton',channels:['Portal']}
+    {id:'CMP-039',name:'Novidades da coleção 2027',audience:'Todos',period:'01–15 nov, 2026',status:'Encerrada',reach:'860',store:'breton',channels:['Portal']},
+    ...DEMO_CAMPAIGNS
   ],
   products:[...PG_SEED,
     {id:'SKU-101',img:GOLD_PHOTO(18),name:'Painel ripado natural',category:'Mobiliário',store:'bontempo',status:'Publicado',description:'Solução sob medida para ambientes residenciais.'},
@@ -164,8 +169,10 @@ const initialState = {
     {id:'BEN-02',name:'Aula experimental',partner:'Bem-Estar Exemplo',category:'Bem-estar',stars:1,rule:'Uma aula experimental por participante.',validity:'30/04/2027',img:GOLD_PHOTO(15),limit:1},
     {id:'BEN-03',name:'Desconto em arranjos',partner:'Floricultura Exemplo',category:'Floricultura',stars:2,rule:'Condição especial em arranjos selecionados.',validity:'30/04/2027',img:GOLD_PHOTO(6),limit:2},
     {id:'BEN-04',name:'Sala de reunião',partner:'Coworking Exemplo',category:'Coworking',stars:3,rule:'Uma hora de uso, mediante reserva.',validity:'30/06/2027',img:GOLD_PHOTO(9),limit:1},
-    {id:'BEN-05',name:'Ensaio de interiores',partner:'Foto Exemplo',category:'Fotografia',stars:5,rule:'Condição premium sujeita à agenda e disponibilidade.',validity:'31/12/2027',img:GOLD_PHOTO(8),limit:1}
+    {id:'BEN-05',name:'Ensaio de interiores',partner:'Foto Exemplo',category:'Fotografia',stars:5,rule:'Condição premium sujeita à agenda e disponibilidade.',validity:'31/12/2027',img:GOLD_PHOTO(8),limit:1},
+    ...DEMO_BENEFITS
   ],
+  listsSeed:2,
   employeeBenefits:[{id:'EMP-01',name:'Consulta de bem-estar',partner:'Clínica Bem Estar',category:'Saúde',rule:'Condição especial em serviços selecionados, mediante validação de vínculo.',validity:'30/06/2027',limit:1,img:GOLD_PHOTO(15)},{id:'EMP-02',name:'Cursos e capacitação',partner:'EducaPro',category:'Educação',rule:'Desconto em cursos parceiros para colaboradores elegíveis.',validity:'31/12/2027',limit:1,img:GOLD_PHOTO(9)},{id:'EMP-03',name:'Experiência gastronômica',partner:'Restaurante Exemplo',category:'Gastronomia',rule:'Vantagem em menu selecionado, conforme disponibilidade.',validity:'31/03/2027',limit:2,img:GOLD_PHOTO(5)},{id:'EMP-04',name:'Serviços parceiros',partner:'Serviços G+',category:'Serviços',rule:'Condições especiais em serviços participantes.',validity:'31/12/2027',limit:1,img:GOLD_PHOTO(19)}],
   redemptions:[],
   activeEmployeeVoucher:null,
@@ -179,7 +186,8 @@ const initialState = {
   events:[
     {id:'EVT-011',name:'Encontro G+ — Tendências 2027',date:'22 jan, 2027',time:'19h',place:'Belém · local a confirmar',status:'Inscrições abertas',capacity:60,attendees:32,host:'G+ Connect'},
     {id:'EVT-012',name:'Visita técnica — Materiais e acabamentos',date:'18 fev, 2027',time:'16h',place:'Loja anfitriã a confirmar',status:'Em planejamento',capacity:30,attendees:0,host:'G+ Connect'},
-    {id:'EVT-013',name:'Encontro bimestral — Top 10',date:'Março/2027',time:'A definir',place:'A confirmar',status:'Em planejamento',capacity:20,attendees:0,host:'G+ Connect'}
+    {id:'EVT-013',name:'Encontro bimestral — Top 10',date:'Março/2027',time:'A definir',place:'A confirmar',status:'Em planejamento',capacity:20,attendees:0,host:'G+ Connect'},
+    ...DEMO_EVENTS
   ],
   contents:[{id:'CNT-001',title:'Materiais e acabamentos para novos projetos',kind:'Editorial',summary:'Referências e soluções para projetos.',image:IMG.interior,status:'Publicado',date:'16 dez, 2026'},{id:'CNT-002',title:'Encontro G+ — Tendências 2027',kind:'Evento',summary:'Agenda demonstrativa do ecossistema.',image:IMG.event,status:'Agendado',date:'22 jan, 2027'},{id:'CNT-003',title:'Portfólio de profissional',kind:'Perfil',summary:'Conteúdo aguardando autorização.',image:IMG.room,status:'Em revisão',date:'15 dez, 2026'}],
   surveys:[{id:'NPS-01',name:'Pesquisa de relacionamento G+',audience:'Arquitetos',status:'Ativa',responses:42,score:8.7,questions:3}],
@@ -274,6 +282,7 @@ let state, _saved=null;
 try { _saved=JSON.parse(localStorage.getItem(STORE_KEY)||'null'); state={...structuredClone(initialState),...(_saved||{})}; }
 catch { state=structuredClone(initialState); }
 // Migração leve: atualiza dados iniciais antigos sem apagar registros criados pelo usuário.
+if((_saved?.listsSeed||1)<2){for(const k of ['benefits','events','campaigns']){if(Array.isArray(state[k])){const have=new Set(state[k].map(x=>x.id));state[k].push(...structuredClone(initialState[k].filter(x=>!have.has(x.id))));}}state.listsSeed=2;}
 if((_saved?.productsSeed||1)<2){if(Array.isArray(state.products)){const have=new Set(state.products.map(p=>p.id));state.products.push(...structuredClone(initialState.products.filter(p=>!have.has(p.id))));}state.productsSeed=2;}
 if((_saved?.portfolioSeed||1)<2){if(Array.isArray(state.portfolioProjects)&&state.portfolioProjects.length===3&&state.portfolioProjects.every(p=>/^PF-0[1-3]$/.test(p.id)))state.portfolioProjects=structuredClone(initialState.portfolioProjects);state.portfolioSeed=2;}
 if((_saved?.proposalsSeed||1)<2){if(Array.isArray(state.proposals)&&state.proposals.length===1&&state.proposals[0]?.id==='PROP-031')state.proposals=structuredClone(initialState.proposals);state.proposalsSeed=2;}
