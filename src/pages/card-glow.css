@@ -67,24 +67,6 @@ html body :is(
   animation-play-state: running;
 }
 
-html body :is(
-  .gpd-card,
-  .photo-card, .benefit-card, .event-card, .template-card, .value-card, .portfolio-card,
-  .gps-catalog-card, .gps-service-card, .gps-promo-card, .gps-coupon-card, .gps-tip-card,
-  .gps-review-card, .gps-feature-card, .gps-purpose-card, .gps-verified-card
-):hover {
-  transform: translateY(-6px);
-  border-color: transparent;
-  box-shadow: 0 26px 50px -20px rgba(14, 13, 11, .35), 0 0 34px -10px rgba(229, 184, 66, .55);
-}
-
-/* Cards de categoria do diretório */
-html body .gpd-cat-card:hover {
-  transform: translateY(-4px);
-  border-color: transparent;
-  box-shadow: 0 18px 40px -14px rgba(229, 184, 66, .45), 0 0 28px -8px rgba(229, 184, 66, .5);
-}
-
 .gpd-cat-icon {
   transition: transform .35s cubic-bezier(.2, .85, .25, 1), color .35s ease, filter .35s ease;
 }
@@ -120,4 +102,60 @@ html body :is(.gpd-card, .photo-card):hover :is(.gpd-card-media, .pg-product-pho
 
 @keyframes gp-glow-spin {
   to { --gp-glow-angle: 360deg; }
+}
+
+/*
+ * Destaque de hover e foco do marketplace inteiro: cresce no lugar (sem subir),
+ * ganha borda dourada e sombra. Usa "scale" (não mexe no layout nem briga com
+ * transform de cada página). Card novo: some a classe dele na lista certa,
+ * ou use .gp-hover (card) / .gp-hover-wide (bloco largo ou linha).
+ * ":root:root:root" garante que vença o estilo de cada página.
+ */
+:root:root:root :is(
+  .gp-hover, .gp-hover-wide,
+  .gpd-cat-card, .gpd-card, .gpd-promo, .photo-card, .benefit-card, .event-card, .template-card,
+  .value-card, .portfolio-card, .project-card, .opportunity-card, .track-card, .monetization-card,
+  .banner-admin-card, .store-switch-card, .kpi-card, .kanban-card, .team-role-card,
+  .roadmap-preview-card, .explore-connect-card, .feature-mini, .star-summary, .store-tip, .promo-banner, .ide-promo, .feature-banner,
+  .gps-catalog-card, .gps-service-card, .gps-promo-card, .gps-coupon-card, .gps-tip-card,
+  .gps-review-card, .gps-feature-card, .gps-purpose-card, .gps-verified-card, .gps-record-card,
+  .gps-about-card, .gps-map-box, .gps-contact-item,
+  .gpv-category, .gpv-product, .gpv-material, .gpv-help, .gpv-tour, .gpv-services,
+  .gpa-project-card, .gpa-project-row, .gpa-gallery-item, .gpa-service-tile, .gpa-service-row,
+  .gpa-coupon-ticket, .gpa-tips-feature, .pg-article
+) {
+  --gp-grow: 1.028;
+  outline: 1.5px solid rgba(229, 184, 66, 0);
+  outline-offset: -1.5px;
+  transition: scale .38s cubic-bezier(.22, 1, .36, 1), outline-color .3s ease, box-shadow .38s ease,
+    border-color .3s ease, background-color .3s ease, color .3s ease, transform .38s cubic-bezier(.22, 1, .36, 1), opacity .3s ease !important;
+}
+
+/* Blocos largos e linhas crescem menos, para não estourar a tela */
+:root:root:root :is(
+  .gp-hover-wide, .gpd-pro-hero, .gpd-promo, .promo-banner, .ide-promo, .feature-banner,
+  .gps-map-box, .gps-contact-item, .gpv-help, .gpv-tour, .gpv-services, .gpa-project-row,
+  .gpa-service-row, .gpa-tips-feature, .pg-article
+) {
+  --gp-grow: 1.012;
+}
+
+:root:root:root :is(
+  .gp-hover, .gp-hover-wide,
+  .gpd-cat-card, .gpd-card, .gpd-promo, .photo-card, .benefit-card, .event-card, .template-card,
+  .value-card, .portfolio-card, .project-card, .opportunity-card, .track-card, .monetization-card,
+  .banner-admin-card, .store-switch-card, .kpi-card, .kanban-card, .team-role-card,
+  .roadmap-preview-card, .explore-connect-card, .feature-mini, .star-summary, .store-tip, .promo-banner, .ide-promo, .feature-banner,
+  .gps-catalog-card, .gps-service-card, .gps-promo-card, .gps-coupon-card, .gps-tip-card,
+  .gps-review-card, .gps-feature-card, .gps-purpose-card, .gps-verified-card, .gps-record-card,
+  .gps-about-card, .gps-map-box, .gps-contact-item,
+  .gpv-category, .gpv-product, .gpv-material, .gpv-help, .gpv-tour, .gpv-services,
+  .gpa-project-card, .gpa-project-row, .gpa-gallery-item, .gpa-service-tile, .gpa-service-row,
+  .gpa-coupon-ticket, .gpa-tips-feature, .pg-article
+):is(:hover, :focus-visible, :has(:focus-visible)) {
+  scale: var(--gp-grow);
+  z-index: 2;
+  will-change: scale;
+  outline-color: #E5B842;
+  box-shadow: 0 22px 44px -18px rgba(14, 13, 11, .38), 0 0 30px -8px rgba(229, 184, 66, .55);
 }
