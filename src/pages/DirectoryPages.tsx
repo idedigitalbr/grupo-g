@@ -349,6 +349,7 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
         <section className="gpd-results" ref={resultsRef}>
           <div className="gpd-layout">
             <div className="gpd-results-main">
+              <h2 className="sr-only">{isStore ? 'Lojas e showrooms encontrados' : 'Profissionais encontrados'}</h2>
               {!data ? (
                 <div className="gpd-loading" role="status">Carregando diretório demonstrativo…</div>
               ) : (

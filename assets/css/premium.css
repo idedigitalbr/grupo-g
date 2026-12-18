@@ -191,7 +191,7 @@ svg.pg-icon.w-6{width:24px;height:24px}
 .detail-side-note,.filter-note{font-size:12px;color:var(--on-surface-muted);background:var(--surface-low);border:1px solid var(--outline-hairline);border-radius:14px;padding:14px 16px;line-height:1.6}
 .filter-note{display:flex;align-items:flex-start;gap:10px}
 .filter-note svg{flex:none;margin-top:2px;color:var(--primary-deep)}
-.filter-box h3{font-family:var(--font-ui);font-size:15px;font-weight:600;color:var(--on-surface);margin:0 0 12px}
+.filter-box h2,.filter-box h3{font-family:var(--font-ui);font-size:15px;font-weight:600;color:var(--on-surface);margin:0 0 12px}
 
 /* Dashboard shell: sidebar + topbar + panels */
 .dashboard-shell{background:var(--surface);grid-template-columns:256px minmax(0,1fr)}
@@ -495,7 +495,7 @@ svg.pg-icon.w-6{width:24px;height:24px}
 .pg-categories a:hover img{transform:scale(1.05)}
 .pg-discovery{display:grid;grid-template-columns:minmax(0,1fr) 265px;gap:20px;align-items:start}
 .pg-map-aside{background:var(--secondary);color:white;border-radius:20px;padding:22px;min-width:0;box-shadow:var(--shadow-card)}
-.pg-map-aside h3{font-family:var(--font-display);font-size:24px;line-height:1.15;margin:0 0 12px;color:white}
+.pg-map-aside h2,.pg-map-aside h3{font-family:var(--font-display);font-size:24px;line-height:1.15;margin:0 0 12px;color:white}
 .pg-map-aside p{color:#e3d9ca;font-size:12px;line-height:1.6;margin-bottom:14px}
 .pg-map-aside .pg-muted{color:var(--on-dark-muted);font-size:11px}
 .pg-map-aside .pill-btn{width:100%;white-space:normal}
@@ -682,7 +682,7 @@ svg.pg-icon.w-6{width:24px;height:24px}
   .pg-card-actions .pg-icon-button{width:34px;height:34px}
   .pg-product .photo-card-body{padding:14px}
   .pg-catalog-layout .filter-box{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .pg-catalog-layout .filter-box>h3,.pg-catalog-layout .filter-box>button,.pg-catalog-layout .filter-box>label:first-of-type,.pg-catalog-layout .filter-box>input{grid-column:1/-1}
+  .pg-catalog-layout .filter-box>h2,.pg-catalog-layout .filter-box>h3,.pg-catalog-layout .filter-box>button,.pg-catalog-layout .filter-box>label:first-of-type,.pg-catalog-layout .filter-box>input{grid-column:1/-1}
   .pg-catalog-layout .filter-box .field-label{margin-top:3px;grid-column:1/-1}
   .pg-catalog-layout .filter-box select{grid-column:1/-1}
   .pg-article img{height:230px}

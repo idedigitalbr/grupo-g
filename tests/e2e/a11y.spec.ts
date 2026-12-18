@@ -1,0 +1,103 @@
+import { expect, test } from '@playwright/test';
+
+const publicRoutes = [
+  '/',
+  '/sobre',
+  '/lojas',
+  '/lojas/amx-futura',
+  '/profissionais',
+  '/profissionais/marina-cavalcante',
+  '/catalogo',
+  '/dicas',
+  '/beneficios',
+  '/eventos',
+  '/connect',
+  '/contatos',
+  '/entrar',
+  '/cadastro',
+  '/campanhas',
+  '/business',
+  '/explorar',
+  '/ajuda',
+  '/termos',
+  '/privacidade',
+];
+
+type Issue = { route: string; viewport: string; problem: string };
+
+const auditPage = async (page: import('@playwright/test').Page) =>
+  page.evaluate(() => {
+    const problems: string[] = [];
+    const visible = (el: Element) => {
+      const style = getComputedStyle(el);
+      return style.visibility !== 'hidden' && style.display !== 'none' && el.getClientRects().length > 0;
+    };
+
+    if (document.documentElement.lang !== 'pt-BR') {
+      problems.push(`lang do documento é "${document.documentElement.lang}"`);
+    }
+
+    const headings = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')]
+      .filter(visible)
+      .map((heading) => ({ level: Number(heading.tagName[1]), text: (heading.textContent ?? '').trim() }));
+    const h1Count = headings.filter((heading) => heading.level === 1).length;
+    if (h1Count !== 1) problems.push(`${h1Count} h1 visíveis (esperado 1)`);
+    let previous = 0;
+    for (const heading of headings) {
+      if (previous && heading.level > previous + 1) {
+        problems.push(`salto de h${previous} para h${heading.level}: "${heading.text.slice(0, 40)}"`);
+      }
+      previous = heading.level;
+    }
+
+    for (const img of document.querySelectorAll('img')) {
+      if (!img.hasAttribute('alt')) problems.push(`img sem alt: ${img.getAttribute('src')}`);
+    }
+
+    for (const el of document.querySelectorAll('button, a')) {
+      if (!visible(el)) continue;
+      const name = (el.getAttribute('aria-label') ?? '').trim() || (el.textContent ?? '').trim() || (el.querySelector('img')?.getAttribute('alt') ?? '').trim();
+      if (!name) problems.push(`${el.tagName.toLowerCase()} sem nome acessível: ${el.outerHTML.slice(0, 90)}`);
+    }
+
+    if (document.querySelector('main')) {
+      // main existe, nada a apontar
+    } else {
+      problems.push('sem elemento main');
+    }
+
+    for (const el of document.querySelectorAll('input, select, textarea')) {
+      if (!visible(el)) continue;
+      const id = el.getAttribute('id');
+      const labelled = (el as HTMLInputElement).labels?.length
+        || el.getAttribute('aria-label')
+        || el.getAttribute('aria-labelledby')
+        || (id && document.querySelector(`label[for="${id}"]`));
+      if (!labelled) problems.push(`campo sem rótulo: ${el.outerHTML.slice(0, 80)}`);
+    }
+
+    return problems;
+  });
+
+const auditOverflow = async (page: import('@playwright/test').Page) =>
+  page.evaluate(() => {
+    const overflow = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+    return overflow > 1 ? [`estouro lateral de ${overflow}px`] : [];
+  });
+
+test('telas públicas passam na auditoria de acessibilidade e responsividade', async ({ page }) => {
+  const issues: Issue[] = [];
+
+  for (const route of publicRoutes) {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(`./#${route}`);
+    await page.waitForLoadState('networkidle');
+    for (const problem of await auditPage(page)) issues.push({ route, viewport: '1280x900', problem });
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(150);
+    for (const problem of await auditOverflow(page)) issues.push({ route, viewport: '390x844', problem });
+  }
+
+  expect(issues).toEqual([]);
+});

@@ -12,7 +12,7 @@ export default function ContactPage({ ready }: { ready: boolean }) {
         <label className="pg-consent"><input type="checkbox" required /> Autorizo o tratamento dos dados para responder a esta solicitação.</label>
         <button type="submit" className="pill-btn pill-primary" disabled={!ready}>{ready ? 'Registrar mensagem' : 'Preparando formulário…'}</button>
       </form>
-      <aside className="pg-map-aside"><h3>Canais oficiais</h3><p>Belém, Pará. Contatos oficiais ainda aguardam validação.</p><a className="pill-btn pill-primary" href="#/ajuda">Central de ajuda</a><div className="pg-side-rule" /><p>Este formulário é local; nenhuma mensagem é enviada externamente.</p></aside>
+      <aside className="pg-map-aside"><h2>Canais oficiais</h2><p>Belém, Pará. Contatos oficiais ainda aguardam validação.</p><a className="pill-btn pill-primary" href="#/ajuda">Central de ajuda</a><div className="pg-side-rule" /><p>Este formulário é local; nenhuma mensagem é enviada externamente.</p></aside>
     </div>
   </div></main></PublicLayout>;
 }

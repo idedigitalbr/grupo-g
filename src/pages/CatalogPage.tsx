@@ -21,7 +21,7 @@ export default function CatalogPage({ ready }: { ready: boolean }) {
   return <PublicLayout><main className="public-page"><div className="container-wide">
     <div className="pg-heading"><div className="section-kicker">G+ MARKETPLACE</div><h1 className="display-title">Encontre a solução ideal.</h1><p className="section-copy">Explore produtos, serviços e referências. Solicite condições diretamente às lojas.</p></div>
     {!data ? <p role="status">Carregando catálogo demonstrativo…</p> : <div className="pg-catalog-layout">
-      <aside className="filter-box"><h3>Filtrar resultados</h3>
+      <aside className="filter-box"><h2>Filtrar resultados</h2>
         <label className="field-label" htmlFor="react-catalog-query">Buscar</label><input className="input-control" id="react-catalog-query" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Produto ou loja" />
         <label className="field-label" htmlFor="react-catalog-category">Categoria</label><select className="input-control" id="react-catalog-category" value={category} onChange={(event) => setCategory(event.target.value)}><option value="">Todas</option>{[...new Set(items.map((item) => item.category))].map((item) => <option key={item}>{item}</option>)}</select>
         <label className="field-label" htmlFor="react-catalog-store">Loja</label><select className="input-control" id="react-catalog-store" value={storeId} onChange={(event) => setStoreId(event.target.value)}><option value="">Todas as lojas</option>{stores.map((store) => <option key={store.id} value={store.id}>{store.name}</option>)}</select>

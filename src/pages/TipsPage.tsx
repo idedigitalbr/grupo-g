@@ -17,6 +17,7 @@ export default function TipsPage() {
   return <PublicLayout><main className="public-page"><div className="container-wide">
     {!id ? <>
       <div className="pg-heading"><div className="section-kicker">G+ MARKETPLACE</div><h1 className="display-title">Inspiração e conhecimento.</h1><p className="section-copy">Conteúdo editorial para apoiar suas decisões.</p></div>
+      <h2 className="sr-only">Artigos de inspiração e conhecimento</h2>
       <div className="grid-cards-3">{tips.map((item) => <article className="photo-card" key={item.id}>
         <a href={`#/dicas/${item.id}`} className="pg-product-photo"><img loading="lazy" src={photoUrl(item.photo)} alt="Referência visual de arquitetura" /></a>
         <div className="photo-card-body"><div className="eyebrow">GUIA G+</div><h3>{item.title}</h3><p className="section-copy">{item.text.slice(0, 92)}…</p><a className="text-link" href={`#/dicas/${item.id}`}>Ler artigo ↗</a></div>
