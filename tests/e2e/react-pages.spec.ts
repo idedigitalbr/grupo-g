@@ -412,6 +412,25 @@ test('paineis internos rodam dentro do React e navegam na SPA', async ({ page })
   await expect.poll(() => panelLogo.evaluate((el: HTMLImageElement) => el.naturalWidth), { timeout: 10000 }).toBe(595);
 });
 
+test('sub-rotas dos paineis renderizam dentro do React em cada perfil', async ({ page }) => {
+  const deepRoutes = ['/cliente/projetos', '/profissional/oportunidades', '/lojista/campanhas', '/parceiro/resgates', '/colaborador/beneficios', '/admin/cupons'];
+  const pageErrors: string[] = [];
+  page.on('pageerror', (error) => pageErrors.push(`${page.url()}: ${error.message}`));
+
+  for (const route of deepRoutes) {
+    await page.goto(`./#${route}`);
+    await expect(page.locator('#app')).toBeHidden();
+    const host = page.locator('#root .react-panel-host');
+    await expect(host).toBeVisible();
+    await expect
+      .poll(async () => (await host.textContent())?.trim().length ?? 0, { timeout: 10000 })
+      .toBeGreaterThan(200);
+    await expect(page).toHaveURL(new RegExp(`#${route}$`));
+  }
+
+  expect(pageErrors).toEqual([]);
+});
+
 test('cabeçalho e rodapé públicos seguem o visual compacto com busca e links legais', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('./#/lojas');
