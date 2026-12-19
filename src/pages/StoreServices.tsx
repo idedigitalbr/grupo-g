@@ -1,8 +1,8 @@
-/* Aba "Serviços" da loja: uma abertura só ("Do material ao projeto" + "Como funciona", num cartão) no topo, depois o filtro por tipo de serviço
-   (com título) e a lista de serviços no estilo do mosaico (foto grande com degradê), em ritmo de 11 cards: mosaico 1+2, linha de 3,
-   linha de 2 e linha de 3 menores. Abre com um ritmo e o "Ver mais" carrega o próximo. */
+/* Aba "Serviços" da loja: abre direto nos chips por tipo de serviço (sem título de seção), depois a lista no estilo do mosaico
+   (foto grande com degradê), em ritmo de 11 cards: mosaico 1+2, linha de 3, linha de 2 e linha de 3 menores. O painel escuro "Como funciona"
+   fica no meio, depois do mosaico e da primeira linha de 3 cards. Abre com um ritmo e o "Ver mais" carrega o próximo. */
 import type { ComponentType, CSSProperties } from 'react';
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { ArrowRight, ClipboardList, FileText, PencilRuler, SquareCheckBig } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { assetUrl } from './useDemoData';
@@ -61,9 +61,6 @@ const RHYTHM: { kind: 'mosaic' | 'row'; size: number; tone: string }[] = [
   { kind: 'row', size: 2, tone: 'is-wide' },
   { kind: 'row', size: 3, tone: 'is-small' },
 ];
-/* borda curva do painel escuro (sobe à esquerda, desce à direita) */
-const WAVE = 'M0 66 C 180 44, 340 14, 560 12 S 860 20, 1000 -4';
-
 const PAGE_SIZE = RHYTHM.reduce((total, step) => total + step.size, 0);
 
 /* corta os cards em blocos, seguindo o ritmo e recomeçando quando ele acaba */
@@ -77,32 +74,61 @@ function chunkByRhythm<T>(list: T[]) {
   return chunks;
 }
 
+/* os destaques vêm primeiro, o resto segue a ordem do cadastro */
+const rankOf = (item: ServiceItem) => { const at = FEATURED_ORDER.indexOf(item.title); return at < 0 ? FEATURED_ORDER.length : at; };
+const sortServices = (catalog: ServiceItem[]) => [...catalog].sort((a, b) => rankOf(a) - rankOf(b));
+const serviceTypesOf = (items: ServiceItem[]) => ['Todos', ...Array.from(new Set(items.map(typeOf)))];
+
+/* Chips de filtro por tipo de serviço. Ficam na linha de cima da grade da página (como os da aba Produtos),
+   acima dos cards e da barra lateral, por isso são um componente à parte e o tipo escolhido mora na página. */
+export function ServiceChips({ catalog, type, onType }: { catalog: ServiceItem[]; type: string; onType: (type: string) => void }) {
+  const items = sortServices(catalog);
+  const types = serviceTypesOf(items);
+  const activeType = types.includes(type) ? type : 'Todos';
+  return (
+    <div className="gps-filter-chips" role="group" aria-label="Filtrar por tipo de serviço">
+      {types.map((name) => {
+        const count = name === 'Todos' ? items.length : items.filter((item) => typeOf(item) === name).length;
+        const active = activeType === name;
+        return (
+          <Button variant="bare"
+            key={name}
+            type="button"
+            aria-pressed={active}
+            className={`gps-chip-btn${active ? ' is-active' : ''}`}
+            onClick={() => onType(name)}
+          >
+            <span>{name}</span>
+            <span className="gps-chip-count" aria-hidden="true">{count}</span>
+          </Button>
+        );
+      })}
+    </div>
+  );
+}
 type Props = {
   storeId: string;
   storeName: string;
   items: ServiceItem[];
+  type: string;
   onOpen: (detail: CardDetail) => void;
 };
 
-export default function StoreServices({ storeId, items: catalog, onOpen }: Props) {
-  /* os destaques vêm primeiro, o resto segue a ordem do cadastro */
-  const rank = (item: ServiceItem) => { const at = FEATURED_ORDER.indexOf(item.title); return at < 0 ? FEATURED_ORDER.length : at; };
-  const items = [...catalog].sort((a, b) => rank(a) - rank(b));
+export default function StoreServices({ storeId, items: catalog, type, onOpen }: Props) {
+  const items = sortServices(catalog);
 
   /* entrada com fade e leve subida quando o cartão aparece; sem animação se a pessoa pediu menos movimento */
-  const hero = useRef<HTMLElement>(null);
+  const how = useRef<HTMLElement>(null);
   const [reveal, setReveal] = useState<'pending' | 'in'>('pending');
   useEffect(() => {
-    const node = hero.current;
+    const node = how.current;
     if (!node || typeof IntersectionObserver !== 'function') { setReveal('in'); return undefined; }
     const watcher = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { setReveal('in'); watcher.disconnect(); } }, { threshold: 0.15 });
     watcher.observe(node);
     return () => watcher.disconnect();
   }, []);
 
-  const [type, setType] = useState('Todos');
-  const types = ['Todos', ...Array.from(new Set(items.map(typeOf)))];
-  const activeType = types.includes(type) ? type : 'Todos';
+  const activeType = serviceTypesOf(items).includes(type) ? type : 'Todos';
   const visible = activeType === 'Todos' ? items : items.filter((item) => typeOf(item) === activeType);
 
   const resetKey = `${storeId}|${activeType}`;
@@ -130,79 +156,36 @@ export default function StoreServices({ storeId, items: catalog, onOpen }: Props
 
   return (
     <>
-      <section className="gpv-card gsv-hero" ref={hero} data-reveal={reveal} aria-labelledby="gsv-titulo" data-aside-anchor>
-        <div className="gsv-banner">
-          <img src={assetUrl('assets/img/loja/plantas.webp')} alt="Planta de projeto enrolada com uma caneta" />
-          <div className="gsv-banner-copy">
-            <p className="gpv-kicker">Serviços da loja</p>
-            <h2 id="gsv-titulo">Do material ao projeto.</h2>
-            <p>Consultoria, especificação e acompanhamento para que tudo saia como planejado.</p>
-          </div>
-        </div>
-
-        <div className="gsv-steps" role="group" aria-labelledby="gsv-como">
-          {/* borda de cima em onda: o painel escuro sobe à esquerda e desce à direita, com fio dourado e um brilho que percorre a curva */}
-          <svg className="gsv-wave" viewBox="0 -6 1000 86" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <defs>
-              <linearGradient id="gsv-gold" x1="0" x2="1" y1="0" y2="0">
-                <stop offset="0" stopColor="#E5B842" stopOpacity="0.15" />
-                <stop offset="0.35" stopColor="#F2CB5C" />
-                <stop offset="0.75" stopColor="#E5B842" stopOpacity="0.8" />
-                <stop offset="1" stopColor="#F2CB5C" />
-              </linearGradient>
-            </defs>
-            <path className="gsv-wave-fill" d={`${WAVE} L1000 80 L0 80 Z`} />
-            <path className="gsv-wave-line" d={WAVE} />
-            <path className="gsv-wave-glint" d={WAVE} pathLength="1000" />
-          </svg>
-          <div className="gsv-steps-head">
-            <p className="gpv-kicker">Passo a passo</p>
-            <h3 id="gsv-como">Como funciona</h3>
-          </div>
-          <ol>
-            {STEPS.map(({ Icon, title, text }, index) => (
-              <li key={title} style={{ '--i': index } as CSSProperties}>
-                <span className="gsv-step-icon"><Icon aria-hidden /></span>
-                <strong>{index + 1}. {title}</strong>
-                <span>{text}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-      <div className="gsv-filter">
-      <header className="gps-sec-head">
-        <p className="gpv-kicker">O que fazemos</p>
-        <h2 id="gsv-lista">Conheça nossos serviços</h2>
-      </header>
-      <div className="gps-filter-chips" role="group" aria-label="Filtrar por tipo de serviço">
-        {types.map((name) => {
-          const count = name === 'Todos' ? items.length : items.filter((item) => typeOf(item) === name).length;
-          const active = activeType === name;
-          return (
-            <Button variant="bare"
-              key={name}
-              type="button"
-              aria-pressed={active}
-              className={`gps-chip-btn${active ? ' is-active' : ''}`}
-              onClick={() => setType(name)}
-            >
-              <span>{name}</span>
-              <span className="gps-chip-count" aria-hidden="true">{count}</span>
-            </Button>
-          );
-        })}
-      </div>
-      </div>
-
-      <section className="gsv-list-wrap" aria-labelledby="gsv-lista">
-        {chunks.map((chunk, index) => (chunk.kind === 'mosaic'
-          ? <div className="gpv-mosaic" key={index}>{chunk.items.map(tile)}</div>
-          : (
-            <div className={`gsv-grid ${chunk.tone}`} style={{ '--cols': chunk.items.length } as CSSProperties} key={index}>
-              {chunk.items.map(tile)}
-            </div>
-          )))}
+      <section className="gsv-list-wrap" aria-label="Serviços da loja" data-aside-anchor>
+        {chunks.map((chunk, index) => (
+          <Fragment key={index}>
+            {chunk.kind === 'mosaic'
+              ? <div className="gpv-mosaic">{chunk.items.map(tile)}</div>
+              : (
+                <div className={`gsv-grid ${chunk.tone}`} style={{ '--cols': chunk.items.length } as CSSProperties}>
+                  {chunk.items.map(tile)}
+                </div>
+              )}
+            {/* "Como funciona" entra uma única vez, depois da linha de 3 cards (2º bloco); se a lista só tem o mosaico, vai depois dele */}
+            {index === Math.min(1, chunks.length - 1) && (
+              <section className="gpv-card gsv-how" ref={how} data-reveal={reveal} aria-labelledby="gsv-como">
+                <div className="gsv-steps-head">
+                  <p className="gpv-kicker">Passo a passo</p>
+                  <h2 id="gsv-como">Como funciona</h2>
+                </div>
+                <ol>
+                  {STEPS.map(({ Icon, title, text }, step) => (
+                    <li key={title} style={{ '--i': step } as CSSProperties}>
+                      <span className="gsv-step-icon"><Icon aria-hidden /></span>
+                      <strong>{step + 1}. {title}</strong>
+                      <span>{text}</span>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )}
+          </Fragment>
+        ))}
         {visible.length > limit && <LoadMoreButton onClick={more} />}
       </section>
     </>

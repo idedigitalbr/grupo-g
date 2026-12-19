@@ -39,7 +39,7 @@ Todo título de seção da loja (e, adaptado ao escuro, do arquiteto) segue o me
 - **Rótulo** acima: `.gpv-kicker`, 12px, peso 700, caixa alta, espaçamento 0,3em, dourado (`#A47B1B` no claro, `#E5B842` no escuro).
 - **Linha dourada curta** embaixo do título: 58×4px, `#E5B842`, centralizada (`h2::after`).
 - **Como usar:** `<header className="gps-sec-head"><p className="gpv-kicker">Rótulo</p><h2>Título</h2></header>`. O `.gpv-head` (Vitrine) é a mesma coisa, com o link "Ver mais" centralizado logo abaixo.
-- **Já no padrão:** Vitrine (Explore nossas soluções, Veja a nossa estrutura, Seleção especial, Do material ao projeto.), aba Serviços (Do material ao projeto., Como funciona, Conheça nossos serviços), avaliações da aba Sobre e, no arquiteto, `.gpa-h2` (38px/42px/600 + linha dourada nas seções centralizadas).
+- **Já no padrão:** Vitrine (Explore nossas soluções, Veja a nossa estrutura, Seleção especial, Do material ao projeto.), aba Serviços (só "Como funciona", painel escuro no meio da lista; a aba não tem banner nem título de lista), avaliações da aba Sobre e, no arquiteto, `.gpa-h2` (38px/42px/600 + linha dourada nas seções centralizadas).
 - **Fora do padrão de propósito:** títulos sobre foto ou em barras (sidebar "Lojas mais perto de você", cashback, "Nossa História e Trajetória", faixas "Precisa de ajuda...").
 
 ## Componentes

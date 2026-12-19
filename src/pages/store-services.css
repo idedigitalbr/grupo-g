@@ -1,161 +1,34 @@
-/* Aba Serviços da loja. Reaproveita o banner, o mosaico e a faixa final da Vitrine (store-vitrine.css) e os tokens --gps-*. */
+/* Aba Serviços da loja. Reaproveita o mosaico da Vitrine (store-vitrine.css) e os tokens --gps-*. */
 
-/* ---------- Abertura: "Do material ao projeto" + "Como funciona" num cartão só ---------- */
-/* Metade de cima clara com a planta esfumada; embaixo um painel escuro com borda curva (onda) e fio dourado. */
+/* ---------- Painel escuro "Como funciona" (fica no meio da lista, depois do primeiro mosaico) ---------- */
 
-.gps-page .gsv-hero {
+.gps-page .gsv-how {
   --gsv-gold: #E5B842;
   position: relative;
   overflow: hidden;
   container-type: inline-size;
-  container-name: gsvhero;
+  container-name: gsvsteps;
+  padding: 34px 28px 36px;
   border-radius: 26px;
   border-color: transparent;
-  background: color-mix(in srgb, #FFFFFF 84%, var(--gps-surface));
+  color: #CFC8BB;
+  background: linear-gradient(180deg, #1A1815, #100F0D);
   box-shadow: 0 26px 50px -18px rgba(92, 66, 18, 0.38), 0 10px 22px rgba(92, 66, 18, 0.12);
 }
 
-html[data-theme='dark'] .gps-page .gsv-hero {
-  background: linear-gradient(135deg, #25201A, #1B1814);
+html[data-theme='dark'] .gps-page .gsv-how {
+  background: linear-gradient(180deg, #12100E, #0B0A09);
   box-shadow: 0 26px 50px -18px rgba(0, 0, 0, 0.7);
 }
 
-.gps-page .gsv-banner {
-  position: relative;
-  display: grid;
-  overflow: hidden;
-}
-
-.gps-page .gsv-banner > img {
-  width: 100%;
-  height: 170px;
-  object-fit: cover;
-  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent);
-  mask-image: linear-gradient(180deg, #000 55%, transparent);
-}
-
-html[data-theme='dark'] .gps-page .gsv-banner > img {
-  opacity: 0.55;
-  filter: brightness(0.8) contrast(1.05);
-}
-
-.gps-page .gsv-banner-copy {
-  position: relative;
-  padding: 6px 24px 74px;
-  text-align: center;
-}
-
-.gps-page .gsv-banner-copy .gpv-kicker {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.3em;
-  color: #A47B1B;
-}
-
-html[data-theme='dark'] .gps-page .gsv-banner-copy .gpv-kicker {
-  color: var(--gsv-gold);
-}
-
-.gps-page .gsv-banner h2 {
-  margin: 4px 0 0;
-  font-family: var(--gps-display);
-  font-size: var(--gps-sec-size);
-  font-weight: 600;
-  line-height: var(--gps-sec-lh);
-  color: var(--gps-on-surface);
-}
-
-.gps-page .gsv-banner h2::after {
+/* fio dourado fino no topo do painel, com brilho que percorre */
+.gps-page .gsv-how::before {
   content: '';
-  display: block;
-  width: 58px;
-  height: 4px;
-  margin: 14px auto 0;
-  border-radius: 3px;
-  background: var(--gsv-gold);
-  transform-origin: center;
-}
-
-.gps-page .gsv-banner-copy > p:last-child {
-  max-width: 54ch;
-  margin: 14px auto 0;
-  font-size: 15px;
-  line-height: 1.6;
-  color: color-mix(in srgb, var(--gps-on-surface) 82%, transparent);
-}
-
-@container gsvhero (min-width: 600px) {
-  .gps-page .gsv-banner {
-    min-height: 262px;
-  }
-
-  .gps-page .gsv-banner > img {
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 47%;
-    height: 100%;
-    -webkit-mask-image: linear-gradient(90deg, #000 48%, transparent);
-    mask-image: linear-gradient(90deg, #000 48%, transparent);
-  }
-
-  .gps-page .gsv-banner-copy {
-    margin-left: 36%;
-    padding: 30px 40px 96px 12px;
-  }
-}
-
-/* ---------- Painel escuro "Como funciona", com borda curva ---------- */
-
-.gps-page .gsv-steps {
-  position: relative;
-  container-type: inline-size;
-  container-name: gsvsteps;
-  padding: 6px 28px 34px;
-  color: #CFC8BB;
-  background: linear-gradient(180deg, #1A1815, #100F0D);
-}
-
-.gps-page .gsv-wave {
   position: absolute;
-  top: -59px;
-  left: 0;
-  width: 100%;
-  height: 60px;
-  overflow: visible;
-  pointer-events: none;
-}
-
-.gps-page .gsv-wave-fill {
-  fill: #1A1815;
-}
-
-/* no tema escuro o painel fica mais fundo que a metade de cima, para a curva continuar aparecendo */
-html[data-theme='dark'] .gps-page .gsv-wave-fill {
-  fill: #12100E;
-}
-
-html[data-theme='dark'] .gps-page .gsv-steps {
-  background: linear-gradient(180deg, #12100E, #0B0A09);
-}
-
-.gps-page .gsv-wave-line {
-  fill: none;
-  stroke: url(#gsv-gold);
-  stroke-width: 2;
-  vector-effect: non-scaling-stroke;
-  filter: drop-shadow(0 0 5px rgba(229, 184, 66, 0.65));
-}
-
-/* brilho que percorre a curva */
-.gps-page .gsv-wave-glint {
-  fill: none;
-  stroke: #FFE9A6;
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-dasharray: 60 940;
-  vector-effect: non-scaling-stroke;
-  filter: drop-shadow(0 0 6px rgba(255, 226, 140, 0.95));
-  animation: gsv-glint 6s ease-in-out infinite;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(229, 184, 66, 0.1), #F2CB5C 35%, rgba(229, 184, 66, 0.8) 75%, #F2CB5C);
+  box-shadow: 0 0 10px rgba(229, 184, 66, 0.55);
 }
 
 .gps-page .gsv-steps-head {
@@ -168,7 +41,17 @@ html[data-theme='dark'] .gps-page .gsv-steps {
   color: var(--gsv-gold);
 }
 
-.gps-page .gsv-steps-head h3 {
+.gps-page .gsv-steps-head h2::after {
+  content: '';
+  display: block;
+  width: 58px;
+  height: 4px;
+  margin: 12px auto 0;
+  border-radius: 3px;
+  background: var(--gsv-gold);
+}
+
+.gps-page .gsv-steps-head h2 {
   margin-top: 2px;
   font-family: var(--gps-display);
   font-size: var(--gps-sec-size);
@@ -177,14 +60,14 @@ html[data-theme='dark'] .gps-page .gsv-steps {
   color: #FFFFFF;
 }
 
-.gps-page .gsv-steps ol {
+.gps-page .gsv-how ol {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 22px;
   margin-top: 22px;
 }
 
-.gps-page .gsv-steps li {
+.gps-page .gsv-how li {
   position: relative;
   display: grid;
   grid-template-columns: 52px minmax(0, 1fr);
@@ -214,13 +97,13 @@ html[data-theme='dark'] .gps-page .gsv-steps {
   height: 22px;
 }
 
-.gps-page .gsv-steps li:hover .gsv-step-icon {
+.gps-page .gsv-how li:hover .gsv-step-icon {
   transform: scale(1.1);
   background: rgba(229, 184, 66, 0.14);
   box-shadow: 0 0 0 5px rgba(229, 184, 66, 0.08), 0 0 22px rgba(229, 184, 66, 0.45);
 }
 
-.gps-page .gsv-steps li strong {
+.gps-page .gsv-how li strong {
   align-self: end;
   font-size: 15.5px;
   font-weight: 700;
@@ -228,7 +111,7 @@ html[data-theme='dark'] .gps-page .gsv-steps {
 }
 
 /* fio dourado que liga os passos (vertical no celular) */
-.gps-page .gsv-steps li:not(:last-child)::before {
+.gps-page .gsv-how li:not(:last-child)::before {
   content: '';
   position: absolute;
   top: 56px;
@@ -240,12 +123,12 @@ html[data-theme='dark'] .gps-page .gsv-steps {
 }
 
 @container gsvsteps (min-width: 640px) {
-  .gps-page .gsv-steps ol {
+  .gps-page .gsv-how ol {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 18px;
   }
 
-  .gps-page .gsv-steps li {
+  .gps-page .gsv-how li {
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     row-gap: 5px;
@@ -257,24 +140,17 @@ html[data-theme='dark'] .gps-page .gsv-steps {
     margin-bottom: 8px;
   }
 
-  .gps-page .gsv-steps li strong {
+  .gps-page .gsv-how li strong {
     align-self: auto;
   }
 
-  .gps-page .gsv-steps li:not(:last-child)::before {
+  .gps-page .gsv-how li:not(:last-child)::before {
     top: 26px;
     left: calc(50% + 40px);
     width: calc(100% + 18px - 80px);
     height: 1px;
     background: linear-gradient(90deg, var(--gsv-gold), rgba(229, 184, 66, 0.55));
     transform-origin: left;
-  }
-}
-
-@container gsvhero (min-width: 600px) {
-  .gps-page .gsv-wave {
-    top: -85px;
-    height: 86px;
   }
 }
 
@@ -295,69 +171,37 @@ html[data-theme='dark'] .gps-page .gsv-steps {
   to { transform: scaleY(1); }
 }
 
-@keyframes gsv-glint {
-  0% { stroke-dashoffset: 60; opacity: 0; }
-  12% { opacity: 1; }
-  70% { opacity: 1; }
-  85%, 100% { stroke-dashoffset: -1000; opacity: 0; }
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .gps-page .gsv-hero[data-reveal='pending'] .gsv-banner-copy > *,
-  .gps-page .gsv-hero[data-reveal='pending'] .gsv-steps-head > *,
-  .gps-page .gsv-hero[data-reveal='pending'] .gsv-steps li {
+  .gps-page .gsv-how[data-reveal='pending'] .gsv-steps-head > *,
+  .gps-page .gsv-how[data-reveal='pending'] .gsv-how li {
     opacity: 0;
   }
 
-  .gps-page .gsv-hero[data-reveal='in'] .gsv-banner-copy > * {
-    animation: gsv-rise 700ms cubic-bezier(0.2, 0.85, 0.25, 1) both;
-  }
-
-  .gps-page .gsv-hero[data-reveal='in'] .gsv-banner-copy > :nth-child(2) { animation-delay: 90ms; }
-  .gps-page .gsv-hero[data-reveal='in'] .gsv-banner-copy > :nth-child(3) { animation-delay: 190ms; }
-
-  .gps-page .gsv-hero[data-reveal='in'] .gsv-banner h2::after {
-    animation: gsv-draw-x 700ms 450ms cubic-bezier(0.2, 0.85, 0.25, 1) both;
-  }
-
-  .gps-page .gsv-hero[data-reveal='in'] .gsv-steps-head > * {
+  .gps-page .gsv-how[data-reveal='in'] .gsv-steps-head > * {
     animation: gsv-rise 700ms 350ms cubic-bezier(0.2, 0.85, 0.25, 1) both;
   }
 
-  .gps-page .gsv-hero[data-reveal='in'] .gsv-steps li {
+  .gps-page .gsv-how[data-reveal='in'] .gsv-how li {
     animation: gsv-rise 700ms calc(520ms + var(--i, 0) * 140ms) cubic-bezier(0.2, 0.85, 0.25, 1) both;
   }
 
-  .gps-page .gsv-hero[data-reveal='in'] .gsv-steps li:not(:last-child)::before {
+  .gps-page .gsv-how[data-reveal='in'] .gsv-how li:not(:last-child)::before {
     animation: gsv-draw-y 600ms calc(700ms + var(--i, 0) * 140ms) ease-out both;
   }
 
   @container gsvsteps (min-width: 640px) {
-    .gps-page .gsv-hero[data-reveal='in'] .gsv-steps li:not(:last-child)::before {
+    .gps-page .gsv-how[data-reveal='in'] .gsv-how li:not(:last-child)::before {
       animation-name: gsv-draw-x;
     }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gps-page .gsv-wave-glint {
-    animation: none;
-    opacity: 0;
-  }
-
   .gps-page .gsv-step-icon {
     transition: none;
   }
 }
-/* ---------- Título e filtro da lista ---------- */
-
-.gps-page .gsv-filter {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-/* O título da lista usa o padrão compartilhado .gps-sec-head (definido em store-vitrine.css). */
+/* Os chips de filtro ficam na linha de cima da grade da página (.gps-filter-chips, igual à aba Produtos); a aba abre direto neles, sem título. */
 
 /* ---------- Lista: ritmo de mosaico 1+2, linha de 3, linha de 2 e linha de 3 menores ---------- */
 

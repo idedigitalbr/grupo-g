@@ -7,7 +7,7 @@ import { LoadMoreButton, useListLimit } from './LoadMore';
 import CategoryBadge from '../components/CategoryBadge';
 import { Button } from '../components/ui/button';
 import StoreVitrine from './StoreVitrine';
-import StoreServices from './StoreServices';
+import StoreServices, { ServiceChips } from './StoreServices';
 import StoreCardModal, { type CardDetail } from './StoreCardModal';
 import { PanelRight } from 'lucide-react';
 import { reviewsLabel, storeRatingOf } from '../lib/storeRating';
@@ -862,6 +862,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
   const data = useDemoData(ready);
   const [slideIndex, setSlideIndex] = useState(0);
   const [selectedCategory, setSelectedCategory] = useState('Todos');
+  const [serviceType, setServiceType] = useState('Todos');
   const catalogLimit = useListLimit(`${id}|${tab}|${selectedCategory}`);
   const tipsLimit = useListLimit(id);
   const couponsLimit = useListLimit(id);
@@ -1146,6 +1147,8 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
             </div>
           )}
 
+          {activeTab === 'servicos' && <ServiceChips catalog={allCatalogItems} type={serviceType} onType={setServiceType} />}
+
           <AsideAlign watch={activeTab} />
           <div className="gps-main-col">
             {activeTab === 'vitrine' && (
@@ -1189,7 +1192,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
             )}
 
             {activeTab === 'servicos' && (
-              <StoreServices storeId={store.id} storeName={store.name} items={allCatalogItems} onOpen={setDetail} />
+              <StoreServices storeId={store.id} storeName={store.name} items={allCatalogItems} type={serviceType} onOpen={setDetail} />
             )}
 
             {activeTab === 'produtos' && (
