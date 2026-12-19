@@ -89,6 +89,7 @@ Detalhes em `DESIGN.md`.
 ## 6. Cards da loja em modal (feito)
 
 - Os cards da loja (Seleção especial, materiais, produtos, serviços e dicas) abrem uma janela em vez de ir para outra página: `src/pages/StoreCardModal.tsx` e `store-card-modal.css`; os cards chamam `onOpen`/`setDetail` em `StoreVitrine.tsx` e `StoreProfilePage.tsx`.
+- A aba Serviços da loja é o componente `src/pages/StoreServices.tsx` (estilos em `store-services.css`; reaproveita as classes `gpv-*` da Vitrine: banner, mosaico e faixa final). Os chips usam tipos de serviço mapeados por título (`TYPE_BY_TITLE`), a lista usa `PromoGrid` + `useListLimit` e a página `StoreProfilePage.tsx` só entrega os itens. Os chips da aba Produtos continuam na página.
 - A janela mostra foto, categoria (badge), título e texto, **sem preço** (o grupo não trabalha com preços; em nenhum lugar do site aparece valor), com "Solicitar orçamento" e, em produto cadastrado, "Adicionar à seleção". Fecha com X, Esc ou clique fora.
 - Conferido no navegador em `/lojas/breton` (claro, escuro e celular). Lint, typecheck e 104 testes passam.
 - A página da loja está liberada para trocar botões por shadcn/ui.

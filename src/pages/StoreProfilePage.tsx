@@ -8,6 +8,7 @@ import PromoGrid from '../components/PromoGrid';
 import CategoryBadge from '../components/CategoryBadge';
 import { Button } from '../components/ui/button';
 import StoreVitrine from './StoreVitrine';
+import StoreServices from './StoreServices';
 import StoreCardModal, { type CardDetail } from './StoreCardModal';
 import { PanelRight } from 'lucide-react';
 import { reviewsLabel, storeRatingOf } from '../lib/storeRating';
@@ -976,7 +977,6 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
     })),
   ];
   /* Aba Produtos mostra peças e materiais; aba Serviços mostra projetos, reformas e consultorias */
-  const isCatalogTab = activeTab === 'produtos' || activeTab === 'servicos';
   const allCatalogItems = catalogAll.filter((item) => SERVICE_CATEGORIES.includes(item.category) === (activeTab === 'servicos'));
   const categoryOptions = ['Todos', ...Array.from(new Set(allCatalogItems.map((item) => item.category)))];
   const activeCategory = categoryOptions.includes(selectedCategory) ? selectedCategory : 'Todos';
@@ -1124,7 +1124,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
 
         {/* CONTEÚDO PRINCIPAL EM 2 COLUNAS */}
         <div className="gps-container gps-main-grid">
-          {isCatalogTab && (
+          {activeTab === 'produtos' && (
             <div className="gps-filter-chips" role="group" aria-label="Filtrar por categoria">
               {categoryOptions.map((category) => {
                 const count = category === 'Todos'
@@ -1189,7 +1189,11 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
               </>
             )}
 
-            {isCatalogTab && (
+            {activeTab === 'servicos' && (
+              <StoreServices storeId={store.id} storeName={store.name} items={allCatalogItems} onOpen={setDetail} />
+            )}
+
+            {activeTab === 'produtos' && (
               <section className="gps-tab-panel" aria-labelledby="gps-produtos-heading" data-aside-anchor>
                 <h2 id="gps-produtos-heading" className="sr-only">Produtos e serviços</h2>
 
