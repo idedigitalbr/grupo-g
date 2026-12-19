@@ -297,6 +297,10 @@
   box-shadow: 0 16px 30px rgba(122, 88, 28, 0.14);
 }
 
+.gps-page .gsv-steps-head {
+  text-align: center;
+}
+
 .gps-page .gsv-steps-head h2 {
   font-family: var(--gps-display);
   font-size: clamp(25px, 3.2vw, 34px);
