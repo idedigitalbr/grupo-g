@@ -291,4 +291,4 @@ Pedido do cliente: no perfil do arquiteto (`src/pages/ProfessionalProfilePage.ts
 
 Também já feitos antes desta pausa: cupons antigos substituídos pelo ticket novo (`c0ce946`) e aba Sobre da loja recriada igual à referência (`1cfe735`).
 
-Passagem para outra conta: ver `docs/HANDOFF-2026-12-19.md`.
+Passagem para outra conta: ver `HANDOFF.md`.
