@@ -40,10 +40,12 @@
 .ui-checkbox-mark { display: grid; place-items: center; }
 .ui-checkbox-mark svg { width: 12px; height: 12px; stroke-width: 3; }
 
-/* Opção redonda (RadioGroup). `:where` deixa sem peso, para cada tela ajustar com uma classe. */
-:where(.ui-radio) { display: inline-grid; place-items: center; flex: none; width: 16px; height: 16px; padding: 0; margin: 0; border: 1px solid var(--outline); border-radius: 50%; background: var(--surface); color: inherit; font: inherit; cursor: pointer; }
-:where(.ui-radio[data-state='checked']) { border-color: #e5b842; background: #e5b842; box-shadow: inset 0 0 0 3px var(--surface); }
-:where(.ui-radio:disabled) { cursor: not-allowed; opacity: .6; }
+/* Opção redonda (RadioGroup). Sem `:where`: o reset de `button` do CSS antigo ganharia. Telas ajustam com duas classes (ex.: `.nps-scale .ui-radio`). */
+.ui-radio { display: inline-grid; place-items: center; flex: none; width: 16px; height: 16px; padding: 0; margin: 0; border: 1px solid var(--outline); border-radius: 50%; background: #fff; color: inherit; font: inherit; cursor: pointer; }
+.ui-radio[data-state='checked'] { border-color: #e5b842; background: #e5b842; box-shadow: inset 0 0 0 3px #fff; }
+html[data-theme='dark'] .ui-radio { background: #171512; }
+html[data-theme='dark'] .ui-radio[data-state='checked'] { background: #e5b842; box-shadow: inset 0 0 0 3px #171512; }
+.ui-radio:disabled { cursor: not-allowed; opacity: .6; }
 .ui-radio:focus-visible { outline: 2px solid var(--primary-deep); outline-offset: 2px; }
 .ui-radio-mark { display: none; }
 
@@ -53,3 +55,11 @@
 html[data-theme='dark'] .nps-scale .ui-radio { background: #171512; border-color: #2C2720; color: #F4F0E8; }
 html[data-theme='dark'] .nps-scale .ui-radio[data-state='checked'] { background: #E5B842; border-color: #E5B842; color: #0E0D0B; }
 .radio-card .ui-radio { margin-top: 3px; }
+.radio-card .ui-radio:focus-visible { outline: 2px solid var(--primary-deep); outline-offset: 2px; }
+
+/* Barra deslizante (Slider). */
+.ui-slider { position: relative; display: flex; align-items: center; flex: 1; min-width: 0; height: 16px; touch-action: none; user-select: none; cursor: pointer; }
+.ui-slider-track { position: relative; flex: 1; height: 3px; overflow: hidden; border-radius: 999px; background: rgba(255, 255, 255, .45); }
+.ui-slider-range { position: absolute; height: 100%; background: var(--gps-primary, #e5b842); }
+.ui-slider-thumb { display: block; width: 11px; height: 11px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .25); }
+.ui-slider-thumb:focus-visible { outline: 2px solid var(--gps-primary, #e5b842); outline-offset: 2px; }

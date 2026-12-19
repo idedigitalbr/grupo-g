@@ -55,7 +55,7 @@ Detalhes em `DESIGN.md`.
 - Base: React + Vite publicado no GitHub Pages, home com vídeo, header e rodapé novos, login/cadastro em tela cheia, menus do header (cotação, favoritos, conta).
 - Listas com 18 cards e "Ver mais" em lojas, arquitetos, catálogo, dicas, campanhas, benefícios, eventos, Connect, cupons, avaliações e perfis.
 - **Painéis e prévias migrados para React** (`src/panels/`) e **motor antigo removido**; dados no Zustand (`src/stores/demoStore.ts`, `src/data/demo/`).
-- shadcn/ui (parcial, ver seção 7), React Hook Form e Zod.
+- shadcn/ui (completo em 19/12, ver seção 7), React Hook Form e Zod.
 - Banners promocionais globais.
 - Busca, seleção de categorias e botões dos cards no hover.
 - **Loja one page**: home da loja no layout do print; barra lateral flutuante por padrão que encosta no clique, sem rolagem própria; barra de abas branca; tour em vídeo com capa escura e janela quase em tela cheia; "Ver mais" no lugar das setas; faixa "Precisa de ajuda" depois do vídeo; "Do material ao projeto" depois dos materiais (fotos recortadas do print, baixa resolução); avaliações só na aba Sobre, em carrossel de 6.
@@ -87,7 +87,7 @@ Detalhes em `DESIGN.md`.
 ## 7. Pendente
 
 - Publicação do site (seções 0 e 5).
-- **shadcn/ui é parcial**: ainda há dezenas de botões e campos escritos à mão (principalmente na página da loja), o `GSelect` é próprio e algumas opções redondas (radio) seguem nativas. Estimativa para fechar: 15 a 20 minutos.
+- **shadcn/ui está completo (19/12)**: nenhum `<button>`, campo de texto, radio ou barra deslizante nativo sobrou fora de `src/components/ui/`. Regra para telas novas: usar `Button` (`variant="bare"` quando a classe da tela dá o visual), `Input` (`bare` idem), `RadioGroup`, `Checkbox`, `Slider` e `GSelect` (lista simples = `Select` do Radix; `mega` = modal próprio). Os controles com visual do protótipo antigo precisam de seletor com 2 classes em CSS, porque o reset de `button` do CSS antigo ganha de `:where()`.
 - Limpar o estilo antigo do topo do perfil em `professional-profile.css`, que ficou sem uso.
 - Mais prints do perfil do arquiteto devem chegar.
 - Produção (nada feito): backend, login real, banco, e-mail e WhatsApp, chat, pagamentos, logs, backups, domínio e hospedagem.

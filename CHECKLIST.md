@@ -18,7 +18,7 @@ Atualizado em 18/12/2026, conferido no código. Usar este arquivo para ir marcan
 | Painéis e prévias | ✔️ telas e ações em React |
 | Listas com 18 cards e "Ver mais" | ✅ prontas |
 | Publicação do site | ✔️ parada nos testes de navegador |
-| Técnico | ✔️ falta fechar shadcn/ui e o teste de acessibilidade |
+| Técnico | ✔️ shadcn/ui fechado (19/12); falta só reincluir `/orcamento` na auditoria de acessibilidade |
 | Produção (backend, login, banco etc.) | [ ] não começou |
 | Cliente | ⏳ 15 itens aguardando resposta |
 
@@ -107,7 +107,7 @@ Atualizado em 18/12/2026, conferido no código. Usar este arquivo para ir marcan
 
 - [ ] **Publicar o site:** o `a11y.spec.ts` já passa; falta o teste `react-pages.spec.ts:141` acompanhar o modal da loja
 - [✔️] Cards da [loja](https://idedigitalbr.github.io/grupo-g/#/lojas/breton) abrindo em modal (Seleção especial, materiais, produtos, serviços e dicas): **feito, testado no navegador (claro, escuro e celular) e enviado**. Página da loja liberada para o shadcn/ui
-- [✔️] shadcn/ui: faltam botões e campos escritos à mão (principalmente a página da loja), o `GSelect` e opções redondas (radio)
+- [x] shadcn/ui completo (19/12): todos os `<button>` viraram `Button` (variante `bare` quando a tela dá o estilo), buscas viraram `Input`, opções redondas viraram `RadioGroup`, a barra do vídeo virou `Slider` e a lista simples do `GSelect` virou `Select` (o mega menu segue próprio, por ser o padrão de modal do projeto). Lint, typecheck, 104 testes e 30 testes de navegador passam; conferido no navegador
 - [ ] Limpar o estilo antigo do topo do perfil do arquiteto (`professional-profile.css`)
 
 ---
@@ -212,7 +212,7 @@ Os painéis e as prévias abaixo já estão todos em React, como demonstração.
 - [✅] Ações e janelas dos painéis em React
 - [✅] React Hook Form
 - [✅] Zod
-- [✔️] shadcn/ui (painéis e telas principais; falta o restante, ver seção 2)
+- [x] shadcn/ui (completo em 19/12)
 - [✅] Mais testes unitários das telas React
 
 ### Produção

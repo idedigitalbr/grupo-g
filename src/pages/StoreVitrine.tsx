@@ -1,5 +1,5 @@
 /* Aba "Vitrine" da loja: segue a ordem de seções do layout de referência. */
-import { useRef, useState, type CSSProperties } from 'react';
+import { useRef, useState } from 'react';
 import {
   ArrowRight, Droplet, Heart, Layers, LayoutGrid, Lamp, Maximize, Pause, Play, Volume2, VolumeX, X,
 } from 'lucide-react';
@@ -9,6 +9,7 @@ import { assetUrl, type LegacyProduct } from './useLegacyData';
 import type { CardDetail } from './StoreCardModal';
 import './store-vitrine.css';
 import { Button } from '@/components/ui/button';
+import { Slider } from '@/components/ui/slider';
 
 /* número = foto do acervo; nome = recorte do layout de referência */
 const photo = (id: string) => assetUrl(/^\d+$/.test(id) ? `assets/img/stitch/photo-${id}.webp` : `assets/img/loja/${id}.webp`);
@@ -85,16 +86,13 @@ function TourPlayer({ storeName }: { storeName: string }) {
         <Button variant="bare" type="button" aria-label={playing ? 'Pausar' : 'Reproduzir'} onClick={toggle}>
           {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
         </Button>
-        <input
-          type="range"
+        <Slider
           min={0}
           max={duration || 1}
-          step="any"
-          value={time}
+          step={0.01}
+          value={[Math.min(time, duration || 1)]}
           aria-label="Posição do vídeo"
-          style={{ '--gpv-progress': `${duration ? (time / duration) * 100 : 0}%` } as CSSProperties}
-          onChange={(event) => {
-            const next = Number(event.target.value);
+          onValueChange={([next]) => {
             setTime(next);
             if (video.current) video.current.currentTime = next;
           }}
