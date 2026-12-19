@@ -11,7 +11,7 @@ import StoreServices, { ServiceChips } from './StoreServices';
 import StoreCardModal, { type CardDetail } from './StoreCardModal';
 import { PanelRight } from 'lucide-react';
 import { reviewsLabel, storeRatingOf } from '../lib/storeRating';
-import { CouponValidity } from '../components/CouponValidity';
+import { CouponTicket } from '../components/CouponTicket';
 import './store-profile.css';
 import { Input } from '@/components/ui/input';
 
@@ -50,7 +50,6 @@ const PhoneIcon = () => <Ico><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0
 const MailIcon = () => <Ico><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></Ico>;
 const DesignIcon = () => <Ico><path d="m14.5 5.5 4 4" /><path d="M5 19l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L9 18l-4 1Z" /><path d="m7 7-3 3 4 4" /><path d="m14 14 3 3 3-3-3-3" /></Ico>;
 const ShieldCheckIcon = () => <Ico><path d="M12 3 5 6v6c0 4.5 3 8.3 7 9.5 4-1.2 7-5 7-9.5V6l-7-3Z" /><path d="m9.5 12 2 2 3.5-4" /></Ico>;
-const CopyIcon = () => <Ico><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></Ico>;
 const BoltIcon = () => <Ico><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" /></Ico>;
 const ApartmentIcon = () => <Ico><rect x="4" y="3" width="16" height="18" rx="1.5" /><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2" /><path d="M10 21v-3h4v3" /></Ico>;
 
@@ -1305,27 +1304,15 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
 
                 <div className="gps-coupon-grid">
                   {shownCoupons.map((coupon) => (
-                    <article className="gps-coupon-card" key={coupon.id}>
-                      <div>
-                        <div className="gps-coupon-top">
-                          <span className="gps-coupon-badge">{coupon.tag}</span>
-                          <CouponValidity value={coupon.validity} />
-                        </div>
-                        <h3>{coupon.title}</h3>
-                        <p>{coupon.rule}</p>
-                      </div>
-                      <div className="gps-coupon-foot">
-                        <code className="gps-coupon-code">{coupon.code}</code>
-                        <Button variant="bare"
-                          type="button"
-                          className="gps-promo-btn"
-                          onClick={() => handleCopyCoupon(coupon.code)}
-                        >
-                          <CopyIcon />
-                          <span>{copiedCode === coupon.code ? 'Copiado!' : 'Copiar código'}</span>
-                        </Button>
-                      </div>
-                    </article>
+                    <CouponTicket
+                      key={coupon.id}
+                      tag={coupon.tag}
+                      title={coupon.title}
+                      rule={coupon.rule}
+                      validity={coupon.validity}
+                      code={coupon.code}
+                      onCopy={handleCopyCoupon}
+                    />
                   ))}
                 </div>
                 {couponCards.length > couponsLimit.limit && <LoadMoreButton onClick={couponsLimit.more} />}

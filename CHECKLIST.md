@@ -87,6 +87,7 @@ Atualizado em 19/12/2026, conferido no código. Usar este arquivo para ir marcan
 - [✅] [Lojas](https://idedigitalbr.github.io/grupo-g/#/lojas), [profissionais](https://idedigitalbr.github.io/grupo-g/#/profissionais), [catálogo](https://idedigitalbr.github.io/grupo-g/#/catalogo) e [dicas](https://idedigitalbr.github.io/grupo-g/#/dicas)
 - [✅] [Campanhas](https://idedigitalbr.github.io/grupo-g/#/campanhas), [benefícios](https://idedigitalbr.github.io/grupo-g/#/beneficios) e [eventos](https://idedigitalbr.github.io/grupo-g/#/eventos)
 - [✅] Cupons da [loja](https://idedigitalbr.github.io/grupo-g/#/lojas/breton/cupons), com validade em destaque
+- [✅] Cupons em formato de ticket (Ticket Gold no escuro, Black Card no claro) na loja e no perfil do arquiteto
 - [✅] Perfil da [loja](https://idedigitalbr.github.io/grupo-g/#/lojas/breton): produtos, cupons, avaliações e dicas
 - [✅] Perfil do [arquiteto](https://idedigitalbr.github.io/grupo-g/#/profissionais/marina-cavalcante): projetos, portfólio e dicas
 - [✅] Cupons e [serviços](https://idedigitalbr.github.io/grupo-g/#/profissionais/marina-cavalcante/produtos) do arquiteto

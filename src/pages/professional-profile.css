@@ -1,4 +1,4 @@
-﻿/* Perfil do profissional (arquiteto) — vitrine editorial escura no visual
+/* Perfil do profissional (arquiteto) — vitrine editorial escura no visual
    do print de referência: hero cinematográfico,abas, apresentação, projetos e CTA. */
 
 @font-face {
@@ -990,15 +990,7 @@
 .gpa-about-content .gpa-btn-ghost { margin-top: 18px; }
 
 /* Cupons: formato ticket */
-.gpa-coupon-tickets { display: grid; gap: 14px; }
-.gpa-coupon-ticket { display: grid; grid-template-columns: minmax(0, 1fr) 270px; border: 1px dashed rgba(229, 184, 66, .4); border-radius: 14px; background: #15120E; overflow: hidden; }
-.gpa-coupon-main { padding: 20px 22px; }
-.gpa-coupon-main h3 { margin-top: 8px; color: #fff; font-family: var(--gpa-display); font-size: 22px; font-weight: 600; }
-.gpa-coupon-main p { margin-top: 6px; color: #B9B2A6; font-size: 12.5px; line-height: 1.55; }
-.gpa-coupon-side { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 20px 22px; border-left: 1px dashed rgba(229, 184, 66, .4); background: rgba(229, 184, 66, .05); }
-.gpa-coupon-side > span { color: #8F877B; font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
-.gpa-coupon-side strong { color: var(--gpa-gold); font-size: 13px; }
-.gpa-coupon-side .gpa-btn-sm { margin-top: auto; }
+.gpa-coupon-tickets { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 16px; }
 
 @media (max-width: 900px) {
   .gpa-services-layout { grid-template-columns: 1fr; }
@@ -1007,8 +999,6 @@
   .gpa-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gpa-about-panel { grid-template-columns: 1fr; }
   .gpa-about-portrait img { height: 240px; }
-  .gpa-coupon-ticket { grid-template-columns: 1fr; }
-  .gpa-coupon-side { border-top: 1px dashed rgba(229, 184, 66, .4); border-left: 0; }
 }
 
 @media (max-width: 760px) {
@@ -1043,7 +1033,6 @@
   }
 }
 
-.gpa-coupon-code { margin-top: auto; padding: 6px 12px; border: 1px solid rgba(229, 184, 66, .4); border-radius: 8px; color: var(--gpa-gold); font-size: 13px; letter-spacing: .08em; }
 
 /* ---------- Topo do perfil: o próprio card do diretório, maior (preto nos dois temas) ---------- */
 

@@ -4,7 +4,7 @@ import PublicLayout from './PublicLayout';
 import { photoUrl, tips } from './TipsPage';
 import { assetUrl, useDemoData, type PortfolioRecord, type ProfessionalRecord } from './useDemoData';
 import ctaArt from '../assets/professional/cta-art.webp';
-import { CouponValidity } from '../components/CouponValidity';
+import { CouponTicket } from '../components/CouponTicket';
 import { EXTRA_COUPONS, EXTRA_PROJECTS, EXTRA_SERVICES } from '../data/professionalDemo';
 import { LoadMoreButton, useListLimit } from './LoadMore';
 import ProfessionalCard from '../components/ProfessionalCard';
@@ -279,21 +279,15 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
         <>
         <div className="gpa-coupon-tickets">
           {coupons.slice(0, couponsLimit.limit).map((coupon) => (
-            <article className="gpa-coupon-ticket" key={coupon.id}>
-              <div className="gpa-coupon-main">
-                <span className="gpa-kicker">CUPOM DEMONSTRATIVO</span>
-                <h3>{coupon.name}</h3>
-                <p>{coupon.rule}</p>
-              </div>
-              <div className="gpa-coupon-side">
-                <CouponValidity value={coupon.validity} className="on-dark" />
-                {coupon.code ? (
-                  <code className="gpa-coupon-code">{coupon.code}</code>
-                ) : (
-                  <Button variant="bare" className="gpa-btn-ghost gpa-btn-sm" type="button" data-action="pg-copy-coupon" data-id={coupon.id}>Ver código <ArrowRightIcon /></Button>
-                )}
-              </div>
-            </article>
+            <CouponTicket
+              key={coupon.id}
+              tag="Cupom demonstrativo"
+              title={coupon.name}
+              rule={coupon.rule}
+              validity={coupon.validity}
+              code={coupon.code || undefined}
+              action={{ name: 'pg-copy-coupon', id: coupon.id, label: 'Ver código' }}
+            />
           ))}
         </div>
         {coupons.length > couponsLimit.limit && <LoadMoreButton onClick={couponsLimit.more} />}

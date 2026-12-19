@@ -1636,79 +1636,10 @@ html[data-theme='dark'] .gps-reviews-kicker {
 
 .gps-coupon-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+  gap: 16px;
 }
 
-@media (min-width: 600px) {
-  .gps-coupon-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.gps-coupon-card {
-  background: var(--gps-surface-lowest);
-  border: 1px solid var(--gps-outline);
-  border-radius: 16px;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 12px;
-  box-shadow: 0 2px 6px rgba(14, 13, 11, 0.04);
-}
-
-.gps-coupon-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-
-.gps-coupon-badge {
-  padding: 3px 10px;
-  border-radius: 9999px;
-  background: var(--gps-primary-soft);
-  border: 1px solid var(--gps-primary-border);
-  color: var(--gps-primary-deep);
-  font-size: 11px;
-  font-weight: 600;
-}
-
-.gps-coupon-card h3 {
-  font-family: var(--gps-display);
-  font-size: 21px;
-  font-weight: 600;
-  color: var(--gps-on-surface);
-}
-
-.gps-coupon-card p {
-  margin-top: 4px;
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--gps-on-surface-muted);
-}
-
-.gps-coupon-foot {
-  padding-top: 12px;
-  border-top: 1px solid var(--gps-outline);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.gps-coupon-code {
-  padding: 4px 10px;
-  border-radius: 6px;
-  background: var(--gps-surface-low);
-  border: 1px dashed rgba(117, 87, 13, 0.5);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--gps-on-surface);
-}
 
 .gps-tips-list {
   display: flex;
