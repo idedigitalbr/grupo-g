@@ -416,7 +416,7 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
             <h1 className="gpd-title">{hero.title}</h1>
             <p className="gpd-subtitle">{hero.subtitle}</p>
 
-            <form className="gpd-hero-search is-dark" role="search" onSubmit={(event) => { event.preventDefault(); goToResults(); }}>
+            <form className="gpd-hero-search is-dark lg-glass" role="search" onSubmit={(event) => { event.preventDefault(); goToResults(); }}>
               <label className="gpd-hs-field gpd-hs-grow">
                 <SearchIcon />
                 <Input bare

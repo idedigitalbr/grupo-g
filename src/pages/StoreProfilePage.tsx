@@ -1029,7 +1029,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
 
           <Button variant="bare"
             type="button"
-            className="gps-hero-arrow gps-hero-arrow-prev"
+            className="gps-hero-arrow gps-hero-arrow-prev lg-glass"
             aria-label="Slide anterior"
             onClick={() => setSlideIndex((prev) => (prev + slides.length - 1) % slides.length)}
           >
@@ -1038,7 +1038,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
 
           <Button variant="bare"
             type="button"
-            className="gps-hero-arrow gps-hero-arrow-next"
+            className="gps-hero-arrow gps-hero-arrow-next lg-glass"
             aria-label="Próximo slide"
             onClick={() => setSlideIndex((prev) => (prev + 1) % slides.length)}
           >

@@ -77,6 +77,17 @@ Usar HTML semântico, rótulos, alt, estados de foco e botão com ação identif
 - **Arquitetos:** card preto nos dois temas; ao abrir o perfil, o card vira o topo da página.
 - **Lojas:** cards horizontais em 2 colunas, com selo e tags.
 
+## Liquid Glass (identidade visual, decidido em 19/12)
+
+Efeito de vidro líquido estilo Apple, marca registrada do Grupo G+. Onde couber, usar. Fonte única: `src/liquid-glass.css`, receita tirada do card do banner do arquiteto.
+
+- **Receita:** blur suave de 6px com leve saturação, fundo translúcido escuro, borda dourada translúcida, fio de luz no contorno (`::after`), reflexo no canto de cima (`::before`) e sombra interna sutil.
+- **Classes:** `.lg-glass` (vidro com blur), `.lg-glass--flat` (mesmo visual sem blur, para listas e muitos itens) e `.lg-glass--light` (vidro claro, para fundos claros). O tom se ajusta por variável no próprio elemento: `--lg-bg`, `--lg-blur`, `--lg-edge`.
+- **Onde usar:** cartões e painéis sobre foto ou vídeo, banners, botões flutuantes, barras fixas, modais. Não mudar layout aprovado: só trocar a "pele".
+- **Contraste:** o vidro sobre foto precisa ficar escuro o bastante (fundo de pelo menos 45% de opacidade) para o texto manter contraste AA nos dois temas; sobre fundo claro usar `--light`.
+- **FPS:** blur baixo (6px; 4px no celular, já automático), nunca acima de 12px; no máximo alguns elementos com blur por tela; em lista longa usar `--flat`; não usar `will-change` fixo (só durante animação); evitar vidro dentro de elemento que rola.
+- **Já aplicado:** topo do perfil do arquiteto, busca do hero dos diretórios (lojas e arquitetos), setas do slider da vitrine da loja, badge de categoria sobre foto (versão sem blur).
+
 ## Interações
 
 Padrões em `src/pages/interactions.css`: o anel de foco da busca fica no campo inteiro; opção selecionada é dourado cheio com texto escuro e selo; botões de ação dos cards aparecem no hover ou foco por teclado (em toque ficam sempre visíveis). Card novo com botão de ação: incluir a classe nas listas desse arquivo.

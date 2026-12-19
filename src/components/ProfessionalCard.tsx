@@ -27,7 +27,7 @@ export default function ProfessionalCard({ item, hero = false, favorite = false 
   const Title = hero ? 'h1' : 'h3';
   return (
     <article
-      className={`gpd-card gpd-pro-card${hero ? ' gpd-pro-hero' : ''}`}
+      className={`gpd-card gpd-pro-card${hero ? ' gpd-pro-hero lg-glass' : ''}`}
       ref={hero ? (element) => flyIn(element, item.id) : undefined}
       onClickCapture={hero ? undefined : (event) => {
         if (!(event.target as HTMLElement).closest('button')) rememberCard(event.currentTarget, item.id);

@@ -50,6 +50,7 @@ Detalhes em `DESIGN.md`.
 - **Mega menu**: só no clique, modal centralizado, animação fluida, X no canto, fundo bem escuro com blur.
 - Rodapé: só o logo G+ centralizado, com zoom, flutuação e brilho no hover.
 - Respiro interno dos cards em um lugar só: `src/card-padding.css`.
+- **Liquid Glass é a identidade visual do Grupo G+ (decidido 19/12):** efeito estilo Apple (blur suave de 6px, borda dourada translúcida, brilho e reflexo). Usar sempre que couber, com FPS alto: classe reutilizável `.lg-glass` em `src/liquid-glass.css` (variantes `--flat` sem blur, para listas, e `--light`, para fundo claro; tom pela variável `--lg-bg`). Blur baixo (4px no celular), nunca em listas longas, sem `will-change` fixo. Já aplicado em: topo do arquiteto, busca do hero dos diretórios, setas do slider da vitrine da loja e badge de categoria sobre foto (versão sem blur). Receita completa em `DESIGN.md`.
 
 ## 4. O que foi feito hoje (18/12), tudo na `main`
 

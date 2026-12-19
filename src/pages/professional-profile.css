@@ -1065,57 +1065,16 @@ html body .gpa-top {
   pointer-events: none;
 }
 
-/* O card do topo fica sem fundo próprio: o fundo da faixa aparece atrás */
+/* O card do topo é Liquid Glass (classe .lg-glass em src/liquid-glass.css): só ajusta o fundo mais fechado à esquerda */
 html body .gpd-card.gpd-pro-card.gpd-pro-hero {
+  --lg-bg: linear-gradient(90deg, rgba(6, 5, 4, .98) 0%, rgba(8, 7, 6, .96) 38%, rgba(12, 11, 9, .52) 76%, rgba(14, 13, 11, .2) 100%);
   z-index: 3;
   padding: 22px;
   gap: 36px;
   cursor: default;
   transform: none;
   transform-origin: top left;
-  border-color: rgba(229, 184, 66, .22);
-  position: relative;
-  isolation: isolate;
-  /* Liquid Glass: vidro escuro, mais fechado à esquerda, com a foto aparecendo à direita */
-  background: linear-gradient(90deg, rgba(6, 5, 4, .98) 0%, rgba(8, 7, 6, .96) 38%, rgba(12, 11, 9, .52) 76%, rgba(14, 13, 11, .2) 100%);
-  -webkit-backdrop-filter: blur(6px) saturate(1.25);
-  backdrop-filter: blur(6px) saturate(1.25);
-  border-color: rgba(229, 184, 66, .3);
-  box-shadow:
-    0 22px 48px rgba(0, 0, 0, .5),
-    inset 0 1px 0 rgba(255, 238, 190, .22),
-    inset 0 -1px 0 rgba(255, 238, 190, .06),
-    inset 1px 0 0 rgba(255, 238, 190, .08),
-    inset 0 0 38px rgba(229, 184, 66, .05);
 }
-
-/* Reflexo do vidro: brilho suave no canto de cima e fio de luz na borda */
-html body .gpd-pro-hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  border-radius: inherit;
-  background:
-    radial-gradient(120% 90% at 100% 0%, rgba(255, 244, 214, .16), transparent 55%),
-    linear-gradient(115deg, rgba(255, 255, 255, .07) 0%, transparent 32%, transparent 70%, rgba(255, 255, 255, .05) 100%);
-  pointer-events: none;
-}
-
-html body .gpd-pro-hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, rgba(255, 238, 190, .5), rgba(255, 238, 190, 0) 38%, rgba(255, 238, 190, 0) 62%, rgba(255, 238, 190, .22));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  pointer-events: none;
-}
-
 html body .gpd-pro-hero .gpd-pro-media {
   width: 320px;
   align-self: center;

@@ -6,6 +6,7 @@ import './pages/card-glow.css';
 import './native-ui.css';
 import './card-padding.css';
 import './pages/interactions.css';
+import './liquid-glass.css';
 
 const rootElement = document.getElementById('root');
 

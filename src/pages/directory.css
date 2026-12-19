@@ -102,11 +102,9 @@
 }
 
 .gpd-hero-search.is-dark {
+  /* Liquid Glass (classe .lg-glass): só define o tom do vidro; o escuro firme garante o contraste sobre a foto */
+  --lg-bg: rgba(14, 12, 9, .62);
   padding: 6px;
-  border: 1px solid rgba(255, 255, 255, .18);
-  background: rgba(18, 15, 11, .74);
-  box-shadow: 0 22px 60px rgba(0, 0, 0, .35);
-  backdrop-filter: blur(10px);
 }
 
 .gpd-hs-field {

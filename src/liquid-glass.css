@@ -1,0 +1,131 @@
+/*
+  Liquid Glass — efeito oficial da identidade visual do Grupo G+ (estilo Apple).
+  Receita extraída do card do banner do perfil do arquiteto.
+
+  COMO USAR
+    <div class="lg-glass">…</div>                 vidro com blur suave (poucos elementos, sobre foto/vídeo)
+    <div class="lg-glass lg-glass--flat">…</div>  vidro sem blur (listas e muitos itens: FPS alto)
+    <div class="lg-glass lg-glass--light">…</div> vidro claro (sobre fundo claro)
+
+  AJUSTES por variável (no próprio elemento):
+    --lg-bg      cor/degradê do vidro      --lg-blur   desfoque (padrão 6px)
+    --lg-edge    cor da borda dourada      --lg-radius raio da borda do fio de luz
+
+  REGRAS DE FPS
+    - blur baixo (6px; 4px no celular), nunca acima de 12px;
+    - backdrop-filter só em poucos elementos por tela; em listas use lg-glass--flat;
+    - sem will-change fixo: só durante animação, e removido ao terminar;
+    - o filtro fica em elementos que não rolam junto com a lista.
+*/
+
+:root {
+  --lg-blur: 6px;
+  --lg-sat: 1.25;
+  --lg-bg: rgba(12, 11, 9, 0.55);
+  --lg-edge: rgba(229, 184, 66, 0.3);
+  --lg-shine: rgba(255, 238, 190, 0.22);
+}
+
+@media (max-width: 720px) {
+  :root {
+    --lg-blur: 4px;
+  }
+}
+
+:where(.lg-glass) {
+  position: relative; /* peso 0: quem já é absolute/fixed continua assim */
+}
+
+.lg-glass {
+  isolation: isolate;
+  background: var(--lg-bg);
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  border: 1px solid var(--lg-edge);
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 var(--lg-shine),
+    inset 0 -1px 0 rgba(255, 238, 190, 0.06),
+    inset 1px 0 0 rgba(255, 238, 190, 0.08),
+    inset 0 0 38px rgba(229, 184, 66, 0.05);
+}
+
+/* Reflexo do vidro: brilho suave no canto de cima (fica atrás do conteúdo) */
+.lg-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(255, 244, 214, 0.16), transparent 55%),
+    linear-gradient(115deg, rgba(255, 255, 255, 0.07) 0%, transparent 32%, transparent 70%, rgba(255, 255, 255, 0.05) 100%);
+  pointer-events: none;
+}
+
+/* Fio de luz na borda */
+.lg-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 238, 190, 0.5), rgba(255, 238, 190, 0) 38%, rgba(255, 238, 190, 0) 62%, rgba(255, 238, 190, 0.22));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* Sem blur: mesma aparência de vidro (reflexo e fio de luz), ideal para listas */
+.lg-glass--flat {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow:
+    inset 0 1px 0 var(--lg-shine),
+    inset 0 -1px 0 rgba(255, 238, 190, 0.06);
+}
+
+/* Vidro claro, para fundos claros (contraste do texto escuro preservado) */
+.lg-glass--light {
+  --lg-bg: rgba(255, 250, 238, 0.62);
+  --lg-edge: rgba(184, 144, 31, 0.4);
+  --lg-shine: rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 18px 40px rgba(60, 40, 8, 0.22),
+    inset 0 1px 0 var(--lg-shine),
+    inset 0 -1px 0 rgba(184, 144, 31, 0.12);
+}
+
+.lg-glass--light::after {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0) 60%, rgba(184, 144, 31, 0.3));
+}
+
+/* Navegadores sem backdrop-filter: vidro mais fechado, para o texto continuar legível */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .lg-glass:not(.lg-glass--flat):not(.lg-glass--light) {
+    background: color-mix(in srgb, var(--lg-bg) 55%, rgb(12, 11, 9));
+  }
+}
+
+/* ---------- Aplicações pontuais (ajustes de tom por componente) ---------- */
+
+/* Setas do slider da vitrine da loja: botões redondos de vidro sobre a foto */
+html body .gps-hero-arrow.lg-glass {
+  --lg-bg: rgba(14, 12, 9, 0.46);
+  --lg-blur: 5px;
+  border-color: var(--lg-edge);
+  color: #F7E7CC;
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 var(--lg-shine),
+    inset 0 -1px 0 rgba(255, 238, 190, 0.06);
+  transition: background 150ms ease-out, border-color 150ms ease-out;
+}
+
+html body .gps-hero-arrow.lg-glass:hover {
+  --lg-bg: rgba(14, 12, 9, 0.64);
+  --lg-edge: rgba(229, 184, 66, 0.6);
+  background: var(--lg-bg);
+  color: #F2CB5C;
+}
