@@ -1,28 +1,54 @@
 /* Seções da aba Vitrine da loja. Usa os tokens --gps-* de store-profile.css. */
 
+/* PADRÃO DE TÍTULO DE SEÇÃO (todas as abas da loja): rótulo dourado pequeno e espaçado, título serifado centralizado
+   e linha dourada curta embaixo. Tamanho único = o de "Como funciona". Usar .gps-sec-head (ou .gpv-head, que já
+   leva o link "Ver mais" centralizado logo abaixo) com <p class="gpv-kicker"> + <h2>. */
 .gps-page .gpv-head {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 16px;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  text-align: center;
 }
 
 .gps-page .gpv-kicker {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: var(--gps-primary-deep);
+  color: #A47B1B;
+}
+
+html[data-theme='dark'] .gps-page .gpv-kicker {
+  color: #E5B842;
+}
+
+.gps-page .gps-sec-head {
+  margin-bottom: 18px;
+  text-align: center;
 }
 
 .gps-page .gpv-head h2,
+.gps-page .gps-sec-head h2,
 .gps-page .gpv-services h2 {
+  margin: 4px 0 0;
   font-family: var(--gps-display);
-  font-size: clamp(25px, 3.2vw, 34px);
-  font-weight: 700;
-  line-height: 1.1;
+  font-size: var(--gps-sec-size);
+  font-weight: 600;
+  line-height: var(--gps-sec-lh);
   color: var(--gps-on-surface);
+}
+
+.gps-page .gpv-head h2::after,
+.gps-page .gps-sec-head h2::after {
+  content: '';
+  display: block;
+  width: 58px;
+  height: 4px;
+  margin: 12px auto 0;
+  border-radius: 3px;
+  background: #E5B842;
 }
 
 .gps-page .gpv-card {

@@ -171,7 +171,10 @@ export default function StoreServices({ storeId, items: catalog, onOpen }: Props
         </div>
       </section>
       <div className="gsv-filter">
-      <h2 className="gsv-section-title" id="gsv-lista">Conheça alguns projetos</h2>
+      <header className="gps-sec-head">
+        <p className="gpv-kicker">O que fazemos</p>
+        <h2 id="gsv-lista">Conheça nossos serviços</h2>
+      </header>
       <div className="gps-filter-chips" role="group" aria-label="Filtrar por tipo de serviço">
         {types.map((name) => {
           const count = name === 'Todos' ? items.length : items.filter((item) => typeOf(item) === name).length;

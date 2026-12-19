@@ -128,7 +128,7 @@ Atualizado em 19/12/2026, conferido no código. Usar este arquivo para ir marcan
 ### Dúvidas e pendências abertas (19/12)
 - [ ] Perfil do arquiteto (one page): esperando mais prints do cliente
 - [ ] Faixas "Vamos conversar sobre o seu projeto?" (perfil do arquiteto) e "Precisa de ajuda para o seu projeto?" (Vitrine da loja): o cliente só mandou tirar da aba Serviços (feito); aguardando resposta se tira desses dois
-- [ ] Título "Conheça alguns projetos" na aba Serviços é o texto do cliente; alternativa "Conheça nossos serviços" se ele preferir
+- [✅] Padrão único de título de seção (38px/42px/600, rótulo dourado espaçado, linha dourada curta) aplicado na Vitrine, na aba Serviços ("Conheça nossos serviços", "Do material ao projeto.", "Como funciona"), nas avaliações e no arquiteto (19/12)
 - [ ] Conferir no navegador do cliente as animações da abertura da aba Serviços (o navegador de teste está com "reduzir movimento" ligado)
 - [✔️] Carrossel de avaliações: existe só na aba Sobre da loja (6 demonstrativas, três por vez); a Vitrine não tem avaliações
 

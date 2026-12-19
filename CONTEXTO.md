@@ -114,7 +114,7 @@ Detalhes em `DESIGN.md`.
 - **Vitrine da loja (one page)** mantém o mosaico: "Seleção especial" com 4 cards em linha e "Serviços da loja" (banner "Do material ao projeto" + mosaico de 3, um grande e dois menores). Não é lista: sem "Ver mais" de carregar nem banner no meio.
 - **Listas e diretórios:** 18 cards de início e "Ver mais" (nunca paginação), sem título com contador.
 - **Exceção, aba Serviços da loja** (pedido do cliente): abre com um ritmo completo de **11 cards** (mosaico 1+2, linha de 3, linha de 2 grandes, linha de 3 menores), gap único de 18px, e cada "Ver mais" carrega o próximo ritmo. (Antes do ajuste final chegou a abrir com 6; o valor vigente é 11, constante `PAGE_SIZE` em `StoreServices.tsx`.)
-- **Chips de filtro** centralizados na largura do container dos cards; na aba Serviços o título "Conheça alguns projetos" (texto do cliente) fica centralizado acima deles. Tipos de serviço: Consultoria, Projeto, Obra, Reformas (`TYPE_BY_TITLE`).
+- **Chips de filtro** centralizados na largura do container dos cards; na aba Serviços o título "Conheça nossos serviços" (rótulo "O que fazemos") fica centralizado acima deles, no padrão oficial de título de seção (38px/42px/600, ver DESIGN.md). Tipos de serviço: Consultoria, Projeto, Obra, Reformas (`TYPE_BY_TITLE`).
 - **Sidebars de filtros** (lojas, arquitetos, catálogo): título fixo em cima, botão fixo embaixo, só o miolo rola; "Limpar tudo" só aparece com filtro ativo; botão para encostar ou soltar a barra. Na loja, o topo da barra alinha com o topo do primeiro bloco da aba (`AsideAlign` + `data-aside-anchor`; na aba Serviços a âncora é o cartão de abertura).
 
 **Aba Serviços da loja (`StoreServices.tsx`, `store-services.css`)**
@@ -125,7 +125,7 @@ Detalhes em `DESIGN.md`.
 **Pendências e dúvidas abertas**
 - **Arquiteto one page:** esperando mais prints do cliente.
 - **Faixas parecidas ainda existentes (dúvida aberta, não mexer sem resposta):** "Vamos conversar sobre o seu projeto?" no perfil do arquiteto (`ProfessionalProfilePage.tsx`) e "Precisa de ajuda para o seu projeto?" na Vitrine da loja (`StoreVitrine.tsx`). O cliente só mandou tirar da aba Serviços (feito). Já foi perguntado se tira também desses dois.
-- **Título "Conheça alguns projetos":** é o texto escrito pelo cliente; "Conheça nossos serviços" é a alternativa, se ele preferir.
+- **Título de seção (decidido 19/12):** todos os títulos de seção usam o mesmo padrão, `h2` 38px/42px/600, rótulo dourado espaçado e linha dourada curta (seção "Título de seção" do DESIGN.md). A lista de Serviços chama "Conheça nossos serviços".
 - **Animações da abertura de Serviços:** o navegador de teste está com "reduzir movimento" ligado, então a sequência de entrada não foi vista rodando (só o brilho da curva foi forçado e funciona). Conferir no navegador do cliente.
 - **Carrossel de avaliações:** existe apenas na aba **Sobre** da loja (6 avaliações demonstrativas, três por vez, `StoreReviews` em `StoreProfilePage.tsx`); a Vitrine não tem avaliações.
 - **Dependem do cliente** (seção 8) e **produção** (seção 7): nada começa antes.

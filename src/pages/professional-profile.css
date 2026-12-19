@@ -91,9 +91,9 @@
 .gpa-h2 {
   margin-top: 8px;
   font-family: var(--gpa-display);
-  font-size: 36px;
+  font-size: 38px;
   font-weight: 600;
-  line-height: 1.05;
+  line-height: 42px;
   letter-spacing: -.005em;
   color: #fff;
 }
@@ -400,6 +400,17 @@
 
 .gpa-section-head .gpa-h2 {
   margin-top: 5px;
+}
+
+/* linha dourada curta embaixo do título, igual ao padrão da loja */
+.gpa-section-head .gpa-h2::after {
+  content: '';
+  display: block;
+  width: 58px;
+  height: 4px;
+  margin: 12px auto 0;
+  border-radius: 3px;
+  background: var(--gpa-gold);
 }
 
 .gpa-projects-grid {

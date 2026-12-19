@@ -59,9 +59,9 @@ html[data-theme='dark'] .gps-page .gsv-banner-copy .gpv-kicker {
 .gps-page .gsv-banner h2 {
   margin: 4px 0 0;
   font-family: var(--gps-display);
-  font-size: clamp(32px, 4.6vw, 52px);
-  font-weight: 700;
-  line-height: 1.05;
+  font-size: var(--gps-sec-size);
+  font-weight: 600;
+  line-height: var(--gps-sec-lh);
   color: var(--gps-on-surface);
 }
 
@@ -171,9 +171,9 @@ html[data-theme='dark'] .gps-page .gsv-steps {
 .gps-page .gsv-steps-head h3 {
   margin-top: 2px;
   font-family: var(--gps-display);
-  font-size: clamp(28px, 3.4vw, 38px);
+  font-size: var(--gps-sec-size);
   font-weight: 600;
-  line-height: 1.1;
+  line-height: var(--gps-sec-lh);
   color: #FFFFFF;
 }
 
@@ -357,14 +357,7 @@ html[data-theme='dark'] .gps-page .gsv-steps {
   gap: 16px;
 }
 
-.gps-page .gsv-section-title {
-  text-align: center;
-  font-family: var(--gps-display);
-  font-size: clamp(26px, 3.4vw, 36px);
-  font-weight: 700;
-  line-height: 1.1;
-  color: var(--gps-on-surface);
-}
+/* O título da lista usa o padrão compartilhado .gps-sec-head (definido em store-vitrine.css). */
 
 /* ---------- Lista: ritmo de mosaico 1+2, linha de 3, linha de 2 e linha de 3 menores ---------- */
 

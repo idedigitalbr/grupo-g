@@ -31,6 +31,17 @@ Dourado é acento, não fundo dominante. Estados de sucesso, aviso e erro utiliz
 - Sem dependência de fontes remotas; se as famílias principais não estiverem instaladas, o fallback é aplicado automaticamente.
 - Hierarquia visual: título editorial, subtítulo curto, rótulo, conteúdo funcional. Evitar excesso de caixa alta.
 
+### Título de seção (padrão oficial, 19/12)
+
+Todo título de seção da loja (e, adaptado ao escuro, do arquiteto) segue o mesmo molde, medido no inspetor pelo cliente em "Seleção especial":
+
+- **`h2`, Cormorant Garamond, 38px / line-height 42px / peso 600**, cor `#141210` no modo claro (claro `#F4F0E8` no escuro), centralizado. No desktop é sempre 38px/42px; só em tela pequena encolhe (token `--gps-sec-size: clamp(28px, 5vw, 38px)` e `--gps-sec-lh: 1.105`, definidos em `.gps-page`, `store-profile.css`). Nada de tamanho próprio por seção.
+- **Rótulo** acima: `.gpv-kicker`, 12px, peso 700, caixa alta, espaçamento 0,3em, dourado (`#A47B1B` no claro, `#E5B842` no escuro).
+- **Linha dourada curta** embaixo do título: 58×4px, `#E5B842`, centralizada (`h2::after`).
+- **Como usar:** `<header className="gps-sec-head"><p className="gpv-kicker">Rótulo</p><h2>Título</h2></header>`. O `.gpv-head` (Vitrine) é a mesma coisa, com o link "Ver mais" centralizado logo abaixo.
+- **Já no padrão:** Vitrine (Explore nossas soluções, Veja a nossa estrutura, Seleção especial, Do material ao projeto.), aba Serviços (Do material ao projeto., Como funciona, Conheça nossos serviços), avaliações da aba Sobre e, no arquiteto, `.gpa-h2` (38px/42px/600 + linha dourada nas seções centralizadas).
+- **Fora do padrão de propósito:** títulos sobre foto ou em barras (sidebar "Lojas mais perto de você", cashback, "Nossa História e Trajetória", faixas "Precisa de ajuda...").
+
 ## Componentes
 
 - Marca e topbar: preto obsidiana, logo de referência do Stitch, ações com contraste. Logo sujeito à aprovação oficial.
