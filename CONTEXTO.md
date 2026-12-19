@@ -1,6 +1,6 @@
 # Contexto de trabalho: Grupo G+ (GMAIS PLUS)
 
-Documento de passagem para outra pessoa ou outra conta do Claude continuar o trabalho do mesmo jeito. Snapshot de 18/12/2026 (datas e horas dos commits de hoje).
+Documento de passagem para outra pessoa ou outra conta do Claude continuar o trabalho do mesmo jeito. Snapshot de 18/12/2026, atualizado no fim do dia 19/12/2026 (ver a seção 7.1, que resume todas as decisões de 19/12).
 
 Ler nesta ordem: este arquivo, `CHECKLIST.md`, `DESIGN.md`, `ARCHITECTURE.md`.
 
@@ -41,7 +41,7 @@ Detalhes em `DESIGN.md`.
 
 - **shadcn/ui é o padrão para tudo**, vestido com o tema Premium Gold. Sem segundo estilo visual.
 - **Nada com cara de Windows antigo** (select, checkbox, radio, scrollbar, data): sempre componente ou estilo próprio (`native-ui.css`, `GSelect`).
-- **Listas e diretórios**: 18 cards de início e botão **"Ver mais"** (nunca paginação). `src/pages/LoadMore.tsx`. Com poucos itens, completar com dados de demonstração. **Exceção:** a vitrine one page da loja (aba Vitrine) não é lista: mantém o mosaico (Seleção especial com 4 cards; Serviços da loja com 3, um grande e dois menores), sem banner promocional e sem "Ver mais" de carregar entre seções (19/12, voltou ao layout anterior ao commit 1ae1c5b, mantendo sem preço, badge de categoria e "Saber mais" no hover).
+- **Listas e diretórios**: 18 cards de início e botão **"Ver mais"** (nunca paginação). `src/pages/LoadMore.tsx`. Com poucos itens, completar com dados de demonstração. **Exceção:** a vitrine one page da loja (aba Vitrine) não é lista: mantém o mosaico (Seleção especial com 4 cards; Serviços da loja com 3, um grande e dois menores), sem banner promocional e sem "Ver mais" de carregar entre seções (19/12, voltou ao layout anterior ao commit 1ae1c5b, mantendo sem preço, badge de categoria e "Saber mais" no hover). **Segunda exceção, pedida pelo cliente:** a aba Serviços da loja abre com um ritmo completo de 11 cards (mosaico 1 grande + 2 menores, linha de 3, linha de 2 grandes, linha de 3 menores) e o "Ver mais" carrega o próximo ritmo, sem banner no meio (seção 7.1).
 - Sem título de seção com contador acima das listas; filtros no topo.
 - **Banner promocional a cada 3 linhas** de cards: usar `PromoGrid`; campanhas em `src/data/campaigns.ts`. **Exceção:** as subpáginas da loja (`/lojas/:loja/produtos`, `servicos`, `cupons`, `dicas`, `sobre`) e as de arquiteto (`/profissionais/:nome/...`) não têm banner no meio da lista (pedido do cliente, 19/12); a regra de 18 cards + "Ver mais" continua. Banners seguem só nos diretórios e listas gerais (lojas, arquitetos, catálogo, eventos, dicas gerais).
 - **Fundo creme `#F7E7CC`** no modo claro do site todo (`--gp-page-bg` em `src/pages/theme.css`).
@@ -101,6 +101,34 @@ Detalhes em `DESIGN.md`.
 - Mais prints do perfil do arquiteto devem chegar.
 - Produção (nada feito): backend, login real, banco, e-mail e WhatsApp, chat, pagamentos, logs, backups, domínio e hospedagem.
 
+## 7.1 Decisões de 19/12 em resumo (para retomar sem perguntar de novo)
+
+**Regras de produto e conteúdo**
+- **Sem preço em lugar nenhum** (cards, produto, seleção, janela da loja, cupons, "Sob consulta"): o grupo não trabalha com preços. Cupom só em percentual ou benefício.
+- **Categoria sempre em badge fina** (`CategoryBadge`, pílula de 18px; sobre foto escura usa `onPhoto`). Exceção nova: nos cards de foto da lista de Serviços a badge saiu de cima da foto (a categoria já está nos chips); o card mostra só título e subtítulo curto.
+- **Botões e setas só no hover** (e no foco por teclado), sempre visíveis no toque/celular: botões de ação dos cards e a setinha redonda dos cards de foto (`.gpv-material-go`). Regras em `src/pages/interactions.css`; card novo entra nas listas desse arquivo.
+- **Banners de publicidade só nos diretórios e listas gerais** (lojas, arquitetos, catálogo, eventos, dicas gerais). **Não há banner** nas subpáginas da loja (Produtos, Serviços, Cupons, Dicas, Sobre) nem nas do arquiteto; a regra de 18 cards + "Ver mais" continua nelas. Banner a cada 3 linhas continua sendo `PromoGrid`.
+- **Fundo creme `#F7E7CC`** no modo claro do site todo; header sempre escuro.
+
+**Listas e vitrine**
+- **Vitrine da loja (one page)** mantém o mosaico: "Seleção especial" com 4 cards em linha e "Serviços da loja" (banner "Do material ao projeto" + mosaico de 3, um grande e dois menores). Não é lista: sem "Ver mais" de carregar nem banner no meio.
+- **Listas e diretórios:** 18 cards de início e "Ver mais" (nunca paginação), sem título com contador.
+- **Exceção, aba Serviços da loja** (pedido do cliente): abre com um ritmo completo de **11 cards** (mosaico 1+2, linha de 3, linha de 2 grandes, linha de 3 menores), gap único de 18px, e cada "Ver mais" carrega o próximo ritmo. (Antes do ajuste final chegou a abrir com 6; o valor vigente é 11, constante `PAGE_SIZE` em `StoreServices.tsx`.)
+- **Chips de filtro** centralizados na largura do container dos cards; na aba Serviços o título "Conheça alguns projetos" (texto do cliente) fica centralizado acima deles. Tipos de serviço: Consultoria, Projeto, Obra, Reformas (`TYPE_BY_TITLE`).
+- **Sidebars de filtros** (lojas, arquitetos, catálogo): título fixo em cima, botão fixo embaixo, só o miolo rola; "Limpar tudo" só aparece com filtro ativo; botão para encostar ou soltar a barra. Na loja, o topo da barra alinha com o topo do primeiro bloco da aba (`AsideAlign` + `data-aside-anchor`; na aba Serviços a âncora é o cartão de abertura).
+
+**Aba Serviços da loja (`StoreServices.tsx`, `store-services.css`)**
+- Ordem: cartão de abertura, título + chips, lista, e a aba termina na lista (sem faixa final "Vamos conversar sobre o seu projeto?", pedido do cliente).
+- **Cartão de abertura** (referência do cliente): metade de cima clara com a planta esfumada e "Do material ao projeto." centralizado; embaixo um painel escuro com borda curva em onda (SVG, fio dourado e brilho que percorre) e "Como funciona" em 4 passos ligados por fio dourado. Entrada com fade e subida, passos em sequência, fio que se desenha, ícones com zoom e glow no hover. Sem animação com `prefers-reduced-motion`. No tema escuro o painel fica mais fundo que a metade de cima.
+- **Cards da lista e do mosaico** (referência do cliente): foto clara e grande, cantos de 22px, degradê escuro firme só na base (até ~48%), só o título em destaque (branco, negrito) e subtítulo curto apagado, seta redonda só no hover. Proporções 2,1:1 na linha de 2 e 1,46:1 na de 3, iguais às da referência (1,5:1 no celular).
+
+**Pendências e dúvidas abertas**
+- **Arquiteto one page:** esperando mais prints do cliente.
+- **Faixas parecidas ainda existentes (dúvida aberta, não mexer sem resposta):** "Vamos conversar sobre o seu projeto?" no perfil do arquiteto (`ProfessionalProfilePage.tsx`) e "Precisa de ajuda para o seu projeto?" na Vitrine da loja (`StoreVitrine.tsx`). O cliente só mandou tirar da aba Serviços (feito). Já foi perguntado se tira também desses dois.
+- **Título "Conheça alguns projetos":** é o texto escrito pelo cliente; "Conheça nossos serviços" é a alternativa, se ele preferir.
+- **Animações da abertura de Serviços:** o navegador de teste está com "reduzir movimento" ligado, então a sequência de entrada não foi vista rodando (só o brilho da curva foi forçado e funciona). Conferir no navegador do cliente.
+- **Carrossel de avaliações:** existe apenas na aba **Sobre** da loja (6 avaliações demonstrativas, três por vez, `StoreReviews` em `StoreProfilePage.tsx`); a Vitrine não tem avaliações.
+- **Dependem do cliente** (seção 8) e **produção** (seção 7): nada começa antes.
 ## 8. Aguardando o cliente
 
 - Vídeo real do tour da loja e fotos em boa resolução.
