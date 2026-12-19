@@ -29,14 +29,6 @@ export function setSavedTheme(mode: ThemeMode): void {
   }
 }
 
-export function clearSavedTheme(): void {
-  try {
-    localStorage.removeItem(THEME_STORAGE_KEY);
-  } catch {
-    // Ignora ambientes sem acesso ao armazenamento local.
-  }
-}
-
 export function syncThemeToggleElements(mode: ThemeMode): void {
   if (typeof document === 'undefined') return;
   const isDark = mode === 'dark';
