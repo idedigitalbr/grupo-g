@@ -1,6 +1,6 @@
 /*
  * Base do shadcn/ui. Não há segunda identidade visual: as cores do shadcn apontam para os tokens
- * Premium Gold (assets/css/premium.css), que já mudam no tema escuro.
+ * Premium Gold (src/styles/premium.css), que já mudam no tema escuro.
  * Sem preflight (o reset do Tailwind quebraria o CSS existente) e com prefixo `tw:` para não
  * disputar nomes de classe com o CSS já compilado.
  */

@@ -1,13 +1,7 @@
-/*
- * Entrada única do CSS global.
- * Importar ../assets/css/*.css direto no main.tsx quebra o `npm run dev`:
- * existem cópias em public/assets/css/, e o Vite serve a cópia pública
- * (text/css) no lugar do módulo, deixando a página em branco.
- * Via @import, o Vite resolve e embute os arquivos sem conflito de URL.
- */
-@import '../assets/css/tailwind.css';
-@import '../assets/css/styles.css';
-@import '../assets/css/premium.css';
+/* Entrada única do CSS global (Tailwind compilado, base herdada e tokens Premium Gold). */
+@import './styles/tailwind.css';
+@import './styles/styles.css';
+@import './styles/premium.css';
 
 /*
  * Layout: espaço padrão entre o conteúdo e a barra lateral (sidebar)

@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 import { Slot } from "radix-ui"
 
-/* Botão do shadcn/ui vestido com o Premium Gold (classes `pill-*` de assets/css). */
+/* Botão do shadcn/ui vestido com o Premium Gold (classes `pill-*` de src/styles). */
 const buttonVariants = cva("", {
   variants: {
     variant: {

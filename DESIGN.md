@@ -1,6 +1,6 @@
 # Grupo G+ — Premium Gold (Design System consolidado)
 
-Referência principal: `grupo_g_design_system.md`, incluído no ZIP do Google Stitch (o arquivo não se chamava literalmente DESIGN.md). Este documento registra os padrões adotados na V3. Os tokens ficam em `assets/css/premium.css`, sobre `assets/css/styles.css` e o Tailwind compilado, todos carregados por `src/global-styles.css`. O tema claro/escuro fica em `src/pages/theme.css` e o shadcn/ui em `src/shadcn.css`.
+Referência principal: `grupo_g_design_system.md`, incluído no ZIP do Google Stitch (o arquivo não se chamava literalmente DESIGN.md). Este documento registra os padrões adotados na V3. Os tokens ficam em `src/styles/premium.css`, sobre `src/styles/styles.css` e o Tailwind compilado, todos carregados por `src/global-styles.css`. O tema claro/escuro fica em `src/pages/theme.css` e o shadcn/ui em `src/shadcn.css`.
 
 ## Paleta e hierarquia
 

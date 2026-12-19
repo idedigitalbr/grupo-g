@@ -27,7 +27,7 @@ A migração para React terminou: o motor JavaScript antigo foi removido.
 
 ## shadcn/ui
 
-Padrão de componentes do projeto, em `src/components/ui/` (configuração em `components.json`; adicionar com `npx shadcn@latest add <nome>`). Os componentes são vestidos com o Premium Gold (classes de `assets/css`), sem segunda identidade visual. O Tailwind roda pelo plugin do Vite, sem preflight e com prefixo `tw:` (`src/shadcn.css`). Botões usam `Button` (variante `bare` quando a tela dá o estilo), campos `Input`/`Textarea`, opções redondas `RadioGroup`, caixas `Checkbox`, barras `Slider`. Menus suspensos usam o `GSelect`: a lista simples é o `Select` do Radix (`ui/select.tsx`) e o mega menu é um modal próprio. Formulários usam React Hook Form e Zod.
+Padrão de componentes do projeto, em `src/components/ui/` (configuração em `components.json`; adicionar com `npx shadcn@latest add <nome>`). Os componentes são vestidos com o Premium Gold (classes de `src/styles`), sem segunda identidade visual. O Tailwind roda pelo plugin do Vite, sem preflight e com prefixo `tw:` (`src/shadcn.css`). Botões usam `Button` (variante `bare` quando a tela dá o estilo), campos `Input`/`Textarea`, opções redondas `RadioGroup`, caixas `Checkbox`, barras `Slider`. Menus suspensos usam o `GSelect`: a lista simples é o `Select` do Radix (`ui/select.tsx`) e o mega menu é um modal próprio. Formulários usam React Hook Form e Zod.
 
 ## Dados de demonstração
 
