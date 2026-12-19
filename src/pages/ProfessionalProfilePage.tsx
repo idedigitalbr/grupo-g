@@ -8,8 +8,7 @@ import { CouponTicket, COUPON_PAGE_SIZE } from '../components/CouponTicket';
 import { EXTRA_COUPONS, EXTRA_PROJECTS, EXTRA_SERVICES } from '../data/professionalDemo';
 import { LoadMoreButton, useListLimit } from './LoadMore';
 import ProfessionalCard from '../components/ProfessionalCard';
-import CategoryBadge from '../components/CategoryBadge';
-import StoreVitrine, { type VitrineItem } from './StoreVitrine';
+import { StoreTour } from './StoreVitrine';
 import StoreServices, { ServiceChips, type ServiceItem } from './StoreServices';
 import StoreAbout from './StoreAbout';
 import StoreCardModal, { type CardDetail } from './StoreCardModal';
@@ -26,6 +25,12 @@ function Ico({ children, className }: { children: ReactNode; className?: string 
 }
 
 const ArrowRightIcon = () => <Ico><path d="M4 12h15" /><path d="m13 6 6 6-6 6" /></Ico>;
+const HomeIcon = () => <Ico><path d="m3 10 9-7 9 7" /><path d="M5 9v11h14V9" /><path d="M10 20v-6h4v6" /></Ico>;
+const BuildingIcon = () => <Ico><rect x="4" y="3" width="16" height="18" rx="1.5" /><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2" /><path d="M10 21v-3h4v3" /></Ico>;
+const SofaIcon = () => <Ico><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3" /><path d="M3 11a2 2 0 0 1 2 2v3h14v-3a2 2 0 0 1 2-2" /><path d="M5 19v-3M19 19v-3" /></Ico>;
+const HardHatIcon = () => <Ico><path d="M4 16a8 8 0 0 1 16 0" /><path d="M2 16h20v3H2z" /><path d="M9 9V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3" /></Ico>;
+const BulbIcon = () => <Ico><path d="M9 18h6" /><path d="M10 21h4" /><path d="M12 3a6 6 0 0 0-3.8 10.6c.7.6 1.1 1.5 1.1 2.4h5.4c0-.9.4-1.8 1.1-2.4A6 6 0 0 0 12 3Z" /></Ico>;
+const LayersIcon = () => <Ico><path d="m12 3 9 5-9 5-9-5z" /><path d="m3 13 9 5 9-5" /><path d="m3 17 9 5 9-5" /></Ico>;
 
 /* ---------- Dados da página ---------- */
 
@@ -35,7 +40,7 @@ const FEATURED_PROJECT_IDS = ['PF-02', 'PF-01', 'PF-05', 'PF-06', 'PF-04'];
 /* "produtos" segue como endereço da aba Serviços (links antigos); "portfolio" abre a aba Projetos */
 const TABS = [
   { slug: 'vitrine', label: 'Vitrine' },
-  { slug: 'projetos', label: 'Projetos' },
+  { slug: 'projetos', label: 'Portfólio de Projetos' },
   { slug: 'produtos', label: 'Serviços' },
   { slug: 'cupons', label: 'Cupons' },
   { slug: 'dicas', label: 'Dicas' },
@@ -43,12 +48,12 @@ const TABS = [
 ] as const;
 
 const SERVICE_ROWS = [
-  { label: 'Projetos Residenciais', note: 'Casas, apartamentos e áreas externas.' },
-  { label: 'Projetos Comerciais', note: 'Lojas, escritórios e espaços corporativos.' },
-  { label: 'Design de Interiores', note: 'Ambientes, mobiliário e curadoria.' },
-  { label: 'Reforma e Ampliação', note: 'Acompanhamento técnico de obra.' },
-  { label: 'Projeto Luminotécnico', note: 'Luz natural e artificial por ambiente.' },
-  { label: 'Consultoria Arquitetônica', note: 'Orientação pontual para o seu projeto.' },
+  { label: 'Projetos Residenciais', icon: <HomeIcon />, note: 'Casas, apartamentos e áreas externas.' },
+  { label: 'Projetos Comerciais', icon: <BuildingIcon />, note: 'Lojas, escritórios e espaços corporativos.' },
+  { label: 'Design de Interiores', icon: <SofaIcon />, note: 'Ambientes, mobiliário e curadoria.' },
+  { label: 'Reforma e Ampliação', icon: <HardHatIcon />, note: 'Acompanhamento técnico de obra.' },
+  { label: 'Projeto Luminotécnico', icon: <BulbIcon />, note: 'Luz natural e artificial por ambiente.' },
+  { label: 'Consultoria Arquitetônica', icon: <LayersIcon />, note: 'Orientação pontual para o seu projeto.' },
 ];
 
 const SERVICE_PHOTOS = ['05', '00', '07', '19', '15', '14', '08', '18', '03', '16', '01', '22', '09', '24', '11', '26', '02', '20', '12', '27', '06', '13', '17', '21', '04', '23'];
@@ -94,6 +99,21 @@ function buildProjects(item: ProfessionalRecord, projects: PortfolioRecord[], va
   }));
 }
 
+const SERVICE_ICON: Record<string, ReactNode> = {
+  Residencial: <HomeIcon />,
+  Comercial: <BuildingIcon />,
+  'Obra e reforma': <HardHatIcon />,
+  Técnico: <BulbIcon />,
+  Consultoria: <LayersIcon />,
+};
+
+const HOW_STEPS = [
+  { title: 'Briefing', text: 'Entendemos suas necessidades, rotina e preferências.', icon: <Ico><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z" /><path d="M9 11h6M9 14h4" /></Ico> },
+  { title: 'Proposta', text: 'Apresentamos a solução ideal, com escopo e cronograma.', icon: <Ico><path d="M7 3h7l5 5v13H7z" /><path d="M14 3v5h5" /><path d="M10 13h6M10 17h6" /></Ico> },
+  { title: 'Desenvolvimento', text: 'Criamos o projeto, com definições e acompanhamentos.', icon: <Ico><path d="M4 20h4L19 9l-4-4L4 16z" /><path d="m13 7 4 4" /></Ico> },
+  { title: 'Entrega', text: 'Você recebe o projeto final, pronto para ser executado.', icon: <Ico><path d="m5 12 5 5 9-10" /></Ico> },
+];
+
 function badgeOf(name: string) {
   const words = name.split(/\s+/).filter(Boolean);
   const initials = words.length > 1 ? `${words[0][0]}${words[words.length - 1][0]}` : name.slice(0, 2);
@@ -125,10 +145,9 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
   const routeTab = tab === 'portfolio' ? 'projetos' : tab;
   const activeTab = TABS.some((item) => item.slug === routeTab) ? routeTab : 'vitrine';
   const [detail, setDetail] = useState<CardDetail | null>(null);
-  const [serviceType, setServiceType] = useState('Todos');
   const [projectCategory, setProjectCategory] = useState('Todos');
-  const projectsLimit = useListLimit(`${id}|${activeTab}|${projectCategory}`);
   const couponsLimit = useListLimit(id, COUPON_PAGE_SIZE);
+  const servicesLimit = useListLimit(id, 6);
   const tipsLimit = useListLimit(id);
 
   if (!data || !professional) {
@@ -157,8 +176,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
   const contact = 'request-professional';
 
   /* Projetos: fazem o papel dos produtos da loja */
-  const featured: VitrineItem[] = buildProjects(professional, data.portfolioProjects, 'featured')
-    .map((project) => ({ id: project.id, eyebrow: project.category, title: project.title, text: project.description, image: project.image }));
+  const featured = buildProjects(professional, data.portfolioProjects, 'featured');
   const allProjects: DisplayProject[] = [
     ...buildProjects(professional, data.portfolioProjects, 'full'),
     ...EXTRA_PROJECTS.map((item, index) => ({
@@ -170,9 +188,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
       image: `assets/img/stitch/photo-${item.photo}.webp`,
     })),
   ];
-  const projectCategories = ['Todos', ...Array.from(new Set(allProjects.map((item) => item.category)))];
-  const activeProjectCategory = projectCategories.includes(projectCategory) ? projectCategory : 'Todos';
-  const visibleProjects = activeProjectCategory === 'Todos' ? allProjects : allProjects.filter((item) => item.category === activeProjectCategory);
+  const projectItems: ServiceItem[] = allProjects.map((item) => ({ id: item.id, title: item.title, category: item.category, description: item.description, image: item.image }));
 
   /* Serviços: mesma grade em ritmo da loja */
   const services: ServiceItem[] = [...SERVICE_ROWS, ...EXTRA_SERVICES].map((item, index) => ({
@@ -187,7 +203,6 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
   /* Cupons */
   const ownCoupons = data.coupons.filter((item) => item.store === professional.id && item.status === 'Ativo');
   const coupons: { id: string; name: string; rule: string; validity: string; code?: string }[] = [...ownCoupons, ...EXTRA_COUPONS];
-  const welcomeCode = coupons.find((item) => item.code)?.code || 'GPLUS5OFF';
 
   /* Sobre: a ficha do profissional no formato da ficha da loja */
   const record: StoreRecord = {
@@ -228,102 +243,138 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
           </div>
         </nav>
 
+        {activeTab === 'vitrine' && (
+          <>
+            <section className="gpa-about" aria-labelledby="gpa-about-title">
+              <div className="gpa-container gpa-about-grid">
+                <div className="gpa-about-copy">
+                  <span className="gpa-kicker">APRESENTAÇÃO</span>
+                  <h2 className="gpa-h2" id="gpa-about-title">Sobre o profissional</h2>
+                  <p className="gpa-about-text">{professional.description}</p>
+                  <p className="gpa-about-note">Perfil demonstrativo · informações sujeitas à validação do G+.</p>
+                </div>
+                <span className="gpa-about-divider" aria-hidden="true" />
+                <div className="gpa-services">
+                  <span className="gpa-kicker">SERVIÇOS</span>
+                  <h3 className="gpa-services-title">especialidades</h3>
+                  <ul className="gpa-services-grid">
+                    {SERVICE_ROWS.map((tile) => (
+                      <li className="gpa-service-tile" key={tile.label}>
+                        <span className="gpa-service-icon">{tile.icon}</span>
+                        <span>{tile.label}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </section>
+
+            <section className="gpa-projects" aria-labelledby="gpa-projects-title">
+              <div className="gpa-container">
+                <header className="gpa-section-head">
+                  <span className="gpa-kicker">PROJETOS EM DESTAQUE</span>
+                  <h2 className="gpa-h2" id="gpa-projects-title">Conheça alguns projetos</h2>
+                </header>
+                <div className="gpa-projects-grid">
+                  {featured.map((project, index) => (
+                    <a className={`gpa-project-card${index < 2 ? ' is-large' : ''}`} href={`${home}/projetos`} key={project.id}>
+                      <img src={assetUrl(project.image)} alt="" loading="lazy" />
+                      <span className="gpa-project-shade" aria-hidden="true" />
+                      <span className="gpa-project-info">
+                        <strong>{project.title}</strong>
+                        <small>{project.subtitle}</small>
+                      </span>
+                      <span className="gpa-project-arrow" aria-hidden="true"><ArrowRightIcon /></span>
+                    </a>
+                  ))}
+                </div>
+                <div className="gpa-projects-more">
+                  <a className="gpa-pill-outline" href={`${home}/projetos`}>Ver todos os projetos <ArrowRightIcon /></a>
+                </div>
+              </div>
+            </section>
+
+            <div className="gps-page gpa-shop gpa-shop-tour">
+              <section className="gps-container gpa-tour" aria-labelledby="gpa-tour-title">
+                <header className="gpa-section-head">
+                  <span className="gpa-kicker">CONHEÇA MAIS</span>
+                  <h2 className="gpa-h2" id="gpa-tour-title">Veja o nosso escritório</h2>
+                  <a className="gps-link-all" href={`${home}/sobre`}><span>Ver mais</span><ArrowRightIcon /></a>
+                </header>
+                <StoreTour text={{ first: 'Tour pelo', second: 'nosso escritório', dialog: 'Tour pelo escritório', label: `Tour em vídeo pelo escritório de ${professional.name}` }} />
+              </section>
+            </div>
+          </>
+        )}
+
+        {activeTab !== 'vitrine' && (
         <div className="gps-page gpa-shop">
           <div className="gps-container gps-main-grid">
             {activeTab === 'projetos' && (
-              <div className="gps-filter-chips" role="group" aria-label="Filtrar projetos por categoria">
-                {projectCategories.map((category) => {
-                  const count = category === 'Todos' ? allProjects.length : allProjects.filter((item) => item.category === category).length;
-                  const active = activeProjectCategory === category;
-                  return (
-                    <Button variant="bare" key={category} type="button" aria-pressed={active} className={`gps-chip-btn${active ? ' is-active' : ''}`} onClick={() => setProjectCategory(category)}>
-                      <span>{category}</span>
-                      <span className="gps-chip-count" aria-hidden="true">{count}</span>
-                    </Button>
-                  );
-                })}
-              </div>
-            )}
-
-            {activeTab === 'produtos' && (
-              <ServiceChips catalog={services} type={serviceType} onType={setServiceType} getType={serviceTypeOf} label="Filtrar serviços do profissional" />
+              <ServiceChips catalog={projectItems} type={projectCategory} onType={setProjectCategory} getType={serviceTypeOf} label="Filtrar projetos por categoria" />
             )}
 
             <div className="gps-main-col">
-              {activeTab === 'vitrine' && (
+              {activeTab === 'projetos' && (
                 <>
-                  <StoreVitrine
-                    storeId={professional.id}
+                  <h2 className="sr-only">Portfólio de Projetos</h2>
+                  <StoreServices
+                    storeId={`${professional.id}-projetos`}
                     storeName={professional.name}
-                    products={[]}
-                    favorites={data.favorites}
-                    onCategory={() => undefined}
+                    items={projectItems}
+                    type={projectCategory}
                     onOpen={setDetail}
-                    profile={{ home, projects: featured }}
+                    getType={serviceTypeOf}
+                    showSteps={false}
+                    label="Portfólio de Projetos"
+                    detailKind="service"
                   />
-                  <section className="gps-coupon-grid" aria-label="Cupons do profissional">
-                    <CouponTicket
-                      tag="Boas-vindas"
-                      title="Cupom de Boas-Vindas"
-                      rule="Condição especial no primeiro projeto"
-                      validity="Sem vencimento"
-                      code={welcomeCode}
-                      headline={{ big: '5%', small: 'OFF' }}
-                    />
-                    <CouponTicket
-                      tag="Cashback G+"
-                      title="Cashback em compras indicadas"
-                      rule="Até 10% de cashback nas lojas G+ indicadas no projeto"
-                      validity="Sem vencimento"
-                      link={{ href: `${home}/cupons`, label: 'Saiba mais' }}
-                      headline={{ big: '10%', small: 'CASHBACK' }}
-                    />
-                  </section>
                 </>
               )}
 
-              {activeTab === 'projetos' && (
-                <section className="gps-tab-panel" aria-labelledby="gpa-projetos-heading">
-                  <h2 id="gpa-projetos-heading" className="sr-only">Projetos do profissional</h2>
-                  <div className="gps-catalog-grid">
-                    {visibleProjects.slice(0, projectsLimit.limit).map((item) => {
-                      const open = () => setDetail({ image: assetUrl(item.image), eyebrow: item.category, title: item.title, text: item.description, kind: 'service' });
-                      return (
-                        <article className="gps-catalog-card" key={item.id} onClick={(event) => { if (!(event.target as HTMLElement).closest('a, button')) open(); }}>
-                          <Button variant="bare" type="button" className="gps-catalog-photo" aria-label={`Ver detalhes de ${item.title}`} aria-haspopup="dialog" onClick={open}>
-                            <img src={assetUrl(item.image)} alt={item.title} loading="lazy" />
-                          </Button>
-                          <div className="gps-catalog-body">
-                            <CategoryBadge>{item.category}</CategoryBadge>
-                            <h3><Button variant="bare" type="button" className="gps-title-btn" aria-haspopup="dialog" onClick={open}>{item.title}</Button></h3>
-                            <p className="gps-catalog-desc">{item.description}</p>
-                            <div className="gps-catalog-actions">
-                              <Button variant="bare" type="button" className="gps-btn-gold" aria-haspopup="dialog" onClick={open}>Ver detalhes</Button>
-                              <Button variant="bare" type="button" className="gps-btn-soft" data-action={contact} data-id={professional.id}>
-                                <span>Quero um assim</span>
-                                <ArrowRightIcon />
-                              </Button>
-                            </div>
-                          </div>
-                        </article>
-                      );
-                    })}
-                  </div>
-                  {visibleProjects.length > projectsLimit.limit && <LoadMoreButton onClick={projectsLimit.more} />}
-                </section>
-              )}
-
               {activeTab === 'produtos' && (
-                <StoreServices
-                  storeId={professional.id}
-                  storeName={professional.name}
-                  items={services}
-                  type={serviceType}
-                  onOpen={setDetail}
-                  getType={serviceTypeOf}
-                  label="Serviços do profissional"
-                  detailKind="service"
-                />
+                <section className="gpa-svc" aria-labelledby="gpa-svc-title">
+                  <header className="gpa-svc-head">
+                    <span className="gpa-kicker">SERVIÇOS</span>
+                    <h2 className="gpa-h2" id="gpa-svc-title">Serviços</h2>
+                    <p>Soluções completas em arquitetura e interiores, com foco em bem-estar, funcionalidade e personalidade.</p>
+                  </header>
+                  <ul className="gpa-svc-list">
+                    {services.slice(0, servicesLimit.limit).map((item) => (
+                      <li key={item.id}>
+                        <Button
+                          variant="bare"
+                          type="button"
+                          className="gpa-svc-card"
+                          aria-haspopup="dialog"
+                          onClick={() => setDetail({ image: assetUrl(item.image), eyebrow: item.category, title: item.title, text: item.description, kind: 'service' })}
+                        >
+                          <span className="gpa-svc-icon">{SERVICE_ICON[item.category] ?? <LayersIcon />}</span>
+                          <span className="gpa-svc-copy">
+                            <strong>{item.title}</strong>
+                            <span>{item.description}</span>
+                          </span>
+                          <img className="gpa-svc-img" src={assetUrl(item.image)} alt="" loading="lazy" />
+                        </Button>
+                      </li>
+                    ))}
+                  </ul>
+                  {services.length > servicesLimit.limit && <LoadMoreButton onClick={servicesLimit.more} />}
+
+                  <section className="gpa-how" aria-labelledby="gpa-how-title">
+                    <span className="gpa-kicker">COMO FUNCIONA</span>
+                    <h2 className="gpa-h2" id="gpa-how-title">Como funciona</h2>
+                    <ol className="gpa-how-steps">
+                      {HOW_STEPS.map((step, index) => (
+                        <li key={step.title}>
+                          <span className="gpa-how-icon">{step.icon}</span>
+                          <strong>{index + 1}. {step.title}</strong>
+                          <span>{step.text}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  </section>
+                </section>
               )}
 
               {activeTab === 'cupons' && (
@@ -390,6 +441,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
             </div>
           </div>
         </div>
+        )}
 
         <CtaBanner id={professional.id} />
       </main>

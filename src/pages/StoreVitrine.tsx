@@ -48,7 +48,7 @@ const clock = (seconds: number) => {
 const TOUR_VIDEO = 'assets/video/hero-topo-gmais.mp4';
 
 /* Textos do tour; o perfil do arquiteto troca "loja" por "escritório". */
-type TourText = { first: string; second: string; dialog: string; label: string };
+export type TourText = { first: string; second: string; dialog: string; label: string };
 
 const TourTitle = ({ text }: { text: TourText }) => <span className="gpv-tour-title">{text.first}<br />{text.second}</span>;
 
@@ -117,7 +117,7 @@ function TourPlayer({ label }: { label: string }) {
 }
 
 /* Capa do tour: o clique abre o vídeo numa janela quase em tela cheia. */
-function StoreTour({ text }: { text: TourText }) {
+export function StoreTour({ text }: { text: TourText }) {
   const [duration, setDuration] = useState(0);
 
   return (

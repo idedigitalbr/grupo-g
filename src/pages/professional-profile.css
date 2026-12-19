@@ -1166,3 +1166,41 @@ html body .gpd-pro-hero .gpd-card-body > * {
     width: min(942px, calc(100% - 48px));
   }
 }
+
+/* Aba Serviços do arquiteto: lista simples (ícone, texto e foto à direita) e "Como funciona" em 4 passos */
+.gpa-svc { display: flex; flex-direction: column; gap: 22px; }
+.gpa-svc-head p { max-width: 460px; margin: 6px 0 0; color: #C4BCB0; font-size: 15px; line-height: 1.55; }
+.gpa-svc-list { display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.gpa-svc-card {
+  display: grid; grid-template-columns: 96px minmax(0, 1fr) minmax(0, 42%); align-items: stretch;
+  width: 100%; min-height: 134px; padding: 0; overflow: hidden; text-align: left; cursor: pointer;
+  border: 1px solid #2A241C; border-radius: 14px; background: #120F0C; color: #F4EFE6;
+  transition: border-color .2s ease, transform .2s ease;
+}
+.gpa-svc-card:hover, .gpa-svc-card:focus-visible { border-color: rgba(229, 184, 66, .55); transform: translateY(-2px); }
+.gpa-svc-icon { display: grid; place-items: center; color: var(--gpa-gold, #E5B842); position: relative; }
+.gpa-svc-icon svg { width: 34px; height: 34px; }
+.gpa-svc-icon::after { content: ''; position: absolute; right: 0; top: 22%; bottom: 22%; width: 1px; background: var(--gpa-gold, #E5B842); opacity: .7; }
+.gpa-svc-copy { display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 18px 24px; }
+.gpa-svc-copy strong { font-family: var(--gpa-display, 'Cormorant Garamond', Georgia, serif); font-size: 28px; font-weight: 500; line-height: 1.1; }
+.gpa-svc-copy span { color: #C4BCB0; font-size: 14px; line-height: 1.5; }
+.gpa-svc-img { width: 100%; height: 100%; object-fit: cover; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%); mask-image: linear-gradient(90deg, transparent 0%, #000 22%); }
+.gpa-how { margin-top: 20px; }
+.gpa-how-steps { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 22px 0 0; padding: 0; list-style: none; text-align: center; }
+.gpa-how-steps::before { content: ''; position: absolute; top: 20px; left: 12.5%; right: 12.5%; height: 1px; background: var(--gpa-gold, #E5B842); opacity: .8; }
+.gpa-how-steps li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.gpa-how-icon { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 6px; border: 1.5px solid var(--gpa-gold, #E5B842); border-radius: 50%; background: #0D0C0A; color: var(--gpa-gold, #E5B842); }
+.gpa-how-icon svg { width: 18px; height: 18px; }
+.gpa-how-steps strong { color: #F4EFE6; font-size: 15px; }
+.gpa-how-steps span:last-child { color: #C4BCB0; font-size: 13px; line-height: 1.5; }
+html[data-theme='light'] .gpa-svc-card { background: #FFFFFF; border-color: #E2DACB; color: #141210; }
+html[data-theme='light'] :is(.gpa-svc-copy span, .gpa-svc-head p, .gpa-how-steps span:last-child) { color: #635C52; }
+html[data-theme='light'] .gpa-how-steps strong { color: #141210; }
+html[data-theme='light'] .gpa-how-icon { background: #FAF8F4; }
+@media (max-width: 720px) {
+  .gpa-svc-card { grid-template-columns: 64px minmax(0, 1fr); }
+  .gpa-svc-img { display: none; }
+  .gpa-svc-copy strong { font-size: 22px; }
+  .gpa-how-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 26px; }
+  .gpa-how-steps::before { display: none; }
+}
