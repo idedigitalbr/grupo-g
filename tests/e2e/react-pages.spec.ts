@@ -579,10 +579,10 @@ test('página da loja segue o layout da vitrine do print em desktop e celular', 
 
   // Cupons & Cashback
   await expect(page.getByText('Cupom de Boas-Vindas')).toBeVisible();
-  await expect(page.getByText('5% OFF', { exact: true }).first()).toBeVisible();
-  await page.getByRole('button', { name: 'Pegar cupom' }).first().click();
-  await expect(page.getByRole('button', { name: /Copiado:/ })).toBeVisible();
-  await expect(page.getByText('até 10%')).toBeVisible();
+  await expect(page.locator('.gt-ticket .gt-big').first()).toHaveText('5%');
+  await page.getByRole('button', { name: 'Copiar código' }).first().click();
+  await expect(page.getByRole('button', { name: /Copiado!/ })).toBeVisible();
+  await expect(page.getByText('Até 10% em compras da loja')).toBeVisible();
 
   // Avaliações ficam só na aba Sobre
   await expect(page.locator('.gps-review-card')).toHaveCount(0);

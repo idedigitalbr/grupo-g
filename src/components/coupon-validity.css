@@ -23,10 +23,6 @@
 
 .coupon-validity svg { flex: none; color: #c99716; }
 
-/* Cards de cupom da loja: selo e validade quebram de linha sem amassar */
-.gps-coupon-top { flex-wrap: wrap; }
-.gps-coupon-badge { white-space: nowrap; }
-
 .coupon-validity-label {
   font-size: 10.5px;
   font-weight: 700;

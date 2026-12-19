@@ -168,27 +168,6 @@
   flex: none;
 }
 
-.gps-btn-dark-muted {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 30px;
-  padding: 6px 16px;
-  border: 1px solid rgba(236, 200, 101, 0.4);
-  border-radius: 9999px;
-  background: var(--gps-secondary-muted);
-  color: var(--gps-on-secondary-muted);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 16px;
-  transition: background 150ms ease-out;
-}
-
-.gps-btn-dark-muted:hover {
-  background: var(--gps-secondary-card);
-}
-
 .gps-btn-whatsapp {
   display: inline-flex;
   align-items: center;
@@ -574,111 +553,6 @@
 .gps-link-all svg {
   width: 14px;
   height: 14px;
-}
-
-/* ---------- 3. Cupons & Cashback ---------- */
-
-.gps-promos-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
-  align-items: stretch;
-}
-
-@media (min-width: 600px) {
-  .gps-promos-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.gps-promo-card {
-  position: relative;
-  overflow: hidden;
-  border-radius: 16px;
-  background: linear-gradient(135deg, #0E0D0B 0%, #171512 100%);
-  padding: 16px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  box-shadow: 0 2px 8px rgba(14, 13, 11, 0.12);
-}
-
-.gps-promo-copy {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.gps-promo-title {
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 18px;
-  color: #FFFFFF;
-}
-
-.gps-promo-value {
-  margin-top: 2px;
-  font-family: var(--gps-display);
-  font-size: 30px;
-  font-weight: 600;
-  line-height: 34px;
-  letter-spacing: -0.3px;
-  color: var(--gps-primary);
-  font-variant-numeric: tabular-nums;
-}
-
-.gps-promo-sub {
-  margin-bottom: 12px;
-  font-size: 12px;
-  line-height: 16px;
-  color: var(--gps-on-dark-muted);
-}
-
-.gps-promo-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 30px;
-  padding: 6px 16px;
-  border: 0;
-  border-radius: 9999px;
-  background: var(--gps-primary);
-  color: var(--gps-on-primary);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 16px;
-  transition: filter 150ms ease-out;
-}
-
-.gps-promo-btn svg {
-  width: 13px;
-  height: 13px;
-  flex: none;
-}
-
-.gps-promo-btn:hover {
-  filter: brightness(0.95);
-}
-
-.gps-promo-ticket {
-  width: 78px;
-  height: 78px;
-  flex: none;
-  color: var(--gps-primary);
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
-}
-
-.gps-promo-coins {
-  width: 78px;
-  height: 78px;
-  border-radius: 10px;
-  object-fit: cover;
-  flex: none;
-  mix-blend-mode: lighten;
 }
 
 /* ---------- 4. Avaliações no Google ---------- */

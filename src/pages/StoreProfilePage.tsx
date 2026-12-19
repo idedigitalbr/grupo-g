@@ -71,17 +71,6 @@ const WhatsAppIcon = () => (
   </svg>
 );
 
-const CouponTicketSvg = () => (
-  <svg className="gps-promo-ticket" viewBox="0 0 100 100" fill="none" aria-hidden="true" focusable="false">
-    <g transform="rotate(-18 50 50)">
-      <path d="M12 28C12 24.6863 14.6863 22 18 22H82C85.3137 22 88 24.6863 88 28V40C83.5817 40 80 43.5817 80 48C80 52.4183 83.5817 56 88 56V72C88 75.3137 85.3137 78 82 78H18C14.6863 78 12 75.3137 12 72V56C16.4183 56 20 52.4183 20 48C20 43.5817 16.4183 40 12 40V28Z" fill="currentColor" />
-      <circle cx="40" cy="41" r="4.5" fill="#1C1915" />
-      <circle cx="60" cy="57" r="4.5" fill="#1C1915" />
-      <path d="M58 38L42 60" stroke="#1C1915" strokeWidth="5" strokeLinecap="round" />
-    </g>
-  </svg>
-);
-
 /* ---------- Dados e helpers ---------- */
 
 const TABS = [
@@ -865,7 +854,6 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
   const catalogLimit = useListLimit(`${id}|${tab}|${selectedCategory}`);
   const tipsLimit = useListLimit(id);
   const couponsLimit = useListLimit(id, COUPON_PAGE_SIZE);
-  const [copiedCode, setCopiedCode] = useState('');
   const [cashbackActive, setCashbackActive] = useState(false);
   const [sidebarMode, setSidebarMode] = useState(readSidebarMode);
   const [detail, setDetail] = useState<CardDetail | null>(null);
@@ -930,17 +918,6 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
     },
   ];
   const currentSlide = slides[slideIndex % slides.length];
-
-  const handleCopyCoupon = (code: string) => {
-    setCopiedCode(code);
-    try {
-      if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-        void navigator.clipboard.writeText(code).catch(() => undefined);
-      }
-    } catch {
-      // Ignora em contextos sem permissão de clipboard
-    }
-  };
 
   /* Itens da aba Produtos & Serviços */
   type CatalogRow = {
@@ -1161,30 +1138,23 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                   onOpen={setDetail}
                 />
 
-                <section className="gps-promos-grid" aria-label="Cupons e Cashback">
-                  <div className="gps-promo-card">
-                    <div className="gps-promo-copy">
-                      <span className="gps-promo-title">Cupom de Boas-Vindas</span>
-                      <strong className="gps-promo-value">5% OFF</strong>
-                      <span className="gps-promo-sub">em serviços selecionados</span>
-                      <Button variant="bare" type="button" className="gps-promo-btn" onClick={() => handleCopyCoupon(primaryCouponCode)}>
-                        {copiedCode === primaryCouponCode ? `Copiado: ${primaryCouponCode}` : 'Pegar cupom'}
-                      </Button>
-                    </div>
-                    <CouponTicketSvg />
-                  </div>
-
-                  <div className="gps-promo-card">
-                    <div className="gps-promo-copy">
-                      <span className="gps-promo-title">Cashback</span>
-                      <strong className="gps-promo-value">até 10%</strong>
-                      <span className="gps-promo-sub">em compras da loja</span>
-                      <a className="gps-btn-dark-muted" href={`#/lojas/${store.id}/cupons`}>
-                        Saiba mais
-                      </a>
-                    </div>
-                    <img className="gps-promo-coins" src={assetUrl('assets/img/stitch/photo-16.webp')} alt="Moedas douradas de cashback" />
-                  </div>
+                <section className="gps-coupon-grid" aria-label="Cupons e Cashback">
+                  <CouponTicket
+                    tag="Boas-vindas"
+                    title="Cupom de Boas-Vindas"
+                    rule="5% OFF em serviços selecionados"
+                    validity="Sem vencimento"
+                    code={primaryCouponCode}
+                    headline={{ big: '5%', small: 'OFF' }}
+                  />
+                  <CouponTicket
+                    tag="Cashback G+"
+                    title="Até 10% em compras da loja"
+                    rule="Cashback de até 10% em compras da loja"
+                    validity="Sem vencimento"
+                    link={{ href: `#/lojas/${store.id}/cupons`, label: 'Saiba mais' }}
+                    headline={{ big: '10%', small: 'CASHBACK' }}
+                  />
                 </section>
 
               </>
@@ -1311,7 +1281,6 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                       rule={coupon.rule}
                       validity={coupon.validity}
                       code={coupon.code}
-                      onCopy={handleCopyCoupon}
                     />
                   ))}
                 </div>

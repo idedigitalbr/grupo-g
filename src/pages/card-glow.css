@@ -15,7 +15,7 @@
 html body :is(
   .gpd-cat-card, .gpd-card,
   .photo-card, .benefit-card, .event-card, .template-card, .value-card, .portfolio-card,
-  .gps-catalog-card, .gps-service-card, .gps-promo-card, .gps-coupon-card, .gps-tip-card,
+  .gps-catalog-card, .gps-service-card, .gps-tip-card,
   .gps-review-card, .gps-feature-card, .gps-purpose-card, .gps-verified-card
 ) {
   position: relative;
@@ -26,7 +26,7 @@ html body :is(
 html body :is(
   .gpd-cat-card, .gpd-card,
   .photo-card, .benefit-card, .event-card, .template-card, .value-card, .portfolio-card,
-  .gps-catalog-card, .gps-service-card, .gps-promo-card, .gps-coupon-card, .gps-tip-card,
+  .gps-catalog-card, .gps-service-card, .gps-tip-card,
   .gps-review-card, .gps-feature-card, .gps-purpose-card, .gps-verified-card
 )::before {
   content: '';
@@ -60,7 +60,7 @@ html body :is(
 html body :is(
   .gpd-cat-card, .gpd-card,
   .photo-card, .benefit-card, .event-card, .template-card, .value-card, .portfolio-card,
-  .gps-catalog-card, .gps-service-card, .gps-promo-card, .gps-coupon-card, .gps-tip-card,
+  .gps-catalog-card, .gps-service-card, .gps-tip-card,
   .gps-review-card, .gps-feature-card, .gps-purpose-card, .gps-verified-card
 ):is(:hover, :focus-within)::before {
   opacity: 1;
@@ -117,12 +117,12 @@ html body :is(.gpd-card, .photo-card):hover :is(.gpd-card-media, .pg-product-pho
   .value-card, .portfolio-card, .project-card, .opportunity-card, .track-card, .monetization-card,
   .banner-admin-card, .store-switch-card, .kpi-card, .kanban-card, .team-role-card,
   .roadmap-preview-card, .explore-connect-card, .feature-mini, .star-summary, .store-tip, .promo-banner, .ide-promo, .feature-banner,
-  .gps-catalog-card, .gps-service-card, .gps-promo-card, .gps-coupon-card, .gps-tip-card,
+  .gps-catalog-card, .gps-service-card, .gps-tip-card,
   .gps-review-card, .gps-feature-card, .gps-purpose-card, .gps-verified-card, .gps-record-card,
   .gps-about-card, .gps-map-box, .gps-contact-item,
   .gpv-category, .gpv-product, .gpv-material, .gpv-help, .gpv-tour, .gpv-services,
   .gpa-project-card, .gpa-project-row, .gpa-gallery-item, .gpa-service-tile, .gpa-service-row,
-  .gpa-coupon-ticket, .gpa-tips-feature, .pg-article
+  .gpa-tips-feature, .pg-article
 ) {
   --gp-grow: 1.028;
   outline: 1.5px solid rgba(229, 184, 66, 0);
@@ -146,12 +146,12 @@ html body :is(.gpd-card, .photo-card):hover :is(.gpd-card-media, .pg-product-pho
   .value-card, .portfolio-card, .project-card, .opportunity-card, .track-card, .monetization-card,
   .banner-admin-card, .store-switch-card, .kpi-card, .kanban-card, .team-role-card,
   .roadmap-preview-card, .explore-connect-card, .feature-mini, .star-summary, .store-tip, .promo-banner, .ide-promo, .feature-banner,
-  .gps-catalog-card, .gps-service-card, .gps-promo-card, .gps-coupon-card, .gps-tip-card,
+  .gps-catalog-card, .gps-service-card, .gps-tip-card,
   .gps-review-card, .gps-feature-card, .gps-purpose-card, .gps-verified-card, .gps-record-card,
   .gps-about-card, .gps-map-box, .gps-contact-item,
   .gpv-category, .gpv-product, .gpv-material, .gpv-help, .gpv-tour, .gpv-services,
   .gpa-project-card, .gpa-project-row, .gpa-gallery-item, .gpa-service-tile, .gpa-service-row,
-  .gpa-coupon-ticket, .gpa-tips-feature, .pg-article
+  .gpa-tips-feature, .pg-article
 ):is(:hover, :focus-visible, :has(:focus-visible)) {
   scale: var(--gp-grow);
   z-index: 2;

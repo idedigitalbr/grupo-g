@@ -45,6 +45,10 @@ export type CouponTicketProps = {
   code?: string;
   /** Usado quando o cupom não tem código visível: o botão dispara esta ação. */
   action?: { name: string; id: string; label: string };
+  /** Botão que leva a outra página (ex.: "Saiba mais" do cashback). */
+  link?: { href: string; label: string };
+  /** Força a chamada do canhoto (ex.: cashback "10%" + "CASHBACK") em vez de deduzir do título. */
+  headline?: { big: string; small: string };
   onCopy?: (code: string) => void;
 };
 
@@ -53,9 +57,11 @@ export type CouponTicketProps = {
  * Modo escuro: lado escuro texturizado + painel creme (Ticket Gold).
  * Modo claro: ticket escuro com fio dourado e divisória vertical (Black Card).
  */
-export function CouponTicket({ tag, title, rule, validity, code, action, onCopy }: CouponTicketProps) {
+export function CouponTicket({ tag, title, rule, validity, code, action, link, headline, onCopy }: CouponTicketProps) {
   const [copied, setCopied] = useState(false);
-  const head = couponHeadline(title, rule, code, tag);
+  const head = headline
+    ? { ...headline, kind: headline.big.endsWith('%') ? ('percent' as const) : ('word' as const), title }
+    : couponHeadline(title, rule, code, tag);
 
   const copy = () => {
     if (!code) return;
@@ -73,7 +79,7 @@ export function CouponTicket({ tag, title, rule, validity, code, action, onCopy 
     <article className="gt-ticket" title={rule}>
       <div className="gt-shape">
         <div className="gt-face">
-          <div className={`gt-stub is-${head.kind}`}>
+          <div className={`gt-stub is-${head.kind}${head.small.length > 4 ? ' has-long-small' : ''}`}>
             <span className="gt-logo" aria-hidden="true">Grupo <b>G+</b></span>
             <span className="gt-big">
               {head.kind === 'percent' ? <><span>{head.big.slice(0, -1)}</span><sup>%</sup></> : head.big}
@@ -91,6 +97,10 @@ export function CouponTicket({ tag, title, rule, validity, code, action, onCopy 
                   {copied ? <Check aria-hidden="true" /> : <Clipboard aria-hidden="true" />}
                   <span>{copied ? 'Copiado!' : 'Copiar código'}</span>
                 </Button>
+              ) : link ? (
+                <a className="gt-copy" href={link.href}>
+                  <span>{link.label}</span>
+                </a>
               ) : action ? (
                 <Button variant="bare" type="button" className="gt-copy" data-action={action.name} data-id={action.id}>
                   <Clipboard aria-hidden="true" />

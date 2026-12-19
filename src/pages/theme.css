@@ -89,8 +89,6 @@ html[data-theme='light'] .gpa-tips-item-copy span,
 html[data-theme='light'] .gpa-about-portrait figcaption > span,
 html[data-theme='light'] .gpa-about-stars small,
 html[data-theme='light'] .gpa-panel-note,
-html[data-theme='light'] .gpa-coupon-main p,
-html[data-theme='light'] .gpa-coupon-side > span,
 html[data-theme='light'] .gpa-empty p {
   color: #635C52;
 }
@@ -188,8 +186,7 @@ html[data-theme='light'] .gpa-service-aside {
 }
 
 html[data-theme='light'] .gpa-about-panel,
-html[data-theme='light'] .gpa-empty,
-html[data-theme='light'] .gpa-coupon-ticket {
+html[data-theme='light'] .gpa-empty {
   background: #FFFFFF;
   border-color: #E2DACB;
 }
@@ -203,15 +200,6 @@ html[data-theme='light'] .gpa-hero-chips li {
   background: #F4EFE6;
   border-color: #E2DACB;
   color: #3B362F;
-}
-
-html[data-theme='light'] .gpa-coupon-ticket {
-  border-color: rgba(138, 101, 16, .42);
-}
-
-html[data-theme='light'] .gpa-coupon-side {
-  border-color: rgba(138, 101, 16, .35);
-  background: rgba(229, 184, 66, .12);
 }
 
 html[data-theme='light'] .gpa-cta {
@@ -271,10 +259,6 @@ html[data-theme='dark'] .gps-tab-link.is-active {
 
 html[data-theme='dark'] .gps-metrics-strip {
   background: rgba(29, 26, 21, .92);
-}
-
-html[data-theme='dark'] .gps-coupon-code {
-  border-color: rgba(229, 184, 66, .45);
 }
 
 html[data-theme='dark'] .gps-hero-arrow {

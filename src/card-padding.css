@@ -12,9 +12,9 @@
 html body :is(
   .gpd-card:not(.gpd-pro-card) .gpd-card-body, .photo-card-body, .benefit-card-body, .event-card-body, .project-card-body, .portfolio-body,
   .gpa-about-portrait figcaption, .gpa-gallery-item figcaption,
-  .gps-page .gps-service-body, .gps-page .gps-catalog-body, .gps-page .gps-coupon-card, .gps-page .gps-tip-body,
+  .gps-page .gps-service-body, .gps-page .gps-catalog-body, .gps-page .gps-tip-body,
   .gps-page .gps-review-card, .gps-page .gps-verified-card, .gps-page .gps-record-card, .gps-page .gps-purpose-card,
-  .gps-page .gps-promo-card, .gps-page .gpv-product-body, .gps-page .gpv-help,
+  .gps-page .gpv-product-body, .gps-page .gpv-help,
   .panel, .kpi-card, .track-card, .kanban-card, .pg-kanban-card, .campaign-mini-card, .template-card, .team-role-card,
   .roadmap-preview-card, .home-banner-card, .coupon-pass-head, .coupon-pass-foot,
   .banner-admin-card > div, .store-switch-card > div
