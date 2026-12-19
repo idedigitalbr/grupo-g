@@ -167,15 +167,14 @@
   gap: 14px;
 }
 
-@container gsvl (min-width: 700px) {
-  .gps-page .gsv-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+/* um card por linha, como na referência: com só 3 cards de início a grade de 2 colunas deixaria um buraco */
+.gps-page .gsv-card-main > p {
+  max-width: 52ch;
 }
 
 .gps-page .gsv-card {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 37%;
+  grid-template-columns: minmax(0, 1fr) 40%;
   min-height: 176px;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--gps-surface-lowest) 80%, var(--gps-outline));

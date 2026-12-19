@@ -1,5 +1,5 @@
 /* Aba "Serviços" da loja: banner "Do material ao projeto" + mosaico de destaques no topo,
-   depois filtro por tipo de serviço, lista detalhada, "Como funciona" e chamada para orçamento. */
+   depois "Como funciona", filtro por tipo de serviço, lista detalhada (3 cards + "Ver mais") e chamada para orçamento. */
 import type { ComponentType } from 'react';
 import { useState } from 'react';
 import {
@@ -11,7 +11,7 @@ import PromoGrid from '../components/PromoGrid';
 import CategoryBadge from '../components/CategoryBadge';
 import { Button } from '@/components/ui/button';
 import { assetUrl } from './useDemoData';
-import { LoadMoreButton, useListLimit } from './LoadMore';
+import { LIST_PAGE_SIZE, LoadMoreButton } from './LoadMore';
 import type { CardDetail } from './StoreCardModal';
 import './store-vitrine.css';
 import './store-services.css';
@@ -81,6 +81,8 @@ const STEPS: { Icon: Icon; title: string; text: string }[] = [
   { Icon: SquareCheckBig, title: 'Entrega', text: 'Você recebe o projeto final, pronto para ser executado.' },
 ];
 
+const FIRST_PAGE = 3;
+
 const photo = (id: string) => assetUrl(`assets/img/stitch/photo-${id}.webp`);
 
 type Props = {
@@ -95,8 +97,12 @@ export default function StoreServices({ storeId, items, onOpen }: Props) {
   const types = ['Todos', ...Array.from(new Set(items.map(typeOf)))];
   const activeType = types.includes(type) ? type : 'Todos';
   const visible = activeType === 'Todos' ? items : items.filter((item) => typeOf(item) === activeType);
-  const limit = useListLimit(`${storeId}|${activeType}`);
-  const shown = visible.slice(0, limit.limit);
+  /* a lista abre com só 3 cards (pedido do cliente); cada "Ver mais" carrega mais 18 */
+  const resetKey = `${storeId}|${activeType}`;
+  const [paging, setPaging] = useState({ key: resetKey, limit: FIRST_PAGE });
+  const limit = paging.key === resetKey ? paging.limit : FIRST_PAGE;
+  const more = () => setPaging({ key: resetKey, limit: limit === FIRST_PAGE ? LIST_PAGE_SIZE : limit + LIST_PAGE_SIZE });
+  const shown = visible.slice(0, limit);
 
   const detailOf = (item: ServiceItem): CardDetail => ({
     image: assetUrl(item.image), eyebrow: typeOf(item), title: item.title, text: item.description,
@@ -143,6 +149,22 @@ export default function StoreServices({ storeId, items, onOpen }: Props) {
           ))}
         </div>
       </div>
+
+      <section className="gpv-card gsv-steps" aria-labelledby="gsv-como">
+        <div className="gsv-steps-head">
+          <p className="gpv-kicker">Passo a passo</p>
+          <h2 id="gsv-como">Como funciona</h2>
+        </div>
+        <ol>
+          {STEPS.map(({ Icon, title, text }, index) => (
+            <li key={title}>
+              <span className="gsv-step-icon"><Icon aria-hidden /></span>
+              <strong>{index + 1}. {title}</strong>
+              <span>{text}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
 
       <div className="gps-filter-chips" role="group" aria-label="Filtrar por tipo de serviço">
         {types.map((name) => {
@@ -193,24 +215,9 @@ export default function StoreServices({ storeId, items, onOpen }: Props) {
             );
           })}
         </PromoGrid>
-        {visible.length > limit.limit && <LoadMoreButton onClick={limit.more} />}
+        {visible.length > limit && <LoadMoreButton onClick={more} />}
       </section>
 
-      <section className="gpv-card gsv-steps" aria-labelledby="gsv-como">
-        <div className="gsv-steps-head">
-          <p className="gpv-kicker">Passo a passo</p>
-          <h2 id="gsv-como">Como funciona</h2>
-        </div>
-        <ol>
-          {STEPS.map(({ Icon, title, text }, index) => (
-            <li key={title}>
-              <span className="gsv-step-icon"><Icon aria-hidden /></span>
-              <strong>{index + 1}. {title}</strong>
-              <span>{text}</span>
-            </li>
-          ))}
-        </ol>
-      </section>
 
       <section className="gpv-help gsv-cta" aria-labelledby="gsv-orcamento">
         <img src={photo('10')} alt="" />
