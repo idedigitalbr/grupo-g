@@ -47,7 +47,7 @@ function PartnerBenefits({ engine }: ScreenProps) {
   return (
     <>
       <PageHeading title="Minhas vantagens" subtitle="Cadastre e atualize os benefícios que seu estabelecimento oferece." action={<Button type="button" data-action="new-benefit">Cadastrar vantagem <Icon engine={engine} name="plus" /></Button>} />
-      <div className="panel"><Table headers={['Benefício', 'Categoria', 'Elegibilidade', 'Validade', 'Resgates', 'Status']} rows={rows} /></div>
+      <div className="panel"><Table paged headers={['Benefício', 'Categoria', 'Elegibilidade', 'Validade', 'Resgates', 'Status']} rows={rows} /></div>
     </>
   );
 }
@@ -88,7 +88,7 @@ function Reports({ engine }: ScreenProps) {
         <Kpi engine={engine} label="Taxa de utilização" value="68%" delta="Estimativa ilustrativa" icon="chart-no-axes-combined" tone="yellow" />
       </div>
       <div className="panel mt-5">
-        <Table headers={['Benefício', 'Categoria', 'Resgates demonstrativos', 'Validade']} rows={engine.state.benefits.map((item) => [item.name, item.category, String(engine.state.redemptions.filter((entry) => entry.benefit === item.id).length), <Validity engine={engine} value={item.validity} />])} />
+        <Table paged headers={['Benefício', 'Categoria', 'Resgates demonstrativos', 'Validade']} rows={engine.state.benefits.map((item) => [item.name, item.category, String(engine.state.redemptions.filter((entry) => entry.benefit === item.id).length), <Validity engine={engine} value={item.validity} />])} />
         <Button type="button" variant="outline" className="mt-5" data-action="export-redemptions">Exportar relatório CSV <Icon engine={engine} name="download" /></Button>
       </div>
     </>

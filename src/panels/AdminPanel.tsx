@@ -95,7 +95,7 @@ function Users({ engine }: ScreenProps) {
         <Kpi engine={engine} label="Perfis ativos" value={String(users.filter((item) => item.status === 'Aprovado').length)} delta="Acessos aprovados" icon="shield-check" tone="green" />
       </div>
       <div className="panel mt-5">
-        <Table headers={['Usuário', 'E-mail', 'Perfil', 'Status', 'Ação']} rows={users.map((item) => [item.name, item.email, item.role, <StatusChip status={item.status} />, item.status === 'Pendente'
+        <Table paged headers={['Usuário', 'E-mail', 'Perfil', 'Status', 'Ação']} rows={users.map((item) => [item.name, item.email, item.role, <StatusChip status={item.status} />, item.status === 'Pendente'
           ? <><Action name="approve-user" id={item.id}>Aprovar</Action> <Action name="reject-user" id={item.id} className="text-link danger-link">Recusar</Action></>
           : <Action name="user-permissions" id={item.id}>Permissões</Action>])} />
       </div>
@@ -112,7 +112,7 @@ function Companies({ engine }: ScreenProps) {
       <PageHeading title="Empresas e lojas" subtitle="Base histórica de 24 lojas, com vínculos e dados cadastrais sujeitos à confirmação." action={primary(engine, 'add-company', 'Adicionar empresa')} />
       <div className="store-summary-strip"><div><strong>{stores.length}</strong><span>lojas na base histórica</span></div><div><strong>{linked}</strong><span>com evidência pública de vínculo</span></div><div><strong>{stores.length - linked}</strong><span>cadastros a confirmar</span></div></div>
       <div className="panel">
-        <Table headers={['Loja', 'Segmento', 'Representante', 'Instagram', 'Categoria / status', 'Ação']} rows={stores.map((store) => [
+        <Table paged headers={['Loja', 'Segmento', 'Representante', 'Instagram', 'Categoria / status', 'Ação']} rows={stores.map((store) => [
           <><strong>{store.name}</strong><small className="table-sub">{store.company}</small></>, store.segment, store.rep, store.instagram,
           <Pill text={store.status} kind={store.status.startsWith('Vínculo') ? 'success' : 'warning'} />, <a className="text-link" href={`#/lojas/${store.id}`}>Ver vitrine</a>])} />
       </div>
@@ -126,7 +126,7 @@ function Professionals({ engine }: ScreenProps) {
     <>
       <PageHeading title="Profissionais" subtitle="Aprove perfis, confira registros e acompanhe a qualidade dos cadastros." action={primary(engine, 'invite-member', 'Adicionar profissional')} />
       <div className="panel">
-        <Table headers={['Profissional', 'Especialidade', 'Registro', 'Estrelas', 'Status', 'Ação']} rows={engine.professionals.map((item, index) => [
+        <Table paged headers={['Profissional', 'Especialidade', 'Registro', 'Estrelas', 'Status', 'Ação']} rows={engine.professionals.map((item, index) => [
           item.name, item.specialty, item.cau, `${item.stars} ★`, <StatusChip status={item.status || (index === 1 ? 'Pendente' : 'Aprovado')} />, <Action name="review-professional" id={item.id}>Revisar perfil</Action>])} />
       </div>
     </>
@@ -143,7 +143,7 @@ function Content({ engine }: ScreenProps) {
         <Kpi engine={engine} label="Destaques ativos" value="04" delta="Home e Connect" icon="star" tone="green" />
       </div>
       <div className="panel mt-5">
-        <Table headers={['Conteúdo', 'Tipo', 'Responsável', 'Data', 'Status', 'Ação']} rows={engine.state.contents.map((item) => [item.title, item.kind, 'Equipe G+', item.date, <StatusChip status={item.status} />, <Action name="content-review" id={item.id}>Revisar</Action>])} />
+        <Table paged headers={['Conteúdo', 'Tipo', 'Responsável', 'Data', 'Status', 'Ação']} rows={engine.state.contents.map((item) => [item.title, item.kind, 'Equipe G+', item.date, <StatusChip status={item.status} />, <Action name="content-review" id={item.id}>Revisar</Action>])} />
       </div>
       <div className="detail-side-note mt-5">A revista G+ completa e o calendário avançado de eventos pertencem à evolução pós-lançamento. No MVP, o conteúdo e os destaques são simples e moderados.</div>
     </>
@@ -174,7 +174,7 @@ function Campaigns({ engine }: ScreenProps) {
     <>
       <PageHeading title="Campanhas e promoções" subtitle="Centralize as campanhas do ecossistema e sua distribuição nos canais." action={primary(engine, 'new-campaign', 'Criar campanha')} />
       <div className="panel">
-        <Table headers={['Campanha', 'Loja responsável', 'Público', 'Período', 'Canais', 'Status']} rows={engine.state.campaigns.map((item) => [item.name, engine.storeName(item.store), item.audience, item.period, (item.channels ?? []).join(' · '), <StatusChip status={item.status} />])} />
+        <Table paged headers={['Campanha', 'Loja responsável', 'Público', 'Período', 'Canais', 'Status']} rows={engine.state.campaigns.map((item) => [item.name, engine.storeName(item.store), item.audience, item.period, (item.channels ?? []).join(' · '), <StatusChip status={item.status} />])} />
       </div>
     </>
   );
@@ -198,7 +198,7 @@ function Coupons({ engine }: ScreenProps) {
         <Kpi engine={engine} label="Benefícios G+" value={String(state.benefits.length)} delta="Clube de parceiros" icon="gift" tone="green" />
         <Kpi engine={engine} label="Resgates demonstrativos" value={String(state.redemptions.length)} delta="Validações realizadas" icon="qr-code" tone="yellow" />
       </div>
-      <div className="panel mt-5"><Table headers={['Código', 'Benefício / promoção', 'Origem', 'Validade', 'Utilizações', 'Status']} rows={rows} /></div>
+      <div className="panel mt-5"><Table paged headers={['Código', 'Benefício / promoção', 'Origem', 'Validade', 'Utilizações', 'Status']} rows={rows} /></div>
       <div className="detail-side-note mt-5">O G+ precisa distinguir cupom promocional de loja, voucher de parceiro, pontos e cashback. Não somar esses saldos nem apresentar cashback financeiro como recurso do MVP.</div>
     </>
   );
@@ -257,7 +257,7 @@ function Events({ engine }: ScreenProps) {
     <>
       <PageHeading title="Eventos e agenda" subtitle="Crie encontros, gerencie inscrições e acompanhe check-ins." action={primary(engine, 'new-event', 'Novo evento')} />
       <div className="panel">
-        <Table headers={['Evento', 'Data', 'Horário', 'Local', 'Inscritos', 'Status', 'Ação']} rows={engine.state.events.map((item) => [item.name, item.date, item.time, item.place, `${item.attendees}/${item.capacity}`, <StatusChip status={item.status} />, <Action name="event-checkin" id={item.id}>Gerenciar check-in</Action>])} />
+        <Table paged headers={['Evento', 'Data', 'Horário', 'Local', 'Inscritos', 'Status', 'Ação']} rows={engine.state.events.map((item) => [item.name, item.date, item.time, item.place, `${item.attendees}/${item.capacity}`, <StatusChip status={item.status} />, <Action name="event-checkin" id={item.id}>Gerenciar check-in</Action>])} />
       </div>
       <div className="detail-side-note mt-5">O check-in pode ser realizado por QR/código e alimentar missões ou pontuação quando a regra estiver aprovada.</div>
     </>
@@ -275,7 +275,7 @@ function Surveys({ engine }: ScreenProps) {
         <Kpi engine={engine} label="NPS médio" value="8,7" delta="Escala 0 a 10" icon="smile" tone="yellow" />
       </div>
       <div className="panel mt-5">
-        <Table headers={['Pesquisa', 'Público', 'Perguntas', 'Respostas', 'Nota média', 'Status']} rows={surveys.map((item) => [item.name, item.audience, String(item.questions), String(item.responses), String(item.score), <StatusChip status={item.status} />])} />
+        <Table paged headers={['Pesquisa', 'Público', 'Perguntas', 'Respostas', 'Nota média', 'Status']} rows={surveys.map((item) => [item.name, item.audience, String(item.questions), String(item.responses), String(item.score), <StatusChip status={item.status} />])} />
       </div>
       <div className="detail-side-note mt-5">Pergunta fixa proposta: “Se a premiação anual não fosse uma viagem, o que você gostaria de ganhar?”. Respostas e relatórios devem respeitar privacidade e finalidade.</div>
     </>
@@ -293,7 +293,7 @@ function Employees({ engine }: ScreenProps) {
         <Kpi engine={engine} label="Resgates registrados" value={String(state.redemptions.filter((item) => item.audience === 'Colaborador').length)} delta="Vouchers de colaborador" icon="ticket" tone="yellow" />
       </div>
       <div className="panel mt-5">
-        <Table headers={['Benefício', 'Parceiro', 'Categoria', 'Validade', 'Limite mensal', 'Resgates', 'Ação']} rows={state.employeeBenefits.map((item) => [item.name, item.partner, item.category, <Validity engine={engine} value={item.validity} />, String(item.limit), String(state.redemptions.filter((entry) => entry.benefit === item.id).length), <Action name="employee-benefit-detail" id={item.id}>Gerenciar</Action>])} />
+        <Table paged headers={['Benefício', 'Parceiro', 'Categoria', 'Validade', 'Limite mensal', 'Resgates', 'Ação']} rows={state.employeeBenefits.map((item) => [item.name, item.partner, item.category, <Validity engine={engine} value={item.validity} />, String(item.limit), String(state.redemptions.filter((entry) => entry.benefit === item.id).length), <Action name="employee-benefit-detail" id={item.id}>Gerenciar</Action>])} />
       </div>
       <div className="grid xl:grid-cols-2 gap-5 mt-5">
         <Panel title="Motor de regras" sub="Controles previstos na apresentação executiva"><Checks items={[['Elegibilidade por empresa e vínculo', 'A especificar', 'warning'], ['Limite de uso por mês', 'Configurável', 'info'], ['Voucher temporário / QR', 'Simulado', 'info'], ['Validação no parceiro', 'Simulada', 'info'], ['Auditoria e relatório de resgates', 'Demonstrativo', 'info']]} /></Panel>
@@ -308,7 +308,7 @@ function Partners({ engine }: ScreenProps) {
     <>
       <PageHeading title="Parceiros de benefícios" subtitle="Cadastre empresas externas ao segmento de arquitetura e gerencie vantagens." action={primary(engine, 'new-partner', 'Cadastrar parceiro')} />
       <div className="panel">
-        <Table headers={['Parceiro', 'Categoria', 'Vantagens', 'Resgates', 'Status', 'Ação']} rows={engine.state.partners.map((item) => [item.name, item.category, String(item.benefits), String(item.redemptions), <StatusChip status={item.status} />, <Action name="partner-detail" id={item.id}>Gerenciar</Action>])} />
+        <Table paged headers={['Parceiro', 'Categoria', 'Vantagens', 'Resgates', 'Status', 'Ação']} rows={engine.state.partners.map((item) => [item.name, item.category, String(item.benefits), String(item.redemptions), <StatusChip status={item.status} />, <Action name="partner-detail" id={item.id}>Gerenciar</Action>])} />
       </div>
       <div className="detail-side-note mt-5">O Clube de Parceiros G+ prevê vantagens por nível, limite de uso e validação no balcão por código temporário/QR. Exemplos de categorias: cafeterias, restaurantes, bem-estar, floriculturas, estacionamentos, gráficas, fotografia, cursos e coworking.</div>
     </>
@@ -364,7 +364,7 @@ function Communication({ engine }: ScreenProps) {
         </div>
         <div className="panel">
           <Head title="Público selecionado" sub="Exemplos de arquitetos e designers" pill={<Pill text={`${professionals.length} contatos`} kind="info" />} />
-          <Table headers={['Profissional', 'Nível', 'Pontos', 'Atividade']} rows={professionals.map((item) => [item.name, `${item.stars} ★`, String(item.points), <Pill text={(item.stars ?? 0) >= 3 ? 'Ativo' : 'Revisar'} kind="success" />])} />
+          <Table paged headers={['Profissional', 'Nível', 'Pontos', 'Atividade']} rows={professionals.map((item) => [item.name, `${item.stars} ★`, String(item.points), <Pill text={(item.stars ?? 0) >= 3 ? 'Ativo' : 'Revisar'} kind="success" />])} />
         </div>
       </div>
       <div className="grid xl:grid-cols-2 gap-5 mt-5">
@@ -573,7 +573,7 @@ function Audit({ engine }: ScreenProps) {
   return (
     <>
       <PageHeading title="Auditoria e governança" subtitle="Histórico demonstrativo de ações administrativas, aprovações e alterações." />
-      <div className="panel"><Table headers={['Data e hora', 'Responsável', 'Ação', 'Área', 'Registro']} rows={engine.state.audit.map((item) => [item.date, item.actor, item.action, item.area, item.id])} /></div>
+      <div className="panel"><Table paged headers={['Data e hora', 'Responsável', 'Ação', 'Área', 'Registro']} rows={engine.state.audit.map((item) => [item.date, item.actor, item.action, item.area, item.id])} /></div>
     </>
   );
 }

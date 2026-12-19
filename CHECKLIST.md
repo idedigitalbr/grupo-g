@@ -16,7 +16,7 @@ Atualizado em 19/12/2026, conferido no código. Usar este arquivo para ir marcan
 |---|---|
 | Telas públicas | ✅ todas em React |
 | Painéis e prévias | ✅ os 6 painéis e as prévias `/evolucao` em React com shadcn/ui, rotas no React Router (motor antigo já removido) |
-| Listas com 18 cards e "Ver mais" | ✅ prontas |
+| Listas com 18 cards e "Ver mais" | ✅ públicas e dos painéis (19/12) |
 | Publicação do site | ✅ CI e Deploy verdes |
 | Técnico | ✔️ shadcn/ui fechado (19/12); falta só reincluir `/orcamento` na auditoria de acessibilidade |
 | Produção (backend, login, banco etc.) | [ ] não começou |
@@ -88,6 +88,8 @@ Atualizado em 19/12/2026, conferido no código. Usar este arquivo para ir marcan
 - [✅] Cupons e [serviços](https://idedigitalbr.github.io/grupo-g/#/profissionais/marina-cavalcante/produtos) do arquiteto
 - [✅] Avaliações da loja; projetos, portfólio e dicas do arquiteto
 - [✅] Agenda do [G+ Connect](https://idedigitalbr.github.io/grupo-g/#/connect)
+- [✅] Painéis (19/12): listas curtas completadas para 18 ou mais registros de exemplo (projetos do cliente, oportunidades, propostas, leads, portfólio, benefícios de colaborador, banners, cupons, campanhas e produtos da loja, conteúdo, usuários, parceiros, pesquisas e auditoria). Tabelas longas usam `<Table paged>` (18 linhas + "Ver mais"). Dados em `initialState.json`; quem já tinha dados salvos recebe os novos por `moreListsSeed` em `demoStore.ts`
+- Fora dessa regra, por decisão: vitrine da loja e do arquiteto (layout fixo do print), carrossel de avaliações (6), missões, pontos e ranking (regras aguardam o cliente) e roadmap
 
 ### Técnico
 - [✅] React 19 + TypeScript + Vite + HashRouter, com rotas no React Router

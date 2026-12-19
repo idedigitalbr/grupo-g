@@ -5,6 +5,7 @@ import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/ca
 import { Table as DataTable, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import type { VariantProps } from 'class-variance-authority';
 import type { Engine } from './engine';
+import { LoadMoreButton, useLoadMore } from '../pages/LoadMore';
 
 /* Peças visuais dos painéis, com as mesmas classes usadas no protótipo. */
 
@@ -61,7 +62,9 @@ export function StatusChip({ status }: { status: string }) {
   return <Pill text={status} kind={statusKind(status)} />;
 }
 
-export function Table({ headers, rows, empty = 'Nenhum registro encontrado.' }: { headers: string[]; rows: ReactNode[][]; empty?: string }) {
+type TableProps = { headers: string[]; rows: ReactNode[][]; empty?: string; paged?: boolean };
+
+function TableView({ headers, rows, empty = 'Nenhum registro encontrado.' }: Omit<TableProps, 'paged'>) {
   return (
     <DataTable>
       <TableHeader><TableRow>{headers.map((header) => <TableHead key={header}>{header}</TableHead>)}</TableRow></TableHeader>
@@ -72,6 +75,21 @@ export function Table({ headers, rows, empty = 'Nenhum registro encontrado.' }: 
       </TableBody>
     </DataTable>
   );
+}
+
+/** Tabela com 18 linhas de início e "Ver mais" (padrão da plataforma para listas longas). */
+function PagedTable({ rows, ...rest }: Omit<TableProps, 'paged'>) {
+  const pager = useLoadMore(rows);
+  return (
+    <>
+      <TableView {...rest} rows={pager.shown} />
+      {pager.hasMore && <LoadMoreButton onClick={pager.more} />}
+    </>
+  );
+}
+
+export function Table({ paged, ...props }: TableProps) {
+  return paged ? <PagedTable {...props} /> : <TableView {...props} />;
 }
 
 export function EmptyState({ engine, title, copy, action }: { engine: Engine; title: string; copy: string; action?: ReactNode }) {

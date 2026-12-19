@@ -55,6 +55,7 @@ Detalhes em `DESIGN.md`.
 
 - Base: React + Vite publicado no GitHub Pages, home com vídeo, header e rodapé novos, login/cadastro em tela cheia, menus do header (cotação, favoritos, conta).
 - Listas com 18 cards e "Ver mais" em lojas, arquitetos, catálogo, dicas, campanhas, benefícios, eventos, Connect, cupons, avaliações e perfis.
+- **19/12:** os painéis também seguem a regra: listas curtas ganharam dados de exemplo (18 ou mais) e as tabelas longas usam `<Table paged>` (`src/panels/ui.tsx`) com "Ver mais". Dados novos entram em `src/data/demo/initialState.json` e chegam a quem já tem dados salvos pelo `moreListsSeed` (`src/stores/demoStore.ts`). Seed de missões, pontos e ranking não foi mexido (regras aguardam o cliente).
 - **Painéis e prévias migrados para React** (`src/panels/`) e **motor antigo removido**; dados no Zustand (`src/stores/demoStore.ts`, `src/data/demo/`).
 - shadcn/ui (completo em 19/12, ver seção 7), React Hook Form e Zod.
 - Banners promocionais globais.

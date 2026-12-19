@@ -50,6 +50,11 @@ export function upgradeDemoData(saved: any): any {
     }
     data.benefitsSeed = 2;
   }
+  if ((saved?.moreListsSeed || 0) < 1) {
+    /* listas curtas completadas para 18 ou mais registros de demonstração */
+    ['projects', 'opportunities', 'proposals', 'leads', 'portfolioProjects', 'employeeBenefits', 'banners', 'coupons', 'campaigns', 'products', 'contents', 'users', 'partners', 'surveys', 'audit'].forEach(addMissing);
+    data.moreListsSeed = 1;
+  }
   return data;
 }
 

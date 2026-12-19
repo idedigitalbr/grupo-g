@@ -115,7 +115,7 @@ function Catalog({ engine }: ScreenProps) {
   return (
     <>
       <PageHeading title="Catálogo e soluções" subtitle="Cadastre produtos, serviços e soluções para compor sua vitrine." action={action(engine, 'new-product', 'Adicionar item')} />
-      <div className="panel"><Table headers={['Item', 'Categoria', 'Descrição', 'Status', 'Ação']} rows={items.map((item) => [item.name, item.category, item.description, <StatusChip status={item.status} />, <Button variant="bare" type="button" className="text-link" data-action="edit-product" data-id={item.id}>Editar</Button>])} /></div>
+      <div className="panel"><Table paged headers={['Item', 'Categoria', 'Descrição', 'Status', 'Ação']} rows={items.map((item) => [item.name, item.category, item.description, <StatusChip status={item.status} />, <Button variant="bare" type="button" className="text-link" data-action="edit-product" data-id={item.id}>Editar</Button>])} /></div>
       <div className="detail-side-note mt-5">O G+ funciona como vitrine e origem de contato. Não há carrinho, checkout ou pagamento intermediado nesta proposta.</div>
     </>
   );
@@ -168,7 +168,7 @@ function Campaigns({ engine }: ScreenProps) {
         <Kpi engine={engine} label="Alcance demonstrativo" value="1.240" delta="Visualizações de exemplo" icon="eye" tone="green" />
         <Kpi engine={engine} label="Canais conectados" value="03" delta="Portal, Instagram e WhatsApp" icon="share-2" tone="yellow" />
       </div>
-      <div className="panel mt-5"><Table headers={['Campanha', 'Público', 'Período', 'Canais', 'Status']} rows={items.map((item) => [item.name, item.audience, item.period, (item.channels ?? []).join(' · '), <StatusChip status={item.status} />])} /></div>
+      <div className="panel mt-5"><Table paged headers={['Campanha', 'Público', 'Período', 'Canais', 'Status']} rows={items.map((item) => [item.name, item.audience, item.period, (item.channels ?? []).join(' · '), <StatusChip status={item.status} />])} /></div>
       <div className="omni-strip mt-5"><div><strong>Uma campanha, uma mensagem.</strong><p>O cadastro central organiza a versão para portal, Instagram, WhatsApp e e-mail. Publicação real depende de integração e revisão.</p></div><a href="#/admin/crm">Ver central omnichannel <Icon engine={engine} name="arrow-up-right" /></a></div>
     </>
   );
@@ -180,7 +180,7 @@ function Coupons({ engine }: ScreenProps) {
     <>
       <PageHeading title="Promoções e cupons" subtitle="Crie condições exclusivas, defina validade e acompanhe utilizações." action={action(engine, 'new-store-coupon', 'Novo cupom')} />
       <div className="panel">
-        <Table headers={['Cupom', 'Código', 'Regra', 'Validade', 'Usos', 'Status', 'Ação']} rows={items.map((item) => [item.name, <code>{item.code}</code>, item.rule, <Validity engine={engine} value={item.validity} />, String(item.uses), <StatusChip status={item.status} />, <Button variant="bare" type="button" className="text-link" data-action="validate-store-coupon" data-id={item.id}>Validar código</Button>])} />
+        <Table paged headers={['Cupom', 'Código', 'Regra', 'Validade', 'Usos', 'Status', 'Ação']} rows={items.map((item) => [item.name, <code>{item.code}</code>, item.rule, <Validity engine={engine} value={item.validity} />, String(item.uses), <StatusChip status={item.status} />, <Button variant="bare" type="button" className="text-link" data-action="validate-store-coupon" data-id={item.id}>Validar código</Button>])} />
       </div>
       <div className="detail-side-note mt-5">A validação pode ocorrer por QR ou código. Regras de validade, limite de uso e antifraude devem ser configuradas no sistema real.</div>
     </>

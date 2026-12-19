@@ -102,7 +102,7 @@ function Proposals({ engine }: ScreenProps) {
         <Kpi engine={engine} label="Aceitas" value={total(['Concluído', 'Aceita', 'Aprovada'])} delta="Neste mês" icon="check-circle-2" tone="green" />
       </div>
       <div className="panel">
-        <Table headers={['Projeto', 'Cliente', 'Valor estimado', 'Atualizada em', 'Status']} rows={list.map((item) => [item.project, item.client, <strong>{item.value}</strong>, item.date || item.validity || 'Hoje', <StatusChip status={item.status} />])} />
+        <Table paged headers={['Projeto', 'Cliente', 'Valor estimado', 'Atualizada em', 'Status']} rows={list.map((item) => [item.project, item.client, <strong>{item.value}</strong>, item.date || item.validity || 'Hoje', <StatusChip status={item.status} />])} />
       </div>
       <div className="detail-side-note mt-5">Valores são estimativas demonstrativas. A proposta é enviada diretamente entre profissional e cliente; o G+ não processa pagamento.</div>
     </>
