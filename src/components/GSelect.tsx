@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { Select, SelectContent, SelectItem, SelectItemText, SelectTrigger } from '@/components/ui/select';
 import './gselect.css';
 import { Button } from '@/components/ui/button';
 
@@ -64,7 +65,7 @@ const SmallChevron = () => <svg className="gs-mega-go" viewBox="0 0 24 24" fill=
 
 type Rect = { top: number; left: number; width: number; height: number; bottom: number; right: number };
 
-export default function GSelect({ options, value, defaultValue, onChange, name, id, ariaLabel, variant = 'field', lead, mega, className }: GSelectProps) {
+function GSelectMega({ options, value, defaultValue, onChange, name, id, ariaLabel, variant = 'field', lead, mega, className }: GSelectProps) {
   const autoId = useId();
   const triggerId = id ?? `gs-${autoId}`;
   const listId = `${triggerId}-list`;
@@ -223,8 +224,6 @@ export default function GSelect({ options, value, defaultValue, onChange, name, 
 
   let panel: ReactNode = null;
   if (open && rect && typeof document !== 'undefined') {
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
     if (mega) {
       const featured = items[active];
       const card = featured?.image
@@ -292,41 +291,63 @@ export default function GSelect({ options, value, defaultValue, onChange, name, 
         </div>,
         document.body,
       );
-    } else {
-      const below = vh - rect.bottom;
-      const upward = below < 240 && rect.top > below;
-      const width = Math.max(rect.width, 200);
-      const left = Math.max(8, Math.min(rect.left, vw - width - 8));
-      const style: CSSProperties = upward
-        ? { bottom: vh - rect.top + 6, left, minWidth: width, maxHeight: Math.min(320, rect.top - 16) }
-        : { top: rect.bottom + 6, left, minWidth: width, maxHeight: Math.min(320, below - 16) };
-      panel = createPortal(
-        <div ref={panelRef} className={`gs-panel${variant === 'dark' || variant === 'hero-dark' ? ' is-dark' : ''}${upward ? ' is-up' : ''}`} style={style}>
-          <ul id={listId} role="listbox" aria-label={ariaLabel}>
-            {items.map((option, index) => (
-              <li
-                key={option.value || '__all'}
-                id={`${listId}-${index}`}
-                data-index={index}
-                role="option"
-                aria-selected={option.value === current}
-                className={`gs-option${index === active ? ' is-active' : ''}${option.value === current ? ' is-selected' : ''}`}
-                onMouseEnter={() => setActive(index)}
-                onMouseDown={(event) => event.preventDefault()}
-                onClick={() => choose(option.value)}
-              >
-                {option.icon && <span className="gs-option-icon">{option.icon}</span>}
-                <span className="gs-option-label">{option.label}</span>
-                {typeof option.count === 'number' && <span className="gs-option-count">{option.count}</span>}
-                <Check />
-              </li>
-            ))}
-          </ul>
-        </div>,
-        document.body,
-      );
     }
   }
 
   return <>{trigger}{name && <input type="hidden" name={name} value={current} />}{panel}</>;
+}
+
+/* Valor vazio ("todas") não existe no Select do Radix: troca por um valor interno. */
+const ALL = '__all';
+const encode = (value: string) => (value === '' ? ALL : value);
+
+/* Lista simples: Select do shadcn/ui (Radix) vestido com as classes do G+. */
+function GSelectSimple({ options, value, defaultValue, onChange, name, id, ariaLabel, variant = 'field', lead, className }: GSelectProps) {
+  const autoId = useId();
+  const triggerId = id ?? `gs-${autoId}`;
+  const [inner, setInner] = useState(defaultValue ?? options[0]?.value ?? '');
+  const [open, setOpen] = useState(false);
+  const current = value ?? inner;
+  const selected = options.find((option) => option.value === current) ?? options[0];
+  const dark = variant === 'dark' || variant === 'hero-dark';
+  const showIcon = selected?.icon && selected.value !== '' && variant !== 'dark' && !lead;
+  const label = selected?.label ?? '';
+
+  const choose = (next: string) => {
+    const real = next === ALL ? '' : next;
+    if (value === undefined) setInner(real);
+    if (real !== current) onChange?.(real);
+  };
+
+  return (
+    <>
+      <Select value={encode(current)} onValueChange={choose} open={open} onOpenChange={setOpen}>
+        <SelectTrigger
+          id={triggerId}
+          aria-label={ariaLabel ? `${ariaLabel}: ${label}` : undefined}
+          className={`gs-trigger gs-${variant}${open ? ' is-open' : ''}${className ? ` ${className}` : ''}`}
+        >
+          {lead && <span className="gs-lead">{lead}</span>}
+          {showIcon && <span className="gs-lead gs-lead-gold">{selected.icon}</span>}
+          <span className="gs-value">{label}</span>
+          <Chevron />
+        </SelectTrigger>
+        <SelectContent className={`gs-panel${dark ? ' is-dark' : ''}`} aria-label={ariaLabel}>
+          {options.map((option) => (
+            <SelectItem key={option.value || '__all'} value={encode(option.value)} className={`gs-option${option.value === current ? ' is-selected' : ''}`}>
+              {option.icon && <span className="gs-option-icon">{option.icon}</span>}
+              <SelectItemText><span className="gs-option-label">{option.label}</span></SelectItemText>
+              {typeof option.count === 'number' && <span className="gs-option-count">{option.count}</span>}
+              <Check />
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+      {name && <input type="hidden" name={name} value={current} />}
+    </>
+  );
+}
+
+export default function GSelect(props: GSelectProps) {
+  return props.mega ? <GSelectMega {...props} /> : <GSelectSimple {...props} />;
 }

@@ -1,3 +1,4 @@
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -415,7 +416,7 @@ function Surveys({ engine }: ScreenProps) {
         <form key={sent} className="panel space-y-4" onSubmit={send}>
           <div><span className="section-kicker">PESQUISA DE RELACIONAMENTO</span><h2 className="display text-2xl mt-2 text-gplus-plum">Como está sua experiência com o G+?</h2><p className="panel-subtitle">Pesquisa demonstrativa com escala de 0 a 10 e perguntas abertas.</p></div>
           <span className="field-label">De 0 a 10, o quanto você recomendaria o G+?</span>
-          <div className="nps-scale">{Array.from({ length: 11 }, (_, i) => <label key={i}><input type="radio" name="score" value={i} defaultChecked={i === 9} /><span>{i}</span></label>)}</div>
+          <RadioGroup name="score" defaultValue="9" aria-label="Nota de 0 a 10" className="nps-scale">{Array.from({ length: 11 }, (_, i) => <RadioGroupItem key={i} value={String(i)} aria-label={`Nota ${i}`}>{i}</RadioGroupItem>)}</RadioGroup>
           {question('positive', 'O que mais agrega valor para você?', 'Conte o que funciona bem.')}
           {question('improve', 'O que podemos melhorar?', 'Compartilhe suas sugestões.')}
           {question('prize', 'Se a premiação anual não fosse uma viagem, o que você gostaria de ganhar?', 'Sua resposta ajuda a avaliar possibilidades.')}

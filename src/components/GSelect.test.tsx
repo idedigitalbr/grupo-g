@@ -16,7 +16,7 @@ describe('GSelect', () => {
     render(<GSelect ariaLabel="Categoria" options={options} value="" onChange={onChange} />);
     const trigger = screen.getByRole('combobox');
     expect(trigger).toHaveTextContent('Todas as categorias');
-    fireEvent.click(trigger);
+    fireEvent.pointerDown(trigger, { button: 0, ctrlKey: false, pointerType: 'mouse' });
     expect(screen.getByRole('listbox')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('option', { name: /Iluminação/ }));
     expect(onChange).toHaveBeenCalledWith('b');
@@ -27,8 +27,8 @@ describe('GSelect', () => {
     const { container } = render(<GSelect name="subject" options={options.slice(1)} />);
     const trigger = screen.getByRole('combobox');
     fireEvent.keyDown(trigger, { key: 'ArrowDown' });
-    fireEvent.keyDown(trigger, { key: 'ArrowDown' });
-    fireEvent.keyDown(trigger, { key: 'Enter' });
+    expect(screen.getByRole('listbox')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('option', { name: /Iluminação/ }));
     expect(trigger).toHaveTextContent('Iluminação');
     expect(container.querySelector<HTMLInputElement>('input[name="subject"]')?.value).toBe('b');
   });

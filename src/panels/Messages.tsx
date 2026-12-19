@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { assetUrl } from '../pages/useLegacyData';
 import type { Conversation, Engine } from './engine';
 import { Icon, PageHeading, Pill } from './ui';
+import { Input } from '@/components/ui/input';
 
 export const messageSchema = z.object({ message: z.string().trim().min(1, 'Escreva uma mensagem.') });
 
@@ -74,7 +75,7 @@ export default function Messages({ engine, role }: { engine: Engine; role: 'clie
             </div>
             <div className="chat-compose-wrap">
               <form className="chat-compose" onSubmit={send} noValidate>
-                <input {...register('message')} placeholder="Escreva uma mensagem..." aria-label="Mensagem" />
+                <Input bare {...register('message')} placeholder="Escreva uma mensagem..." aria-label="Mensagem" />
                 <Button className="chat-send-btn" type="submit" aria-label="Enviar mensagem"><Icon engine={engine} name="send" /></Button>
               </form>
               <div className="chat-privacy"><Icon engine={engine} name="lock" className="w-3 h-3" /> Conversa privada entre os participantes autorizados.</div>

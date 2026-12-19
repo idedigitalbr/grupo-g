@@ -6,6 +6,7 @@ import { LoadMoreButton, useLoadMore } from './LoadMore';
 import PublicLayout from './PublicLayout';
 import { assetUrl, useLegacyData, type LegacyProfessional, type LegacyStore } from './useLegacyData';
 import GSelect from '../components/GSelect';
+import { Input } from '@/components/ui/input';
 
 export function StoreCard({ item, favorite }: { item: LegacyStore; favorite: boolean }) {
   const confirmed = item.status.startsWith('Vínculo');
@@ -43,7 +44,7 @@ export default function ExplorePage({ ready, kind }: { ready: boolean; kind: 'lo
     <div className="breadcrumb"><a href="#/">Início</a> / Explorar</div><div className="explore-heading"><div><span className="section-kicker">{isStore ? 'G+ BUSINESS' : 'DESCOBERTA G+'}</span><h1 className="display-title">{isStore ? 'Lojas e soluções' : 'Profissionais G+'}</h1><p className="section-copy">{isStore ? 'Explore as lojas listadas na base histórica, confira o status do vínculo e conheça seus segmentos.' : 'Encontre arquitetos e designers por especialidade, estilo e localização.'}</p></div><div className="segmented"><a className={!isStore ? 'selected' : ''} href="#/profissionais">Profissionais</a><a className={isStore ? 'selected' : ''} href="#/lojas">Lojas</a></div></div>
     {!data ? <p role="status">Carregando diretório demonstrativo…</p> : <div className="explore-layout">
       <aside className="explore-aside"><div className="filter-box"><div className="filter-box-head"><h3>Filtros</h3><Button variant="bare" className="filter-clear-btn" type="button" onClick={clear}>Limpar</Button></div>
-        <Label htmlFor="react-explore-search">Buscar</Label><div className="search-input"><input id="react-explore-search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Nome ou especialidade" /></div>
+        <Label htmlFor="react-explore-search">Buscar</Label><div className="search-input"><Input bare id="react-explore-search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Nome ou especialidade" /></div>
         <label className="field-label mt-4" htmlFor="react-explore-category">{isStore ? 'Segmento' : 'Especialidade'}</label><GSelect id="react-explore-category" options={[{ value: '', label: 'Todas as categorias' }, ...categories.map((item) => ({ value: item, label: item }))]} value={category} onChange={setCategory} />
         <label className="field-label mt-4" htmlFor="react-explore-city">Localização</label><GSelect id="react-explore-city" options={[{ value: '', label: 'Belém e região' }, { value: 'Belém', label: 'Belém' }, { value: 'Ananindeua', label: 'Ananindeua' }]} value={city} onChange={setCity} /><div className="filter-note mt-4">Filtros demonstrativos. Os dados oficiais serão validados pelo G+.</div></div>
         <div className="explore-connect-card"><span className="section-kicker">G+ CONNECT</span><h3>Sua rede começa aqui.</h3><p>Crie seu projeto e convide os profissionais que fazem sentido para você.</p><Button asChild className="w-full"><a href="#/cliente/projetos/novo">Criar projeto ↗</a></Button></div>

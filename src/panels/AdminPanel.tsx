@@ -1,3 +1,4 @@
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -469,7 +470,7 @@ function Governance({ engine }: ScreenProps) {
       <div className="grid xl:grid-cols-[.95fr_1.05fr] gap-5 mt-5">
         <form className="panel space-y-4" data-form="governance">
           <div><span className="section-kicker">MODELO DE CUSTEIO</span><h2 className="display text-2xl text-gplus-plum mt-2">Simular rateio</h2><p className="panel-subtitle">Valores e pontos abaixo são apenas exemplos para testar a interface.</p></div>
-          {options.map(([value, title, text]) => <label className="radio-card" key={value}><input type="radio" name="rateioMethod" value={value} defaultChecked={rules.rateioMethod === value} /><span><strong>{title}</strong><small>{text}</small></span></label>)}
+          <RadioGroup name="rateioMethod" defaultValue={options.some(([value]) => value === rules.rateioMethod) ? rules.rateioMethod : undefined} aria-label="Modelo de custeio" className="space-y-4">{options.map(([value, title, text]) => <label className="radio-card" key={value}><RadioGroupItem value={value} /><span><strong>{title}</strong><small>{text}</small></span></label>)}</RadioGroup>
           <div><Label htmlFor="budget">Orçamento total a ratear (R$)</Label><Input id="budget" name="budget" type="number" placeholder="Ex.: 24000" defaultValue={rules.budget ?? ''} /></div>
           <div><Label htmlFor="awardCap">Teto da peça autoral / prêmio de 5 estrelas</Label><Input id="awardCap" name="awardCap" placeholder="A definir pela direção" defaultValue={rules.awardCap ?? ''} /></div>
           <Choice label="Alternativa se o profissional não puder viajar" name="annualTripAlternative" options={['A definir', 'Não haverá alternativa em dinheiro', 'Prêmio substituto a definir', 'Converter em valor, sujeito à aprovação']} value={rules.annualTripAlternative || 'A definir'} />

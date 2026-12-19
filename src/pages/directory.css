@@ -906,14 +906,9 @@
   cursor: pointer;
 }
 
-.gpd-radio-row input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-}
-
 .gpd-radio-dot {
+  padding: 0;
+  cursor: pointer;
   width: 14px;
   height: 14px;
   flex: none;
@@ -923,13 +918,13 @@
   transition: .15s;
 }
 
-.gpd-radio-row input:checked + .gpd-radio-dot {
+.gpd-radio-dot[data-state='checked'] {
   border-color: #E5B842;
   background: #E5B842;
   box-shadow: inset 0 0 0 3px #0E0D0B;
 }
 
-.gpd-radio-row input:focus-visible + .gpd-radio-dot {
+.gpd-radio-dot:focus-visible {
   outline: 2px solid #987319;
   outline-offset: 2px;
 }

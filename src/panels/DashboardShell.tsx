@@ -7,6 +7,7 @@ import '../components/coupon-validity.css';
 import type { Engine, Role } from './engine';
 import { Icon } from './ui';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 
 const logoUrl = `${import.meta.env.BASE_URL}assets/img/gplus-logo-gold.webp`;
 
@@ -86,7 +87,7 @@ export default function DashboardShell({ engine, role, path, children }: { engin
             <div><div className="topbar-overline">G+ ECOSSISTEMA</div><div className="topbar-title">{info.sub}</div></div>
           </div>
           <div className="topbar-actions">
-            <label className="topbar-search"><Icon engine={engine} name="search" /><input id="dashboard-search" placeholder="Buscar nesta área..." aria-label="Buscar nesta área" /></label>
+            <label className="topbar-search"><Icon engine={engine} name="search" /><Input bare id="dashboard-search" placeholder="Buscar nesta área..." aria-label="Buscar nesta área" /></label>
             <Button variant="bare" type="button" className="notification-button" data-action="notifications" aria-label={`Avisos: ${unread} não lidos`}><Icon engine={engine} name="bell" /><span>{unread}</span></Button>
             <Button variant="bare" type="button" className="topbar-user" data-action="role-menu">
               {photo ? <img className="avatar object-cover" src={photo} alt={info.name} /> : <span className="avatar">{info.initials}</span>}

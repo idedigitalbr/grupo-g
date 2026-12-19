@@ -7,6 +7,7 @@ import HeaderUserMenu from './HeaderUserMenu';
 import { useLegacyData } from './useLegacyData';
 import { useHeaderAutoHide } from './useHeaderAutoHide';
 import './public-chrome.css';
+import { Input } from '@/components/ui/input';
 
 const logoUrl = `${import.meta.env.BASE_URL}assets/img/gplus-logo-gold.webp`;
 
@@ -75,7 +76,7 @@ export default function PublicLayout({ children, hideFooter = false, overlay = f
           <ThemeToggle />
           <form className="gph-search" role="search" onSubmit={submitSearch}>
             <SearchIcon />
-            <input
+            <Input bare
               type="search"
               aria-label="Buscar lojas, produtos e arquitetos"
               placeholder="Buscar lojas, arquitetos..."

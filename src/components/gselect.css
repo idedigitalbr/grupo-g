@@ -745,3 +745,40 @@ html[data-theme='dark'] .gs-mega-feature-body p {
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+/* ---- Lista simples (Select do shadcn/ui) ---- */
+
+.gs-panel.gs-select-content {
+  position: relative;
+  min-width: max(var(--radix-select-trigger-width), 200px);
+  max-height: min(320px, var(--radix-select-content-available-height));
+  transform-origin: var(--radix-select-content-transform-origin);
+}
+
+.gs-option:focus,
+.gs-option:focus-visible {
+  outline: none;
+}
+
+.gs-option[data-highlighted] {
+  background: #FAF5E8;
+}
+
+.gs-option[data-state='checked'] {
+  font-weight: 600;
+  color: #75570D;
+}
+
+.gs-option[data-state='checked'] .gs-check {
+  opacity: 1;
+}
+
+.gs-panel.is-dark .gs-option[data-highlighted],
+html[data-theme='dark'] .gs-panel .gs-option[data-highlighted] {
+  background: rgba(229, 184, 66, .12);
+}
+
+.gs-panel.is-dark .gs-option[data-state='checked'],
+html[data-theme='dark'] .gs-panel .gs-option[data-state='checked'] {
+  color: #E5B842;
+}

@@ -1,3 +1,4 @@
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useMemo, useRef, useState, type ReactNode } from 'react';
 import ProfessionalCard from '../components/ProfessionalCard';
@@ -9,6 +10,7 @@ import GSelect, { type GSelectMega, type GSelectOption } from '../components/GSe
 import './directory.css';
 import './store-card.css';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 
 /* ---------- Ícones de linha (SVG local) ---------- */
 
@@ -371,7 +373,7 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
             <form className="gpd-hero-search is-dark" role="search" onSubmit={(event) => { event.preventDefault(); goToResults(); }}>
               <label className="gpd-hs-field gpd-hs-grow">
                 <SearchIcon />
-                <input
+                <Input bare
                   type="search"
                   aria-label={isStore ? 'Buscar lojas, produtos ou soluções' : 'Buscar por nome ou especialidade'}
                   placeholder={isStore ? 'Buscar lojas, produtos ou soluções...' : 'Buscar por nome ou especialidade...'}
@@ -475,7 +477,7 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
                 <label className="gpd-field-label" htmlFor="gpd-side-search">Buscar</label>
                 <div className="gpd-dark-input">
                   <SearchIcon />
-                  <input
+                  <Input bare
                     id="gpd-side-search"
                     type="search"
                     aria-label={isStore ? 'Buscar lojas no diretório' : 'Buscar arquitetos no diretório'}
@@ -549,24 +551,21 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
                     </div>
 
                     <div className="gpd-field-label">Avaliação mínima</div>
-                    <div className="gpd-rating-list">
+                    <RadioGroup className="gpd-rating-list" aria-label="Avaliação mínima" name={`gpd-rating-${kind}`} value={minRating === null ? '' : String(minRating)} onValueChange={(next) => { setMinRating(Number(next)); resetPage(); }}>
                       {[5, 4, 3, 2].map((value) => (
                         <label className="gpd-radio-row" key={value}>
-                          <input
-                            type="radio"
-                            name={`gpd-rating-${kind}`}
-                            checked={minRating === value}
-                            onChange={() => { setMinRating(value); resetPage(); }}
+                          <RadioGroupItem
+                            value={String(value)}
+                            className="gpd-radio-dot"
                             onClick={() => { if (minRating === value) { setMinRating(null); resetPage(); } }}
                           />
-                          <span className="gpd-radio-dot" />
                           <span className="gpd-stars" aria-hidden="true">
                             {[1, 2, 3, 4, 5].map((star) => <span key={star} className={star <= value ? '' : 'is-off'}>★</span>)}
                           </span>
                           <span>{value},0{value === 5 ? '' : ' ou mais'}</span>
                         </label>
                       ))}
-                    </div>
+                    </RadioGroup>
 
                     <div className="gpd-filter-note">Perfis demonstrativos. Especialidades, avaliações e atendimento serão validados pelo G+.</div>
                   </>

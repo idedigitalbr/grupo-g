@@ -11,6 +11,7 @@ import StoreCardModal, { type CardDetail } from './StoreCardModal';
 import { PanelRight } from 'lucide-react';
 import { CouponValidity } from '../components/CouponValidity';
 import './store-profile.css';
+import { Input } from '@/components/ui/input';
 
 /* ---------- Ícones de linha e preenchidos (SVG local) ---------- */
 
@@ -515,7 +516,7 @@ function StoreSidebar({ store }: { store: LegacyStore }) {
         <label className="sr-only" htmlFor="gps-unit-search">Buscar unidade ou endereço</label>
         <div className="gps-unit-search">
           <SearchIcon />
-          <input
+          <Input bare
             id="gps-unit-search"
             type="text"
             placeholder="Buscar unidade"
