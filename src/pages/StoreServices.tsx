@@ -2,7 +2,7 @@
    (com título) e a lista de serviços no estilo do mosaico (foto grande com degradê), em ritmo de 11 cards: mosaico 1+2, linha de 3,
    linha de 2 e linha de 3 menores. Abre com um ritmo e o "Ver mais" carrega o próximo. */
 import type { ComponentType, CSSProperties } from 'react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ClipboardList, FileText, PencilRuler, SquareCheckBig } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { assetUrl } from './useDemoData';
@@ -61,6 +61,9 @@ const RHYTHM: { kind: 'mosaic' | 'row'; size: number; tone: string }[] = [
   { kind: 'row', size: 2, tone: 'is-wide' },
   { kind: 'row', size: 3, tone: 'is-small' },
 ];
+/* borda curva do painel escuro (sobe à esquerda, desce à direita) */
+const WAVE = 'M0 66 C 180 44, 340 14, 560 12 S 860 20, 1000 -4';
+
 const PAGE_SIZE = RHYTHM.reduce((total, step) => total + step.size, 0);
 
 /* corta os cards em blocos, seguindo o ritmo e recomeçando quando ele acaba */
@@ -85,6 +88,17 @@ export default function StoreServices({ storeId, items: catalog, onOpen }: Props
   /* os destaques vêm primeiro, o resto segue a ordem do cadastro */
   const rank = (item: ServiceItem) => { const at = FEATURED_ORDER.indexOf(item.title); return at < 0 ? FEATURED_ORDER.length : at; };
   const items = [...catalog].sort((a, b) => rank(a) - rank(b));
+
+  /* entrada com fade e leve subida quando o cartão aparece; sem animação se a pessoa pediu menos movimento */
+  const hero = useRef<HTMLElement>(null);
+  const [reveal, setReveal] = useState<'pending' | 'in'>('pending');
+  useEffect(() => {
+    const node = hero.current;
+    if (!node || typeof IntersectionObserver !== 'function') { setReveal('in'); return undefined; }
+    const watcher = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { setReveal('in'); watcher.disconnect(); } }, { threshold: 0.15 });
+    watcher.observe(node);
+    return () => watcher.disconnect();
+  }, []);
 
   const [type, setType] = useState('Todos');
   const types = ['Todos', ...Array.from(new Set(items.map(typeOf)))];
@@ -116,7 +130,7 @@ export default function StoreServices({ storeId, items: catalog, onOpen }: Props
 
   return (
     <>
-      <section className="gpv-card gsv-hero" aria-labelledby="gsv-titulo" data-aside-anchor>
+      <section className="gpv-card gsv-hero" ref={hero} data-reveal={reveal} aria-labelledby="gsv-titulo" data-aside-anchor>
         <div className="gsv-banner">
           <img src={assetUrl('assets/img/loja/plantas.webp')} alt="Planta de projeto enrolada com uma caneta" />
           <div className="gsv-banner-copy">
@@ -127,13 +141,27 @@ export default function StoreServices({ storeId, items: catalog, onOpen }: Props
         </div>
 
         <div className="gsv-steps" role="group" aria-labelledby="gsv-como">
+          {/* borda de cima em onda: o painel escuro sobe à esquerda e desce à direita, com fio dourado e um brilho que percorre a curva */}
+          <svg className="gsv-wave" viewBox="0 -6 1000 86" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="gsv-gold" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0" stopColor="#E5B842" stopOpacity="0.15" />
+                <stop offset="0.35" stopColor="#F2CB5C" />
+                <stop offset="0.75" stopColor="#E5B842" stopOpacity="0.8" />
+                <stop offset="1" stopColor="#F2CB5C" />
+              </linearGradient>
+            </defs>
+            <path className="gsv-wave-fill" d={`${WAVE} L1000 80 L0 80 Z`} />
+            <path className="gsv-wave-line" d={WAVE} />
+            <path className="gsv-wave-glint" d={WAVE} pathLength="1000" />
+          </svg>
           <div className="gsv-steps-head">
             <p className="gpv-kicker">Passo a passo</p>
             <h3 id="gsv-como">Como funciona</h3>
           </div>
           <ol>
             {STEPS.map(({ Icon, title, text }, index) => (
-              <li key={title}>
+              <li key={title} style={{ '--i': index } as CSSProperties}>
                 <span className="gsv-step-icon"><Icon aria-hidden /></span>
                 <strong>{index + 1}. {title}</strong>
                 <span>{text}</span>
@@ -142,7 +170,6 @@ export default function StoreServices({ storeId, items: catalog, onOpen }: Props
           </ol>
         </div>
       </section>
-
       <div className="gsv-filter">
       <h2 className="gsv-section-title" id="gsv-lista">Conheça alguns projetos</h2>
       <div className="gps-filter-chips" role="group" aria-label="Filtrar por tipo de serviço">

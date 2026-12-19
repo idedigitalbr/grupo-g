@@ -1,81 +1,354 @@
 /* Aba Serviços da loja. Reaproveita o banner, o mosaico e a faixa final da Vitrine (store-vitrine.css) e os tokens --gps-*. */
 
-/* ---------- Seção de abertura: "Do material ao projeto" + "Como funciona" num cartão só ---------- */
+/* ---------- Abertura: "Do material ao projeto" + "Como funciona" num cartão só ---------- */
+/* Metade de cima clara com a planta esfumada; embaixo um painel escuro com borda curva (onda) e fio dourado. */
 
 .gps-page .gsv-hero {
+  --gsv-gold: #E5B842;
+  position: relative;
   overflow: hidden;
   container-type: inline-size;
   container-name: gsvhero;
-  border-radius: 18px;
-  border-color: color-mix(in srgb, var(--gps-surface-lowest) 80%, var(--gps-outline));
-  background:
-    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--gps-primary) 20%, transparent), transparent 55%),
-    color-mix(in srgb, var(--gps-surface-lowest) 62%, var(--gps-surface));
-  box-shadow: 0 16px 30px rgba(122, 88, 28, 0.18);
+  border-radius: 26px;
+  border-color: transparent;
+  background: color-mix(in srgb, #FFFFFF 84%, var(--gps-surface));
+  box-shadow: 0 26px 50px -18px rgba(92, 66, 18, 0.38), 0 10px 22px rgba(92, 66, 18, 0.12);
+}
+
+html[data-theme='dark'] .gps-page .gsv-hero {
+  background: linear-gradient(135deg, #25201A, #1B1814);
+  box-shadow: 0 26px 50px -18px rgba(0, 0, 0, 0.7);
 }
 
 .gps-page .gsv-banner {
+  position: relative;
   display: grid;
+  overflow: hidden;
 }
 
 .gps-page .gsv-banner > img {
   width: 100%;
-  aspect-ratio: 2.2 / 1;
+  height: 170px;
   object-fit: cover;
-  -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent);
-  mask-image: linear-gradient(180deg, #000 62%, transparent);
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent);
+  mask-image: linear-gradient(180deg, #000 55%, transparent);
+}
+
+html[data-theme='dark'] .gps-page .gsv-banner > img {
+  opacity: 0.55;
+  filter: brightness(0.8) contrast(1.05);
 }
 
 .gps-page .gsv-banner-copy {
-  padding: 4px 22px 22px;
+  position: relative;
+  padding: 6px 24px 74px;
+  text-align: center;
+}
+
+.gps-page .gsv-banner-copy .gpv-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  color: #A47B1B;
+}
+
+html[data-theme='dark'] .gps-page .gsv-banner-copy .gpv-kicker {
+  color: var(--gsv-gold);
 }
 
 .gps-page .gsv-banner h2 {
-  margin-block: 2px 8px;
+  margin: 4px 0 0;
   font-family: var(--gps-display);
-  font-size: clamp(30px, 4vw, 42px);
+  font-size: clamp(32px, 4.6vw, 52px);
   font-weight: 700;
-  line-height: 1.04;
+  line-height: 1.05;
   color: var(--gps-on-surface);
 }
 
 .gps-page .gsv-banner h2::after {
   content: '';
   display: block;
-  width: 44px;
-  height: 3px;
-  margin-top: 10px;
-  border-radius: 2px;
-  background: var(--gps-primary);
+  width: 58px;
+  height: 4px;
+  margin: 14px auto 0;
+  border-radius: 3px;
+  background: var(--gsv-gold);
+  transform-origin: center;
 }
 
 .gps-page .gsv-banner-copy > p:last-child {
-  max-width: 46ch;
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--gps-on-surface);
+  max-width: 54ch;
+  margin: 14px auto 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--gps-on-surface) 82%, transparent);
 }
 
-/* largura média e cheia: foto à esquerda, esfumada para dentro do cartão, e o texto ao lado */
-@container gsvhero (min-width: 560px) {
+@container gsvhero (min-width: 600px) {
   .gps-page .gsv-banner {
-    grid-template-columns: 40% minmax(0, 1fr);
-    align-items: center;
+    min-height: 262px;
   }
 
   .gps-page .gsv-banner > img {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 47%;
     height: 100%;
-    min-height: 196px;
-    aspect-ratio: auto;
-    -webkit-mask-image: linear-gradient(90deg, #000 60%, transparent);
-    mask-image: linear-gradient(90deg, #000 60%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, #000 48%, transparent);
+    mask-image: linear-gradient(90deg, #000 48%, transparent);
   }
 
   .gps-page .gsv-banner-copy {
-    padding: 22px 28px 22px 4px;
+    margin-left: 36%;
+    padding: 30px 40px 96px 12px;
   }
 }
 
+/* ---------- Painel escuro "Como funciona", com borda curva ---------- */
+
+.gps-page .gsv-steps {
+  position: relative;
+  container-type: inline-size;
+  container-name: gsvsteps;
+  padding: 6px 28px 34px;
+  color: #CFC8BB;
+  background: linear-gradient(180deg, #1A1815, #100F0D);
+}
+
+.gps-page .gsv-wave {
+  position: absolute;
+  top: -59px;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.gps-page .gsv-wave-fill {
+  fill: #1A1815;
+}
+
+/* no tema escuro o painel fica mais fundo que a metade de cima, para a curva continuar aparecendo */
+html[data-theme='dark'] .gps-page .gsv-wave-fill {
+  fill: #12100E;
+}
+
+html[data-theme='dark'] .gps-page .gsv-steps {
+  background: linear-gradient(180deg, #12100E, #0B0A09);
+}
+
+.gps-page .gsv-wave-line {
+  fill: none;
+  stroke: url(#gsv-gold);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 5px rgba(229, 184, 66, 0.65));
+}
+
+/* brilho que percorre a curva */
+.gps-page .gsv-wave-glint {
+  fill: none;
+  stroke: #FFE9A6;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 60 940;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 6px rgba(255, 226, 140, 0.95));
+  animation: gsv-glint 6s ease-in-out infinite;
+}
+
+.gps-page .gsv-steps-head {
+  text-align: center;
+}
+
+.gps-page .gsv-steps-head .gpv-kicker {
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: var(--gsv-gold);
+}
+
+.gps-page .gsv-steps-head h3 {
+  margin-top: 2px;
+  font-family: var(--gps-display);
+  font-size: clamp(28px, 3.4vw, 38px);
+  font-weight: 600;
+  line-height: 1.1;
+  color: #FFFFFF;
+}
+
+.gps-page .gsv-steps ol {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  margin-top: 22px;
+}
+
+.gps-page .gsv-steps li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  column-gap: 16px;
+  align-content: start;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #BDB6A9;
+}
+
+.gps-page .gsv-step-icon {
+  display: grid;
+  place-items: center;
+  grid-row: span 2;
+  width: 52px;
+  height: 52px;
+  border: 1.5px solid var(--gsv-gold);
+  border-radius: 9999px;
+  background: rgba(229, 184, 66, 0.06);
+  color: var(--gsv-gold);
+  z-index: 1;
+  transition: transform 320ms cubic-bezier(0.2, 0.85, 0.25, 1), box-shadow 320ms ease, background-color 320ms ease;
+}
+
+.gps-page .gsv-step-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.gps-page .gsv-steps li:hover .gsv-step-icon {
+  transform: scale(1.1);
+  background: rgba(229, 184, 66, 0.14);
+  box-shadow: 0 0 0 5px rgba(229, 184, 66, 0.08), 0 0 22px rgba(229, 184, 66, 0.45);
+}
+
+.gps-page .gsv-steps li strong {
+  align-self: end;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+/* fio dourado que liga os passos (vertical no celular) */
+.gps-page .gsv-steps li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 56px;
+  left: 25px;
+  width: 1px;
+  height: calc(100% + 22px - 60px);
+  background: linear-gradient(180deg, var(--gsv-gold), rgba(229, 184, 66, 0.25));
+  transform-origin: top;
+}
+
+@container gsvsteps (min-width: 640px) {
+  .gps-page .gsv-steps ol {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .gps-page .gsv-steps li {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    row-gap: 5px;
+    text-align: center;
+  }
+
+  .gps-page .gsv-step-icon {
+    grid-row: auto;
+    margin-bottom: 8px;
+  }
+
+  .gps-page .gsv-steps li strong {
+    align-self: auto;
+  }
+
+  .gps-page .gsv-steps li:not(:last-child)::before {
+    top: 26px;
+    left: calc(50% + 40px);
+    width: calc(100% + 18px - 80px);
+    height: 1px;
+    background: linear-gradient(90deg, var(--gsv-gold), rgba(229, 184, 66, 0.55));
+    transform-origin: left;
+  }
+}
+
+@container gsvhero (min-width: 600px) {
+  .gps-page .gsv-wave {
+    top: -85px;
+    height: 86px;
+  }
+}
+
+/* ---------- Efeitos: entrada suave, passos em sequência, fio que se desenha, brilho na curva ---------- */
+
+@keyframes gsv-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes gsv-draw-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes gsv-draw-y {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes gsv-glint {
+  0% { stroke-dashoffset: 60; opacity: 0; }
+  12% { opacity: 1; }
+  70% { opacity: 1; }
+  85%, 100% { stroke-dashoffset: -1000; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gps-page .gsv-hero[data-reveal='pending'] .gsv-banner-copy > *,
+  .gps-page .gsv-hero[data-reveal='pending'] .gsv-steps-head > *,
+  .gps-page .gsv-hero[data-reveal='pending'] .gsv-steps li {
+    opacity: 0;
+  }
+
+  .gps-page .gsv-hero[data-reveal='in'] .gsv-banner-copy > * {
+    animation: gsv-rise 700ms cubic-bezier(0.2, 0.85, 0.25, 1) both;
+  }
+
+  .gps-page .gsv-hero[data-reveal='in'] .gsv-banner-copy > :nth-child(2) { animation-delay: 90ms; }
+  .gps-page .gsv-hero[data-reveal='in'] .gsv-banner-copy > :nth-child(3) { animation-delay: 190ms; }
+
+  .gps-page .gsv-hero[data-reveal='in'] .gsv-banner h2::after {
+    animation: gsv-draw-x 700ms 450ms cubic-bezier(0.2, 0.85, 0.25, 1) both;
+  }
+
+  .gps-page .gsv-hero[data-reveal='in'] .gsv-steps-head > * {
+    animation: gsv-rise 700ms 350ms cubic-bezier(0.2, 0.85, 0.25, 1) both;
+  }
+
+  .gps-page .gsv-hero[data-reveal='in'] .gsv-steps li {
+    animation: gsv-rise 700ms calc(520ms + var(--i, 0) * 140ms) cubic-bezier(0.2, 0.85, 0.25, 1) both;
+  }
+
+  .gps-page .gsv-hero[data-reveal='in'] .gsv-steps li:not(:last-child)::before {
+    animation: gsv-draw-y 600ms calc(700ms + var(--i, 0) * 140ms) ease-out both;
+  }
+
+  @container gsvsteps (min-width: 640px) {
+    .gps-page .gsv-hero[data-reveal='in'] .gsv-steps li:not(:last-child)::before {
+      animation-name: gsv-draw-x;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gps-page .gsv-wave-glint {
+    animation: none;
+    opacity: 0;
+  }
+
+  .gps-page .gsv-step-icon {
+    transition: none;
+  }
+}
 /* ---------- Título e filtro da lista ---------- */
 
 .gps-page .gsv-filter {
@@ -220,109 +493,4 @@
 .gps-page .gsv-list-wrap .gpv-material-go svg {
   width: 15px;
   height: 15px;
-}
-/* ---------- Como funciona ---------- */
-
-.gps-page .gsv-steps {
-  container-type: inline-size;
-  container-name: gsvsteps;
-  margin-inline: 22px;
-  padding: 22px 0 26px;
-  border-top: 1px solid var(--gps-primary-border);
-}
-
-.gps-page .gsv-steps-head {
-  text-align: center;
-}
-
-.gps-page .gsv-steps-head h3 {
-  font-family: var(--gps-display);
-  font-size: clamp(24px, 3vw, 30px);
-  font-weight: 700;
-  line-height: 1.1;
-  color: var(--gps-on-surface);
-}
-
-.gps-page .gsv-steps ol {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 18px;
-  margin-top: 20px;
-}
-
-.gps-page .gsv-steps li {
-  position: relative;
-  display: grid;
-  grid-template-columns: 46px minmax(0, 1fr);
-  column-gap: 14px;
-  align-content: start;
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: var(--gps-on-surface-muted);
-}
-
-.gps-page .gsv-step-icon {
-  display: grid;
-  place-items: center;
-  grid-row: span 2;
-  width: 46px;
-  height: 46px;
-  border: 1.5px solid var(--gps-primary);
-  border-radius: 9999px;
-  background: color-mix(in srgb, var(--gps-primary) 14%, var(--gps-surface-lowest));
-  color: var(--gps-primary-deep);
-  z-index: 1;
-}
-
-.gps-page .gsv-step-icon svg {
-  width: 20px;
-  height: 20px;
-}
-
-.gps-page .gsv-steps li strong {
-  align-self: end;
-  font-size: 14.5px;
-  font-weight: 700;
-  color: var(--gps-on-surface);
-}
-
-/* linha dourada que liga os passos (vertical no celular) */
-.gps-page .gsv-steps li:not(:last-child)::before {
-  content: '';
-  position: absolute;
-  top: 50px;
-  left: 22px;
-  width: 1px;
-  height: calc(100% + 18px - 54px);
-  background: var(--gps-primary-border);
-}
-
-@container gsvsteps (min-width: 600px) {
-  .gps-page .gsv-steps ol {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
-  }
-
-  .gps-page .gsv-steps li {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    row-gap: 4px;
-    text-align: center;
-  }
-
-  .gps-page .gsv-step-icon {
-    grid-row: auto;
-    margin-bottom: 6px;
-  }
-
-  .gps-page .gsv-steps li strong {
-    align-self: auto;
-  }
-
-  .gps-page .gsv-steps li:not(:last-child)::before {
-    top: 23px;
-    left: calc(50% + 32px);
-    width: calc(100% + 16px - 64px);
-    height: 1px;
-  }
 }
