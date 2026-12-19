@@ -199,7 +199,7 @@ const REF_TITLES: Record<ServiceFamily, [string, string][]> = {
   ],
 };
 
-const PHOTOS = ['06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '01', '02', '03', '04', '05'];
+const PHOTOS = ['06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '17', '18', '19', '20', '01', '02', '03', '05'];
 const photoFor = (title: string, offset: number) => {
   let hash = 0;
   for (let i = 0; i < title.length; i += 1) hash = (hash * 31 + title.charCodeAt(i)) % 997;

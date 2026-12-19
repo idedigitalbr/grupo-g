@@ -2,8 +2,8 @@
    produto (ficha com galeria fixa e especificações) e dica (artigo de blog com índice). Servem tanto ao modal grande
    da loja quanto às páginas /produto/:id e /dicas/:id. */
 import type { ElementType, ReactNode } from 'react';
-import { useState } from 'react';
-import { ArrowRight, Check, ChevronDown, Clock, Lightbulb, Minus } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowRight, Check, ChevronDown, ChevronLeft, ChevronRight, Clock, Lightbulb, Minus, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import CategoryBadge from '../CategoryBadge';
 import { buildServiceContent } from '../../content/serviceContent';
@@ -33,6 +33,54 @@ function Faq({ items }: { items: { q: string; a: string }[] }) {
   );
 }
 
+/* ───────── Galeria: mosaico de 5 fotos (1 grande e 4 menores) com ampliação ───────── */
+/* fora do sorteio: 04 (logotipo) e 16 (moedas), que não são fotos de ambiente */
+const GALLERY_POOL = Array.from({ length: 21 }, (_, at) => String(at).padStart(2, '0')).filter((id) => id !== '04' && id !== '16');
+export function galleryFor(seed: string, first?: string, count = 5): string[] {
+  let hash = 0;
+  for (let i = 0; i < seed.length; i += 1) hash = (hash * 31 + seed.charCodeAt(i)) % 9973;
+  const url = (id: string) => `assets/img/stitch/photo-${id}.webp`;
+  const photos: string[] = first ? [first] : [];
+  for (let at = 0; photos.length < count && at < GALLERY_POOL.length; at += 1) {
+    const photo = url(GALLERY_POOL[(hash + at * 4) % GALLERY_POOL.length]);
+    if (!photos.includes(photo)) photos.push(photo);
+  }
+  return photos;
+}
+
+function Gallery({ title, photos, kicker = 'Fotos' }: { title: string; photos: string[]; kicker?: string }) {
+  const [open, setOpen] = useState<number | null>(null);
+  useEffect(() => {
+    if (open === null) return undefined;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { event.stopPropagation(); setOpen(null); }
+      if (event.key === 'ArrowRight') setOpen((at) => ((at ?? 0) + 1) % photos.length);
+      if (event.key === 'ArrowLeft') setOpen((at) => ((at ?? 0) - 1 + photos.length) % photos.length);
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [open, photos.length]);
+  return (
+    <section className="gdv-gallery" aria-label={title}>
+      <p className="gdv-kicker">{kicker}</p>
+      <h3 className="gdv-h">{title}</h3>
+      <div className="gdv-g-grid" data-count={photos.length}>
+        {photos.map((photo, at) => (
+          <button type="button" key={photo} aria-label={`Ampliar foto ${at + 1} de ${photos.length}`} onClick={() => setOpen(at)}><img src={photo} alt="" loading="lazy" /></button>
+        ))}
+      </div>
+      {open !== null && (
+        <div className="gdv-lightbox" role="dialog" aria-modal="true" aria-label={title} onClick={() => setOpen(null)}>
+          <button type="button" className="gdv-lb-close" aria-label="Fechar foto" onClick={() => setOpen(null)}><X aria-hidden="true" /></button>
+          <button type="button" className="gdv-lb-nav gdv-lb-prev" aria-label="Foto anterior" onClick={(event) => { event.stopPropagation(); setOpen((open - 1 + photos.length) % photos.length); }}><ChevronLeft aria-hidden="true" /></button>
+          <img src={photos[open]} alt={`Foto ${open + 1} de ${photos.length}`} onClick={(event) => event.stopPropagation()} />
+          <button type="button" className="gdv-lb-nav gdv-lb-next" aria-label="Próxima foto" onClick={(event) => { event.stopPropagation(); setOpen((open + 1) % photos.length); }}><ChevronRight aria-hidden="true" /></button>
+          <span className="gdv-lb-count">{open + 1} / {photos.length}</span>
+        </div>
+      )}
+    </section>
+  );
+}
 const Quote = ({ storeId, onAction, children = 'Solicitar orçamento' }: { storeId?: string; onAction?: () => void; children?: ReactNode }) => (
   <Button variant="bare" type="button" className="gdv-cta" data-action="request-store-contact" data-id={storeId} onClick={onAction}>
     <span>{children}</span><ArrowRight aria-hidden="true" />
@@ -79,6 +127,8 @@ export function ServiceView({ title, eyebrow, text, image, level = 2, storeId, o
         </aside>
       </section>
 
+      <Gallery title="Galeria do serviço" photos={galleryFor(title, image)} kicker="Veja o trabalho" />
+
       <section className="gdv-block">
         <p className="gdv-kicker">Perfil</p><h3 className="gdv-h">Para quem é este serviço</h3>
         <div className="gdv-s-audience">{c.audience.map((item) => <article key={item.title}><strong>{item.title}</strong><p>{item.text}</p></article>)}</div>
@@ -104,12 +154,13 @@ export function ServiceView({ title, eyebrow, text, image, level = 2, storeId, o
 /* ───────── Produto: galeria + painel fixo, abas de seção, especificações e materiais ───────── */
 export type ProductViewProps = ViewProps & { productId?: string; selected?: boolean; gallery?: string[]; related?: ReactNode; storeName?: string };
 
-const PRODUCT_SECTIONS = [['descricao', 'Descrição'], ['caracteristicas', 'Características'], ['especificacoes', 'Especificações'], ['materiais', 'Materiais'], ['aplicacoes', 'Aplicações'], ['cuidados', 'Cuidados'], ['duvidas', 'Dúvidas']];
+const PRODUCT_SECTIONS = [['descricao', 'Descrição'], ['caracteristicas', 'Características'], ['especificacoes', 'Especificações'], ['galeria', 'Galeria'], ['materiais', 'Materiais'], ['aplicacoes', 'Aplicações'], ['cuidados', 'Cuidados'], ['duvidas', 'Dúvidas']];
 
 export function ProductView({ title, eyebrow, text, image, level = 2, storeId, onAction, productId, selected = false, gallery, related, storeName }: ProductViewProps) {
   const c = buildProductContent({ title, category: eyebrow, description: text });
   const photos = gallery?.length ? gallery : [image];
   const [index, setIndex] = useState(0);
+  const [tab, setTab] = useState('descricao');
   const uid = (name: string) => `gdv-p-${name}`;
   return (
     <div className="gdv gdv-product">
@@ -138,38 +189,40 @@ export function ProductView({ title, eyebrow, text, image, level = 2, storeId, o
         </div>
       </div>
 
-      <nav className="gdv-p-tabs" aria-label="Seções da ficha">
-        {PRODUCT_SECTIONS.map(([id, label]) => <button type="button" key={id} onClick={() => scrollToId(uid(id))}>{label}</button>)}
-      </nav>
+      <div className="gdv-p-tabs" role="tablist" aria-label="Seções da ficha">
+        {PRODUCT_SECTIONS.map(([id, label]) => <button type="button" role="tab" id={uid(`tab-${id}`)} key={id} aria-selected={tab === id} aria-controls={uid(id)} onClick={() => setTab(id)}>{label}</button>)}
+      </div>
 
-      <section className="gdv-p-sec" id={uid('descricao')}><h3 className="gdv-h">Sobre o produto</h3>{c.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</section>
+      <section className="gdv-p-sec" id={uid('descricao')} role="tabpanel" aria-labelledby={uid('tab-descricao')} hidden={tab !== 'descricao'}><h3 className="gdv-h">Sobre o produto</h3>{c.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</section>
 
-      <section className="gdv-p-sec" id={uid('caracteristicas')}>
+      <section className="gdv-p-sec" id={uid('caracteristicas')} role="tabpanel" aria-labelledby={uid('tab-caracteristicas')} hidden={tab !== 'caracteristicas'}>
         <h3 className="gdv-h">Características</h3>
         <div className="gdv-p-cards">{c.highlights.map((item, at) => <article key={item}><span>{String(at + 1).padStart(2, '0')}</span><strong>{item}</strong></article>)}</div>
       </section>
 
-      <section className="gdv-p-sec" id={uid('especificacoes')}>
+      <section className="gdv-p-sec" id={uid('especificacoes')} role="tabpanel" aria-labelledby={uid('tab-especificacoes')} hidden={tab !== 'especificacoes'}>
         <h3 className="gdv-h">Especificações técnicas</h3>
         <table className="gdv-p-specs"><tbody>{c.specs.map((row) => <tr key={row.label}><th scope="row">{row.label}</th><td>{row.value}</td></tr>)}</tbody></table>
       </section>
 
-      <section className="gdv-p-sec" id={uid('materiais')}>
+      <section className="gdv-p-sec" id={uid('galeria')} role="tabpanel" aria-labelledby={uid('tab-galeria')} hidden={tab !== 'galeria'}><Gallery title="Galeria do produto" photos={galleryFor(title, photos[0])} kicker="Fotos" /></section>
+
+      <section className="gdv-p-sec" id={uid('materiais')} role="tabpanel" aria-labelledby={uid('tab-materiais')} hidden={tab !== 'materiais'}>
         <h3 className="gdv-h">Materiais e acabamentos</h3>
         <div className="gdv-p-swatches">{c.materials.map((item) => <article key={item.name}><span style={{ background: item.tone }} aria-hidden="true" /><strong>{item.name}</strong><p>{item.note}</p></article>)}</div>
       </section>
 
-      <section className="gdv-p-sec" id={uid('aplicacoes')}>
+      <section className="gdv-p-sec" id={uid('aplicacoes')} role="tabpanel" aria-labelledby={uid('tab-aplicacoes')} hidden={tab !== 'aplicacoes'}>
         <h3 className="gdv-h">Onde usar</h3>
         <div className="gdv-p-apps">{c.applications.map((item) => <article key={item.title}><strong>{item.title}</strong><p>{item.text}</p></article>)}</div>
       </section>
 
-      <section className="gdv-p-sec" id={uid('cuidados')}>
+      <section className="gdv-p-sec" id={uid('cuidados')} role="tabpanel" aria-labelledby={uid('tab-cuidados')} hidden={tab !== 'cuidados'}>
         <h3 className="gdv-h">Cuidados e manutenção</h3>
         <ul className="gdv-p-care">{c.care.map((item) => <li key={item}>{item}</li>)}</ul>
       </section>
 
-      <section className="gdv-p-sec" id={uid('duvidas')}><h3 className="gdv-h">Perguntas frequentes</h3><Faq items={c.faq} /></section>
+      <section className="gdv-p-sec" id={uid('duvidas')} role="tabpanel" aria-labelledby={uid('tab-duvidas')} hidden={tab !== 'duvidas'}><h3 className="gdv-h">Perguntas frequentes</h3><Faq items={c.faq} /></section>
 
       {related && <section className="gdv-p-sec"><h3 className="gdv-h">Produtos relacionados</h3>{related}</section>}
       <p className="gdv-note">Imagens e textos demonstrativos; negociação direta com a loja.</p>
@@ -220,6 +273,8 @@ export function TipView({ id, title, text, image, level = 2, related = [], onAct
           </footer>
         </div>
       </div>
+
+      <Gallery title="Galeria da dica" photos={galleryFor(id, image)} kicker="Imagens do artigo" />
 
       {related.length > 0 && (
         <section className="gdv-t-related">
