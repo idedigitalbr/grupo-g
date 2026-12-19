@@ -14,7 +14,7 @@ function codePercent(code: string) {
 }
 
 /** Chamada grande do ticket ("10% OFF"). Nunca mostra valor em reais. */
-export function couponHeadline(title: string, rule = '', code = '') {
+export function couponHeadline(title: string, rule = '', code = '', tag = '') {
   const fold = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const percent = /(\d{1,2})\s?%/.exec(title) ?? /(\d{1,2})\s?%/.exec(rule) ?? (/gratis|gratuit|sem custo|cortesia|cashback/.test(fold(`${title} ${rule}`)) ? null : codePercent(code));
   if (percent) {
@@ -29,6 +29,11 @@ export function couponHeadline(title: string, rule = '', code = '') {
   const haystack = fold(`${title} ${rule}`);
   if (/gratis|gratuit|sem custo|cortesia/.test(haystack)) return { big: 'GRÁTIS', small: 'BENEFÍCIO', kind: 'word' as const, title };
   if (/cashback/.test(haystack)) return { big: 'CASHBACK', small: 'EM DOBRO', kind: 'word' as const, title };
+  // sem percentual: usa a categoria curta (PROJETO, LOGÍSTICA...), exceto status como Ativo/Pausado
+  const word = tag.trim();
+  if (word && word.length <= 11 && !/^(ativo|pausado|expirado|inativo|rascunho|encerrado)$/i.test(word)) {
+    return { big: word.toUpperCase(), small: 'BENEFÍCIO', kind: 'word' as const, title };
+  }
   return { big: 'G+', small: 'BENEFÍCIO', kind: 'mark' as const, title };
 }
 
@@ -50,7 +55,7 @@ export type CouponTicketProps = {
  */
 export function CouponTicket({ tag, title, rule, validity, code, action, onCopy }: CouponTicketProps) {
   const [copied, setCopied] = useState(false);
-  const head = couponHeadline(title, rule, code);
+  const head = couponHeadline(title, rule, code, tag);
 
   const copy = () => {
     if (!code) return;

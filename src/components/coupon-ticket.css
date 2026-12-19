@@ -298,22 +298,61 @@ html[data-theme='dark'] .gt-ticket:hover {
 .gt-copy:active { transform: translateY(1px); }
 .gt-copy svg { width: 18px; height: 18px; flex: none; }
 
-/* ---------- ticket estreito (duas colunas, celular): quem manda é a largura do próprio ticket ---------- */
+/* ---------- ticket estreito (duas colunas, celular): baixo, na altura de um cupom de verdade ---------- */
 
-@container (max-width: 520px) {
-  .gt-shape { --gt-stub: 36%; }
-  .gt-face { min-height: 0; }
-  .gt-body { gap: 9px; padding: 16px 16px 16px 20px; }
-  .gt-tag { gap: 10px; font-size: 9.5px; letter-spacing: 0.16em; }
-  .gt-title { font-size: 23px; }
-  .gt-body .coupon-validity.gt-validity { gap: 6px; }
-  .gt-body .coupon-validity.gt-validity svg { width: 16px; height: 16px; }
+@container (max-width: 560px) {
+  .gt-shape { --gt-stub: 34%; --r: 11px; }
+  .gt-face { --r: 12px; min-height: 0; }
+  .gt-stub { padding: 10px 4px 10px 14px; }
+  .gt-logo { margin-bottom: 0; font-size: 11.5px; }
+  .gt-logo b { font-size: 13px; }
+  .gt-big { font-size: clamp(36px, 40cqw, 72px); }
+  .gt-small { font-size: clamp(15px, 17cqw, 30px); margin-top: 0; }
+  .gt-stub.is-word .gt-big { font-size: clamp(15px, 14cqw, 30px); }
+  .gt-stub.is-word .gt-small, .gt-stub.is-mark .gt-small { font-size: 9px; }
+  .gt-stub.is-mark .gt-big { font-size: clamp(36px, 42cqw, 72px); }
+  .gt-body { gap: 6px; padding: 12px 14px 12px 18px; justify-content: center; }
+  .gt-tag { gap: 8px; font-size: 9px; letter-spacing: 0.16em; }
+  .gt-tag span { padding-bottom: 3px; }
+  .gt-tag i { margin-bottom: 3px; }
+  .gt-title {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 19px;
+    line-height: 1.1;
+  }
+  .gt-body .coupon-validity.gt-validity { gap: 5px; }
+  .gt-body .coupon-validity.gt-validity svg { width: 14px; height: 14px; }
   .gt-body .coupon-validity.gt-validity .coupon-validity-label,
-  .gt-body .coupon-validity.gt-validity strong { font-size: 13px; }
-  .gt-foot { flex-direction: column; align-items: stretch; gap: 8px; }
-  .gt-code, .gt-copy { flex: none; width: 100%; min-height: 40px; font-size: 13px; }
-  .gt-code { letter-spacing: 0.06em; }
-  .gt-copy svg { width: 16px; height: 16px; }
+  .gt-body .coupon-validity.gt-validity strong { font-size: 12px; }
+  .gt-foot { flex-wrap: nowrap; gap: 6px; margin-top: 0; }
+  .gt-code {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 32px;
+    padding: 0 8px;
+    border-radius: 9px;
+    font-size: 11px;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+    line-height: 30px;
+    text-align: center;
+  }
+  .gt-copy { flex: 0 0 auto; width: auto; min-height: 32px; padding: 0 10px; gap: 5px; border-radius: 9px; font-size: 11.5px; }
+  .gt-copy svg { width: 14px; height: 14px; }
+}
+
+@container (max-width: 330px) {
+  .gt-body { gap: 5px; padding: 10px 12px 10px 16px; }
+  .gt-title { font-size: 18px; }
+  .gt-foot { flex-direction: column; align-items: stretch; gap: 5px; }
+  .gt-code { flex: none; min-height: 28px; line-height: 26px; }
+  .gt-copy { flex: none; justify-content: center; min-height: 28px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .gt-ticket, .gt-ticket:hover { transition: none; transform: none; }
