@@ -133,6 +133,7 @@ Atualizado em 19/12/2026, conferido no código. Usar este arquivo para ir marcan
 - [✅] Aba Serviços: chips e barra lateral idênticos aos da aba Produtos (chips na linha de cima da grade, barra alinhada ao topo do primeiro mosaico), medido no navegador (19/12)
 - [✅] Aba Serviços reorganizada (19/12): banner "Do material ao projeto" e título da lista apagados; abre nos chips; "Como funciona" virou painel escuro próprio, no meio da lista, depois do primeiro mosaico e da primeira linha de 3 cards (Vidros e esquadrias, Projeto Arquitetônico, Reforma Completa)
 - [ ] Conferir no navegador do cliente as animações da abertura da aba Serviços (o navegador de teste está com "reduzir movimento" ligado)
+- [✅] Aba Sobre da loja recriada igual à referência do cliente (`StoreAbout.tsx` + `store-about.css`, prefixo `gsa-`): cartão com foto grande + 2 fotos, logo, local e título; texto de apresentação; faixa creme com 4 números e "Dados ilustrativos"; cards escuros Missão e Visão com foto à direita (ícone em Liquid Glass); ficha cadastral em colunas com ícones; avaliações do Google com `gps-sec-head`, setas e pontos. Claro, escuro e celular (19/12)
 - [✔️] Carrossel de avaliações: existe só na aba Sobre da loja (6 demonstrativas, três por vez); a Vitrine não tem avaliações
 
 Os painéis e as prévias abaixo já estão todos em React, como demonstração. O que falta é a parte de Produção.

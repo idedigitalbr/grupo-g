@@ -16,7 +16,7 @@ html body :is(
   .gpd-cat-card, .gpd-card,
   .photo-card, .benefit-card, .event-card, .template-card, .value-card, .portfolio-card,
   .gps-catalog-card, .gps-service-card, .gps-tip-card,
-  .gps-review-card, .gps-feature-card, .gps-purpose-card, .gps-verified-card
+  .gps-review-card, .gps-feature-card, .gps-purpose-card, .gps-verified-card, .gsa-review, .gsa-purpose-card, .gsa-record, .gsa-story
 ) {
   position: relative;
   isolation: isolate;
@@ -27,7 +27,7 @@ html body :is(
   .gpd-cat-card, .gpd-card,
   .photo-card, .benefit-card, .event-card, .template-card, .value-card, .portfolio-card,
   .gps-catalog-card, .gps-service-card, .gps-tip-card,
-  .gps-review-card, .gps-feature-card, .gps-purpose-card, .gps-verified-card
+  .gps-review-card, .gps-feature-card, .gps-purpose-card, .gps-verified-card, .gsa-review, .gsa-purpose-card, .gsa-record, .gsa-story
 )::before {
   content: '';
   position: absolute;
@@ -61,7 +61,7 @@ html body :is(
   .gpd-cat-card, .gpd-card,
   .photo-card, .benefit-card, .event-card, .template-card, .value-card, .portfolio-card,
   .gps-catalog-card, .gps-service-card, .gps-tip-card,
-  .gps-review-card, .gps-feature-card, .gps-purpose-card, .gps-verified-card
+  .gps-review-card, .gps-feature-card, .gps-purpose-card, .gps-verified-card, .gsa-review, .gsa-purpose-card, .gsa-record, .gsa-story
 ):is(:hover, :focus-within)::before {
   opacity: 1;
   animation-play-state: running;
@@ -118,7 +118,7 @@ html body :is(.gpd-card, .photo-card):hover :is(.gpd-card-media, .pg-product-pho
   .banner-admin-card, .store-switch-card, .kpi-card, .kanban-card, .team-role-card,
   .roadmap-preview-card, .explore-connect-card, .feature-mini, .star-summary, .store-tip, .promo-banner, .ide-promo, .feature-banner,
   .gps-catalog-card, .gps-service-card, .gps-tip-card,
-  .gps-review-card, .gps-feature-card, .gps-purpose-card, .gps-verified-card, .gps-record-card,
+  .gps-review-card, .gps-feature-card, .gps-purpose-card, .gps-verified-card, .gsa-review, .gsa-purpose-card, .gsa-record, .gsa-story, .gps-record-card,
   .gps-about-card, .gps-map-box, .gps-contact-item,
   .gpv-category, .gpv-product, .gpv-material, .gpv-help, .gpv-tour, .gpv-services,
   .gpa-project-card, .gpa-project-row, .gpa-gallery-item, .gpa-service-tile, .gpa-service-row,
@@ -134,7 +134,7 @@ html body :is(.gpd-card, .photo-card):hover :is(.gpd-card-media, .pg-product-pho
 /* Blocos largos e linhas crescem menos, para não estourar a tela */
 :root:root:root :is(
   .gp-hover-wide, .gpd-pro-hero, .gpd-promo, .promo-banner, .ide-promo, .feature-banner,
-  .gps-map-box, .gps-contact-item, .gpv-help, .gpv-tour, .gpv-services, .gpa-project-row,
+  .gps-map-box, .gps-contact-item, .gpv-help, .gpv-tour, .gpv-services, .gpa-project-row, .gsa-story, .gsa-record,
   .gpa-service-row, .gpa-tips-feature, .pg-article
 ) {
   --gp-grow: 1.012;
@@ -147,7 +147,7 @@ html body :is(.gpd-card, .photo-card):hover :is(.gpd-card-media, .pg-product-pho
   .banner-admin-card, .store-switch-card, .kpi-card, .kanban-card, .team-role-card,
   .roadmap-preview-card, .explore-connect-card, .feature-mini, .star-summary, .store-tip, .promo-banner, .ide-promo, .feature-banner,
   .gps-catalog-card, .gps-service-card, .gps-tip-card,
-  .gps-review-card, .gps-feature-card, .gps-purpose-card, .gps-verified-card, .gps-record-card,
+  .gps-review-card, .gps-feature-card, .gps-purpose-card, .gps-verified-card, .gsa-review, .gsa-purpose-card, .gsa-record, .gsa-story, .gps-record-card,
   .gps-about-card, .gps-map-box, .gps-contact-item,
   .gpv-category, .gpv-product, .gpv-material, .gpv-help, .gpv-tour, .gpv-services,
   .gpa-project-card, .gpa-project-row, .gpa-gallery-item, .gpa-service-tile, .gpa-service-row,

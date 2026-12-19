@@ -131,7 +131,7 @@ Detalhes em `DESIGN.md`.
 - **Faixas parecidas ainda existentes (dúvida aberta, não mexer sem resposta):** "Vamos conversar sobre o seu projeto?" no perfil do arquiteto (`ProfessionalProfilePage.tsx`) e "Precisa de ajuda para o seu projeto?" na Vitrine da loja (`StoreVitrine.tsx`). O cliente só mandou tirar da aba Serviços (feito). Já foi perguntado se tira também desses dois.
 - **Título de seção (decidido 19/12):** todos os títulos de seção usam o mesmo padrão, `h2` 38px/42px/600, rótulo dourado espaçado e linha dourada curta (seção "Título de seção" do DESIGN.md). A lista da aba Serviços não tem título de seção (foi apagado a pedido do cliente).
 - **Animações da abertura de Serviços:** o navegador de teste está com "reduzir movimento" ligado, então a sequência de entrada não foi vista rodando (só o brilho da curva foi forçado e funciona). Conferir no navegador do cliente.
-- **Carrossel de avaliações:** existe apenas na aba **Sobre** da loja (6 avaliações demonstrativas, três por vez, `StoreReviews` em `StoreProfilePage.tsx`); a Vitrine não tem avaliações.
+- **Carrossel de avaliações:** existe apenas na aba **Sobre** da loja (6 avaliações demonstrativas, três por vez, com setas e pontos; `StoreReviews` em `StoreAbout.tsx`); a Vitrine não tem avaliações.
 - **Dependem do cliente** (seção 8) e **produção** (seção 7): nada começa antes.
 ## 8. Aguardando o cliente
 

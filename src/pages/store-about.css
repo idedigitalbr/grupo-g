@@ -1,0 +1,725 @@
+/* Aba "Sobre" da loja (StoreAbout.tsx). Usa os tokens --gps-* de store-profile.css.
+   Título de seção: padrão oficial .gps-sec-head (store-vitrine.css). Vidro: classes .lg-glass (liquid-glass.css). */
+
+.gps-page .gsa {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ---------- 1. Cartão da história ---------- */
+
+.gps-page .gsa-story {
+  background: var(--gps-surface-lowest);
+  border: 1px solid var(--gps-outline);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 14px 34px rgba(92, 66, 18, 0.14);
+}
+
+.gsa-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: 280px 120px;
+  gap: 8px;
+  padding: 8px;
+}
+
+.gsa-photo {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--gps-secondary);
+}
+
+.gsa-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gsa-photo-main {
+  grid-column: 1 / -1;
+}
+
+.gsa-photo-a,
+.gsa-photo-b {
+  grid-row: 2;
+}
+
+.gsa-photo-a {
+  grid-column: 1;
+}
+
+.gsa-photo-b {
+  grid-column: 2;
+}
+
+@media (min-width: 720px) {
+  .gsa-gallery {
+    grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr);
+    grid-template-rows: repeat(2, 170px);
+  }
+
+  .gsa-photo-main {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .gsa-photo-a,
+  .gsa-photo-b {
+    grid-column: 2;
+  }
+
+  .gsa-photo-a { grid-row: 1; }
+  .gsa-photo-b { grid-row: 2; }
+}
+
+.gsa-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, rgba(10, 9, 7, 0.88) 0%, rgba(10, 9, 7, 0.42) 38%, rgba(10, 9, 7, 0) 66%),
+    linear-gradient(90deg, rgba(10, 9, 7, 0.5) 0%, rgba(10, 9, 7, 0) 60%);
+}
+
+/* logo da loja em cartão branco, no canto */
+.gsa-brand {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 2;
+  width: 84px;
+  height: 64px;
+  padding: 6px 8px;
+  gap: 3px;
+  border-radius: 14px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34);
+}
+
+.gsa-brand .gps-store-badge-mono { font-size: 24px; }
+.gsa-brand .gps-store-badge-bar { width: 30px; }
+.gsa-brand .gps-store-badge-sub { font-size: 8px; }
+
+.gsa-head {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 20px;
+  z-index: 1;
+}
+
+.gsa-place {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #E5B842;
+}
+
+.gsa-place svg {
+  flex: none;
+}
+
+.gps-page .gsa-head h2 {
+  margin: 0;
+  font-family: var(--gps-display);
+  font-size: clamp(26px, 4.4vw, 38px);
+  font-weight: 600;
+  line-height: 1.1;
+  color: #FFFFFF;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+}
+
+.gps-page .gsa-head h2::after {
+  content: '';
+  display: block;
+  width: 52px;
+  height: 3px;
+  margin-top: 12px;
+  border-radius: 3px;
+  background: #E5B842;
+}
+
+.gsa-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px var(--gp-card-pad, 22px) 18px;
+}
+
+.gsa-lead {
+  margin: 0;
+  font-size: clamp(15px, 2.4vw, 17px);
+  line-height: 1.55;
+  color: var(--gps-on-surface);
+}
+
+.gsa-lead strong {
+  font-weight: 700;
+  color: #A47B1B;
+}
+
+html[data-theme='dark'] .gsa-lead strong {
+  color: #E5B842;
+}
+
+.gsa-note {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--gps-on-surface-muted);
+}
+
+/* faixa creme com os números */
+.gsa-metrics {
+  padding: 18px var(--gp-card-pad, 22px) 12px;
+  border-top: 1px solid var(--gps-outline);
+  background: linear-gradient(180deg, #FCF5E6 0%, #FAF0DB 100%);
+}
+
+html[data-theme='dark'] .gsa-metrics {
+  background: rgba(29, 26, 21, 0.92);
+}
+
+.gsa-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 0;
+  margin: 0;
+}
+
+@media (min-width: 640px) {
+  .gsa-metrics-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+  }
+}
+
+.gsa-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .gsa-metric + .gsa-metric {
+    position: relative;
+  }
+
+  .gsa-metric + .gsa-metric::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 4px;
+    bottom: 4px;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, rgba(184, 144, 31, 0.55), transparent);
+  }
+}
+
+.gsa-metric dt {
+  font-family: var(--gps-display);
+  font-size: clamp(25px, 3.2vw, 31px);
+  font-weight: 600;
+  line-height: 1.1;
+  color: #A47B1B;
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-theme='dark'] .gsa-metric dt {
+  color: #E5B842;
+}
+
+.gsa-metric dd {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--gps-on-surface);
+}
+
+.gsa-illustrative {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: var(--gps-on-surface-muted);
+}
+
+/* ---------- 2. Missão e Visão ---------- */
+
+.gsa-purpose {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+@media (min-width: 720px) {
+  .gsa-purpose {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.gps-page .gsa-purpose-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 210px;
+  padding: 22px var(--gp-card-pad, 22px) 18px;
+  border: 1px solid rgba(229, 184, 66, 0.28);
+  border-radius: 20px;
+  overflow: hidden;
+  background: #0E0D0B;
+  box-shadow: 0 14px 34px rgba(30, 20, 4, 0.34);
+}
+
+/* foto à direita, esmaecendo para o preto à esquerda */
+.gsa-purpose-img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 58%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.9;
+  filter: saturate(0.85) brightness(0.78);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
+  pointer-events: none;
+}
+
+.gsa-purpose-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(14, 13, 11, 0.94) 0%, rgba(14, 13, 11, 0.7) 52%, rgba(14, 13, 11, 0.12) 100%);
+  pointer-events: none;
+}
+
+.gsa-purpose-body,
+.gsa-purpose-foot {
+  position: relative;
+  z-index: 1;
+}
+
+.gsa-purpose-body {
+  max-width: 440px;
+}
+
+.gsa-purpose-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.gsa-purpose-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 9999px;
+  color: #E5B842;
+  --lg-bg: rgba(229, 184, 66, 0.12);
+  --lg-edge: rgba(229, 184, 66, 0.55);
+}
+
+.gps-page .gsa-purpose-head h3 {
+  margin: 0;
+  font-family: var(--gps-display);
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #FFFFFF;
+}
+
+.gps-page .gsa-purpose-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #D9D1C4;
+}
+
+.gps-page .gsa-purpose-card .gsa-purpose-foot {
+  padding-top: 14px;
+  border-top: 1px solid rgba(229, 184, 66, 0.4);
+  font-size: 15px;
+  font-weight: 700;
+  color: #F2CB5C;
+  max-width: 420px;
+}
+
+@media (max-width: 719px) {
+  .gsa-purpose-img {
+    width: 100%;
+    opacity: 0.55;
+  }
+
+  .gsa-purpose-card::after {
+    background: linear-gradient(90deg, rgba(14, 13, 11, 0.93) 0%, rgba(14, 13, 11, 0.8) 100%);
+  }
+}
+
+/* ---------- 3. Ficha cadastral ---------- */
+
+.gps-page .gsa-record {
+  padding: 20px var(--gp-card-pad, 22px) 22px;
+  background: var(--gps-surface-lowest);
+  border: 1px solid var(--gps-outline);
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(92, 66, 18, 0.12);
+}
+
+.gps-page .gsa-record h3 {
+  margin: 0 0 14px;
+  font-family: var(--gps-display);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--gps-on-surface);
+}
+
+.gsa-record-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin: 0;
+}
+
+@media (min-width: 640px) {
+  .gsa-record-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .gsa-record-col + .gsa-record-col {
+    padding-left: 24px;
+    border-left: 1px solid rgba(184, 144, 31, 0.4);
+  }
+
+  .gsa-record-col:not(:last-child) {
+    padding-right: 24px;
+  }
+}
+
+.gsa-record-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gsa-record-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.gsa-record-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  color: #B8901F;
+}
+
+html[data-theme='dark'] .gsa-record-icon {
+  color: #E5B842;
+}
+
+.gsa-record-item dt {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gps-on-surface-muted);
+}
+
+.gsa-record-item dd {
+  margin: 2px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--gps-on-surface);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 4. Avaliações no Google ---------- */
+
+.gsa-reviews {
+  padding-top: 14px;
+}
+
+.gsa-reviews .gps-sec-head {
+  margin-bottom: 10px;
+}
+
+.gsa-reviews-summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-bottom: 18px;
+  font-size: 13px;
+}
+
+.gsa-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: #E5B842;
+}
+
+.gsa-stars svg {
+  width: 17px;
+  height: 17px;
+}
+
+.gsa-stars-sm svg {
+  width: 14px;
+  height: 14px;
+}
+
+.gsa-reviews-score {
+  font-weight: 700;
+  color: var(--gps-on-surface);
+  font-variant-numeric: tabular-nums;
+}
+
+.gsa-reviews-sep {
+  width: 1px;
+  height: 14px;
+  background: var(--gps-outline);
+}
+
+.gsa-reviews-count {
+  color: var(--gps-on-surface-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* carrossel: 1 card no celular, 2 no tablet, 3 no computador; sem barra de rolagem */
+.gsa-reviews-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  gap: 12px;
+  align-items: stretch;
+  overflow-x: auto;
+  padding: 8px 6px 26px;
+  margin: -8px -6px -26px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.gsa-reviews-track::-webkit-scrollbar {
+  display: none;
+}
+
+.gsa-reviews-track > * {
+  scroll-snap-align: start;
+}
+
+@media (min-width: 640px) {
+  .gsa-reviews-track {
+    grid-auto-columns: calc((100% - 12px) / 2);
+  }
+}
+
+@media (min-width: 960px) {
+  .gsa-reviews-track {
+    grid-auto-columns: calc((100% - 24px) / 3);
+  }
+}
+
+.gps-page .gsa-review {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px var(--gp-card-pad, 20px);
+  background: var(--gps-surface-lowest);
+  border: 1px solid var(--gps-outline);
+  border-radius: 18px;
+  box-shadow: 0 6px 16px rgba(92, 66, 18, 0.12);
+}
+
+.gsa-review-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gsa-review-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 9999px;
+  background: #EFE0C0;
+  border: 1px solid rgba(184, 144, 31, 0.3);
+  font-size: 14px;
+  font-weight: 700;
+  color: #75570D;
+}
+
+html[data-theme='dark'] .gsa-review-avatar {
+  background: #25211B;
+  color: #E5B842;
+}
+
+.gps-page .gsa-review-author h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--gps-on-surface);
+}
+
+.gsa-review-author p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--gps-on-surface-muted);
+}
+
+.gsa-review-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gsa-review-time {
+  font-size: 13px;
+  color: var(--gps-on-surface);
+}
+
+.gsa-review-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.gsa-review-mark {
+  flex: none;
+  margin-top: -4px;
+  font-family: var(--gps-display);
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1;
+  color: #D9A62E;
+}
+
+.gsa-review-quote {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--gps-on-surface);
+}
+
+/* setas e pontos */
+.gsa-reviews-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.gps-page .gsa-arrow {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 9999px;
+  color: #141210;
+  --lg-bg: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 6px 16px rgba(92, 66, 18, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+html[data-theme='dark'] .gps-page .gsa-arrow {
+  color: #F4F0E8;
+  --lg-bg: rgba(37, 33, 27, 0.9);
+  --lg-edge: rgba(229, 184, 66, 0.35);
+}
+
+.gps-page .gsa-arrow:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #E5B842;
+  color: #0E0D0B;
+}
+
+.gps-page .gsa-arrow:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.gsa-dots {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gsa-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: #CFC5B1;
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.gsa-dot.is-active {
+  width: 24px;
+  background: #E5B842;
+}
+
+.gsa-reviews-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gps-page .gsa-arrow,
+  .gsa-dot {
+    transition: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .gsa-reviews-sep {
+    display: none;
+  }
+
+  .gsa-brand {
+    top: 14px;
+    left: 14px;
+    width: 72px;
+    height: 54px;
+  }
+
+  .gsa-brand .gps-store-badge-mono { font-size: 20px; }
+
+  .gsa-head {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+  }
+}

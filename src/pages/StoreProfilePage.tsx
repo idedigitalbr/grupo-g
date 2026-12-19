@@ -7,6 +7,7 @@ import { LoadMoreButton, useListLimit } from './LoadMore';
 import CategoryBadge from '../components/CategoryBadge';
 import { Button } from '../components/ui/button';
 import StoreVitrine from './StoreVitrine';
+import StoreAbout from './StoreAbout';
 import StoreServices, { ServiceChips } from './StoreServices';
 import StoreCardModal, { type CardDetail } from './StoreCardModal';
 import { PanelRight } from 'lucide-react';
@@ -48,10 +49,7 @@ const ExternalLinkIcon = () => <Ico><path d="M14 5h5v5" /><path d="M10 14 19 5" 
 const ClockIcon = () => <Ico><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></Ico>;
 const PhoneIcon = () => <Ico><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z" /></Ico>;
 const MailIcon = () => <Ico><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></Ico>;
-const DesignIcon = () => <Ico><path d="m14.5 5.5 4 4" /><path d="M5 19l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L9 18l-4 1Z" /><path d="m7 7-3 3 4 4" /><path d="m14 14 3 3 3-3-3-3" /></Ico>;
-const ShieldCheckIcon = () => <Ico><path d="M12 3 5 6v6c0 4.5 3 8.3 7 9.5 4-1.2 7-5 7-9.5V6l-7-3Z" /><path d="m9.5 12 2 2 3.5-4" /></Ico>;
 const BoltIcon = () => <Ico><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" /></Ico>;
-const ApartmentIcon = () => <Ico><rect x="4" y="3" width="16" height="18" rx="1.5" /><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2" /><path d="M10 21v-3h4v3" /></Ico>;
 
 const StarFilledIcon = ({ className }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
@@ -163,148 +161,6 @@ const DEMO_CATALOG = [
   { title: 'Gesso e Forro Rebaixado', category: 'Reformas', photo: '01', description: 'Sancas, cortineiros e iluminação embutida.' },
   { title: 'Instalação Elétrica Completa', category: 'Reformas', photo: '19', description: 'Quadros, circuitos e pontos conforme projeto.' },
   { title: 'Impermeabilização de Lajes', category: 'Reformas', photo: '14', description: 'Mantas e sistemas conforme indicação técnica.' },
-] as const;
-
-const GOOGLE_REVIEWS = [  {
-    initials: 'MS',
-    name: 'Mariana Silva',
-    meta: 'Avaliação verificada no Google',
-    time: '3 semanas atrás',
-    quote: '“Excelente atendimento, projeto arquitetônico incrível e entrega rigorosamente no prazo. Recomendo!”',
-  },
-  {
-    initials: 'RL',
-    name: 'Rafael Lima',
-    meta: 'Local Guide · 17 avaliações',
-    time: '4 semanas atrás',
-    quote: '“Móveis planejados sob medida com acabamento impecável e ótimo acompanhamento de toda a obra.”',
-  },
-  {
-    initials: 'PV',
-    name: 'Priscilla Vasconcelos',
-    meta: 'Avaliação verificada no Google',
-    time: '2 meses atrás',
-    quote: '“Ótima variedade de revestimentos, orçamento transparente e equipe muito atenciosa do início ao fim.”',
-  },
-  {
-    initials: 'CD',
-    name: 'Camila Duarte',
-    meta: 'Local Guide · 5 avaliações',
-    time: '1 mês atrás',
-    quote: '“Atendimento rápido e prazo de entrega cumprido.”',
-  },
-  {
-    initials: 'EP',
-    name: 'Eduardo Paiva',
-    meta: 'Avaliação verificada no Google',
-    time: '2 meses atrás',
-    quote: '“Produtos de ótima qualidade e equipe que entende do assunto.”',
-  },
-  {
-    initials: 'FR',
-    name: 'Fernanda Rocha',
-    meta: 'Avaliação verificada no Google',
-    time: '3 meses atrás',
-    quote: '“Fiz a reforma toda aqui e o resultado ficou ótimo.”',
-  },
-  {
-    initials: 'GN',
-    name: 'Gustavo Nunes',
-    meta: 'Local Guide · 8 avaliações',
-    time: '4 meses atrás',
-    quote: '“Orçamento claro, sem surpresas no final.”',
-  },
-  {
-    initials: 'HM',
-    name: 'Helena Martins',
-    meta: 'Avaliação verificada no Google',
-    time: '5 meses atrás',
-    quote: '“Vendedores atenciosos e showroom muito bem organizado.”',
-  },
-  {
-    initials: 'IB',
-    name: 'Igor Barbosa',
-    meta: 'Avaliação verificada no Google',
-    time: '6 meses atrás',
-    quote: '“Ajudaram a escolher o acabamento ideal para o projeto.”',
-  },
-  {
-    initials: 'JC',
-    name: 'Juliana Costa',
-    meta: 'Local Guide · 11 avaliações',
-    time: '7 meses atrás',
-    quote: '“Entrega bem embalada e instalação sem problemas.”',
-  },
-  {
-    initials: 'LM',
-    name: 'Leandro Moura',
-    meta: 'Avaliação verificada no Google',
-    time: '8 meses atrás',
-    quote: '“Voltarei com certeza nos próximos projetos.”',
-  },
-  {
-    initials: 'PA',
-    name: 'Patrícia Azevedo',
-    meta: 'Avaliação verificada no Google',
-    time: '1 mês atrás',
-    quote: '“Preço justo e boa variedade de modelos.”',
-  },
-  {
-    initials: 'RS',
-    name: 'Renato Siqueira',
-    meta: 'Local Guide · 14 avaliações',
-    time: '2 meses atrás',
-    quote: '“Pós-venda eficiente, resolveram tudo na hora.”',
-  },
-  {
-    initials: 'ST',
-    name: 'Sabrina Teixeira',
-    meta: 'Avaliação verificada no Google',
-    time: '3 meses atrás',
-    quote: '“Atendimento atencioso do início ao fim.”',
-  },
-  {
-    initials: 'TA',
-    name: 'Thiago Almeida',
-    meta: 'Avaliação verificada no Google',
-    time: '4 meses atrás',
-    quote: '“Material conforme o combinado e sem atrasos.”',
-  },
-  {
-    initials: 'VP',
-    name: 'Vanessa Prado',
-    meta: 'Local Guide · 17 avaliações',
-    time: '5 meses atrás',
-    quote: '“Equipe técnica muito preparada para tirar dúvidas.”',
-  },
-  {
-    initials: 'WL',
-    name: 'Wagner Lopes',
-    meta: 'Avaliação verificada no Google',
-    time: '6 meses atrás',
-    quote: '“Loja bonita, organizada e com bom estacionamento.”',
-  },
-  {
-    initials: 'YC',
-    name: 'Yasmin Cardoso',
-    meta: 'Avaliação verificada no Google',
-    time: '7 meses atrás',
-    quote: '“Recomendo para quem busca qualidade e confiança.”',
-  },
-  {
-    initials: 'BF',
-    name: 'Bruno Ferraz',
-    meta: 'Local Guide · 20 avaliações',
-    time: '8 meses atrás',
-    quote: '“Me atenderam super bem mesmo sem hora marcada.”',
-  },
-  {
-    initials: 'DS',
-    name: 'Débora Santana',
-    meta: 'Avaliação verificada no Google',
-    time: '1 mês atrás',
-    quote: '“Ótima experiência de compra, tudo dentro do esperado.”',
-  },
 ] as const;
 
 const DEMO_COUPONS = [
@@ -782,67 +638,6 @@ function StoreSidebar({ store }: { store: StoreRecord }) {
   );
 }
 
-/* ---------- Avaliações (aba Sobre): carrossel com 6, três por vez ---------- */
-
-function StoreReviews({ storeId }: { storeId: string }) {
-  const rating = storeRatingOf(storeId);
-  const track = useRef<HTMLDivElement>(null);
-  const move = (direction: number) => {
-    const element = track.current;
-    element?.scrollBy?.({ left: direction * element.clientWidth, behavior: 'smooth' });
-  };
-
-  return (
-    <section className="gps-reviews" aria-labelledby="gps-avaliacoes-heading">
-      <div className="gps-reviews-head">
-        <p className="gps-reviews-kicker">Avaliações no Google</p>
-        <h2 id="gps-avaliacoes-heading">O que nossos clientes dizem no Google.</h2>
-        <div className="gps-reviews-summary">
-          <div className="gps-stars-row" aria-hidden="true">
-            <StarFilledIcon /><StarFilledIcon /><StarFilledIcon /><StarFilledIcon /><StarFilledIcon />
-          </div>
-          <span className="gps-reviews-score">Classificação {rating.scoreLabel} de 5,0 estrelas</span>
-          <span className="gps-reviews-count">{reviewsLabel(rating.reviews)} no Google</span>
-        </div>
-      </div>
-
-      <div className="gps-reviews-grid" ref={track} tabIndex={0} role="group" aria-label="Avaliações de clientes">
-        {GOOGLE_REVIEWS.slice(0, 6).map((review) => (
-          <article className="gps-review-card" key={review.name}>
-            <div className="gps-review-author">
-              <div className="gps-review-avatar" aria-hidden="true">{review.initials}</div>
-              <div className="min-w-0">
-                <h3>{review.name}</h3>
-                <p>{review.meta}</p>
-              </div>
-            </div>
-            <div className="gps-review-stars-line">
-              <div className="gps-stars-row" aria-label="5 de 5 estrelas">
-                <StarFilledIcon /><StarFilledIcon /><StarFilledIcon /><StarFilledIcon /><StarFilledIcon />
-              </div>
-              <span className="gps-review-time">{review.time}</span>
-            </div>
-            <p className="gps-review-quote">{review.quote}</p>
-          </article>
-        ))}
-      </div>
-
-      <div className="gps-reviews-cta">
-        <Button variant="bare" type="button" className="gps-reviews-arrow" aria-label="Avaliações anteriores" onClick={() => move(-1)}>
-          <ChevronLeftIcon />
-        </Button>
-        <Button variant="bare" type="button" className="gps-btn-whatsapp" data-action="request-store-contact" data-id={storeId}>
-          <WhatsAppIcon />
-          <span>Pedir orçamento</span>
-        </Button>
-        <Button variant="bare" type="button" className="gps-reviews-arrow" aria-label="Próximas avaliações" onClick={() => move(1)}>
-          <ChevronRightIcon />
-        </Button>
-      </div>
-    </section>
-  );
-}
-
 /* ---------- Página principal ---------- */
 
 export default function StoreProfilePage({ ready }: { ready: boolean }) {
@@ -1316,110 +1111,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
               </section>
             )}
 
-            {activeTab === 'sobre' && (
-              <section className="gps-tab-panel" aria-labelledby="gps-sobre-heading">
-                <article className="gps-about-card">
-                  <div className="gps-about-banner">
-                    <img
-                      src={assetUrl('assets/img/stitch/photo-19.webp')}
-                      alt={`Showroom ${store.name} com amostras de madeira e mármores`}
-                    />
-                    <div className="gps-about-scrim" aria-hidden="true" />
-                    <div className="gps-store-badge gps-about-brand" role="img" aria-label={`Marca ${store.name}`}>
-                      <span className="gps-store-badge-mono">{badge.initials}</span>
-                      <span className="gps-store-badge-bar" />
-                      <span className="gps-store-badge-sub">{badge.sub}</span>
-                    </div>
-                    <div className="gps-about-head">
-                      <span><ApartmentIcon /> {store.city}</span>
-                      <h2 id="gps-sobre-heading">Nossa História e Trajetória</h2>
-                    </div>
-                  </div>
-
-                  <div className="gps-about-copy">
-                    <p className="gps-about-lead">
-                      A <strong>{store.name}</strong> integra o ecossistema Grupo G+ conectando especificadores, arquitetos e clientes a soluções de {displaySegment.toLowerCase()} em Belém e região.
-                    </p>
-                    <p className="gps-about-sub">{store.description}</p>
-                  </div>
-
-                  <div className="gps-metrics-strip">
-                    <div className="gps-metric-item">
-                      <strong>+10 anos</strong>
-                      <span>Atuação no Pará</span>
-                    </div>
-                    <div className="gps-metric-item">
-                      <strong>+640</strong>
-                      <span>Obras atendidas</span>
-                    </div>
-                    <div className="gps-metric-item">
-                      <strong>3 unidades</strong>
-                      <span>Região metropolitana</span>
-                    </div>
-                    <div className="gps-metric-item">
-                      <strong>98,4%</strong>
-                      <span>Entrega assistida</span>
-                    </div>
-                  </div>
-                </article>
-
-                <div className="gps-purpose-grid">
-                  <article className="gps-purpose-card">
-                    <div>
-                      <div className="gps-purpose-head">
-                        <span className="gps-purpose-icon"><DesignIcon /></span>
-                        <h3>Nossa Missão</h3>
-                      </div>
-                      <p>
-                        Atender projetos residenciais e corporativos com especificação precisa, transparência comercial e materiais selecionados para valorizar cada ambiente.
-                      </p>
-                    </div>
-                    <div className="gps-purpose-foot">Atendimento integrado com arquitetos G+</div>
-                  </article>
-
-                  <article className="gps-purpose-card">
-                    <div>
-                      <div className="gps-purpose-head">
-                        <span className="gps-purpose-icon"><ShieldCheckIcon /></span>
-                        <h3>Nossa Visão</h3>
-                      </div>
-                      <p>
-                        Consolidar parcerias duradouras com clientes e profissionais da construção civil no Pará, unindo showroom físico e jornada digital no G+.
-                      </p>
-                    </div>
-                    <div className="gps-purpose-foot">Qualidade e compromisso com prazos</div>
-                  </article>
-                </div>
-
-                <div className="gps-record-card">
-                  <h3>Ficha cadastral no G+</h3>
-                  <dl className="gps-record-grid">
-                    <div className="gps-record-item">
-                      <dt>Segmento</dt>
-                      <dd>{store.segment}</dd>
-                    </div>
-                    <div className="gps-record-item">
-                      <dt>Cidade</dt>
-                      <dd>{store.city}</dd>
-                    </div>
-                    <div className="gps-record-item">
-                      <dt>Representante</dt>
-                      <dd>{store.rep}</dd>
-                    </div>
-                    <div className="gps-record-item">
-                      <dt>Instagram</dt>
-                      <dd>{store.instagram}</dd>
-                    </div>
-                    <div className="gps-record-item">
-                      <dt>Status</dt>
-                      <dd>{store.status}</dd>
-                    </div>
-                  </dl>
-                </div>
-
-                <StoreReviews storeId={store.id} />
-              </section>
-            )}
+            {activeTab === 'sobre' && <StoreAbout store={store} badge={badge} segment={displaySegment} />}
           </div>
 
         </div>
