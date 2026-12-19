@@ -151,139 +151,42 @@
   }
 }
 
-/* ---------- Lista detalhada: cards horizontais com a foto à direita ---------- */
+/* ---------- Lista: mosaico (3) + linhas de 3 cards, no estilo do mosaico da Vitrine ---------- */
 
 .gps-page .gsv-list-wrap {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
   container-type: inline-size;
   container-name: gsvl;
 }
 
-.gps-page .gsv-list {
+.gps-page .gsv-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 14px;
+  gap: 12px;
 }
 
-/* um card por linha, como na referência: com só 3 cards de início a grade de 2 colunas deixaria um buraco */
-.gps-page .gsv-card-main > p {
-  max-width: 52ch;
+/* altura dos cards fica neles, assim a linha do banner promocional não herda uma altura fixa */
+.gps-page .gsv-grid > .gpv-material {
+  height: 200px;
 }
 
-.gps-page .gsv-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 40%;
-  min-height: 176px;
-  overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--gps-surface-lowest) 80%, var(--gps-outline));
-  border-radius: 18px;
-  background: color-mix(in srgb, var(--gps-surface-lowest) 62%, var(--gps-surface));
-  box-shadow: 0 12px 26px rgba(122, 88, 28, 0.16);
-  cursor: pointer;
-  transition: transform 180ms ease, box-shadow 180ms ease;
-}
+@container gsvl (min-width: 560px) {
+  .gps-page .gsv-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 
-.gps-page .gsv-card:hover,
-.gps-page .gsv-card:focus-within {
-  transform: translateY(-3px);
-  box-shadow: 0 18px 32px rgba(122, 88, 28, 0.24);
+  .gps-page .gsv-grid > .gpv-material {
+    height: 230px;
+  }
 }
-
-.gps-page .gsv-card-main {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  min-width: 0;
-  padding: 16px 6px 12px 18px;
-}
-
-.gps-page .gsv-card-top {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.gps-page .gsv-icon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--gps-primary-border);
-  border-radius: 9999px;
-  background: var(--gps-primary-soft);
-  color: var(--gps-primary-deep);
-}
-
-.gps-page .gsv-icon svg {
-  width: 17px;
-  height: 17px;
-}
-
-.gps-page .gsv-card h3 {
-  font-family: var(--gps-display);
-  font-size: 21px;
-  font-weight: 700;
-  line-height: 1.1;
-  color: var(--gps-on-surface);
-}
-
-.gps-page .gsv-card h3 .gps-title-btn {
-  text-align: left;
-  font: inherit;
-}
-
-.gps-page .gsv-card-main > p {
+.gps-page .gsv-list-wrap .gpv-material-copy > span:last-child {
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: var(--gps-on-surface-muted);
-}
-
-.gps-page .gsv-card-cta {
-  margin-top: auto;
-  padding-top: 4px;
-}
-
-.gps-page .gsv-card-cta .gps-btn-soft {
-  min-height: 34px;
-  padding-inline: 14px;
-  white-space: nowrap;
-  border-color: color-mix(in srgb, var(--gps-primary) 35%, transparent);
-  background: color-mix(in srgb, var(--gps-primary) 16%, var(--gps-surface-lowest));
-  color: var(--gps-on-surface);
-  font-weight: 700;
-}
-
-.gps-page .gsv-card-photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 24%);
-  mask-image: linear-gradient(90deg, transparent, #000 24%);
-}
-
-/* lista estreita: foto em cima, no formato de cartão vertical */
-@container gsvl (max-width: 459px) {
-  .gps-page .gsv-card {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .gps-page .gsv-card-photo {
-    grid-row: 1;
-    height: 150px;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-
-  .gps-page .gsv-card-main {
-    padding: 14px 16px 14px;
-  }
+  line-height: 1.35;
 }
 
 /* ---------- Como funciona ---------- */

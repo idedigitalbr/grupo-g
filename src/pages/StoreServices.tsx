@@ -1,12 +1,9 @@
-/* Aba "Serviços" da loja: banner "Do material ao projeto", "Como funciona" e mosaico de destaques no topo,
-   depois filtro por tipo de serviço, lista detalhada (3 cards + "Ver mais") e chamada para orçamento. */
+/* Aba "Serviços" da loja: banner "Do material ao projeto" e "Como funciona" no topo, depois o filtro por tipo de serviço
+   e a lista de serviços no estilo do mosaico (foto grande com degradê): os 3 primeiros em mosaico (um grande e dois menores),
+   os próximos em linhas de 3. Abre com 6 cards e o "Ver mais" carrega o resto. Fecha com a chamada para orçamento. */
 import type { ComponentType } from 'react';
 import { useState } from 'react';
-import {
-  ArrowRight, Building2, ClipboardCheck, ClipboardList, DraftingCompass, Droplets, FileCheck2, FileText, HardHat,
-  Hammer, Lamp, MessagesSquare, PaintRoller, PencilRuler, Ruler, Sofa, Sprout, SquareCheckBig, Wrench, Zap,
-  Layers, LayoutGrid,
-} from 'lucide-react';
+import { ArrowRight, ClipboardCheck, ClipboardList, FileText, HardHat, MessagesSquare, PencilRuler, SquareCheckBig } from 'lucide-react';
 import PromoGrid from '../components/PromoGrid';
 import CategoryBadge from '../components/CategoryBadge';
 import { Button } from '@/components/ui/button';
@@ -39,34 +36,16 @@ const TYPE_BY_TITLE: Record<string, string> = {
 };
 const typeOf = (item: ServiceItem) => TYPE_BY_TITLE[item.title] ?? (item.category === 'Serviço' ? 'Consultoria' : 'Reformas');
 
-/* ícone dourado de cada serviço, pela palavra do título */
-const ICONS: [RegExp, Icon][] = [
-  [/lumino/i, Lamp],
-  [/paisag/i, Sprout],
-  [/executivo/i, DraftingCompass],
-  [/arquitet/i, PencilRuler],
-  [/interiores completo/i, Sofa],
-  [/consultoria/i, MessagesSquare],
-  [/organizer/i, LayoutGrid],
-  [/medi/i, Ruler],
-  [/aprova/i, FileCheck2],
-  [/acompanhamento/i, HardHat],
-  [/instala.*el[eé]trica|el[eé]trica/i, Zap],
-  [/instala/i, Wrench],
-  [/imperme/i, Droplets],
-  [/gesso|forro/i, Layers],
-  [/pintura/i, PaintRoller],
-  [/fachada/i, Building2],
-  [/reforma|retrofit/i, Hammer],
-];
-const iconOf = (title: string): Icon => ICONS.find(([pattern]) => pattern.test(title))?.[1] ?? Hammer;
+/* Destaques que abrem a lista, na ordem do mosaico, com o texto curto que aparece sobre a foto. */
+const FEATURED_SHORT: Record<string, string> = {
+  'Consultoria de Interiores': 'Visita técnica, moodboard e lista de compras',
+  'Projeto Luminotécnico': 'Cenas de luz e especificação de luminárias',
+  'Acompanhamento de Obra': 'Visitas técnicas e relatório de andamento',
+};
+const FEATURED_ORDER = Object.keys(FEATURED_SHORT);
 
-/* mosaico de destaques (mesmos serviços demonstrativos da vitrine). [tipo, título, texto, foto do acervo] */
-const FEATURED: [string, string, string, string][] = [
-  ['Consultoria', 'Consultoria de Interiores', 'Visita técnica, moodboard e lista de compras', '09'],
-  ['Projeto', 'Projeto Luminotécnico', 'Cenas de luz e especificação de luminárias', '01'],
-  ['Obra', 'Acompanhamento de Obra', 'Visitas técnicas e relatório de andamento', '00'],
-];
+/* o cadastro acrescenta "Atendimento pela loja X." ao texto; sobre a foto fica só o serviço */
+const shortText = (item: ServiceItem) => FEATURED_SHORT[item.title] ?? item.description.replace(/\s*Atendimento pela loja .*$/, '');
 
 const PILLARS: { Icon: Icon; title: string; text: string }[] = [
   { Icon: MessagesSquare, title: 'Consultoria', text: 'Visita técnica e moodboard' },
@@ -81,7 +60,9 @@ const STEPS: { Icon: Icon; title: string; text: string }[] = [
   { Icon: SquareCheckBig, title: 'Entrega', text: 'Você recebe o projeto final, pronto para ser executado.' },
 ];
 
-const FIRST_PAGE = 3;
+/* a lista abre com o mosaico (3) + uma linha de 3; cada "Ver mais" carrega mais 18 */
+const MOSAIC_SIZE = 3;
+const FIRST_PAGE = 6;
 
 const photo = (id: string) => assetUrl(`assets/img/stitch/photo-${id}.webp`);
 
@@ -92,25 +73,44 @@ type Props = {
   onOpen: (detail: CardDetail) => void;
 };
 
-export default function StoreServices({ storeId, items, onOpen }: Props) {
+export default function StoreServices({ storeId, items: catalog, onOpen }: Props) {
+  /* os destaques vêm primeiro, o resto segue a ordem do cadastro */
+  const rank = (item: ServiceItem) => { const at = FEATURED_ORDER.indexOf(item.title); return at < 0 ? FEATURED_ORDER.length : at; };
+  const items = [...catalog].sort((a, b) => rank(a) - rank(b));
+
   const [type, setType] = useState('Todos');
   const types = ['Todos', ...Array.from(new Set(items.map(typeOf)))];
   const activeType = types.includes(type) ? type : 'Todos';
   const visible = activeType === 'Todos' ? items : items.filter((item) => typeOf(item) === activeType);
-  /* a lista abre com só 3 cards (pedido do cliente); cada "Ver mais" carrega mais 18 */
+
   const resetKey = `${storeId}|${activeType}`;
   const [paging, setPaging] = useState({ key: resetKey, limit: FIRST_PAGE });
   const limit = paging.key === resetKey ? paging.limit : FIRST_PAGE;
-  const more = () => setPaging({ key: resetKey, limit: limit === FIRST_PAGE ? LIST_PAGE_SIZE : limit + LIST_PAGE_SIZE });
+  const more = () => setPaging({ key: resetKey, limit: limit + LIST_PAGE_SIZE });
   const shown = visible.slice(0, limit);
+  const mosaic = shown.slice(0, MOSAIC_SIZE);
+  const rest = shown.slice(MOSAIC_SIZE);
 
-  const detailOf = (item: ServiceItem): CardDetail => ({
-    image: assetUrl(item.image), eyebrow: typeOf(item), title: item.title, text: item.description,
-  });
+  const tile = (item: ServiceItem) => (
+    <Button variant="bare"
+      type="button"
+      className="gpv-material"
+      key={item.id}
+      aria-haspopup="dialog"
+      onClick={() => onOpen({ image: assetUrl(item.image), eyebrow: typeOf(item), title: item.title, text: item.description })}
+    >
+      <img src={assetUrl(item.image)} alt="" loading="lazy" />
+      <span className="gpv-material-copy">
+        <CategoryBadge onPhoto>{typeOf(item)}</CategoryBadge>
+        <strong>{item.title}</strong>
+        <span>{shortText(item)}</span>
+      </span>
+      <span className="gpv-material-go" aria-hidden="true"><ArrowRight /></span>
+    </Button>
+  );
 
   return (
     <>
-      {/* Topo: o banner é o título da aba e o mosaico fica colado nele */}
       <div className="gsv-top" data-aside-anchor>
         <section className="gpv-card gsv-banner" aria-labelledby="gsv-titulo">
           <img src={assetUrl('assets/img/loja/plantas.webp')} alt="Planta de projeto enrolada com uma caneta" />
@@ -144,28 +144,7 @@ export default function StoreServices({ storeId, items, onOpen }: Props) {
             ))}
           </ol>
         </section>
-
-        <div className="gpv-mosaic">
-          {FEATURED.map(([eyebrow, title, text, image]) => (
-            <Button variant="bare"
-              type="button"
-              className="gpv-material"
-              key={title}
-              aria-haspopup="dialog"
-              onClick={() => onOpen({ image: photo(image), eyebrow, title, text })}
-            >
-              <img src={photo(image)} alt="" />
-              <span className="gpv-material-copy">
-                <CategoryBadge onPhoto>{eyebrow}</CategoryBadge>
-                <strong>{title}</strong>
-                <span>{text}</span>
-              </span>
-              <span className="gpv-material-go" aria-hidden="true"><ArrowRight /></span>
-            </Button>
-          ))}
-        </div>
       </div>
-
 
       <div className="gps-filter-chips" role="group" aria-label="Filtrar por tipo de serviço">
         {types.map((name) => {
@@ -188,34 +167,12 @@ export default function StoreServices({ storeId, items, onOpen }: Props) {
 
       <section className="gsv-list-wrap" aria-labelledby="gsv-lista">
         <h2 id="gsv-lista" className="sr-only">Lista de serviços</h2>
-        <PromoGrid placement="loja-perfil" className="gsv-list">
-          {shown.map((item) => {
-            const Icon = iconOf(item.title);
-            const open = () => onOpen(detailOf(item));
-            return (
-              <article
-                className="gsv-card"
-                key={item.id}
-                onClick={(event) => { if (!(event.target as HTMLElement).closest('a, button')) open(); }}
-              >
-                <div className="gsv-card-main">
-                  <div className="gsv-card-top">
-                    <span className="gsv-icon"><Icon aria-hidden /></span>
-                    <CategoryBadge>{typeOf(item)}</CategoryBadge>
-                  </div>
-                  <h3><Button variant="bare" type="button" className="gps-title-btn" aria-haspopup="dialog" onClick={open}>{item.title}</Button></h3>
-                  <p>{item.description}</p>
-                  <div className="gsv-card-cta">
-                    <Button variant="bare" type="button" className="gps-btn-soft" data-action="request-store-contact" data-id={storeId}>
-                      <span>Solicitar orçamento</span><ArrowRight aria-hidden="true" />
-                    </Button>
-                  </div>
-                </div>
-                <img className="gsv-card-photo" src={assetUrl(item.image)} alt={`Referência ilustrativa de ${item.title}`} loading="lazy" />
-              </article>
-            );
-          })}
-        </PromoGrid>
+        <div className="gpv-mosaic">{mosaic.map(tile)}</div>
+        {rest.length > 0 && (
+          <PromoGrid placement="loja-perfil" className="gsv-grid">
+            {rest.map(tile)}
+          </PromoGrid>
+        )}
         {visible.length > limit && <LoadMoreButton onClick={more} />}
       </section>
 
