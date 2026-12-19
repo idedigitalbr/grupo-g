@@ -77,18 +77,18 @@ function chunkByRhythm<T>(list: T[]) {
 /* os destaques vêm primeiro, o resto segue a ordem do cadastro */
 const rankOf = (item: ServiceItem) => { const at = FEATURED_ORDER.indexOf(item.title); return at < 0 ? FEATURED_ORDER.length : at; };
 const sortServices = (catalog: ServiceItem[]) => [...catalog].sort((a, b) => rankOf(a) - rankOf(b));
-const serviceTypesOf = (items: ServiceItem[]) => ['Todos', ...Array.from(new Set(items.map(typeOf)))];
+const serviceTypesOf = (items: ServiceItem[], getType = typeOf) => ['Todos', ...Array.from(new Set(items.map(getType)))];
 
 /* Chips de filtro por tipo de serviço. Ficam na linha de cima da grade da página (como os da aba Produtos),
    acima dos cards e da barra lateral, por isso são um componente à parte e o tipo escolhido mora na página. */
-export function ServiceChips({ catalog, type, onType }: { catalog: ServiceItem[]; type: string; onType: (type: string) => void }) {
+export function ServiceChips({ catalog, type, onType, getType = typeOf, label = 'Filtrar por tipo de serviço' }: { catalog: ServiceItem[]; type: string; onType: (type: string) => void; getType?: (item: ServiceItem) => string; label?: string }) {
   const items = sortServices(catalog);
-  const types = serviceTypesOf(items);
+  const types = serviceTypesOf(items, getType);
   const activeType = types.includes(type) ? type : 'Todos';
   return (
-    <div className="gps-filter-chips" role="group" aria-label="Filtrar por tipo de serviço">
+    <div className="gps-filter-chips" role="group" aria-label={label}>
       {types.map((name) => {
-        const count = name === 'Todos' ? items.length : items.filter((item) => typeOf(item) === name).length;
+        const count = name === 'Todos' ? items.length : items.filter((item) => getType(item) === name).length;
         const active = activeType === name;
         return (
           <Button variant="bare"
@@ -112,9 +112,15 @@ type Props = {
   items: ServiceItem[];
   type: string;
   onOpen: (detail: CardDetail) => void;
+  /** perfil do arquiteto: outro jeito de agrupar os cards, sem o painel "Como funciona" (Portfólio) e com outro rótulo de leitor de tela */
+  getType?: (item: ServiceItem) => string;
+  showSteps?: boolean;
+  label?: string;
+  /** só vira o tipo do detalhe (serviço, projeto...) quando o chamador quer outro nome na janela */
+  detailKind?: CardDetail['kind'];
 };
 
-export default function StoreServices({ storeId, items: catalog, type, onOpen }: Props) {
+export default function StoreServices({ storeId, items: catalog, type, onOpen, getType = typeOf, showSteps = true, label = 'Serviços da loja', detailKind }: Props) {
   const items = sortServices(catalog);
 
   /* entrada com fade e leve subida quando o cartão aparece; sem animação se a pessoa pediu menos movimento */
@@ -128,8 +134,8 @@ export default function StoreServices({ storeId, items: catalog, type, onOpen }:
     return () => watcher.disconnect();
   }, []);
 
-  const activeType = serviceTypesOf(items).includes(type) ? type : 'Todos';
-  const visible = activeType === 'Todos' ? items : items.filter((item) => typeOf(item) === activeType);
+  const activeType = serviceTypesOf(items, getType).includes(type) ? type : 'Todos';
+  const visible = activeType === 'Todos' ? items : items.filter((item) => getType(item) === activeType);
 
   const resetKey = `${storeId}|${activeType}`;
   const [paging, setPaging] = useState({ key: resetKey, limit: PAGE_SIZE });
@@ -143,7 +149,7 @@ export default function StoreServices({ storeId, items: catalog, type, onOpen }:
       className="gpv-material"
       key={item.id}
       aria-haspopup="dialog"
-      onClick={() => onOpen({ image: assetUrl(item.image), eyebrow: typeOf(item), title: item.title, text: item.description })}
+      onClick={() => onOpen({ image: assetUrl(item.image), eyebrow: getType(item), title: item.title, text: item.description, kind: detailKind })}
     >
       <img src={assetUrl(item.image)} alt="" loading="lazy" />
       <span className="gpv-material-copy">
@@ -156,7 +162,7 @@ export default function StoreServices({ storeId, items: catalog, type, onOpen }:
 
   return (
     <>
-      <section className="gsv-list-wrap" aria-label="Serviços da loja" data-aside-anchor>
+      <section className="gsv-list-wrap" aria-label={label} data-aside-anchor>
         {chunks.map((chunk, index) => (
           <Fragment key={index}>
             {chunk.kind === 'mosaic'
@@ -167,7 +173,7 @@ export default function StoreServices({ storeId, items: catalog, type, onOpen }:
                 </div>
               )}
             {/* "Como funciona" entra uma única vez, depois da linha de 3 cards (2º bloco); se a lista só tem o mosaico, vai depois dele */}
-            {index === Math.min(1, chunks.length - 1) && (
+            {showSteps && index === Math.min(1, chunks.length - 1) && (
               <section className="gpv-card gsv-how" ref={how} data-reveal={reveal} aria-labelledby="gsv-como">
                 <div className="gsv-steps-head">
                   <p className="gpv-kicker">Passo a passo</p>

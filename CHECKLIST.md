@@ -278,3 +278,17 @@ Detalhes em `docs/PENDENCIAS-PARA-VALIDACAO.md`.
 - [✅] Liquid Glass virou padrão da identidade visual (19/12): classe reutilizável `.lg-glass` (`src/liquid-glass.css`), regras de FPS no `DESIGN.md`. Aplicado em: topo do arquiteto, busca do hero dos diretórios, setas do slider da loja e badge de categoria sobre foto (sem blur)
 - [ ] Liquid Glass: aplicar nos próximos lugares de destaque (modais, mega menu, barras fixas, painéis flutuantes, cards sobre imagem na home), sempre com FPS alto
 - [✅] Topo do perfil do arquiteto: faixa sempre escura (nos dois temas) com a foto do projeto (cadeiras) escurecida ao fundo; o card tem fundo escuro em degradê (esquerda para direita), filtro da foto mais claro à direita, nome menor e efeito Liquid Glass no card
+
+## Em andamento: layout da loja no perfil do arquiteto (19/12, pausado)
+
+Pedido do cliente: no perfil do arquiteto (`src/pages/ProfessionalProfilePage.tsx`), o **rodapé, header, topo e o banner** que já fizemos **ficam fixos** (iguais no claro e no escuro). Só o **conteúdo** muda: trazer o mesmo layout aprovado da loja (**Vitrine, Produtos, Serviços, Cupons, Dicas e Sobre**) e substituir o que está lá hoje, só adaptando o texto (loja → profissional/escritório). Diferença: **sem a sidebar da direita**, conteúdo em largura livre.
+
+- [x] Componentes da loja aceitam modo "profissional" (sem quebrar a loja; `tsc` passando): `DetailViews.tsx` (props `contact` e `owner`), `StoreCardModal.tsx` (repassa `contact`/`owner`), `StoreServices.tsx` (`getType`, `showSteps`, `label`, `detailKind`), `StoreVitrine.tsx` (textos do tour parametrizados, "Tour pelo escritório")
+- [ ] Usar `StoreVitrine`, `StoreProducts`/produtos, `StoreServices`, cupons (ticket novo), dicas e a aba Sobre nova dentro de `ProfessionalProfilePage.tsx`, sem sidebar
+- [ ] Ajustar CSS (`professional-profile.css`) para largura total sem a coluna da direita
+- [ ] Conferir claro/escuro, mobile e o modal de detalhe com textos "o profissional"
+- [ ] Atualizar `CHANGELOG.md`, deploy e validar no GitHub Pages
+
+Também já feitos antes desta pausa: cupons antigos substituídos pelo ticket novo (`c0ce946`) e aba Sobre da loja recriada igual à referência (`1cfe735`).
+
+Passagem para outra conta: ver `docs/HANDOFF-2026-12-19.md`.

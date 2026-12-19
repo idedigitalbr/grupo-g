@@ -81,16 +81,16 @@ function Gallery({ title, photos, kicker = 'Fotos' }: { title: string; photos: s
     </section>
   );
 }
-const Quote = ({ storeId, onAction, children = 'Solicitar orçamento' }: { storeId?: string; onAction?: () => void; children?: ReactNode }) => (
-  <Button variant="bare" type="button" className="gdv-cta" data-action="request-store-contact" data-id={storeId} onClick={onAction}>
+const Quote = ({ storeId, onAction, contact = 'request-store-contact', children = 'Solicitar orçamento' }: { storeId?: string; onAction?: () => void; contact?: string; children?: ReactNode }) => (
+  <Button variant="bare" type="button" className="gdv-cta" data-action={contact} data-id={storeId} onClick={onAction}>
     <span>{children}</span><ArrowRight aria-hidden="true" />
   </Button>
 );
 
 /* ───────── Serviço: dossiê escuro, linha do tempo, incluso/não incluso, referências ───────── */
-export type ViewProps = { title: string; eyebrow: string; text: string; image: string; level?: 1 | 2; storeId?: string; onAction?: () => void };
+export type ViewProps = { title: string; eyebrow: string; text: string; image: string; level?: 1 | 2; storeId?: string; onAction?: () => void; contact?: string; owner?: 'loja' | 'profissional' };
 
-export function ServiceView({ title, eyebrow, text, image, level = 2, storeId, onAction }: ViewProps) {
+export function ServiceView({ title, eyebrow, text, image, level = 2, storeId, onAction, contact, owner = 'loja' }: ViewProps) {
   const c = buildServiceContent({ title, eyebrow, description: text });
   return (
     <div className="gdv gdv-service">
@@ -100,7 +100,7 @@ export function ServiceView({ title, eyebrow, text, image, level = 2, storeId, o
           <Title level={level} className="gdv-s-title">{title}</Title>
           <p className="gdv-lead">{c.lead}</p>
           <ul className="gdv-chips">{c.highlights.map((item) => <li key={item}>{item}</li>)}</ul>
-          <Quote storeId={storeId} onAction={onAction} />
+          <Quote storeId={storeId} onAction={onAction} contact={contact} />
         </div>
         <img className="gdv-s-hero-img" src={image} alt={title} />
       </header>
@@ -123,7 +123,7 @@ export function ServiceView({ title, eyebrow, text, image, level = 2, storeId, o
         <aside>
           <h4>Não está incluso</h4>
           <ul>{c.excluded.map((item) => <li key={item}><Minus aria-hidden="true" />{item}</li>)}</ul>
-          <p>Qualquer item fora do escopo pode ser orçado à parte pela loja.</p>
+          <p>Qualquer item fora do escopo pode ser orçado à parte {owner === 'loja' ? 'pela loja' : 'pelo profissional'}.</p>
         </aside>
       </section>
 
@@ -146,7 +146,7 @@ export function ServiceView({ title, eyebrow, text, image, level = 2, storeId, o
 
       <section className="gdv-block"><p className="gdv-kicker">Dúvidas</p><h3 className="gdv-h">Perguntas frequentes</h3><Faq items={c.faq} /></section>
 
-      <section className="gdv-s-cta"><div><h3>Vamos conversar sobre o seu projeto?</h3><p>{c.closing}</p></div><Quote storeId={storeId} onAction={onAction} /></section>
+      <section className="gdv-s-cta"><div><h3>Vamos conversar sobre o seu projeto?</h3><p>{c.closing}</p></div><Quote storeId={storeId} onAction={onAction} contact={contact} /></section>
     </div>
   );
 }
@@ -156,7 +156,7 @@ export type ProductViewProps = ViewProps & { productId?: string; selected?: bool
 
 const PRODUCT_SECTIONS = [['descricao', 'Descrição'], ['caracteristicas', 'Características'], ['especificacoes', 'Especificações'], ['galeria', 'Galeria'], ['materiais', 'Materiais'], ['aplicacoes', 'Aplicações'], ['cuidados', 'Cuidados'], ['duvidas', 'Dúvidas']];
 
-export function ProductView({ title, eyebrow, text, image, level = 2, storeId, onAction, productId, selected = false, gallery, related, storeName }: ProductViewProps) {
+export function ProductView({ title, eyebrow, text, image, level = 2, storeId, onAction, contact, owner = 'loja', productId, selected = false, gallery, related, storeName }: ProductViewProps) {
   const c = buildProductContent({ title, category: eyebrow, description: text });
   const photos = gallery?.length ? gallery : [image];
   const [index, setIndex] = useState(0);
@@ -181,9 +181,9 @@ export function ProductView({ title, eyebrow, text, image, level = 2, storeId, o
           {storeName && <p className="gdv-p-store">Disponível em {storeName}</p>}
           <p className="gdv-p-summary">{c.intro[0]}</p>
           <ul className="gdv-p-bullets">{c.highlights.map((item) => <li key={item}><Check aria-hidden="true" />{item}</li>)}</ul>
-          <p className="gdv-p-price">Valor sob consulta. A loja envia o orçamento para o seu projeto.</p>
+          <p className="gdv-p-price">Valor sob consulta. {owner === 'loja' ? 'A loja' : 'O profissional'} envia o orçamento para o seu projeto.</p>
           <div className="gdv-p-actions">
-            <Quote storeId={storeId} onAction={onAction} />
+            <Quote storeId={storeId} onAction={onAction} contact={contact} />
             {productId && <Button variant="bare" type="button" className="gdv-ghost" data-action="pg-add" data-id={productId} aria-pressed={selected}>{selected ? 'Na seleção ✓' : 'Adicionar à seleção'}</Button>}
           </div>
         </div>

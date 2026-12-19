@@ -1,7 +1,7 @@
 /* Aba "Vitrine" da loja: segue a ordem de seções do layout de referência. */
 import { useRef, useState } from 'react';
 import {
-  ArrowRight, Droplet, Heart, Layers, LayoutGrid, Lamp, Maximize, Pause, Play, Volume2, VolumeX, X,
+  ArrowRight, Building, Droplet, HardHat, Heart, House, Layers, LayoutGrid, Lamp, Maximize, Pause, Play, Sofa, Volume2, VolumeX, X, type LucideIcon,
 } from 'lucide-react';
 import { Dialog as DialogPrimitive } from 'radix-ui';
 import { Dialog, DialogClose, DialogTitle, DialogTrigger } from '../components/ui/dialog';
@@ -47,10 +47,13 @@ const clock = (seconds: number) => {
 
 const TOUR_VIDEO = 'assets/video/hero-topo-gmais.mp4';
 
-const TourTitle = () => <span className="gpv-tour-title">Tour pela<br />nossa loja</span>;
+/* Textos do tour; o perfil do arquiteto troca "loja" por "escritório". */
+type TourText = { first: string; second: string; dialog: string; label: string };
+
+const TourTitle = ({ text }: { text: TourText }) => <span className="gpv-tour-title">{text.first}<br />{text.second}</span>;
 
 /* Tocador da janela, com controles desenhados na identidade G+ (sem os do navegador). */
-function TourPlayer({ storeName }: { storeName: string }) {
+function TourPlayer({ label }: { label: string }) {
   const frame = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -74,7 +77,7 @@ function TourPlayer({ storeName }: { storeName: string }) {
         autoPlay
         playsInline
         muted={muted}
-        aria-label={`Tour em vídeo pela loja ${storeName}`}
+        aria-label={label}
         onClick={toggle}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
@@ -114,7 +117,7 @@ function TourPlayer({ storeName }: { storeName: string }) {
 }
 
 /* Capa do tour: o clique abre o vídeo numa janela quase em tela cheia. */
-function StoreTour({ storeName }: { storeName: string }) {
+function StoreTour({ text }: { text: TourText }) {
   const [duration, setDuration] = useState(0);
 
   return (
@@ -131,7 +134,7 @@ function StoreTour({ storeName }: { storeName: string }) {
             onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
           />
           <span className="gpv-shade" aria-hidden="true" />
-          <TourTitle />
+          <TourTitle text={text} />
           <span className="gpv-play" aria-hidden="true"><Play /></span>
           <span className="gpv-controls" aria-hidden="true">
             <span className="gpv-track" />
@@ -144,14 +147,31 @@ function StoreTour({ storeName }: { storeName: string }) {
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay className="gpv-modal-backdrop" />
         <DialogPrimitive.Content className="gpv-modal" aria-describedby={undefined}>
-          <DialogTitle className="sr-only">Tour pela loja {storeName}</DialogTitle>
+          <DialogTitle className="sr-only">{text.dialog}</DialogTitle>
           <DialogClose className="gpv-modal-close" aria-label="Fechar o vídeo"><X aria-hidden="true" /></DialogClose>
-          <TourPlayer storeName={storeName} />
+          <TourPlayer label={text.label} />
         </DialogPrimitive.Content>
       </DialogPrimitive.Portal>
     </Dialog>
   );
 }
+
+/* Perfil do arquiteto: a mesma Vitrine, só trocando o que é da loja (produtos, categorias, serviços) pelo que é do profissional. */
+const PRO_CATEGORIES: { label: string; image: string; Icon: LucideIcon }[] = [
+  { label: 'Projetos Residenciais', image: '05', Icon: House },
+  { label: 'Projetos Comerciais', image: '17', Icon: Building },
+  { label: 'Design de Interiores', image: '15', Icon: Sofa },
+  { label: 'Reforma e Obra', image: '00', Icon: HardHat },
+];
+
+/* [categoria, título, texto, foto] */
+const PRO_SERVICES_DATA: [string, string, string, string][] = [
+  ['Projeto', 'Projetos Residenciais', 'Casas, apartamentos e áreas externas', '05'],
+  ['Interiores', 'Design de Interiores', 'Ambientes, mobiliário e curadoria', '09'],
+  ['Obra', 'Reforma e Ampliação', 'Acompanhamento técnico de obra', '00'],
+];
+
+export type VitrineItem = { id: string; eyebrow: string; title: string; text: string; image: string };
 
 type Props = {
   storeId: string;
@@ -160,11 +180,18 @@ type Props = {
   favorites: string[];
   onCategory: (category: string) => void;
   onOpen: (detail: CardDetail) => void;
+  /** perfil do arquiteto: endereço base do perfil e os projetos em destaque (no lugar dos produtos da loja) */
+  profile?: { home: string; projects: VitrineItem[] };
 };
 
-export default function StoreVitrine({ storeId, storeName, products, favorites, onCategory, onOpen }: Props) {
+export default function StoreVitrine({ storeId, storeName, products, favorites, onCategory, onOpen, profile }: Props) {
   const [liked, setLiked] = useState<string[]>([]);
-  const productsHref = `#/lojas/${storeId}/produtos`;
+  const pro = Boolean(profile);
+  const base = profile?.home ?? `#/lojas/${storeId}`;
+  const productsHref = pro ? `${base}/projetos` : `${base}/produtos`;
+  const servicesHref = pro ? `${base}/produtos` : `${base}/servicos`;
+  const contact = pro ? 'request-professional' : 'request-store-contact';
+  const kind = pro ? ('service' as const) : undefined;
 
   const real = products.slice(0, 4).map((item) => ({
     id: item.id, eyebrow: item.category, title: item.name, image: assetUrl(item.img), real: true,
@@ -173,12 +200,22 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
   const demo = SELECTION_DATA.slice(real.length).map(([eyebrow, title, text, image], index) => ({
     id: `sel-${index + real.length}`, eyebrow, title, text, image: photo(image), real: false,
   }));
-  const selection = [...real, ...demo];
-  const services = SERVICES_DATA.map(([eyebrow, title, text, image], index) => ({ id: `srv-${index}`, eyebrow, title, text, image: photo(image) }));
+  const selection = pro
+    ? (profile?.projects ?? []).map((item) => ({ ...item, image: assetUrl(item.image), real: false }))
+    : [...real, ...demo];
+  const services = (pro ? PRO_SERVICES_DATA : SERVICES_DATA).map(([eyebrow, title, text, image], index) => ({ id: `srv-${index}`, eyebrow, title, text, image: photo(image) }));
+  const categories = pro
+    ? PRO_CATEGORIES.map((item) => ({ ...item, category: '', href: servicesHref }))
+    : CATEGORIES.map((item) => ({ ...item, href: productsHref }));
+
+  const tourText: TourText = pro
+    ? { first: 'Tour pelo', second: 'nosso escritório', dialog: 'Tour pelo escritório', label: 'Tour em vídeo pelo escritório' }
+    : { first: 'Tour pela', second: 'nossa loja', dialog: `Tour pela loja ${storeName}`, label: `Tour em vídeo pela loja ${storeName}` };
 
   const detailOf = (item: (typeof selection)[number]): CardDetail => ({
     image: item.image, eyebrow: item.eyebrow, title: item.title, text: item.text,
     productId: item.real ? item.id : undefined,
+    kind,
   });
 
   return (
@@ -186,14 +223,14 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
       <section aria-labelledby="gps-categorias">
         <div className="gpv-head">
           <div>
-            <p className="gpv-kicker">Categorias</p>
-            <h2 id="gps-categorias">Explore nossas soluções</h2>
+            <p className="gpv-kicker">{pro ? 'Especialidades' : 'Categorias'}</p>
+            <h2 id="gps-categorias">{pro ? 'Explore o que fazemos' : 'Explore nossas soluções'}</h2>
           </div>
         </div>
         <ul className="gpv-categories" data-aside-anchor>
-          {CATEGORIES.map(({ label, category, image, Icon }) => (
+          {categories.map(({ label, category, href, image, Icon }) => (
             <li key={label}>
-              <a className="gpv-card gpv-category" href={productsHref} onClick={() => onCategory(category)}>
+              <a className="gpv-card gpv-category" href={href} onClick={() => { if (category) onCategory(category); }}>
                 <img src={photo(image)} alt="" />
                 <Icon aria-hidden="true" />
                 <span>{label}</span>
@@ -207,21 +244,21 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
         <div className="gpv-head">
           <div>
             <p className="gpv-kicker">Conheça mais</p>
-            <h2 id="gpv-estrutura">Veja a nossa estrutura</h2>
+            <h2 id="gpv-estrutura">{pro ? 'Veja o nosso escritório' : 'Veja a nossa estrutura'}</h2>
           </div>
-          <a className="gps-link-all" href={`#/lojas/${storeId}/sobre`}>
+          <a className="gps-link-all" href={`${base}/sobre`}>
             <span>Ver mais</span>
             <ArrowRight width={14} height={14} aria-hidden="true" />
           </a>
         </div>
-        <StoreTour storeName={storeName} />
+        <StoreTour text={tourText} />
       </section>
 
       <section className="gpv-help" aria-labelledby="gpv-ajuda">
         <img src={photo('05')} alt="" />
         <h2 id="gpv-ajuda">Precisa de ajuda para o <em>seu projeto?</em></h2>
         <p>Fale com nossa equipe e receba uma proposta personalizada, de acordo com suas necessidades.</p>
-        <Button variant="bare" type="button" className="gps-btn-gold" data-action="request-store-contact" data-id={storeId}>
+        <Button variant="bare" type="button" className="gps-btn-gold" data-action={contact} data-id={storeId}>
           <span>Solicitar orçamento</span>
           <ArrowRight aria-hidden="true" />
         </Button>
@@ -230,8 +267,8 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
       <section aria-labelledby="gpv-selecao">
         <div className="gpv-head">
           <div>
-            <p className="gpv-kicker">Produtos em destaque</p>
-            <h2 id="gpv-selecao">Seleção especial</h2>
+            <p className="gpv-kicker">{pro ? 'Projetos em destaque' : 'Produtos em destaque'}</p>
+            <h2 id="gpv-selecao">{pro ? 'Conheça alguns projetos' : 'Seleção especial'}</h2>
           </div>
           <a className="gps-link-all" href={productsHref}>
             <span>Ver mais</span>
@@ -277,11 +314,11 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
       <section className="gpv-card gpv-services" aria-labelledby="gpv-servicos">
         <img src={photo('plantas')} alt="Planta de projeto enrolada com uma caneta" />
         <div>
-          <p className="gpv-kicker">Serviços da loja</p>
-          <h2 id="gpv-servicos">Do material ao projeto.</h2>
-          <p>Consultoria, especificação e acompanhamento para que tudo saia como planejado.</p>
+          <p className="gpv-kicker">{pro ? 'Serviços do escritório' : 'Serviços da loja'}</p>
+          <h2 id="gpv-servicos">{pro ? 'Do projeto à obra.' : 'Do material ao projeto.'}</h2>
+          <p>{pro ? 'Briefing, projeto e acompanhamento para que tudo saia como planejado.' : 'Consultoria, especificação e acompanhamento para que tudo saia como planejado.'}</p>
         </div>
-        <a className="gpv-outline-btn" href={`#/lojas/${storeId}/servicos`}>
+        <a className="gpv-outline-btn" href={servicesHref}>
           <span>Conhecer serviços</span><ArrowRight width={14} height={14} aria-hidden="true" />
         </a>
       </section>
@@ -294,7 +331,7 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
               className="gpv-material"
               key={item.id}
               aria-haspopup="dialog"
-              onClick={() => onOpen({ image: item.image, eyebrow: item.eyebrow, title: item.title, text: item.text })}
+              onClick={() => onOpen({ image: item.image, eyebrow: item.eyebrow, title: item.title, text: item.text, kind })}
             >
               <img src={item.image} alt="" />
               <span className="gpv-material-copy">

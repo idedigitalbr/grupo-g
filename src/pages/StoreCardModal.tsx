@@ -23,6 +23,9 @@ type Props = {
   storeId: string;
   selection: string[];
   onClose: () => void;
+  /** perfil do arquiteto: troca a ação do botão de orçamento e o texto 'a loja' */
+  contact?: string;
+  owner?: 'loja' | 'profissional';
 };
 
 const SERVICE_TYPES = ['serviço', 'servico', 'projeto', 'consultoria', 'obra', 'reformas', 'instalação'];
@@ -34,7 +37,7 @@ export const kindOf = (detail: CardDetail): 'service' | 'product' | 'tip' => {
   return SERVICE_TYPES.includes(eyebrow) ? 'service' : 'product';
 };
 
-export default function StoreCardModal({ detail, storeId, selection, onClose }: Props) {
+export default function StoreCardModal({ detail, storeId, selection, onClose, contact, owner }: Props) {
   const selected = detail?.productId ? selection.includes(detail.productId) : false;
   const kind = detail ? kindOf(detail) : 'product';
   const tip = detail ? tips.find((item) => item.title === detail.title) : undefined;
@@ -43,8 +46,8 @@ export default function StoreCardModal({ detail, storeId, selection, onClose }: 
       ? <TipView id={tip.id} title={tip.title} text={tip.text} image={photoUrl(tip.photo)} onAction={onClose}
           related={tips.filter((item) => item.id !== tip.id).slice(0, 3).map((item) => ({ id: item.id, title: item.title, image: photoUrl(item.photo) }))} />
       : kind === 'service'
-        ? <ServiceView title={detail.title} eyebrow={detail.eyebrow} text={detail.text} image={detail.image} storeId={storeId} onAction={onClose} />
-        : <ProductView title={detail.title} eyebrow={detail.eyebrow} text={detail.text} image={detail.image} storeId={storeId} onAction={onClose} productId={detail.productId} selected={selected} />
+        ? <ServiceView title={detail.title} eyebrow={detail.eyebrow} text={detail.text} image={detail.image} storeId={storeId} onAction={onClose} contact={contact} owner={owner} />
+        : <ProductView title={detail.title} eyebrow={detail.eyebrow} text={detail.text} image={detail.image} storeId={storeId} onAction={onClose} contact={contact} owner={owner} productId={detail.productId} selected={selected} />
   );
 
   return (
