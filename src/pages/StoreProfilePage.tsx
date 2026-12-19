@@ -9,6 +9,7 @@ import { Button } from '../components/ui/button';
 import StoreVitrine from './StoreVitrine';
 import StoreCardModal, { type CardDetail } from './StoreCardModal';
 import { PanelRight } from 'lucide-react';
+import { reviewsLabel, storeRatingOf } from '../lib/storeRating';
 import { CouponValidity } from '../components/CouponValidity';
 import './store-profile.css';
 import { Input } from '@/components/ui/input';
@@ -760,6 +761,7 @@ function StoreSidebar({ store }: { store: StoreRecord }) {
 /* ---------- Avaliações (aba Sobre): carrossel com 6, três por vez ---------- */
 
 function StoreReviews({ storeId }: { storeId: string }) {
+  const rating = storeRatingOf(storeId);
   const track = useRef<HTMLDivElement>(null);
   const move = (direction: number) => {
     const element = track.current;
@@ -775,8 +777,8 @@ function StoreReviews({ storeId }: { storeId: string }) {
           <div className="gps-stars-row" aria-hidden="true">
             <StarFilledIcon /><StarFilledIcon /><StarFilledIcon /><StarFilledIcon /><StarFilledIcon />
           </div>
-          <span className="gps-reviews-score">Classificação 4,9 de 5,0 estrelas</span>
-          <span className="gps-reviews-count">438 avaliações no Google</span>
+          <span className="gps-reviews-score">Classificação {rating.scoreLabel} de 5,0 estrelas</span>
+          <span className="gps-reviews-count">{reviewsLabel(rating.reviews)} no Google</span>
         </div>
       </div>
 
@@ -989,6 +991,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
     }
   };
 
+  const heroRating = storeRatingOf(store.id);
   const tabHref = (slug: StoreTab) => (slug === 'vitrine' ? `#/lojas/${store.id}` : `#/lojas/${store.id}/${slug}`);
 
   return (
@@ -1037,8 +1040,8 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                 </div>
                 <div className="gps-store-rating">
                   <StarFilledIcon className="gps-star-ico" />
-                  <strong>4,9</strong>
-                  <span>(438 avaliações)</span>
+                  <strong>{heroRating.scoreLabel}</strong>
+                  <span>({reviewsLabel(heroRating.reviews)})</span>
                 </div>
               </div>
             </div>

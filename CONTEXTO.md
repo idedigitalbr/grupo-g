@@ -60,6 +60,7 @@ Detalhes em `DESIGN.md`.
 - shadcn/ui (completo em 19/12, ver seção 7), React Hook Form e Zod (o briefing do cliente em `src/panels/ProjectWizard.tsx` usa `projectSchema`; login e cadastro são demonstrativos e não têm validação).
 - Banners promocionais globais.
 - Busca, seleção de categorias e botões dos cards no hover.
+- **Sidebars de filtros** (lojas, arquitetos e catálogo): título fixo em cima, botão fixo embaixo, só o miolo rola. Nos diretórios há botão para encostar (integrada) ou soltar a barra, salvo em `gplus-directory-sidebar-v1`. Nota e avaliações das lojas são demonstrativas e vêm de `src/lib/storeRating.ts` (mesmo valor no card e na página da loja).
 - **Loja one page**: home da loja no layout do print; barra lateral flutuante por padrão que encosta no clique, sem rolagem própria; barra de abas branca; tour em vídeo com capa escura e janela quase em tela cheia; "Ver mais" no lugar das setas; faixa "Precisa de ajuda" depois do vídeo; "Do material ao projeto" depois dos materiais (fotos recortadas do print, baixa resolução); avaliações só na aba Sobre, em carrossel de 6.
 - Lojas em cards horizontais (2 colunas) com selo e tags; a faixa "Sua loja no G+" virou banner entre os cards de `/lojas`.
 - Arquitetos em lista escura (preta).

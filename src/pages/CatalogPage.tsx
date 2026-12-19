@@ -28,11 +28,13 @@ export default function CatalogPage({ ready }: { ready: boolean }) {
   return <PublicLayout><main className="public-page"><div className="container-wide">
     <div className="pg-heading"><div className="section-kicker">G+ MARKETPLACE</div><h1 className="display-title">Encontre a solução ideal.</h1><p className="section-copy">Explore produtos, serviços e referências. Solicite condições diretamente às lojas.</p></div>
     {!data ? <p role="status">Carregando catálogo demonstrativo…</p> : <div className="pg-catalog-layout">
-      <aside className="filter-box"><h2>Filtrar resultados</h2>
+      <aside className="filter-box filter-box-split"><h2>Filtrar resultados</h2>
+        <div className="filter-box-scroll">
         <Label htmlFor="react-catalog-query">Buscar</Label><Input id="react-catalog-query" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Produto ou loja" />
         <Label htmlFor="react-catalog-category">Categoria</Label><GSelect id="react-catalog-category" options={[{ value: '', label: 'Todas' }, ...[...new Set(items.map((item) => item.category))].map((item) => ({ value: item, label: item }))]} value={category} onChange={setCategory} />
         <Label htmlFor="react-catalog-store">Loja</Label><GSelect id="react-catalog-store" options={[{ value: '', label: 'Todas as lojas' }, ...stores.map((store) => ({ value: String(store.id), label: store.name }))]} value={storeId} onChange={setStoreId} />
-        <Button variant="outline" className="w-full mt-4" type="button" onClick={() => { setQuery(''); setCategory(''); setStoreId(''); }}>Limpar filtros</Button>
+        </div>
+        <div className="filter-box-foot"><Button variant="outline" className="w-full" type="button" onClick={() => { setQuery(''); setCategory(''); setStoreId(''); }}>Limpar filtros</Button></div>
       </aside>
       <div><div className="results-toolbar"><span className="sr-only">{visible.length} {visible.length === 1 ? 'solução' : 'soluções'}</span><div className="flex flex-wrap gap-2 ml-auto"><Button asChild variant="outline"><a href="#/comparar">Comparar ({data.compareItems.length})</a></Button><Button asChild><a href="#/selecao">Minha seleção ({data.quoteSelection.length})</a></Button></div></div>
         <PromoGrid placement="catalogo" className="grid-cards-3">{pager.shown.map((item) => {

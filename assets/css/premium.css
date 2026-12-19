@@ -734,3 +734,12 @@ svg.pg-icon.w-6{width:24px;height:24px}
   .wizard-step>div{margin-top:7px}
   .wizard-step small{display:none}
 }
+/* Filtros do catálogo: título e botão fixos, só o miolo rola */
+.pg-catalog-layout .filter-box.filter-box-split{display:flex;flex-direction:column;padding:0;max-height:calc(100vh - 110px);overflow:hidden}
+.filter-box-split>h2{flex:none;margin:0;padding:20px 20px 12px}
+.filter-box-split .filter-box-scroll{flex:1 1 auto;min-height:0;padding:0 20px 8px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.filter-box-split .filter-box-foot{flex:none;padding:12px 20px 20px;border-top:1px solid var(--outline-variant,#E2DACB)}
+@media (max-width:980px){
+  .pg-catalog-layout .filter-box.filter-box-split{max-height:none;overflow:visible}
+  .filter-box-split .filter-box-scroll{overflow:visible}
+}

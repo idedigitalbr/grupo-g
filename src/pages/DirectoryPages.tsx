@@ -11,6 +11,8 @@ import './directory.css';
 import './store-card.css';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { PanelRight } from 'lucide-react';
+import { reviewsLabel, storeRatingOf } from '../lib/storeRating';
 
 /* ---------- Ícones de linha (SVG local) ---------- */
 
@@ -160,7 +162,7 @@ function StoreCard({ item }: { item: StoreRecord }) {
   const category = storeCategoryOf(item.segment);
   const segment = item.segment === 'A confirmar' ? 'Segmento a confirmar' : item.segment;
   const tags = [category, 'Showroom', 'Atende arquitetos'].filter(Boolean);
-  const score = item.score ? String(item.score).replace('.', ',') : '';
+  const rating = storeRatingOf(item.id);
   return (
     <article className="gpd-card gpd-store-card">
       <div className="gpd-card-media">
@@ -172,7 +174,7 @@ function StoreCard({ item }: { item: StoreRecord }) {
           <div className="gpd-store-id">
             <h3>{item.name}</h3>
             <span className="gpd-card-segment">{segment}{confirmed && <VerifiedIcon />}{confirmed && <span className="sr-only"> (loja verificada)</span>}</span>
-            {score && <span className="gpd-store-rating"><StarIcon /><strong>{score}</strong></span>}
+            <span className="gpd-store-rating"><StarIcon /><strong>{rating.scoreLabel}</strong><span>({reviewsLabel(rating.reviews)})</span></span>
           </div>
         </div>
       </div>
@@ -189,6 +191,17 @@ function StoreCard({ item }: { item: StoreRecord }) {
 
 /* ---------- Página ---------- */
 
+/* Barra de filtros: flutuante (cartão ao lado) ou integrada (coluna escura encostada na direita) */
+const DIRECTORY_SIDEBAR_KEY = 'gplus-directory-sidebar-v1';
+
+function readSidebarMode(): 'integrada' | 'flutuante' {
+  try {
+    return localStorage.getItem(DIRECTORY_SIDEBAR_KEY) === 'integrada' ? 'integrada' : 'flutuante';
+  } catch {
+    return 'flutuante';
+  }
+}
+
 function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profissionais' }) {
   const isStore = kind === 'lojas';
   const data = useDemoData(ready);
@@ -203,6 +216,7 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
   const [attendance, setAttendance] = useState('');
   const [sort, setSort] = useState('relevance');
   const [page, setPage] = useState(1);
+  const [sidebarMode, setSidebarMode] = useState(readSidebarMode);
 
   const source = isStore ? data?.stores ?? [] : data?.professionals ?? [];
 
@@ -231,7 +245,18 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
   const sorted = useMemo(() => {
     const items = [...filtered];
     if (sort === 'name') items.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
-    if (sort === 'rating' && !isStore) items.sort((a, b) => scoreOf(b as ProfessionalRecord) - scoreOf(a as ProfessionalRecord));
+    /* Mais populares: melhores avaliações primeiro; na igualdade, quem tem mais avaliações */
+    if (sort === 'popular') {
+      if (isStore) {
+        items.sort((a, b) => {
+          const ra = storeRatingOf(a.id);
+          const rb = storeRatingOf(b.id);
+          return rb.score - ra.score || rb.reviews - ra.reviews;
+        });
+      } else {
+        items.sort((a, b) => scoreOf(b as ProfessionalRecord) - scoreOf(a as ProfessionalRecord) || (b as ProfessionalRecord).projects - (a as ProfessionalRecord).projects);
+      }
+    }
     return items;
   }, [filtered, sort, isStore]);
 
@@ -262,6 +287,18 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
     setFormats([]);
     setAttendance('');
     resetPage();
+  };
+  /* "Limpar tudo" só aparece quando há algum filtro ativo */
+  const hasFilters = Boolean(query.trim() || categories.length || types.length || region || minRating !== null || formats.length || attendance);
+
+  const toggleSidebar = () => {
+    const next = sidebarMode === 'integrada' ? 'flutuante' : 'integrada';
+    setSidebarMode(next);
+    try {
+      localStorage.setItem(DIRECTORY_SIDEBAR_KEY, next);
+    } catch {
+      // sem armazenamento: a escolha vale só nesta visita
+    }
   };
   const goToResults = () => resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
@@ -325,7 +362,7 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
   const sortOptions: GSelectOption[] = [
     { value: 'relevance', label: 'Mais relevantes' },
     { value: 'name', label: 'Nome A–Z' },
-    ...(isStore ? [] : [{ value: 'rating', label: 'Melhor avaliados' }]),
+    { value: 'popular', label: 'Mais populares (melhores avaliações)' },
   ];
   const categoryMega: GSelectMega = {
     kicker: 'Ver lojas por',
@@ -432,7 +469,7 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
           </div>
         </section>
 
-        <section className="gpd-results" ref={resultsRef}>
+        <section className={`gpd-results is-${sidebarMode}`} ref={resultsRef}>
           <div className="gpd-layout">
             <div className="gpd-results-main">
               <h2 className="sr-only">{isStore ? 'Lojas e showrooms encontrados' : 'Profissionais encontrados'}</h2>
@@ -467,13 +504,28 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
               )}
             </div>
 
-            <aside className="gpd-sidebar">
+            <div className="gpd-aside">
+            <aside className="gpd-sidebar" aria-label="Filtros">
               <form className="gpd-filter-panel" onSubmit={(event) => { event.preventDefault(); goToResults(); }}>
                 <div className="gpd-filter-head">
                   <h2 className="gpd-filter-title">{!isStore && <FunnelIcon />}{isStore ? 'Filtros' : 'Filtrar resultados'}</h2>
-                  <Button variant="bare" type="button" onClick={clearAll}>Limpar tudo</Button>
+                  <div className="gpd-filter-actions">
+                    {hasFilters && <Button variant="bare" type="button" className="gpd-clear-btn" onClick={clearAll}>Limpar tudo</Button>}
+                    <Button
+                      variant="bare"
+                      type="button"
+                      className="gpd-sidebar-toggle"
+                      onClick={toggleSidebar}
+                      aria-pressed={sidebarMode === 'integrada'}
+                      aria-label="Barra lateral integrada"
+                      title={sidebarMode === 'integrada' ? 'Soltar a barra lateral' : 'Encostar a barra lateral'}
+                    >
+                      <PanelRight aria-hidden="true" />
+                    </Button>
+                  </div>
                 </div>
 
+                <div className="gpd-filter-scroll">
                 <label className="gpd-field-label" htmlFor="gpd-side-search">Buscar</label>
                 <div className="gpd-dark-input">
                   <SearchIcon />
@@ -571,19 +623,23 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
                   </>
                 )}
 
-                <Button variant="bare" className="gpd-apply-btn" type="submit"><FunnelIcon />Aplicar filtros</Button>
-              </form>
-
-              {!isStore && (
-                <div className="gpd-promo">
-                  <span className="gpd-promo-icon"><UserPlusIcon /></span>
-                  <h3>É arquiteto(a) do G+?</h3>
-                  <p>Crie seu perfil, divulgue seus projetos e receba novas oportunidades.</p>
-                  <a href="#/cadastro">Cadastrar meu perfil <ArrowRightIcon /></a>
+                {!isStore && (
+                  <div className="gpd-promo">
+                    <span className="gpd-promo-icon"><UserPlusIcon /></span>
+                    <h3>É arquiteto(a) do G+?</h3>
+                    <p>Crie seu perfil, divulgue seus projetos e receba novas oportunidades.</p>
+                    <a href="#/cadastro">Cadastrar meu perfil <ArrowRightIcon /></a>
+                  </div>
+                )}
                 </div>
-              )}
+
+                <div className="gpd-filter-foot">
+                  <Button variant="bare" className="gpd-apply-btn" type="submit"><FunnelIcon />Aplicar filtros</Button>
+                </div>
+              </form>
             </aside>
           </div>
+        </div>
         </section>
       </main>
     </PublicLayout>
