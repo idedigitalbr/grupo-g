@@ -407,7 +407,12 @@
   background: var(--gps-primary-soft);
 }
 
-/* ---------- Mosaico de materiais ---------- */
+/* ---------- Mosaico de serviços da loja ---------- */
+
+/* Serviços da loja: o banner "Do material ao projeto" é o título; o mosaico fica colado nele (34px do fluxo - 22px = 12px). */
+.gps-page .gpv-service-mosaic {
+  margin-top: -22px;
+}
 
 .gps-page .gpv-mosaic {
   display: grid;

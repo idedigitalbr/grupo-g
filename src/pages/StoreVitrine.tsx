@@ -32,11 +32,12 @@ const SELECTION_DATA: [string, string, string, string][] = [
   ['Iluminação', 'Pendente Circular LED Dourado', 'Pendente circular em LED com acabamento dourado, para mesas de jantar e ambientes de estar.', 'pendente'],
 ];
 
-/* Mosaico de materiais: 3 cards, o primeiro grande e dois menores. [categoria, título, texto, foto] */
-const MATERIALS_DATA: [string, string, string, string][] = [
-  ['Revestimentos', 'Porcelanato Calacatta', 'Acabamento premium | 120 × 120 cm', '14'],
-  ['Painéis ripados', 'MDF Amadeirado', 'Diversas tonalidades', 'painel'],
-  ['Metais', 'Torneira Monocomando', 'Design moderno e alta durabilidade', 'torneira'],
+/* Mosaico de serviços da loja (logo abaixo do banner "Do material ao projeto"): 3 cards, o primeiro grande e dois menores.
+   Mesmos serviços demonstrativos da aba Serviços. [categoria, título, texto, foto] */
+const SERVICES_DATA: [string, string, string, string][] = [
+  ['Consultoria', 'Consultoria de Interiores', 'Visita técnica, moodboard e lista de compras', '09'],
+  ['Projeto', 'Projeto Luminotécnico', 'Cenas de luz e especificação de luminárias', '01'],
+  ['Obra', 'Acompanhamento de Obra', 'Visitas técnicas e relatório de andamento', '00'],
 ];
 
 const clock = (seconds: number) => {
@@ -173,7 +174,7 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
     id: `sel-${index + real.length}`, eyebrow, title, text, image: photo(image), real: false,
   }));
   const selection = [...real, ...demo];
-  const materials = MATERIALS_DATA.map(([eyebrow, title, text, image], index) => ({ id: `mat-${index}`, eyebrow, title, text, image: photo(image) }));
+  const services = SERVICES_DATA.map(([eyebrow, title, text, image], index) => ({ id: `srv-${index}`, eyebrow, title, text, image: photo(image) }));
 
   const detailOf = (item: (typeof selection)[number]): CardDetail => ({
     image: item.image, eyebrow: item.eyebrow, title: item.title, text: item.text,
@@ -273,15 +274,21 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
         </div>
       </section>
 
-      <section aria-labelledby="gpv-materiais">
-        <div className="gpv-head">
-          <div>
-            <p className="gpv-kicker">Produtos em destaque</p>
-            <h2 id="gpv-materiais">Materiais que valorizam seu projeto</h2>
-          </div>
+      <section className="gpv-card gpv-services" aria-labelledby="gpv-servicos">
+        <img src={photo('plantas')} alt="Planta de projeto enrolada com uma caneta" />
+        <div>
+          <p className="gpv-kicker">Serviços da loja</p>
+          <h2 id="gpv-servicos">Do material ao projeto.</h2>
+          <p>Consultoria, especificação e acompanhamento para que tudo saia como planejado.</p>
         </div>
+        <a className="gpv-outline-btn" href={`#/lojas/${storeId}/servicos`}>
+          <span>Conhecer serviços</span><ArrowRight width={14} height={14} aria-hidden="true" />
+        </a>
+      </section>
+
+      <section className="gpv-service-mosaic" aria-labelledby="gpv-servicos">
         <div className="gpv-mosaic">
-          {materials.map((item) => (
+          {services.map((item) => (
             <Button variant="bare"
               type="button"
               className="gpv-material"
@@ -299,18 +306,6 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
             </Button>
           ))}
         </div>
-      </section>
-
-      <section className="gpv-card gpv-services" aria-labelledby="gpv-servicos">
-        <img src={photo('plantas')} alt="Planta de projeto enrolada com uma caneta" />
-        <div>
-          <p className="gpv-kicker">Serviços da loja</p>
-          <h2 id="gpv-servicos">Do material ao projeto.</h2>
-          <p>Consultoria, especificação e acompanhamento para que tudo saia como planejado.</p>
-        </div>
-        <a className="gpv-outline-btn" href={`#/lojas/${storeId}/servicos`}>
-          <span>Conhecer serviços</span><ArrowRight width={14} height={14} aria-hidden="true" />
-        </a>
       </section>
     </>
   );

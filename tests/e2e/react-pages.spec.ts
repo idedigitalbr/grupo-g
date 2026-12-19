@@ -553,7 +553,7 @@ test('página da loja segue o layout da vitrine do print em desktop e celular', 
   await expect(tabs.getByRole('link')).toHaveText(['Vitrine', 'Produtos', 'Serviços', 'Cupons & Cashback', 'Dicas', 'Sobre']);
 
   // Seções da vitrine, na ordem do layout de referência
-  for (const name of ['Explore nossas soluções', /Precisa de ajuda/, 'Veja a nossa estrutura', 'Seleção especial', 'Do material ao projeto.', 'Materiais que valorizam seu projeto']) {
+  for (const name of ['Explore nossas soluções', /Precisa de ajuda/, 'Veja a nossa estrutura', 'Seleção especial', 'Do material ao projeto.']) {
     await expect(page.getByRole('heading', { name, level: 2 })).toBeVisible();
   }
   await expect(page.locator('.gpv-category')).toHaveCount(4);
