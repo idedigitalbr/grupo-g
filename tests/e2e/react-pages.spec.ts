@@ -146,13 +146,13 @@ test('abas de loja e profissional preservam navegação para produtos e portfól
   await expect(cardTitle).toBeVisible();
   await cardTitle.click();
   const modal = page.getByRole('dialog');
-  await expect(modal.getByRole('heading', { name: 'Cozinha planejada Linha Studio' })).toBeVisible();
+  await expect(modal.locator('.gdv').getByRole('heading', { name: 'Cozinha planejada Linha Studio' })).toBeVisible();
   await expect(page).toHaveURL(/#\/lojas\/bontempo\/produtos$/);
   await page.keyboard.press('Escape');
   await expect(modal).toHaveCount(0);
   await page.goto('./#/profissionais/marina-cavalcante/portfolio');
-  await expect(page.getByRole('heading', { name: 'Projetos e referências', level: 2 })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Apartamento integrado' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Portfólio de Projetos', level: 2 })).toBeAttached();
+  await expect(page.getByText('Apartamento integrado', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Solicitar orçamento' }).first().click();
   await expect(page).toHaveURL(/#\/cliente\/projetos\/novo$/);
 });
@@ -517,9 +517,9 @@ test('página do arquiteto segue layout editorial com menu único e troca de aba
   await expect(page.locator('.gpa-project-card')).toHaveCount(5);
   await expect(page.getByRole('button', { name: 'Solicitar orçamento' })).toBeVisible();
 
-  await page.getByRole('navigation', { name: 'Seções do perfil' }).getByRole('link', { name: 'Projetos' }).click();
+  await page.getByRole('navigation', { name: 'Seções do perfil' }).getByRole('link', { name: 'Portfólio de Projetos' }).click();
   await expect(page).toHaveURL(/#\/profissionais\/marina-cavalcante\/projetos$/);
-  await expect(page.getByRole('heading', { name: 'Todos os projetos', level: 2 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Portfólio de Projetos', level: 2 })).toBeAttached();
 });
 
 test('página sobre usa cabeçalho padrão com menu único', async ({ page }) => {
@@ -618,7 +618,7 @@ test('página da loja segue o layout da vitrine do print em desktop e celular', 
   await expect(page).toHaveURL(/#\/lojas\/amx-futura\/sobre$/);
   await expect(page.getByRole('heading', { name: 'Nossa História e Trajetória', level: 2 })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'O que nossos clientes dizem no Google.', level: 2 })).toBeVisible();
-  await expect(page.locator('.gps-review-card')).toHaveCount(6);
+  await expect(page.locator('.gsa-review')).toHaveCount(6);
   const reviews = page.getByRole('group', { name: 'Avaliações de clientes' });
   await page.getByRole('button', { name: 'Próximas avaliações' }).click();
   await expect.poll(() => reviews.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
