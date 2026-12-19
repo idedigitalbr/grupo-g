@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { submitProject } from './ProjectWizard';
+import { projectSchema, submitProject } from './ProjectWizard';
 import type { Engine } from './engine';
 
 function fakeEngine() {
@@ -19,5 +19,20 @@ describe('submitProject', () => {
     expect(engine.state.opportunities.map((item) => item.professional)).toEqual(['Profissional', 'Marina']);
     expect(engine.state.projectStep).toBe(1);
     expect(engine.state.projectDraft).toEqual({});
+  });
+});
+
+describe('projectSchema', () => {
+  const valid = { name: 'Sala', type: 'Reforma', location: 'Belém · PA', stage: 'Ideia inicial', description: '', need: 'Consultoria', budget: 'Ainda não definida', deadline: '', size: '', references: '', recipients: ['p1'], consent: true };
+
+  it('aceita um briefing completo', () => {
+    expect(projectSchema.safeParse(valid).success).toBe(true);
+  });
+
+  it('exige nome, ao menos um profissional e a autorização', () => {
+    const result = projectSchema.safeParse({ ...valid, name: '  ', recipients: [], consent: false });
+    expect(result.success).toBe(false);
+    const fields = result.success ? [] : result.error.issues.map((issue) => issue.path[0]);
+    expect(fields).toEqual(expect.arrayContaining(['name', 'recipients', 'consent']));
   });
 });

@@ -18,7 +18,7 @@ Atualizado em 19/12/2026, conferido no código. Usar este arquivo para ir marcan
 | Painéis e prévias | ✅ os 6 painéis e as prévias `/evolucao` em React com shadcn/ui, rotas no React Router (motor antigo já removido) |
 | Listas com 18 cards e "Ver mais" | ✅ públicas e dos painéis (19/12) |
 | Publicação do site | ✅ CI e Deploy verdes |
-| Técnico | ✔️ shadcn/ui fechado (19/12); falta só reincluir `/orcamento` na auditoria de acessibilidade |
+| Técnico | ✅ shadcn/ui, React Hook Form + Zod e auditoria de acessibilidade (inclui `/orcamento` e `/validar-cupom`) fechados em 19/12 |
 | Produção (backend, login, banco etc.) | [ ] não começou |
 | Cliente | ⏳ 15 itens aguardando resposta |
 
@@ -110,7 +110,7 @@ Atualizado em 19/12/2026, conferido no código. Usar este arquivo para ir marcan
 
 - [x] **Publicar o site:** feito, CI e Deploy verdes (19/12)
 - [✔️] Cards da [loja](https://idedigitalbr.github.io/grupo-g/#/lojas/breton) abrindo em modal (Seleção especial, materiais, produtos, serviços e dicas): **feito, testado no navegador (claro, escuro e celular) e enviado**. Página da loja liberada para o shadcn/ui
-- [x] shadcn/ui completo (19/12): todos os `<button>` viraram `Button` (variante `bare` quando a tela dá o estilo), buscas viraram `Input`, opções redondas viraram `RadioGroup`, a barra do vídeo virou `Slider` e a lista simples do `GSelect` virou `Select` (o mega menu segue próprio, por ser o padrão de modal do projeto). Lint, typecheck, 104 testes e 30 testes de navegador passam; conferido no navegador
+- [x] shadcn/ui completo (19/12): todos os `<button>` viraram `Button` (variante `bare` quando a tela dá o estilo), buscas viraram `Input`, opções redondas viraram `RadioGroup`, a barra do vídeo virou `Slider` e a lista simples do `GSelect` virou `Select` (o mega menu segue próprio, por ser o padrão de modal do projeto). Lint, typecheck, 106 testes e 30 testes de navegador passam; conferido no navegador
 - [x] Limpar o estilo antigo do topo do perfil do arquiteto (`professional-profile.css`): feito em 19/12, saíram o hero antigo, o retrato e as grades antigas de portfólio, serviços e dicas (cerca de 250 linhas sem uso, também em `theme.css` e `card-padding.css`)
 
 ---
@@ -213,7 +213,7 @@ Os painéis e as prévias abaixo já estão todos em React, como demonstração.
 ### Técnico
 - [✅] Tudo em React, dados no Zustand e motor antigo removido
 - [✅] Ações e janelas dos painéis em React
-- [✅] React Hook Form
+- [✅] React Hook Form: contato, orçamento, perfis e o briefing "Meu Projeto G+" (`ProjectWizard.tsx`, cada etapa valida só os seus campos). Login e cadastro são demonstrativos, com os campos desligados e a escolha de perfil, então não têm validação
 - [✅] Zod
 - [x] shadcn/ui (completo em 19/12)
 - [✅] Mais testes unitários das telas React

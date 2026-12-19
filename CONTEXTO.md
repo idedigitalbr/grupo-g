@@ -57,7 +57,7 @@ Detalhes em `DESIGN.md`.
 - Listas com 18 cards e "Ver mais" em lojas, arquitetos, catálogo, dicas, campanhas, benefícios, eventos, Connect, cupons, avaliações e perfis.
 - **19/12:** os painéis também seguem a regra: listas curtas ganharam dados de exemplo (18 ou mais) e as tabelas longas usam `<Table paged>` (`src/panels/ui.tsx`) com "Ver mais". Dados novos entram em `src/data/demo/initialState.json` e chegam a quem já tem dados salvos pelo `moreListsSeed` (`src/stores/demoStore.ts`). Seed de missões, pontos e ranking não foi mexido (regras aguardam o cliente).
 - **Painéis e prévias migrados para React** (`src/panels/`) e **motor antigo removido**; dados no Zustand (`src/stores/demoStore.ts`, `src/data/demo/`).
-- shadcn/ui (completo em 19/12, ver seção 7), React Hook Form e Zod.
+- shadcn/ui (completo em 19/12, ver seção 7), React Hook Form e Zod (o briefing do cliente em `src/panels/ProjectWizard.tsx` usa `projectSchema`; login e cadastro são demonstrativos e não têm validação).
 - Banners promocionais globais.
 - Busca, seleção de categorias e botões dos cards no hover.
 - **Loja one page**: home da loja no layout do print; barra lateral flutuante por padrão que encosta no clique, sem rolagem própria; barra de abas branca; tour em vídeo com capa escura e janela quase em tela cheia; "Ver mais" no lugar das setas; faixa "Precisa de ajuda" depois do vídeo; "Do material ao projeto" depois dos materiais (fotos recortadas do print, baixa resolução); avaliações só na aba Sobre, em carrossel de 6.

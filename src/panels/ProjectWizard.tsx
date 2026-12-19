@@ -3,8 +3,11 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { useRef, useState, type FormEvent } from 'react';
+import { zodResolver } from '@hookform/resolvers/zod';
+import type { FormEvent } from 'react';
+import { Controller, useForm, type FieldErrors } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
+import { z } from 'zod';
 import GSelect from '../components/GSelect';
 import { assetUrl } from '../pages/useDemoData';
 import type { Engine, ProjectDraft } from './engine';
@@ -16,11 +19,38 @@ const STEPS = [
   ['03', 'Para quem enviar', 'Escolha quem receberá a solicitação.'],
 ];
 
-function readForm(form: HTMLFormElement): ProjectDraft {
-  const data = new FormData(form);
-  const draft: Record<string, unknown> = Object.fromEntries(data.entries());
-  if (form.querySelector('[name="recipients"]')) draft.recipients = data.getAll('recipients');
-  return draft as ProjectDraft;
+const TYPES = ['Interiores residenciais', 'Arquitetura residencial', 'Reforma', 'Projeto comercial', 'Consultoria', 'Paisagismo', 'Outro'];
+const LOCATIONS = ['Belém · PA', 'Ananindeua · PA', 'Marituba · PA', 'Outra localidade'];
+const STAGES = ['Ideia inicial', 'Em planejamento', 'Projeto em andamento', 'Reforma em andamento'];
+const NEEDS = ['Projeto completo', 'Consultoria', 'Reforma e execução', 'Mobiliário e marcenaria', 'Iluminação', 'Revestimentos e acabamentos', 'Paisagismo', 'Outro'];
+const BUDGETS = ['Ainda não definida', 'Até R$ 10 mil', 'R$ 10 mil a R$ 30 mil', 'R$ 30 mil a R$ 60 mil', 'R$ 60 mil a R$ 100 mil', 'Acima de R$ 100 mil'];
+
+/** Briefing em 3 etapas: cada etapa valida só os seus campos (`STEP_FIELDS`). */
+export const projectSchema = z.object({
+  name: z.string().trim().min(1, 'Informe o nome do projeto.'),
+  type: z.string(),
+  location: z.string(),
+  stage: z.string(),
+  description: z.string(),
+  need: z.string(),
+  budget: z.string(),
+  deadline: z.string(),
+  size: z.string(),
+  references: z.string(),
+  recipients: z.array(z.string()).min(1, 'Selecione pelo menos um profissional.'),
+  consent: z.boolean().refine(Boolean, 'É necessário autorizar o compartilhamento com os profissionais selecionados.'),
+});
+type ProjectValues = z.infer<typeof projectSchema>;
+
+const STEP_FIELDS: (keyof ProjectValues)[][] = [
+  ['name', 'type', 'location', 'stage', 'description'],
+  ['need', 'budget', 'deadline', 'size', 'references'],
+  ['recipients', 'consent'],
+];
+
+function Problem({ errors, name }: { errors: FieldErrors<ProjectValues>; name: keyof ProjectValues }) {
+  const message = errors[name]?.message as string | undefined;
+  return message ? <p className="form-help" role="alert">{message}</p> : null;
 }
 
 /** Grava o projeto e uma oportunidade para cada profissional escolhido. */
@@ -43,49 +73,57 @@ export function submitProject(engine: Engine, draft: ProjectDraft, now = Date.no
 
 export default function ProjectWizard({ engine }: { engine: Engine }) {
   const navigate = useNavigate();
-  const formRef = useRef<HTMLFormElement>(null);
-  const [, setVersion] = useState(0);
   const step = engine.state.projectStep || 1;
   const draft = engine.state.projectDraft || {};
+  const { register, control, handleSubmit, trigger, getValues, formState: { errors } } = useForm<ProjectValues>({
+    resolver: zodResolver(projectSchema),
+    defaultValues: {
+      name: draft.name || '', type: draft.type || TYPES[0], location: draft.location || LOCATIONS[0], stage: draft.stage || STAGES[0], description: draft.description || '',
+      need: draft.need || NEEDS[0], budget: draft.budget || BUDGETS[0], deadline: draft.deadline || '', size: draft.size || '', references: draft.references || '',
+      recipients: draft.recipients || [], consent: Boolean(draft.consent),
+    },
+  });
 
   const goToStep = (next: number) => {
-    const form = formRef.current;
-    engine.state.projectDraft = { ...engine.state.projectDraft, ...(form ? readForm(form) : {}) };
+    engine.state.projectDraft = { ...engine.state.projectDraft, ...getValues() };
     engine.state.projectStep = Math.min(3, Math.max(1, next));
     engine.commit();
-    setVersion((value) => value + 1);
   };
 
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (step < 3) { goToStep(step + 1); return; }
-    const full = { ...engine.state.projectDraft, ...readForm(event.currentTarget) };
-    if (!full.recipients?.length) { engine.toast('Selecione pelo menos um profissional.', 'error'); return; }
-    if (!full.consent) { engine.toast('É necessário autorizar o compartilhamento com os profissionais selecionados.', 'error'); return; }
-    submitProject(engine, full);
+  const submit = handleSubmit((values) => {
+    submitProject(engine, values);
     engine.commit();
     engine.toast('Projeto criado e solicitações encaminhadas.');
     navigate('/cliente/projetos');
+  }, (problems) => {
+    const first = problems.recipients?.message || problems.consent?.message || problems.name?.message;
+    if (first) engine.toast(String(first), 'error');
+  });
+
+  const next = async () => { if (await trigger(STEP_FIELDS[step - 1])) goToStep(step + 1); };
+
+  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+    if (step < 3) { event.preventDefault(); void next(); return; }
+    void submit(event);
   };
 
-  const next = () => { if (formRef.current?.reportValidity()) goToStep(step + 1); };
-
-  const select = (label: string, name: keyof ProjectDraft & string, options: string[], value: string) => (
+  const select = (label: string, name: 'type' | 'location' | 'stage' | 'need' | 'budget', options: string[]) => (
     <div>
       <Label htmlFor={`wizard-${name}`}>{label}</Label>
-      <GSelect id={`wizard-${name}`} name={name} defaultValue={value} options={options.map((item) => ({ value: item, label: item }))} />
+      <Controller control={control} name={name} render={({ field }) => <GSelect id={`wizard-${name}`} name={name} value={field.value} onChange={field.onChange} options={options.map((item) => ({ value: item, label: item }))} />} />
     </div>
   );
-  const text = (label: string, name: 'name' | 'deadline' | 'size', placeholder: string, required = false) => (
+  const text = (label: string, name: 'name' | 'deadline' | 'size', placeholder: string, mandatory = false) => (
     <div>
-      <Label htmlFor={`wizard-${name}`}>{label}{required ? ' *' : ''}</Label>
-      <Input id={`wizard-${name}`} name={name} placeholder={placeholder} defaultValue={draft[name] || ''} required={required} />
+      <Label htmlFor={`wizard-${name}`}>{label}{mandatory ? ' *' : ''}</Label>
+      <Input id={`wizard-${name}`} placeholder={placeholder} aria-invalid={Boolean(errors[name])} {...register(name)} />
+      <Problem errors={errors} name={name} />
     </div>
   );
   const area = (label: string, name: 'description' | 'references', placeholder: string) => (
     <div>
       <Label htmlFor={`wizard-${name}`}>{label}</Label>
-      <Textarea id={`wizard-${name}`} name={name} rows={4} placeholder={placeholder} defaultValue={draft[name] || ''} />
+      <Textarea id={`wizard-${name}`} rows={4} placeholder={placeholder} {...register(name)} />
     </div>
   );
 
@@ -105,15 +143,15 @@ export default function ProjectWizard({ engine }: { engine: Engine }) {
             ))}
           </div>
         </aside>
-        <form key={step} ref={formRef} className="wizard-form" onSubmit={onSubmit}>
+        <form key={step} className="wizard-form" onSubmit={onSubmit} noValidate>
           <div className="wizard-form-head"><span>ETAPA {step} DE 3</span><strong>{STEPS[step - 1][1]}</strong></div>
           {step === 1 && (
             <>
               <div className="form-grid">
                 {text('Nome do projeto', 'name', 'Ex.: Apartamento no Umarizal', true)}
-                {select('Tipo de projeto', 'type', ['Interiores residenciais', 'Arquitetura residencial', 'Reforma', 'Projeto comercial', 'Consultoria', 'Paisagismo', 'Outro'], draft.type || 'Interiores residenciais')}
-                {select('Onde será realizado?', 'location', ['Belém · PA', 'Ananindeua · PA', 'Marituba · PA', 'Outra localidade'], draft.location || 'Belém · PA')}
-                {select('Etapa atual', 'stage', ['Ideia inicial', 'Em planejamento', 'Projeto em andamento', 'Reforma em andamento'], draft.stage || 'Ideia inicial')}
+                {select('Tipo de projeto', 'type', TYPES)}
+                {select('Onde será realizado?', 'location', LOCATIONS)}
+                {select('Etapa atual', 'stage', STAGES)}
               </div>
               {area('Conte um pouco sobre o espaço', 'description', 'O que existe hoje e o que você imagina transformar?')}
             </>
@@ -121,8 +159,8 @@ export default function ProjectWizard({ engine }: { engine: Engine }) {
           {step === 2 && (
             <>
               <div className="form-grid">
-                {select('Principal necessidade', 'need', ['Projeto completo', 'Consultoria', 'Reforma e execução', 'Mobiliário e marcenaria', 'Iluminação', 'Revestimentos e acabamentos', 'Paisagismo', 'Outro'], draft.need || 'Projeto completo')}
-                {select('Faixa de investimento', 'budget', ['Ainda não definida', 'Até R$ 10 mil', 'R$ 10 mil a R$ 30 mil', 'R$ 30 mil a R$ 60 mil', 'R$ 60 mil a R$ 100 mil', 'Acima de R$ 100 mil'], draft.budget || 'Ainda não definida')}
+                {select('Principal necessidade', 'need', NEEDS)}
+                {select('Faixa de investimento', 'budget', BUDGETS)}
                 {text('Prazo desejado', 'deadline', 'Ex.: próximos 3 meses')}
                 {text('Tamanho aproximado', 'size', 'Ex.: 90 m²')}
               </div>
@@ -132,17 +170,26 @@ export default function ProjectWizard({ engine }: { engine: Engine }) {
           {step === 3 && (
             <>
               <div className="form-help-box">Selecione os profissionais que poderão receber o briefing. O compartilhamento é limitado aos destinatários escolhidos.</div>
-              <div className="recipient-list">
-                {engine.professionals.slice(0, 4).map((professional) => (
-                  <label className="recipient-option" key={professional.id}>
-                    <Checkbox name="recipients" value={professional.id} defaultChecked={draft.recipients?.includes(professional.id)} />
-                    <img src={assetUrl(professional.img)} alt="" />
-                    <span><strong>{professional.name}</strong><small>{professional.specialty}</small></span>
-                    <span className="recipient-stars">{professional.stars} ★</span>
-                  </label>
-                ))}
-              </div>
-              <label className="consent-row"><Checkbox name="consent" defaultChecked={Boolean(draft.consent)} /> Autorizo o compartilhamento deste briefing com os profissionais selecionados para que possam responder à solicitação.</label>
+              <Controller control={control} name="recipients" render={({ field }) => (
+                <div className="recipient-list">
+                  {engine.professionals.slice(0, 4).map((professional) => (
+                    <label className="recipient-option" key={professional.id}>
+                      <Checkbox
+                        name="recipients"
+                        value={professional.id}
+                        checked={field.value.includes(professional.id)}
+                        onCheckedChange={(checked) => field.onChange(checked === true ? [...field.value, professional.id] : field.value.filter((id) => id !== professional.id))}
+                      />
+                      <img src={assetUrl(professional.img)} alt="" />
+                      <span><strong>{professional.name}</strong><small>{professional.specialty}</small></span>
+                      <span className="recipient-stars">{professional.stars} ★</span>
+                    </label>
+                  ))}
+                </div>
+              )} />
+              <Problem errors={errors} name="recipients" />
+              <label className="consent-row"><Controller control={control} name="consent" render={({ field }) => <Checkbox name="consent" checked={field.value} onCheckedChange={(value) => field.onChange(value === true)} />} /> Autorizo o compartilhamento deste briefing com os profissionais selecionados para que possam responder à solicitação.</label>
+              <Problem errors={errors} name="consent" />
               <div className="detail-side-note">A contratação e a negociação acontecem diretamente entre cliente e profissional. O G+ organiza a conexão e o acompanhamento.</div>
             </>
           )}
