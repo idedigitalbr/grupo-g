@@ -65,7 +65,7 @@
 
   .gps-page .gsv-banner > img {
     height: 100%;
-    min-height: 230px;
+    min-height: 196px;
     aspect-ratio: auto;
     -webkit-mask-image: linear-gradient(90deg, #000 60%, transparent);
     mask-image: linear-gradient(90deg, #000 60%, transparent);
@@ -75,7 +75,25 @@
     padding: 22px 28px 22px 4px;
   }
 }
-/* ---------- Lista: mosaico (3) + linhas de 3 cards, no estilo do mosaico da Vitrine ---------- */
+
+/* ---------- Título e filtro da lista ---------- */
+
+.gps-page .gsv-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gps-page .gsv-section-title {
+  text-align: center;
+  font-family: var(--gps-display);
+  font-size: clamp(26px, 3.4vw, 36px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--gps-on-surface);
+}
+
+/* ---------- Lista: ritmo de mosaico 1+2, linha de 3, linha de 2 e linha de 3 menores ---------- */
 
 .gps-page .gsv-list-wrap {
   display: flex;
@@ -91,20 +109,33 @@
   gap: 12px;
 }
 
-/* altura fixa dos cards da linha (sem banner promocional nas subpáginas da loja) */
 .gps-page .gsv-grid > .gpv-material {
   height: 200px;
 }
 
 @container gsvl (min-width: 560px) {
   .gps-page .gsv-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
   }
 
-  .gps-page .gsv-grid > .gpv-material {
+  .gps-page .gsv-grid.is-medium > .gpv-material {
     height: 230px;
   }
+
+  .gps-page .gsv-grid.is-wide > .gpv-material {
+    height: 260px;
+  }
+
+  .gps-page .gsv-grid.is-small > .gpv-material {
+    height: 215px;
+  }
 }
+
+/* linha de 2 grandes: título maior */
+.gps-page .gsv-grid.is-wide .gpv-material-copy strong {
+  font-size: 18px;
+}
+
 .gps-page .gsv-list-wrap .gpv-material-copy > span:last-child {
   display: -webkit-box;
   -webkit-line-clamp: 2;

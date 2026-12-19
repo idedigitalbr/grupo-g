@@ -1,13 +1,13 @@
 /* Aba "Serviços" da loja: uma abertura só ("Do material ao projeto" + "Como funciona", num cartão) no topo, depois o filtro por tipo de serviço
-   e a lista de serviços no estilo do mosaico (foto grande com degradê): os 3 primeiros em mosaico (um grande e dois menores),
-   os próximos em linhas de 3. Abre com 6 cards e o "Ver mais" carrega o resto. Fecha com a chamada para orçamento. */
-import type { ComponentType } from 'react';
+   (com título) e a lista de serviços no estilo do mosaico (foto grande com degradê), em ritmo de 11 cards: mosaico 1+2, linha de 3,
+   linha de 2 e linha de 3 menores. Abre com um ritmo e o "Ver mais" carrega o próximo. Fecha com a chamada para orçamento. */
+import type { ComponentType, CSSProperties } from 'react';
 import { useState } from 'react';
 import { ArrowRight, ClipboardList, FileText, PencilRuler, SquareCheckBig } from 'lucide-react';
 import CategoryBadge from '../components/CategoryBadge';
 import { Button } from '@/components/ui/button';
 import { assetUrl } from './useDemoData';
-import { LIST_PAGE_SIZE, LoadMoreButton } from './LoadMore';
+import { LoadMoreButton } from './LoadMore';
 import type { CardDetail } from './StoreCardModal';
 import './store-vitrine.css';
 import './store-services.css';
@@ -54,9 +54,26 @@ const STEPS: { Icon: Icon; title: string; text: string }[] = [
   { Icon: SquareCheckBig, title: 'Entrega', text: 'Você recebe o projeto final, pronto para ser executado.' },
 ];
 
-/* a lista abre com o mosaico (3) + uma linha de 3; cada "Ver mais" carrega mais 18 */
-const MOSAIC_SIZE = 3;
-const FIRST_PAGE = 6;
+/* Ritmo da lista (repete a cada 11 cards): mosaico 1+2, linha de 3, linha de 2 grandes e linha de 3 menores.
+   A lista abre com um ritmo completo e cada "Ver mais" carrega o próximo. */
+const RHYTHM: { kind: 'mosaic' | 'row'; size: number; tone: string }[] = [
+  { kind: 'mosaic', size: 3, tone: '' },
+  { kind: 'row', size: 3, tone: 'is-medium' },
+  { kind: 'row', size: 2, tone: 'is-wide' },
+  { kind: 'row', size: 3, tone: 'is-small' },
+];
+const PAGE_SIZE = RHYTHM.reduce((total, step) => total + step.size, 0);
+
+/* corta os cards em blocos, seguindo o ritmo e recomeçando quando ele acaba */
+function chunkByRhythm<T>(list: T[]) {
+  const chunks: { kind: 'mosaic' | 'row'; tone: string; items: T[] }[] = [];
+  for (let at = 0, step = 0; at < list.length; step += 1) {
+    const { kind, size, tone } = RHYTHM[step % RHYTHM.length];
+    chunks.push({ kind, tone, items: list.slice(at, at + size) });
+    at += size;
+  }
+  return chunks;
+}
 
 const photo = (id: string) => assetUrl(`assets/img/stitch/photo-${id}.webp`);
 
@@ -78,12 +95,10 @@ export default function StoreServices({ storeId, items: catalog, onOpen }: Props
   const visible = activeType === 'Todos' ? items : items.filter((item) => typeOf(item) === activeType);
 
   const resetKey = `${storeId}|${activeType}`;
-  const [paging, setPaging] = useState({ key: resetKey, limit: FIRST_PAGE });
-  const limit = paging.key === resetKey ? paging.limit : FIRST_PAGE;
-  const more = () => setPaging({ key: resetKey, limit: limit + LIST_PAGE_SIZE });
-  const shown = visible.slice(0, limit);
-  const mosaic = shown.slice(0, MOSAIC_SIZE);
-  const rest = shown.slice(MOSAIC_SIZE);
+  const [paging, setPaging] = useState({ key: resetKey, limit: PAGE_SIZE });
+  const limit = paging.key === resetKey ? paging.limit : PAGE_SIZE;
+  const more = () => setPaging({ key: resetKey, limit: limit + PAGE_SIZE });
+  const chunks = chunkByRhythm(visible.slice(0, limit));
 
   const tile = (item: ServiceItem) => (
     <Button variant="bare"
@@ -131,6 +146,9 @@ export default function StoreServices({ storeId, items: catalog, onOpen }: Props
           </ol>
         </div>
       </section>
+
+      <div className="gsv-filter">
+      <h2 className="gsv-section-title" id="gsv-lista">Conheça alguns projetos</h2>
       <div className="gps-filter-chips" role="group" aria-label="Filtrar por tipo de serviço">
         {types.map((name) => {
           const count = name === 'Todos' ? items.length : items.filter((item) => typeOf(item) === name).length;
@@ -149,15 +167,16 @@ export default function StoreServices({ storeId, items: catalog, onOpen }: Props
           );
         })}
       </div>
+      </div>
 
       <section className="gsv-list-wrap" aria-labelledby="gsv-lista">
-        <h2 id="gsv-lista" className="sr-only">Lista de serviços</h2>
-        <div className="gpv-mosaic">{mosaic.map(tile)}</div>
-        {rest.length > 0 && (
-          <div className="gsv-grid">
-            {rest.map(tile)}
-          </div>
-        )}
+        {chunks.map((chunk, index) => (chunk.kind === 'mosaic'
+          ? <div className="gpv-mosaic" key={index}>{chunk.items.map(tile)}</div>
+          : (
+            <div className={`gsv-grid ${chunk.tone}`} style={{ '--cols': chunk.items.length } as CSSProperties} key={index}>
+              {chunk.items.map(tile)}
+            </div>
+          )))}
         {visible.length > limit && <LoadMoreButton onClick={more} />}
       </section>
 
