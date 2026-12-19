@@ -4,7 +4,6 @@ import PublicLayout from './PublicLayout';
 import { photoUrl, tips } from './TipsPage';
 import { assetUrl, useDemoData, type CouponRecord, type ProductRecord, type StoreRecord } from './useDemoData';
 import { LoadMoreButton, useListLimit } from './LoadMore';
-import PromoGrid from '../components/PromoGrid';
 import CategoryBadge from '../components/CategoryBadge';
 import { Button } from '../components/ui/button';
 import StoreVitrine from './StoreVitrine';
@@ -1197,7 +1196,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
               <section className="gps-tab-panel" aria-labelledby="gps-produtos-heading" data-aside-anchor>
                 <h2 id="gps-produtos-heading" className="sr-only">Produtos e serviços</h2>
 
-                <PromoGrid placement="loja-perfil" className="gps-catalog-grid">
+                <div className="gps-catalog-grid">
                   {catalogPager.shown.map((item) => {
                     const real = item.realProduct;
                     const selected = real ? data.quoteSelection.includes(real.id) : false;
@@ -1261,7 +1260,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                       </article>
                     );
                   })}
-                </PromoGrid>
+                </div>
 
                 {catalogPager.hasMore && <LoadMoreButton onClick={catalogPager.more} />}
               </section>
@@ -1301,7 +1300,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
 
                 <h2 id="gps-cupons-heading" className="sr-only">Cupons de Desconto Ativos</h2>
 
-                <PromoGrid placement="loja-perfil" className="gps-coupon-grid">
+                <div className="gps-coupon-grid">
                   {shownCoupons.map((coupon) => (
                     <article className="gps-coupon-card" key={coupon.id}>
                       <div>
@@ -1325,7 +1324,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                       </div>
                     </article>
                   ))}
-                </PromoGrid>
+                </div>
                 {couponCards.length > couponsLimit.limit && <LoadMoreButton onClick={couponsLimit.more} />}
               </section>
             )}
@@ -1334,7 +1333,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
               <section className="gps-tab-panel" aria-labelledby="gps-dicas-heading">
                 <h2 id="gps-dicas-heading" className="sr-only">Dicas e conteúdos</h2>
 
-                <PromoGrid placement="loja-perfil" className="gps-tips-list">
+                <div className="gps-tips-list">
                   {tips.slice(0, tipsLimit.limit).map((tip) => {
                     const open = () => setDetail({ image: photoUrl(tip.photo), eyebrow: 'Guia G+', title: tip.title, text: tip.text });
                     return (
@@ -1353,7 +1352,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                     </article>
                     );
                   })}
-                </PromoGrid>
+                </div>
                 {tips.length > tipsLimit.limit && <LoadMoreButton onClick={tipsLimit.more} />}
               </section>
             )}

@@ -8,7 +8,6 @@ import { CouponValidity } from '../components/CouponValidity';
 import { EXTRA_COUPONS, EXTRA_PROJECTS, EXTRA_SERVICES } from '../data/professionalDemo';
 import { LoadMoreButton, useListLimit } from './LoadMore';
 import ProfessionalCard from '../components/ProfessionalCard';
-import PromoGrid from '../components/PromoGrid';
 import './professional-profile.css';
 import { Button } from '@/components/ui/button';
 
@@ -205,7 +204,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
   const tabContent = activeTab === 'projetos' ? (
     <>
       <TabHeading kicker="PROJETOS" title="Todos os projetos" copy={portfolioCopy} />
-      <PromoGrid placement="profissional-perfil" as="ol" className="gpa-project-index">
+      <ol className="gpa-project-index">
         {shownProjects.map((project, index) => (
           <li className="gpa-project-row" key={project.id}>
             <a className="gpa-project-row-link" href={`#${home}/portfolio`}>
@@ -220,7 +219,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
             </a>
           </li>
         ))}
-      </PromoGrid>
+      </ol>
       {moreProjects}
     </>
   ) : activeTab === 'produtos' ? (
@@ -228,7 +227,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
       <TabHeading kicker="SERVIÇOS" title="Serviços oferecidos" copy="Serviços ilustrativos · fale com o profissional para saber mais." />
       <div className="gpa-services-layout">
         <div>
-        <PromoGrid placement="profissional-perfil" as="ul" className="gpa-service-list">
+        <ul className="gpa-service-list">
           {allServices.slice(0, servicesLimit.limit).map((service) => (
             <li className="gpa-service-row" key={service.label}>
               <span className="gpa-service-row-icon">{service.icon}</span>
@@ -241,7 +240,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
               </Button>
             </li>
           ))}
-        </PromoGrid>
+        </ul>
         {allServices.length > servicesLimit.limit && <LoadMoreButton onClick={servicesLimit.more} />}
         </div>
         <aside className="gpa-service-aside" aria-label="Como contratar">
@@ -260,7 +259,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
   ) : activeTab === 'portfolio' ? (
     <>
       <TabHeading kicker="PORTFÓLIO" title="Projetos e referências" copy={portfolioCopy} />
-      <PromoGrid placement="profissional-perfil" className="gpa-gallery" spanOf={(index) => (index === 0 ? 4 : 1)}>
+      <div className="gpa-gallery">
         {shownProjects.map((project, index) => (
           <figure className={`gpa-gallery-item${index === 0 ? ' is-wide' : ''}`} key={project.id}>
             <img src={assetUrl(project.image)} alt={project.title} loading="lazy" />
@@ -270,7 +269,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
             </figcaption>
           </figure>
         ))}
-      </PromoGrid>
+      </div>
       {moreProjects}
     </>
   ) : activeTab === 'cupons' ? (
@@ -278,7 +277,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
       <TabHeading kicker="VANTAGENS" title="Cupons e campanhas" copy="Regras e elegibilidade precisam ser confirmadas." />
       {coupons.length ? (
         <>
-        <PromoGrid placement="profissional-perfil" className="gpa-coupon-tickets">
+        <div className="gpa-coupon-tickets">
           {coupons.slice(0, couponsLimit.limit).map((coupon) => (
             <article className="gpa-coupon-ticket" key={coupon.id}>
               <div className="gpa-coupon-main">
@@ -296,7 +295,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
               </div>
             </article>
           ))}
-        </PromoGrid>
+        </div>
         {coupons.length > couponsLimit.limit && <LoadMoreButton onClick={couponsLimit.more} />}
         </>
       ) : (
@@ -321,7 +320,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
             <span className="gpa-text-link">Ler artigo <ArrowUpRightIcon /></span>
           </span>
         </a>
-        <PromoGrid placement="profissional-perfil" as="ol" className="gpa-tips-list">
+        <ol className="gpa-tips-list">
           {tips.slice(1, tipsLimit.limit).map((tip, index) => (
             <li key={tip.id}>
               <a href={`#/dicas/${tip.id}`}>
@@ -334,7 +333,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
               </a>
             </li>
           ))}
-        </PromoGrid>
+        </ol>
       </div>
       {tips.length > tipsLimit.limit && <LoadMoreButton onClick={tipsLimit.more} />}
     </>

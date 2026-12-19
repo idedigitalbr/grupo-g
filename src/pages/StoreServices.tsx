@@ -1,10 +1,9 @@
-/* Aba "Serviços" da loja: banner "Do material ao projeto" e "Como funciona" no topo, depois o filtro por tipo de serviço
+/* Aba "Serviços" da loja: uma abertura só ("Do material ao projeto" + "Como funciona", num cartão) no topo, depois o filtro por tipo de serviço
    e a lista de serviços no estilo do mosaico (foto grande com degradê): os 3 primeiros em mosaico (um grande e dois menores),
    os próximos em linhas de 3. Abre com 6 cards e o "Ver mais" carrega o resto. Fecha com a chamada para orçamento. */
 import type { ComponentType } from 'react';
 import { useState } from 'react';
-import { ArrowRight, ClipboardCheck, ClipboardList, FileText, HardHat, MessagesSquare, PencilRuler, SquareCheckBig } from 'lucide-react';
-import PromoGrid from '../components/PromoGrid';
+import { ArrowRight, ClipboardList, FileText, PencilRuler, SquareCheckBig } from 'lucide-react';
 import CategoryBadge from '../components/CategoryBadge';
 import { Button } from '@/components/ui/button';
 import { assetUrl } from './useDemoData';
@@ -47,11 +46,6 @@ const FEATURED_ORDER = Object.keys(FEATURED_SHORT);
 /* o cadastro acrescenta "Atendimento pela loja X." ao texto; sobre a foto fica só o serviço */
 const shortText = (item: ServiceItem) => FEATURED_SHORT[item.title] ?? item.description.replace(/\s*Atendimento pela loja .*$/, '');
 
-const PILLARS: { Icon: Icon; title: string; text: string }[] = [
-  { Icon: MessagesSquare, title: 'Consultoria', text: 'Visita técnica e moodboard' },
-  { Icon: ClipboardCheck, title: 'Especificação', text: 'Materiais e luminárias certos' },
-  { Icon: HardHat, title: 'Acompanhamento', text: 'Da obra até a entrega' },
-];
 
 const STEPS: { Icon: Icon; title: string; text: string }[] = [
   { Icon: ClipboardList, title: 'Briefing', text: 'Entendemos suas necessidades, rotina e preferências.' },
@@ -111,28 +105,20 @@ export default function StoreServices({ storeId, items: catalog, onOpen }: Props
 
   return (
     <>
-      <div className="gsv-top" data-aside-anchor>
-        <section className="gpv-card gsv-banner" aria-labelledby="gsv-titulo">
+      <section className="gpv-card gsv-hero" aria-labelledby="gsv-titulo" data-aside-anchor>
+        <div className="gsv-banner">
           <img src={assetUrl('assets/img/loja/plantas.webp')} alt="Planta de projeto enrolada com uma caneta" />
           <div className="gsv-banner-copy">
             <p className="gpv-kicker">Serviços da loja</p>
             <h2 id="gsv-titulo">Do material ao projeto.</h2>
             <p>Consultoria, especificação e acompanhamento para que tudo saia como planejado.</p>
           </div>
-          <ul className="gsv-pillars" aria-label="O que a loja entrega">
-            {PILLARS.map(({ Icon, title, text }) => (
-              <li key={title}>
-                <Icon aria-hidden />
-                <span><strong>{title}</strong>{text}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
+        </div>
 
-        <section className="gpv-card gsv-steps" aria-labelledby="gsv-como">
+        <div className="gsv-steps" role="group" aria-labelledby="gsv-como">
           <div className="gsv-steps-head">
             <p className="gpv-kicker">Passo a passo</p>
-            <h2 id="gsv-como">Como funciona</h2>
+            <h3 id="gsv-como">Como funciona</h3>
           </div>
           <ol>
             {STEPS.map(({ Icon, title, text }, index) => (
@@ -143,9 +129,8 @@ export default function StoreServices({ storeId, items: catalog, onOpen }: Props
               </li>
             ))}
           </ol>
-        </section>
-      </div>
-
+        </div>
+      </section>
       <div className="gps-filter-chips" role="group" aria-label="Filtrar por tipo de serviço">
         {types.map((name) => {
           const count = name === 'Todos' ? items.length : items.filter((item) => typeOf(item) === name).length;
@@ -169,9 +154,9 @@ export default function StoreServices({ storeId, items: catalog, onOpen }: Props
         <h2 id="gsv-lista" className="sr-only">Lista de serviços</h2>
         <div className="gpv-mosaic">{mosaic.map(tile)}</div>
         {rest.length > 0 && (
-          <PromoGrid placement="loja-perfil" className="gsv-grid">
+          <div className="gsv-grid">
             {rest.map(tile)}
-          </PromoGrid>
+          </div>
         )}
         {visible.length > limit && <LoadMoreButton onClick={more} />}
       </section>
