@@ -6,7 +6,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useState, type FormEvent, type ReactNode } from 'react';
 import GSelect from '../components/GSelect';
 import { LoadMoreButton, useLoadMore } from '../pages/LoadMore';
-import { assetUrl } from '../pages/useLegacyData';
+import { assetUrl } from '../pages/useDemoData';
 import Messages from './Messages';
 import ProfileForm from './ProfileForm';
 import RolePanel, { type ScreenProps } from './RolePanel';

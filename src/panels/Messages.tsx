@@ -2,7 +2,7 @@ import { Button } from '@/components/ui/button';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { assetUrl } from '../pages/useLegacyData';
+import { assetUrl } from '../pages/useDemoData';
 import type { Conversation, Engine } from './engine';
 import { Icon, PageHeading, Pill } from './ui';
 import { Input } from '@/components/ui/input';

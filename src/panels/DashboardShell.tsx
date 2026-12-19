@@ -13,7 +13,7 @@ const logoUrl = `${import.meta.env.BASE_URL}assets/img/gplus-logo-gold.webp`;
 
 /**
  * Moldura dos painéis (menu lateral, barra superior e aviso de demonstração).
- * Os botões com `data-action` são tratados pelo motor legado (troca de perfil, avisos e menu no celular).
+ * Os botões com `data-action` são tratados aqui (troca de perfil, avisos e menu no celular).
  */
 export default function DashboardShell({ engine, role, path, children }: { engine: Engine; role: Role; path: string; children: ReactNode }) {
   const info = engine.roleInfo[role];
@@ -23,7 +23,7 @@ export default function DashboardShell({ engine, role, path, children }: { engin
   const [overlay, setOverlay] = useState<Overlay | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  /* Botões, formulários e caixas dos painéis: tratados aqui para o clique não chegar ao motor legado. */
+  /* Botões, formulários e caixas dos painéis: tratados aqui, num só lugar, por `data-action`. */
   const onClick = (event: MouseEvent<HTMLDivElement>) => {
     const target = (event.target as HTMLElement).closest<HTMLElement>('[data-action]');
     if (!target || !event.currentTarget.contains(target)) { setMenuOpen(false); return; }

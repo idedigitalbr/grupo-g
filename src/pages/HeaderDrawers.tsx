@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { assetUrl, type LegacySnapshot } from './useLegacyData';
+import { assetUrl, type DemoSnapshot } from './useDemoData';
 import './header-panels.css';
 import { Button } from '@/components/ui/button';
 
@@ -24,7 +24,7 @@ function CloseIcon() {
 
 type DrawerItem = { id: string; name: string; detail: string; img: string; href: string };
 
-function quoteItems(data: LegacySnapshot | null): DrawerItem[] {
+function quoteItems(data: DemoSnapshot | null): DrawerItem[] {
   if (!data) return [];
   return data.quoteSelection.flatMap((id) => {
     const product = data.products.find((item) => item.id === id);
@@ -34,7 +34,7 @@ function quoteItems(data: LegacySnapshot | null): DrawerItem[] {
   });
 }
 
-function favoriteItems(data: LegacySnapshot | null): DrawerItem[] {
+function favoriteItems(data: DemoSnapshot | null): DrawerItem[] {
   if (!data) return [];
   return data.favorites.flatMap((id) => {
     const professional = data.professionals.find((item) => item.id === id);
@@ -102,7 +102,7 @@ function ItemList({ items, removeAction, removeLabel, onClose }: { items: Drawer
   </ul>;
 }
 
-export function QuoteDrawer({ data, onClose }: { data: LegacySnapshot | null; onClose: () => void }) {
+export function QuoteDrawer({ data, onClose }: { data: DemoSnapshot | null; onClose: () => void }) {
   const items = quoteItems(data);
   return <Drawer
     eyebrow="Sua lista"
@@ -127,7 +127,7 @@ export function QuoteDrawer({ data, onClose }: { data: LegacySnapshot | null; on
   </Drawer>;
 }
 
-export function FavoritesDrawer({ data, onClose }: { data: LegacySnapshot | null; onClose: () => void }) {
+export function FavoritesDrawer({ data, onClose }: { data: DemoSnapshot | null; onClose: () => void }) {
   const items = favoriteItems(data);
   return <Drawer
     eyebrow="Seus salvos"

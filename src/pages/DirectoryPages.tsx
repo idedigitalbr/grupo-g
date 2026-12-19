@@ -4,7 +4,7 @@ import { useMemo, useRef, useState, type ReactNode } from 'react';
 import ProfessionalCard from '../components/ProfessionalCard';
 import PromoGrid from '../components/PromoGrid';
 import PublicLayout from './PublicLayout';
-import { assetUrl, useLegacyData, type LegacyProfessional, type LegacyStore } from './useLegacyData';
+import { assetUrl, useDemoData, type ProfessionalRecord, type StoreRecord } from './useDemoData';
 import { LIST_PAGE_SIZE, LoadMoreButton } from './LoadMore';
 import GSelect, { type GSelectMega, type GSelectOption } from '../components/GSelect';
 import './directory.css';
@@ -127,7 +127,7 @@ function storeCategoryOf(segment: string): StoreCategory | '' {
   return '';
 }
 
-function projectTypesOf(item: LegacyProfessional): ProjectType[] {
+function projectTypesOf(item: ProfessionalRecord): ProjectType[] {
   const t = normalize(`${item.role} ${item.specialty} ${item.description}`);
   const types: ProjectType[] = [];
   if (t.includes('residencia')) types.push('Residencial');
@@ -139,7 +139,7 @@ function projectTypesOf(item: LegacyProfessional): ProjectType[] {
   return types;
 }
 
-function scoreOf(item: LegacyProfessional): number {
+function scoreOf(item: ProfessionalRecord): number {
   return Number(String(item.score || 0).replace(',', '.'));
 }
 
@@ -154,7 +154,7 @@ function storeMonogram(name: string): { initials: string; sub: string } {
 
 const VerifiedIcon = () => <svg className="gpd-verified" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="m12 1.8 2.5 1.9 3.1-.2.9 3 2.6 1.7-1 3 1 2.9-2.6 1.8-.9 3-3.1-.2L12 22.2l-2.5-1.9-3.1.2-.9-3-2.6-1.8 1-2.9-1-3 2.6-1.7.9-3 3.1.2Z" /><path d="m8.3 12.2 2.4 2.4 5-5" fill="none" stroke="#0E0D0B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 
-function StoreCard({ item }: { item: LegacyStore }) {
+function StoreCard({ item }: { item: StoreRecord }) {
   const confirmed = item.status.startsWith('Vínculo');
   const badge = storeMonogram(item.name);
   const category = storeCategoryOf(item.segment);
@@ -191,7 +191,7 @@ function StoreCard({ item }: { item: LegacyStore }) {
 
 function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profissionais' }) {
   const isStore = kind === 'lojas';
-  const data = useLegacyData(ready);
+  const data = useDemoData(ready);
   const resultsRef = useRef<HTMLDivElement>(null);
 
   const [query, setQuery] = useState('');
@@ -209,19 +209,19 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
   const filtered = useMemo(() => {
     const term = normalize(query.trim());
     return source.filter((item) => {
-      const category = isStore ? storeCategoryOf((item as LegacyStore).segment) : '';
-      const itemTypes = isStore ? [] : projectTypesOf(item as LegacyProfessional);
-      const place = isStore ? (item as LegacyStore).city : (item as LegacyProfessional).place;
+      const category = isStore ? storeCategoryOf((item as StoreRecord).segment) : '';
+      const itemTypes = isStore ? [] : projectTypesOf(item as ProfessionalRecord);
+      const place = isStore ? (item as StoreRecord).city : (item as ProfessionalRecord).place;
       const haystack = normalize(isStore
-        ? `${item.name} ${(item as LegacyStore).segment} ${(item as LegacyStore).city} ${(item as LegacyStore).rep} ${(item as LegacyStore).instagram}`
-        : `${item.name} ${(item as LegacyProfessional).role} ${(item as LegacyProfessional).specialty} ${(item as LegacyProfessional).place}`);
+        ? `${item.name} ${(item as StoreRecord).segment} ${(item as StoreRecord).city} ${(item as StoreRecord).rep} ${(item as StoreRecord).instagram}`
+        : `${item.name} ${(item as ProfessionalRecord).role} ${(item as ProfessionalRecord).specialty} ${(item as ProfessionalRecord).place}`);
       if (term && !haystack.includes(term)) return false;
       if (region && !place.includes(region)) return false;
       if (isStore) {
         if (categories.length && (!category || !categories.includes(category))) return false;
       } else {
         if (types.length && !types.some((type) => itemTypes.includes(type))) return false;
-        if (minRating !== null && scoreOf(item as LegacyProfessional) < minRating) return false;
+        if (minRating !== null && scoreOf(item as ProfessionalRecord) < minRating) return false;
         if (formats.length && !formats.every(() => true)) return false;
       }
       return true;
@@ -231,7 +231,7 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
   const sorted = useMemo(() => {
     const items = [...filtered];
     if (sort === 'name') items.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
-    if (sort === 'rating' && !isStore) items.sort((a, b) => scoreOf(b as LegacyProfessional) - scoreOf(a as LegacyProfessional));
+    if (sort === 'rating' && !isStore) items.sort((a, b) => scoreOf(b as ProfessionalRecord) - scoreOf(a as ProfessionalRecord));
     return items;
   }, [filtered, sort, isStore]);
 
@@ -286,7 +286,7 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
     };
 
   /* Opções dos dropdowns e mega menus, com contadores reais do diretório */
-  const placeOf = (item: LegacyStore | LegacyProfessional) => isStore ? (item as LegacyStore).city : (item as LegacyProfessional).place;
+  const placeOf = (item: StoreRecord | ProfessionalRecord) => isStore ? (item as StoreRecord).city : (item as ProfessionalRecord).place;
   const heroVariant = 'hero-dark';
   const categoryOptions: GSelectOption[] = [
     { value: '', label: 'Todas as categorias' },
@@ -294,7 +294,7 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
       value: category,
       label: category,
       icon: STORE_ICONS[category],
-      count: isStore ? source.filter((item) => storeCategoryOf((item as LegacyStore).segment) === category).length : 0,
+      count: isStore ? source.filter((item) => storeCategoryOf((item as StoreRecord).segment) === category).length : 0,
       image: assetUrl(CATEGORY_MEDIA[category].image),
       description: CATEGORY_MEDIA[category].text,
     })),
@@ -305,7 +305,7 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
       value: type,
       label: type,
       icon: PROJECT_TILES.find((tile) => tile.label === type)?.icon,
-      count: isStore ? 0 : source.filter((item) => projectTypesOf(item as LegacyProfessional).includes(type)).length,
+      count: isStore ? 0 : source.filter((item) => projectTypesOf(item as ProfessionalRecord).includes(type)).length,
       image: assetUrl(TYPE_MEDIA[type].image),
       description: TYPE_MEDIA[type].text,
     })),
@@ -457,8 +457,8 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
                     <>
                       <PromoGrid placement={kind} className={`gpd-grid ${isStore ? 'is-stores' : 'is-pros'}`}>
                         {paged.map((item) => isStore
-                          ? <StoreCard key={item.id} item={item as LegacyStore} />
-                          : <ProfessionalCard key={item.id} item={item as LegacyProfessional} />)}
+                          ? <StoreCard key={item.id} item={item as StoreRecord} />
+                          : <ProfessionalCard key={item.id} item={item as ProfessionalRecord} />)}
                       </PromoGrid>
                       {hasMore && <LoadMoreButton onClick={() => setPage(page + 1)} />}
                     </>

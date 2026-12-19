@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { useParams } from 'react-router-dom';
 import PublicLayout from './PublicLayout';
 import { photoUrl, tips } from './TipsPage';
-import { assetUrl, useLegacyData, type LegacyPortfolio, type LegacyProfessional } from './useLegacyData';
+import { assetUrl, useDemoData, type PortfolioRecord, type ProfessionalRecord } from './useDemoData';
 import ctaArt from '../assets/professional/cta-art.webp';
 import { CouponValidity } from '../components/CouponValidity';
 import { EXTRA_COUPONS, EXTRA_PROJECTS, EXTRA_SERVICES } from '../data/professionalDemo';
@@ -69,7 +69,7 @@ function normalize(text: string): string {
   return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 }
 
-function chipsFor(item: LegacyProfessional): string[] {
+function chipsFor(item: ProfessionalRecord): string[] {
   const text = normalize(`${item.role} ${item.specialty} ${item.description}`);
   const chips: string[] = [];
   const add = (label: string) => {
@@ -98,7 +98,7 @@ function chipsFor(item: LegacyProfessional): string[] {
   return chips.slice(0, 4);
 }
 
-function buildProjects(item: LegacyProfessional, projects: LegacyPortfolio[], variant: 'featured' | 'full'): DisplayProject[] {
+function buildProjects(item: ProfessionalRecord, projects: PortfolioRecord[], variant: 'featured' | 'full'): DisplayProject[] {
   const own = item.id === OWN_PORTFOLIO_ID && projects.length > 0;
   if (own) {
     if (variant === 'full') {
@@ -148,7 +148,7 @@ function CtaBanner({ id }: { id: string }) {
 
 export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
   const { id = '', tab = 'vitrine' } = useParams();
-  const data = useLegacyData(ready);
+  const data = useDemoData(ready);
   const professional = data?.professionals.find((item) => item.id === id);
   const knownTab = TABS.some((item) => item.slug === tab) || tab === 'cupons';
   const activeTab = knownTab ? tab : 'vitrine';

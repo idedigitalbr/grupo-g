@@ -3,9 +3,9 @@ import { QuoteForm } from './publicForms';
 import { Button } from '@/components/ui/button';
 import { useParams } from 'react-router-dom';
 import PublicLayout from './PublicLayout';
-import { assetUrl, useLegacyData, type LegacyProduct, type LegacySnapshot } from './useLegacyData';
+import { assetUrl, useDemoData, type ProductRecord, type DemoSnapshot } from './useDemoData';
 
-export function ProductCard({ product, data }: { product: LegacyProduct; data: LegacySnapshot }) {
+export function ProductCard({ product, data }: { product: ProductRecord; data: DemoSnapshot }) {
   const selected = data.quoteSelection.includes(product.id);
   const compared = data.compareItems.includes(product.id);
   return <article className="photo-card pg-product"><a className="pg-product-photo" href={`#/produto/${product.id}`}><img src={assetUrl(product.img)} alt={`Referência ilustrativa de ${product.name}`} /></a><div className="photo-card-body"><div className="eyebrow">{product.category}</div><h3><a href={`#/produto/${product.id}`}>{product.name}</a></h3><p className="muted-line">{data.stores.find((store) => store.id === product.store)?.name || 'Loja'}</p><div className="pg-card-price">Sob consulta</div><div className="pg-card-actions"><Button asChild variant="outline"><a href={`#/produto/${product.id}`}>Ver detalhes</a></Button><Button variant="bare" className={`pg-icon-button${selected ? ' selected' : ''}`} type="button" data-action="pg-add" data-id={product.id} aria-label={`${selected ? 'Remover' : 'Adicionar'} ${product.name} ${selected ? 'da' : 'à'} seleção`} aria-pressed={selected}>{selected ? '✓' : '+'}</Button><Button variant="bare" className={`pg-icon-button${compared ? ' selected' : ''}`} type="button" data-action="pg-compare" data-id={product.id} aria-label={`${compared ? 'Remover' : 'Adicionar'} ${product.name} ${compared ? 'da' : 'à'} comparação`} aria-pressed={compared}>⚖</Button></div></div></article>;
@@ -17,7 +17,7 @@ function PageHead({ title, copy }: { title: string; copy: string }) {
 
 export function ProductDetailPage({ ready }: { ready: boolean }) {
   const { id } = useParams();
-  const data = useLegacyData(ready);
+  const data = useDemoData(ready);
   const product = data?.products.find((item) => item.id === id);
   const store = data?.stores.find((item) => item.id === product?.store);
   const selected = data?.quoteSelection.includes(id || '') ?? false;
@@ -34,8 +34,8 @@ export function ProductDetailPage({ ready }: { ready: boolean }) {
 }
 
 export function ComparePage({ ready }: { ready: boolean }) {
-  const data = useLegacyData(ready);
-  const items = data?.compareItems.map((id) => data.products.find((product) => product.id === id)).filter((item): item is LegacyProduct => Boolean(item)) || [];
+  const data = useDemoData(ready);
+  const items = data?.compareItems.map((id) => data.products.find((product) => product.id === id)).filter((item): item is ProductRecord => Boolean(item)) || [];
   return <PublicLayout><main className="public-page"><div className="container-wide"><PageHead title="Compare suas referências." copy="Compare categorias e fornecedores antes de solicitar condições." />
     {!data ? <p role="status">Carregando comparação…</p> : items.length ? <div className="grid-cards-4">{items.map((item) => <div key={item.id}><ProductCard product={item} data={data} /><Button variant="outline" className="w-full mt-2" type="button" data-action="pg-compare" data-id={item.id}>Remover {item.name} da comparação</Button></div>)}</div> : <div className="empty-panel"><strong>Nenhum item para comparar</strong><p>Selecione até quatro itens no catálogo.</p></div>}
     <div className="mt-6"><Button asChild><a href="#/catalogo">Explorar catálogo</a></Button></div>
@@ -43,9 +43,9 @@ export function ComparePage({ ready }: { ready: boolean }) {
 }
 
 export function SelectionPage({ ready }: { ready: boolean }) {
-  const data = useLegacyData(ready);
+  const data = useDemoData(ready);
   const engine = useEngine(ready);
-  const items = data?.quoteSelection.map((id) => data.products.find((product) => product.id === id)).filter((item): item is LegacyProduct => Boolean(item)) || [];
+  const items = data?.quoteSelection.map((id) => data.products.find((product) => product.id === id)).filter((item): item is ProductRecord => Boolean(item)) || [];
   return <PublicLayout><main className="public-page"><div className="container-wide"><PageHead title="Minha seleção de orçamento." copy="Organize as referências e encaminhe um pedido às lojas selecionadas." />
     {!data ? <p role="status">Carregando seleção…</p> : items.length ? <div className="pg-product-detail"><div className="panel">{items.map((item) => <div className="pg-selection-row" key={item.id}><img src={assetUrl(item.img)} alt="" /><div><a href={`#/produto/${item.id}`}><strong>{item.name}</strong></a><p>{data.stores.find((store) => store.id === item.store)?.name || 'Loja'} · Sob consulta</p></div><Button variant="bare" className="pg-icon-button" type="button" data-action="pg-add" data-id={item.id} aria-label={`Remover ${item.name}`}>×</Button></div>)}</div>
       <QuoteForm engine={engine} items={items} />

@@ -1,8 +1,8 @@
 # GRUPO G+ | CHECKLIST DO PROJETO
 
-Atualizado em 18/12/2026, conferido no código. Usar este arquivo para ir marcando o avanço. Para continuar o trabalho, ler antes o [CONTEXTO.md](CONTEXTO.md).
+Atualizado em 19/12/2026, conferido no código. Usar este arquivo para ir marcando o avanço. Para continuar o trabalho, ler antes o [CONTEXTO.md](CONTEXTO.md).
 
-> **Atenção:** o site online está atrasado. A última publicação que deu certo é a do commit `c03ed6b` (18/12, por volta das 17:00). O que veio depois está na `main`, mas ainda não aparece nos links abaixo, até o último teste de navegador (`react-pages.spec.ts:141`) acompanhar o modal da loja.
+> **Site em dia:** a publicação voltou a passar (CI e Deploy verdes no commit `cc70714`, 19/12 às 12:57). O que está na `main` já aparece nos links abaixo.
 
 - **Site online:** https://idedigitalbr.github.io/grupo-g/
 - **Local:** `npm run dev` e abrir http://localhost:5173/grupo-g/
@@ -15,9 +15,9 @@ Atualizado em 18/12/2026, conferido no código. Usar este arquivo para ir marcan
 | Parte | Situação |
 |---|---|
 | Telas públicas | ✅ todas em React |
-| Painéis e prévias | ✔️ telas e ações em React |
+| Painéis e prévias | ✅ os 6 painéis e as prévias `/evolucao` em React com shadcn/ui, rotas no React Router (motor antigo já removido) |
 | Listas com 18 cards e "Ver mais" | ✅ prontas |
-| Publicação do site | ✔️ parada nos testes de navegador |
+| Publicação do site | ✅ CI e Deploy verdes |
 | Técnico | ✔️ shadcn/ui fechado (19/12); falta só reincluir `/orcamento` na auditoria de acessibilidade |
 | Produção (backend, login, banco etc.) | [ ] não começou |
 | Cliente | ⏳ 15 itens aguardando resposta |
@@ -93,10 +93,11 @@ Atualizado em 18/12/2026, conferido no código. Usar este arquivo para ir marcan
 - [✅] React 19 + TypeScript + Vite + HashRouter, com rotas no React Router
 - [✅] Zustand com persistência e serviços simulados (`src/services/`)
 - [✅] Design system Premium Gold e tema claro/escuro
-- [✅] 104 testes unitários (21 arquivos)
+- [✅] 106 testes unitários (21 arquivos)
 - [✅] Auditoria de acessibilidade das telas públicas passa (`f48de47`)
-- [✔️] Testes E2E no navegador: falta ajustar `react-pages.spec.ts:141` ao card de produto que agora abre modal
-- [✔️] CI verde; publicação no GitHub Pages volta quando o teste acima for ajustado
+- [✅] Testes E2E no navegador passam (o teste da loja já espera o card abrir em janela)
+- [✅] CI verde e publicação no GitHub Pages em dia
+- [✅] Nomes "Legacy" saíram do código: `useLegacyData` virou `useDemoData` (`src/pages/useDemoData.ts`) e os tipos viraram `StoreRecord`, `ProfessionalRecord` etc.
 - [✅] Destaque de hover e foco em todos os cards e blocos clicáveis
 - [✅] Banners promocionais a cada 3 linhas, com campanhas em `src/data/campaigns.ts`
 - [✅] Documentos de QA e assets atualizados (em `docs/`, só no PC)
@@ -105,10 +106,10 @@ Atualizado em 18/12/2026, conferido no código. Usar este arquivo para ir marcan
 
 ## 2. PAUSADO (continuar daqui)
 
-- [ ] **Publicar o site:** o `a11y.spec.ts` já passa; falta o teste `react-pages.spec.ts:141` acompanhar o modal da loja
+- [x] **Publicar o site:** feito, CI e Deploy verdes (19/12)
 - [✔️] Cards da [loja](https://idedigitalbr.github.io/grupo-g/#/lojas/breton) abrindo em modal (Seleção especial, materiais, produtos, serviços e dicas): **feito, testado no navegador (claro, escuro e celular) e enviado**. Página da loja liberada para o shadcn/ui
 - [x] shadcn/ui completo (19/12): todos os `<button>` viraram `Button` (variante `bare` quando a tela dá o estilo), buscas viraram `Input`, opções redondas viraram `RadioGroup`, a barra do vídeo virou `Slider` e a lista simples do `GSelect` virou `Select` (o mega menu segue próprio, por ser o padrão de modal do projeto). Lint, typecheck, 104 testes e 30 testes de navegador passam; conferido no navegador
-- [ ] Limpar o estilo antigo do topo do perfil do arquiteto (`professional-profile.css`)
+- [x] Limpar o estilo antigo do topo do perfil do arquiteto (`professional-profile.css`): feito em 19/12, saíram o hero antigo, o retrato e as grades antigas de portfólio, serviços e dicas (cerca de 250 linhas sem uso, também em `theme.css` e `card-padding.css`)
 
 ---
 

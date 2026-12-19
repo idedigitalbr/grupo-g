@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { assetUrl, type LegacyProfessional } from '../pages/useLegacyData';
+import { assetUrl, type ProfessionalRecord } from '../pages/useDemoData';
 import { flyIn, rememberCard } from './cardFlight';
 import '../pages/directory.css';
 import '../pages/store-card.css';
@@ -16,14 +16,14 @@ const BookmarkIcon = ({ filled }: { filled: boolean }) => <Ico><path d="M6 4.6A1
 
 const TYPES = [['residencia', 'Residencial'], ['comercia', 'Comercial'], ['interior', 'Interiores'], ['reforma', 'Reforma'], ['paisag', 'Paisagismo'], ['consult', 'Consultoria']] as const;
 
-function tagsOf(item: LegacyProfessional): string[] {
+function tagsOf(item: ProfessionalRecord): string[] {
   const text = `${item.role} ${item.specialty} ${item.description}`.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const types = TYPES.filter(([term]) => text.includes(term)).map(([, label]) => label);
   return types.length ? types : [item.specialty];
 }
 
 /* O mesmo card do diretório é o topo do perfil (variante "hero") */
-export default function ProfessionalCard({ item, hero = false, favorite = false }: { item: LegacyProfessional; hero?: boolean; favorite?: boolean }) {
+export default function ProfessionalCard({ item, hero = false, favorite = false }: { item: ProfessionalRecord; hero?: boolean; favorite?: boolean }) {
   const Title = hero ? 'h1' : 'h3';
   return (
     <article

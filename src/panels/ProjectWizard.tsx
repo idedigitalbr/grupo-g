@@ -6,7 +6,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useRef, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import GSelect from '../components/GSelect';
-import { assetUrl } from '../pages/useLegacyData';
+import { assetUrl } from '../pages/useDemoData';
 import type { Engine, ProjectDraft } from './engine';
 import { Icon, PageHeading } from './ui';
 

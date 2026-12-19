@@ -5,7 +5,7 @@ import {
 } from 'lucide-react';
 import { Dialog as DialogPrimitive } from 'radix-ui';
 import { Dialog, DialogClose, DialogTitle, DialogTrigger } from '../components/ui/dialog';
-import { assetUrl, type LegacyProduct } from './useLegacyData';
+import { assetUrl, type ProductRecord } from './useDemoData';
 import type { CardDetail } from './StoreCardModal';
 import './store-vitrine.css';
 import { Button } from '@/components/ui/button';
@@ -152,7 +152,7 @@ function StoreTour({ storeName }: { storeName: string }) {
 type Props = {
   storeId: string;
   storeName: string;
-  products: LegacyProduct[];
+  products: ProductRecord[];
   favorites: string[];
   onCategory: (category: string) => void;
   onOpen: (detail: CardDetail) => void;

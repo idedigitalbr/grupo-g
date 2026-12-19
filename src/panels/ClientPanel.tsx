@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { LoadMoreButton, useLoadMore } from '../pages/LoadMore';
-import { assetUrl } from '../pages/useLegacyData';
+import { assetUrl } from '../pages/useDemoData';
 import DashboardShell from './DashboardShell';
 import { useEngine, type Engine, type Project } from './engine';
 import Messages from './Messages';

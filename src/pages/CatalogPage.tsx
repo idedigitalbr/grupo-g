@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { LoadMoreButton, useLoadMore } from './LoadMore';
 import PublicLayout from './PublicLayout';
-import { assetUrl, useLegacyData } from './useLegacyData';
+import { assetUrl, useDemoData } from './useDemoData';
 import GSelect from '../components/GSelect';
 import PromoGrid from '../components/PromoGrid';
 
@@ -15,7 +15,7 @@ export default function CatalogPage({ ready }: { ready: boolean }) {
   const [query, setQuery] = useState(initial.get('q') || '');
   const [category, setCategory] = useState(initial.get('categoria') || '');
   const [storeId, setStoreId] = useState('');
-  const data = useLegacyData(ready);
+  const data = useDemoData(ready);
   const items = data?.products ?? [];
   const stores = data?.stores ?? [];
   const visible = items.filter((item) => {

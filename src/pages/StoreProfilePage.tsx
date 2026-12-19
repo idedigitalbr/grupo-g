@@ -2,7 +2,7 @@ import { useRef, useState, type ReactNode } from 'react';
 import { useParams } from 'react-router-dom';
 import PublicLayout from './PublicLayout';
 import { photoUrl, tips } from './TipsPage';
-import { assetUrl, useLegacyData, type LegacyCoupon, type LegacyProduct, type LegacyStore } from './useLegacyData';
+import { assetUrl, useDemoData, type CouponRecord, type ProductRecord, type StoreRecord } from './useDemoData';
 import { LoadMoreButton, useListLimit } from './LoadMore';
 import PromoGrid from '../components/PromoGrid';
 import { Button } from '../components/ui/button';
@@ -422,7 +422,7 @@ function storeBadge(name: string): { initials: string; sub: string } {
   return { initials, sub };
 }
 
-function unitsForStore(store: LegacyStore): StoreUnit[] {
+function unitsForStore(store: StoreRecord): StoreUnit[] {
   return [
     {
       id: 'umarizal',
@@ -469,14 +469,14 @@ function readSidebarMode(): 'integrada' | 'flutuante' {
   }
 }
 
-function couponCodeOf(coupon: LegacyCoupon): string {
-  const withCode = coupon as LegacyCoupon & { code?: string };
+function couponCodeOf(coupon: CouponRecord): string {
+  const withCode = coupon as CouponRecord & { code?: string };
   return withCode.code || coupon.id;
 }
 
 /* ---------- Sidebar Escura ---------- */
 
-function StoreSidebar({ store }: { store: LegacyStore }) {
+function StoreSidebar({ store }: { store: StoreRecord }) {
   const units = unitsForStore(store);
   const [selectedUnitId, setSelectedUnitId] = useState(units[0].id);
   const [unitSearch, setUnitSearch] = useState('');
@@ -835,7 +835,7 @@ function stickWhole(element: HTMLDivElement | null) {
 
 export default function StoreProfilePage({ ready }: { ready: boolean }) {
   const { id = '', tab = 'vitrine' } = useParams();
-  const data = useLegacyData(ready);
+  const data = useDemoData(ready);
   const [slideIndex, setSlideIndex] = useState(0);
   const [selectedCategory, setSelectedCategory] = useState('Todos');
   const catalogLimit = useListLimit(`${id}|${tab}|${selectedCategory}`);
@@ -925,7 +925,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
     category: string;
     description: string;
     image: string;
-    realProduct?: LegacyProduct;
+    realProduct?: ProductRecord;
   };
   const catalogAll: CatalogRow[] = [
     ...storeProducts.map((item) => ({

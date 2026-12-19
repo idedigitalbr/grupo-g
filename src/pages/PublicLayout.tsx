@@ -4,7 +4,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import ThemeToggle from '../components/ThemeToggle';
 import { FavoritesDrawer, HeartIcon, QuoteDrawer, QuoteIcon, type DrawerKind } from './HeaderDrawers';
 import HeaderUserMenu from './HeaderUserMenu';
-import { useLegacyData } from './useLegacyData';
+import { useDemoData } from './useDemoData';
 import { useHeaderAutoHide } from './useHeaderAutoHide';
 import './public-chrome.css';
 import { Input } from '@/components/ui/input';
@@ -36,7 +36,7 @@ export default function PublicLayout({ children, hideFooter = false, overlay = f
   const closeDrawer = useCallback(() => setDrawer(null), []);
   const location = useLocation();
   const navigate = useNavigate();
-  const data = useLegacyData(true);
+  const data = useDemoData(true);
   const pathname = location.pathname.replace(/\/+$/, '') || '/';
   const selectionCount = data?.quoteSelection.length ?? 0;
   const navItems = overlay ? overlayNav : desktopNav;

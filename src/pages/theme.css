@@ -59,21 +59,7 @@ html[data-theme='light'] .gpa-page {
   color: #141210;
 }
 
-html[data-theme='light'] .gpa-hero {
-  background: #F4EFE6;
-}
-
-html[data-theme='light'] .gpa-hero-art {
-  opacity: .22;
-}
-
-html[data-theme='light'] .gpa-portrait {
-  background: #ECE5D8;
-  box-shadow: 0 14px 32px rgba(14, 13, 11, .14);
-}
-
 html[data-theme='light'] .gpa-h2,
-html[data-theme='light'] .gpa-hero-name,
 html[data-theme='light'] .gpa-services-title,
 html[data-theme='light'] .gpa-service-aside h3,
 html[data-theme='light'] .gpa-about-portrait figcaption strong,
@@ -88,14 +74,11 @@ html[data-theme='light'] .gpa-service-steps strong {
   color: #141210;
 }
 
-html[data-theme='light'] .gpa-hero-role,
-html[data-theme='light'] .gpa-hero-meta li,
 html[data-theme='light'] .gpa-about-text,
 html[data-theme='light'] .gpa-panel-text {
   color: #3B362F;
 }
 
-html[data-theme='light'] .gpa-hero-meta small,
 html[data-theme='light'] .gpa-tab-copy,
 html[data-theme='light'] .gpa-about-note,
 html[data-theme='light'] .gpa-project-desc,
@@ -110,10 +93,6 @@ html[data-theme='light'] .gpa-coupon-main p,
 html[data-theme='light'] .gpa-coupon-side > span,
 html[data-theme='light'] .gpa-empty p {
   color: #635C52;
-}
-
-html[data-theme='light'] .gpa-hero-meta .gpa-meta-sep {
-  background: rgba(20, 18, 16, .18);
 }
 
 html[data-theme='light'] .gpa-btn-ghost {

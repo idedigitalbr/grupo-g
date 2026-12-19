@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import PublicLayout from './PublicLayout';
-import { assetUrl } from './useLegacyData';
+import { assetUrl } from './useDemoData';
 import './home-hero.css';
 
 const heroVideo = assetUrl('assets/video/hero-topo-gmais.mp4');

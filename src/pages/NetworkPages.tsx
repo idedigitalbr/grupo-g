@@ -3,14 +3,14 @@ import { LoadMoreButton, useLoadMore } from './LoadMore';
 import PublicLayout from './PublicLayout';
 import PromoGrid from '../components/PromoGrid';
 import { CouponValidity } from '../components/CouponValidity';
-import { assetUrl, useLegacyData, type LegacyEvent } from './useLegacyData';
+import { assetUrl, useDemoData, type EventRecord } from './useDemoData';
 
-function EventCard({ event, action }: { event: LegacyEvent; action: boolean }) {
+function EventCard({ event, action }: { event: EventRecord; action: boolean }) {
   return <article className="event-card"><img src={assetUrl('assets/img/stitch/photo-20.webp')} alt="Encontro G+" /><div className="event-card-body"><span className="eyebrow">{event.date} · {event.time}</span><h3>{event.name}</h3><p>{event.place}</p><div className="flex justify-between items-center mt-4"><span className="chip chip-neutral">{event.status}</span>{action ? <Button variant="bare" className="text-link" type="button" data-action="event-public-rsvp" data-id={event.id}>Tenho interesse ↗</Button> : <a className="text-link" href="#/eventos">Ver agenda ↗</a>}</div></div></article>;
 }
 
 export function BenefitsPage({ ready }: { ready: boolean }) {
-  const data = useLegacyData(ready);
+  const data = useDemoData(ready);
   const pager = useLoadMore(data?.benefits ?? []);
   return <PublicLayout><main className="public-page"><div className="container-wide"><div className="breadcrumb"><a href="#/">Início</a> / Benefícios</div><div className="explore-heading"><div><span className="section-kicker">G+ PARTNER</span><h1 className="display-title">Vantagens que fazem parte da rede.</h1><p className="section-copy">Benefícios demonstrativos de parceiros externos, com regras, validade e elegibilidade por nível.</p></div></div>
     <h2 className="sr-only">Benefícios disponíveis</h2>
@@ -20,7 +20,7 @@ export function BenefitsPage({ ready }: { ready: boolean }) {
 }
 
 export function CampaignsPage({ ready }: { ready: boolean }) {
-  const data = useLegacyData(ready);
+  const data = useDemoData(ready);
   const campaigns = data?.campaigns.filter((campaign) => campaign.status !== 'Encerrada') ?? [];
   const pager = useLoadMore(campaigns);
   return <PublicLayout><main className="public-page"><div className="container-wide"><div className="breadcrumb"><a href="#/">Início</a> / Campanhas</div><span className="section-kicker">G+ BUSINESS</span><h1 className="display-title">Campanhas e oportunidades.</h1><p className="section-copy mb-8">Acompanhe as ações das lojas da base G+. Consulte as condições diretamente com a empresa responsável.</p>
@@ -31,7 +31,7 @@ export function CampaignsPage({ ready }: { ready: boolean }) {
 }
 
 export function EventsPage({ ready }: { ready: boolean }) {
-  const data = useLegacyData(ready);
+  const data = useDemoData(ready);
   const pager = useLoadMore(data?.events ?? []);
   return <PublicLayout><main className="public-page"><div className="container-wide"><div className="breadcrumb"><a href="#/">Início</a> / Agenda G+</div><span className="section-kicker">G+ CONNECT</span><h1 className="display-title">Encontros que aproximam.</h1><p className="section-copy mb-8">Agenda demonstrativa de experiências, encontros e ações de relacionamento.</p>
     <h2 className="sr-only">Agenda de eventos</h2>
@@ -40,7 +40,7 @@ export function EventsPage({ ready }: { ready: boolean }) {
 }
 
 export function ConnectPage({ ready }: { ready: boolean }) {
-  const data = useLegacyData(ready);
+  const data = useDemoData(ready);
   const pager = useLoadMore(data?.events ?? []);
   return <PublicLayout><main className="public-page"><div className="container-wide"><div className="breadcrumb"><a href="#/">Início</a> / G+ Connect</div><span className="section-kicker">G+ CONNECT</span><h1 className="display-title">Relacionamento que continua depois do encontro.</h1><p className="section-copy mb-8">Um espaço para acompanhar a agenda, conhecer iniciativas da rede, compartilhar referências e fortalecer conexões profissionais.</p>
     <h2 className="sr-only">Próximos encontros</h2>

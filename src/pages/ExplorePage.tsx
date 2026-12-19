@@ -4,18 +4,18 @@ import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { LoadMoreButton, useLoadMore } from './LoadMore';
 import PublicLayout from './PublicLayout';
-import { assetUrl, useLegacyData, type LegacyProfessional, type LegacyStore } from './useLegacyData';
+import { assetUrl, useDemoData, type ProfessionalRecord, type StoreRecord } from './useDemoData';
 import GSelect from '../components/GSelect';
 import { Input } from '@/components/ui/input';
 
-export function StoreCard({ item, favorite }: { item: LegacyStore; favorite: boolean }) {
+export function StoreCard({ item, favorite }: { item: StoreRecord; favorite: boolean }) {
   const confirmed = item.status.startsWith('Vínculo');
   return <article className="photo-card store-card"><div className="store-image"><img src={assetUrl(item.img)} alt="Referência ilustrativa de ambiente" /><span className={`image-chip${confirmed ? '' : ' is-dark'}`}>{confirmed ? 'Vínculo confirmado' : 'Cadastro histórico'}</span><Button variant="bare" className="favorite-btn" type="button" data-action="favorite" data-id={item.id} aria-label={`${favorite ? 'Remover dos favoritos' : 'Favoritar'} ${item.name}`} aria-pressed={favorite}>♥</Button></div>
     <div className="photo-card-body"><div className="eyebrow">{item.segment}</div><h3>{item.name}</h3><p className="pro-card-meta">{item.city}</p><div className="card-foot"><span>{item.instagram}</span><a href={`#/lojas/${item.id}`}>Visitar ↗</a></div></div>
   </article>;
 }
 
-export function ProfessionalCard({ item }: { item: LegacyProfessional }) {
+export function ProfessionalCard({ item }: { item: ProfessionalRecord }) {
   return <article className="photo-card"><div className="professional-cover"><img src={assetUrl(item.cover)} alt={`Projeto de ${item.name}`} /><span className="image-chip">Perfil em destaque</span></div>
     <div className="photo-card-body"><div className="pro-card-top"><img src={assetUrl(item.img)} className="mini-profile" alt={item.name} /><div className="min-w-0"><h3>{item.name}</h3><div className="pro-card-role">{item.role}</div></div></div><p className="pro-card-spec">{item.specialty}</p><div className="pro-card-meta"><span>{item.place}</span><span className="pro-card-rating">★ {item.score}</span></div><div className="card-foot"><span>{item.projects} projetos</span><a href={`#/profissionais/${item.id}`}>Ver perfil ↗</a></div></div>
   </article>;
@@ -28,11 +28,11 @@ export default function ExplorePage({ ready, kind }: { ready: boolean; kind: 'lo
   const [city, setCity] = useState('');
   const [sort, setSort] = useState('relevance');
   const [map, setMap] = useState(params.get('mapa') === '1');
-  const data = useLegacyData(ready);
+  const data = useDemoData(ready);
   const isStore = kind === 'lojas';
   const source = isStore ? data?.stores ?? [] : data?.professionals ?? [];
-  const categoryOf = (item: LegacyStore | LegacyProfessional) => 'segment' in item ? item.segment : item.specialty;
-  const cityOf = (item: LegacyStore | LegacyProfessional) => 'city' in item ? item.city : item.place;
+  const categoryOf = (item: StoreRecord | ProfessionalRecord) => 'segment' in item ? item.segment : item.specialty;
+  const cityOf = (item: StoreRecord | ProfessionalRecord) => 'city' in item ? item.city : item.place;
   const categories = [...new Set(source.map(categoryOf))];
   const visible = source.filter((item) => `${item.name} ${categoryOf(item)} ${cityOf(item)} ${'rep' in item ? item.rep : item.role}`.toLocaleLowerCase('pt-BR').includes(query.toLocaleLowerCase('pt-BR')) && (!category || categoryOf(item) === category) && (!city || cityOf(item).includes(city)));
   if (sort === 'name') visible.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));

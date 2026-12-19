@@ -55,7 +55,7 @@ export function applyDocumentTheme(mode: ThemeMode): void {
   syncThemeToggleElements(mode);
 }
 
-export function useTheme(pathname: string, listenLegacyToggle = false) {
+export function useTheme(pathname: string, listenToggleEvent = false) {
   const [saved, setSaved] = useState<ThemeMode | null>(() => getSavedTheme());
   const defaultTheme = getDefaultThemeForPath(pathname);
   const theme: ThemeMode = saved ?? defaultTheme;
@@ -82,17 +82,17 @@ export function useTheme(pathname: string, listenLegacyToggle = false) {
     };
     window.addEventListener('gplus:theme-change', sync);
     window.addEventListener('storage', onStorage);
-    if (listenLegacyToggle) {
+    if (listenToggleEvent) {
       window.addEventListener('gplus:toggle-theme', toggleTheme);
     }
     return () => {
       window.removeEventListener('gplus:theme-change', sync);
       window.removeEventListener('storage', onStorage);
-      if (listenLegacyToggle) {
+      if (listenToggleEvent) {
         window.removeEventListener('gplus:toggle-theme', toggleTheme);
       }
     };
-  }, [listenLegacyToggle, toggleTheme]);
+  }, [listenToggleEvent, toggleTheme]);
 
   return {
     theme,

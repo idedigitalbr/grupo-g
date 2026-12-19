@@ -7,7 +7,7 @@ export type ScreenProps = { engine: Engine };
 
 /**
  * Painel de um perfil: escolhe a tela pela rota e monta dentro da moldura.
- * Botões com `data-action` são tratados pelo motor legado, que salva e avisa o React para redesenhar.
+ * Botões com `data-action` são tratados pelo DashboardShell, que grava no Zustand e redesenha a tela.
  */
 export default function RolePanel({ ready, role, screens, home: Home }: { ready: boolean; role: Role; screens: Record<string, ComponentType<ScreenProps>>; home: ComponentType<ScreenProps> }) {
   const engine = useEngine(ready);

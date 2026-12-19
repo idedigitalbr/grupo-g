@@ -1,4 +1,4 @@
-import type { LegacyProfessional } from '../pages/useLegacyData';
+import type { ProfessionalRecord } from '../pages/useDemoData';
 import { useDemoStore } from '@/stores/demoStore';
 import { demoEngine } from './demoEngine';
 
@@ -19,7 +19,7 @@ export type RoleInfo = {
 
 export type Project = { id: string; name: string; type: string; date: string; status: string; recipients: number; description: string; professional: string };
 export type Opportunity = { id: string; title: string; client: string; location: string; budget: string; date: string; status: string; detail: string; professional?: string; projectId?: string; professionalId?: string };
-export type ProjectDraft = Partial<Record<'name' | 'type' | 'location' | 'stage' | 'description' | 'need' | 'budget' | 'deadline' | 'size' | 'references', string>> & { recipients?: string[]; consent?: string };
+export type ProjectDraft = Partial<Record<'name' | 'type' | 'location' | 'stage' | 'description' | 'need' | 'budget' | 'deadline' | 'size' | 'references', string>> & { recipients?: string[]; consent?: boolean };
 
 export type ChatMessage = { id: string; text: string; date: string; fromClient: boolean };
 export type Conversation = { proName: string; proImg?: string; clientName: string; clientInitials?: string; project: string; time: string; unread: boolean; messages: ChatMessage[] };
@@ -89,7 +89,7 @@ export type StoreRecord = { id: string; name: string; segment: string; img: stri
 
 export type Engine = {
   state: EngineState;
-  professionals: (LegacyProfessional & { stars?: number; points?: number; cau?: string; status?: string })[];
+  professionals: (ProfessionalRecord & { stars?: number; points?: number; cau?: string; status?: string })[];
   baseStores: { name: string; points: number }[];
   defaultGovernance: Governance;
   roleInfo: Record<Role, RoleInfo>;

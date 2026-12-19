@@ -7,7 +7,7 @@ import type { ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import GSelect from '../components/GSelect';
 import { LoadMoreButton, useLoadMore } from '../pages/LoadMore';
-import { assetUrl } from '../pages/useLegacyData';
+import { assetUrl } from '../pages/useDemoData';
 import { setMigrationStep } from './actions';
 import DashboardShell from './DashboardShell';
 import { useEngine, type Engine } from './engine';
@@ -16,7 +16,7 @@ import RolePanel, { type ScreenProps } from './RolePanel';
 import { ChartPanel, Crm } from './shared';
 import { EmptyState, Icon, Kpi, PageHeading, Panel, Pill, StatusChip, Table, Validity } from './ui';
 
-/* Botão cuja ação (e janela) ainda é tratada pelo motor legado. */
+/* Botão cuja ação (e janela) é tratada pelo DashboardShell via `data-action`. */
 function Action({ name, id, className = 'text-link', children }: { name: string; id?: string; className?: string; children: ReactNode }) {
   return <Button variant="bare" type="button" className={className} data-action={name} data-id={id}>{children}</Button>;
 }
@@ -317,7 +317,7 @@ function Partners({ engine }: ScreenProps) {
 
 const SEGMENTS = ['Todos os arquitetos', 'Sem pontuar há 60 dias', 'Profissionais 1–2 estrelas', 'Profissionais 3 estrelas', 'Profissionais 4–5 estrelas', 'Por loja', 'Por bimestre'];
 
-/** Campo de escolha para formulários que o motor legado lê pelo atributo `name`. */
+/** Campo de escolha para formulários lidos pelas ações do painel pelo atributo `name`. */
 function Choice({ label, name, options, value }: { label: string; name: string; options: string[]; value?: string }) {
   return (
     <div>

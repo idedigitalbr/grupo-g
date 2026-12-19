@@ -6,8 +6,9 @@ Ler nesta ordem: este arquivo, `CHECKLIST.md`, `DESIGN.md`, `ARCHITECTURE.md`.
 
 ## 0. Atenção antes de tudo
 
-1. **O site público está atrasado.** A última publicação que deu certo é a do commit `c03ed6b` (18/12, por volta das 17:00). Tudo que veio depois está na `main`, mas **não está no site**. O `a11y.spec.ts` já foi consertado (`f48de47`), mas a publicação ainda pode parar em outro teste de navegador (`npm run test:e2e`) por causa dos cards da loja em modal. Ver seção 5.
+1. **O site público está em dia (19/12).** CI e Deploy passaram no commit `cc70714` (12:57). Sempre conferir com `gh run list` depois do push. Ver seção 5.
 2. Os cards da loja abrindo em modal já estão na `main` (ver seção 6).
+3. **Os painéis já estão em React.** Os 6 painéis, o orçamento, a validação de cupom e as prévias `/evolucao` vivem em `src/panels/` e as rotas são declarativas em `src/App.tsx`. Não existe mais motor legado nem ponte: os nomes `useLegacyData` e `Legacy*` viraram `useDemoData` (`src/pages/useDemoData.ts`) e `StoreRecord`, `ProfessionalRecord` etc. Os botões dos painéis usam `data-action`, tratado pelo `DashboardShell`. "CRM legado" e "pontos legados" que aparecem em telas são conteúdo do cliente, não código.
 3. A pasta `docs/` é só local (está no `.gitignore`).
 
 ## 1. O projeto
@@ -69,11 +70,11 @@ Detalhes em `DESIGN.md`.
 | Verificação | Situação |
 |---|---|
 | Lint e typecheck | passaram (com o trabalho sem commit junto) |
-| Testes unitários | 104 passaram, 21 arquivos (rodando tudo, o PC às vezes estoura memória em 2 arquivos que passam sozinhos) |
+| Testes unitários | 106 passaram, 21 arquivos (rodando tudo, o PC às vezes estoura memória em 2 arquivos que passam sozinhos) |
 | E2E no CI (commit `f48de47`) | 30 passaram, CI verde |
 | Causa real da falha do a11y | `/entrar` e `/cadastro` estouravam 7px na lateral em 320px (título com `white-space: nowrap`); o teste também levava ~25s, perto do limite de 30s |
 | Conserto | `f48de47`: `auth.css` com título que quebra linha, cartões de perfil menores e `overflow-x: clip` no celular; `a11y.spec.ts` com `test.setTimeout(120_000)` e mensagem de estouro que aponta o elemento |
-| Depois disso | o commit `50a43b3` (cards da loja em modal) quebrou `react-pages.spec.ts:141` ("abas de loja e profissional..."): o teste espera um link de produto e agora o card abre modal. Quem mexe na loja atualiza esse teste |
+| Depois disso | o commit `50a43b3` (cards da loja em modal) quebrou `react-pages.spec.ts:141`; o teste foi ajustado em `1411d79` e a publicação voltou a passar (19/12) |
 
 **Primeira tarefa de quem pegar:** `gh run list`. Se a publicação falhar, `gh run view --log-failed`.
 
@@ -86,9 +87,8 @@ Detalhes em `DESIGN.md`.
 
 ## 7. Pendente
 
-- Publicação do site (seções 0 e 5).
 - **shadcn/ui está completo (19/12)**: nenhum `<button>`, campo de texto, radio ou barra deslizante nativo sobrou fora de `src/components/ui/`. Regra para telas novas: usar `Button` (`variant="bare"` quando a classe da tela dá o visual), `Input` (`bare` idem), `RadioGroup`, `Checkbox`, `Slider` e `GSelect` (lista simples = `Select` do Radix; `mega` = modal próprio). Os controles com visual do protótipo antigo precisam de seletor com 2 classes em CSS, porque o reset de `button` do CSS antigo ganha de `:where()`.
-- Limpar o estilo antigo do topo do perfil em `professional-profile.css`, que ficou sem uso.
+- O estilo antigo do topo do perfil do arquiteto já foi removido de `professional-profile.css` (19/12).
 - Mais prints do perfil do arquiteto devem chegar.
 - Produção (nada feito): backend, login real, banco, e-mail e WhatsApp, chat, pagamentos, logs, backups, domínio e hospedagem.
 
