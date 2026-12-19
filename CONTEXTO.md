@@ -123,7 +123,7 @@ Detalhes em `DESIGN.md`.
 - **Cards da lista e do mosaico** (referência do cliente): foto clara e grande, cantos de 22px, degradê escuro firme só na base (até ~48%), só o título em destaque (branco, negrito) e subtítulo curto apagado, seta redonda só no hover. Proporções 2,1:1 na linha de 2 e 1,46:1 na de 3, iguais às da referência (1,5:1 no celular).
 
 **Cupons em formato de ticket (decidido 19/12)**
-- Todos os cards de cupom (aba Cupons & Cashback da loja e aba Cupons do arquiteto) usam `CouponTicket.tsx` (`coupon-ticket.css`). Modo escuro = "Ticket Gold" (lado escuro texturizado + painel creme); modo claro = "Black Card" (ticket escuro com fio dourado e divisória). Recortes por `mask`, sombra por `drop-shadow`, brilho no hover. A chamada grande ("10% OFF") vem do % no título/regra ou do código (5 a 25, múltiplo de 5); sem isso mostra "GRÁTIS" ou "G+ BENEFÍCIO". Nunca valor em reais. Lista segue 18 cards + "Ver mais". O selo de validade passou a usar ícone de calendário. Detalhes visuais no DESIGN.md (seção Componentes).
+- Todos os cards de cupom (aba Cupons & Cashback da loja e aba Cupons do arquiteto) usam `CouponTicket.tsx` (`coupon-ticket.css`). Mesmo ticket "Ticket Gold" (bloco preto com a chamada dourada enorme + painel creme) nos dois temas; o Black Card foi descartado. Recortes por `mask`, sombra por `drop-shadow`, brilho no hover. A chamada grande ("10% OFF") vem do % no título/regra ou do código (5 a 25, múltiplo de 5); sem isso mostra "GRÁTIS" ou "G+ BENEFÍCIO". Nunca valor em reais. Lista segue 18 cards + "Ver mais". O selo de validade passou a usar ícone de calendário. Detalhes visuais no DESIGN.md (seção Componentes).
 
 **Pendências e dúvidas abertas**
 - **Arquiteto one page:** esperando mais prints do cliente.

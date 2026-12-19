@@ -1,24 +1,37 @@
-/* Cupom em formato de ticket.
-   Modo escuro  = "Ticket Gold": lado escuro texturizado + painel creme.
-   Modo claro   = "Black Card": ticket escuro com fio dourado e divisória vertical.
-   O recorte (entalhes no meio e serrilha na borda esquerda) é feito com mask; o fio dourado vem
-   de uma camada externa de 1px com o mesmo recorte um pouco maior. */
+/* Cupom em formato de ticket ("Ticket Gold"), igual nos dois temas:
+   bloco preto texturizado com borda esquerda serrilhada + painel creme, entalhes semicirculares
+   no topo e na base da emenda. O recorte é feito com mask; o fio dourado vem de uma camada
+   externa de 1px com o mesmo recorte, um pouco maior. O creme muda conforme o fundo do tema. */
 
 .gt-ticket {
-  --gt-stub: 37%;
+  --gt-stub: 38%;
   --gt-gold: #e5b842;
-  --gt-gold-deep: #b98a14;
+  --gt-cream-1: #fffaf0;
+  --gt-cream-2: #f6ead2;
+  --gt-ink: #17130d;
+  --gt-muted: #6b6254;
+  --gt-line: #b98a14;
   min-width: 0;
-  filter: drop-shadow(0 10px 16px rgba(36, 24, 4, 0.22)) drop-shadow(0 1px 2px rgba(36, 24, 4, 0.25));
+  filter: drop-shadow(0 12px 16px rgba(58, 38, 6, 0.2)) drop-shadow(0 1px 2px rgba(58, 38, 6, 0.28));
   transition: transform 220ms ease, filter 220ms ease;
 }
 
 .gt-ticket:hover {
   transform: translateY(-3px);
-  filter: drop-shadow(0 16px 22px rgba(36, 24, 4, 0.3)) drop-shadow(0 1px 2px rgba(36, 24, 4, 0.25));
+  filter: drop-shadow(0 18px 22px rgba(58, 38, 6, 0.28)) drop-shadow(0 1px 2px rgba(58, 38, 6, 0.3));
 }
 
-/* recorte: entalhe no topo e na base da divisória + serrilha na borda esquerda */
+html[data-theme='dark'] .gt-ticket {
+  --gt-cream-1: #fcf5e6;
+  --gt-cream-2: #f1e3c7;
+  filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 1px rgba(229, 184, 66, 0.4));
+}
+
+html[data-theme='dark'] .gt-ticket:hover {
+  filter: drop-shadow(0 20px 26px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 10px rgba(229, 184, 66, 0.3));
+}
+
+/* recorte: entalhe no topo e na base da emenda + serrilha na borda esquerda */
 .gt-shape,
 .gt-face {
   -webkit-mask-image:
@@ -29,8 +42,8 @@
     radial-gradient(circle at var(--gt-stub) 0, #0000 var(--r), #000 calc(var(--r) + 0.6px)),
     radial-gradient(circle at var(--gt-stub) 100%, #0000 var(--r), #000 calc(var(--r) + 0.6px)),
     radial-gradient(circle at 0 50%, #0000 var(--rs), #000 calc(var(--rs) + 0.6px));
-  -webkit-mask-size: 100% 100%, 100% 100%, 100% 20px;
-  mask-size: 100% 100%, 100% 100%, 100% 20px;
+  -webkit-mask-size: 100% 100%, 100% 100%, 100% 22px;
+  mask-size: 100% 100%, 100% 100%, 100% 22px;
   -webkit-mask-repeat: no-repeat, no-repeat, repeat-y;
   mask-repeat: no-repeat, no-repeat, repeat-y;
   -webkit-mask-position: 0 0, 0 0, 0 center;
@@ -40,22 +53,27 @@
 }
 
 .gt-shape {
-  --r: 12px;
-  --rs: 5px;
+  --r: 14px;
+  --rs: 6px;
   padding: 1px;
-  border-radius: 16px;
-  background: linear-gradient(140deg, rgba(240, 205, 106, 0.95), rgba(185, 138, 20, 0.55) 45%, rgba(240, 205, 106, 0.8));
+  border-radius: 18px;
+  background: linear-gradient(140deg, rgba(240, 205, 106, 0.9), rgba(185, 138, 20, 0.4) 50%, rgba(240, 205, 106, 0.7));
 }
 
 .gt-face {
-  --r: 13px;
-  --rs: 6px;
+  --r: 15px;
+  --rs: 7px;
   position: relative;
   display: grid;
   grid-template-columns: var(--gt-stub) minmax(0, 1fr);
-  min-height: 188px;
+  min-height: 196px;
   overflow: hidden;
-  border-radius: 15px;
+  border-radius: 17px;
+  background:
+    radial-gradient(120% 90% at 30% 0%, rgba(229, 184, 66, 0.16), transparent 55%) left / var(--gt-stub) 100% no-repeat,
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 3px) left / var(--gt-stub) 100% no-repeat,
+    linear-gradient(#14110c, #14110c) left / var(--gt-stub) 100% no-repeat,
+    linear-gradient(135deg, var(--gt-cream-1), var(--gt-cream-2));
 }
 
 /* brilho que passa no hover */
@@ -63,7 +81,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(105deg, transparent 38%, rgba(255, 244, 205, 0.28) 50%, transparent 62%);
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 244, 205, 0.3) 50%, transparent 62%);
   transform: translateX(-120%);
   pointer-events: none;
 }
@@ -73,7 +91,7 @@
   transition: transform 900ms ease;
 }
 
-/* ---------- lado do desconto ---------- */
+/* ---------- bloco preto: desconto ---------- */
 
 .gt-stub {
   container-type: inline-size;
@@ -82,27 +100,20 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  padding: 18px 8px 18px 14px;
+  padding: 18px 10px 18px 22px;
   text-align: center;
   color: #fff;
-  background:
-    radial-gradient(120% 90% at 30% 0%, rgba(229, 184, 66, 0.14), transparent 60%),
-    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 4px),
-    #15120d;
 }
 
 .gt-logo {
   align-self: flex-start;
-  margin: 0 0 6px 4px;
-  font-size: 12.5px;
+  margin: 0 0 4px 2px;
+  font-size: clamp(13px, 9cqw, 17px);
   font-weight: 500;
-  letter-spacing: 0.01em;
   color: #f3ecdd;
 }
 
 .gt-logo b {
-  font-size: 15px;
   font-weight: 800;
   color: var(--gt-gold);
 }
@@ -111,103 +122,113 @@
 .gt-small {
   font-family: var(--gps-display, 'Cormorant Garamond', Georgia, serif);
   font-weight: 700;
-  line-height: 0.95;
-  background: linear-gradient(180deg, #fbe7a3 0%, #e5b842 42%, #b98a14 78%, #8a640e 100%);
+  line-height: 0.88;
+  font-variant-numeric: lining-nums;
+  font-feature-settings: 'lnum' 1;
+  -webkit-text-stroke: 0.025em transparent;
+  background: linear-gradient(180deg, #fff3bd 0%, #f2cd58 24%, #c48f12 48%, #f7da7e 66%, #a47310 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  text-shadow: none;
+  filter: drop-shadow(0 2px 1.5px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 8px rgba(229, 184, 66, 0.25));
 }
 
 .gt-big {
-  font-size: clamp(34px, 36cqw, 78px);
-  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: flex-start;
+  justify-content: center;
+  font-size: clamp(56px, 54cqw, 140px);
+  letter-spacing: -0.03em;
+}
+
+.gt-big sup {
+  margin: 0.04em 0 0 0.03em;
+  font-size: 0.7em;
+  line-height: 1;
+  vertical-align: top;
 }
 
 .gt-small {
-  font-size: clamp(16px, 17cqw, 34px);
-  letter-spacing: 0.06em;
+  font-size: clamp(22px, 25cqw, 58px);
+  letter-spacing: 0.05em;
+  margin-top: 2px;
 }
 
-.gt-stub.is-word .gt-big { font-size: clamp(20px, 17cqw, 40px); letter-spacing: 0; }
-.gt-stub.is-word .gt-small { font-size: clamp(11px, 9cqw, 16px); letter-spacing: 0.18em; }
-.gt-stub.is-mark .gt-big { font-size: clamp(40px, 42cqw, 84px); }
-.gt-stub.is-mark .gt-small { font-size: clamp(11px, 9cqw, 16px); letter-spacing: 0.18em; }
+.gt-stub.is-word .gt-big { font-size: clamp(22px, 19cqw, 52px); letter-spacing: 0; }
+.gt-stub.is-word .gt-small { font-size: clamp(13px, 10cqw, 22px); letter-spacing: 0.2em; }
+.gt-stub.is-mark .gt-big { font-size: clamp(60px, 56cqw, 140px); }
+.gt-stub.is-mark .gt-small { font-size: clamp(13px, 10cqw, 22px); letter-spacing: 0.2em; margin-top: 6px; }
 
-/* ---------- lado do conteúdo ---------- */
+/* ---------- painel creme ---------- */
 
 .gt-body {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 7px;
+  justify-content: center;
+  gap: 12px;
   min-width: 0;
-  padding: 18px 20px 18px 24px;
+  padding: 22px 26px 22px 28px;
 }
 
 .gt-tag {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
   width: 100%;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.22em;
+  color: #8a640e;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
 }
 
 .gt-tag span {
   flex: none;
-  max-width: 100%;
+  max-width: 70%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--gt-line);
 }
 
 .gt-tag i {
   flex: 1;
   min-width: 14px;
   height: 1px;
-  background: linear-gradient(90deg, currentColor, transparent);
-  opacity: 0.7;
+  margin-bottom: 5px;
+  background: linear-gradient(90deg, var(--gt-line), rgba(185, 138, 20, 0.15));
 }
 
 .gt-title {
   margin: 0;
+  color: var(--gt-ink);
   font-family: var(--gps-display, 'Cormorant Garamond', Georgia, serif);
-  font-size: clamp(21px, 2.3vw, 27px);
+  font-size: clamp(24px, 3vw, 33px);
   font-weight: 700;
-  line-height: 1.12;
+  line-height: 1.1;
   overflow-wrap: anywhere;
 }
 
-.gt-rule {
-  margin: 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  font-size: 12px;
-  line-height: 1.4;
-}
-
+/* validade: discreta (cinza), vira selo de alerta só quando vence ou está perto */
 .gt-body .coupon-validity.gt-validity {
+  gap: 8px;
   padding: 0;
-  gap: 6px;
   border: 0;
   border-radius: 0;
   background: none;
   animation: none;
+  color: var(--gt-muted);
   font-weight: 500;
 }
 
-.gt-body .coupon-validity.gt-validity .coupon-validity-label { font-size: 13px; font-weight: 500; letter-spacing: 0; text-transform: none; opacity: 1; }
-.gt-body .coupon-validity.gt-validity strong { font-size: 13px; font-weight: 600; }
-.gt-body .coupon-validity.gt-validity svg { width: 17px; height: 17px; }
+.gt-body .coupon-validity.gt-validity svg { width: 20px; height: 20px; color: #5f564a; }
+.gt-body .coupon-validity.gt-validity .coupon-validity-label { font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; opacity: 1; }
+.gt-body .coupon-validity.gt-validity strong { font-size: 14px; font-weight: 600; color: #3f382e; }
 
-/* perto de vencer ou vencido: volta a ser selo de alerta */
 .gt-body .coupon-validity.gt-validity.is-soon,
 .gt-body .coupon-validity.gt-validity.is-expired {
   padding: 4px 10px;
@@ -215,27 +236,38 @@
   border-radius: 12px;
 }
 
+.gt-body .coupon-validity.gt-validity.is-soon { color: #a3561a; background: rgba(217, 130, 43, 0.14); border-color: rgba(217, 130, 43, 0.55); }
+.gt-body .coupon-validity.gt-validity.is-soon svg { color: #d9822b; }
+.gt-body .coupon-validity.gt-validity.is-soon strong { color: inherit; }
+.gt-body .coupon-validity.gt-validity.is-expired { color: #a8392f; background: rgba(200, 70, 60, 0.12); border-color: rgba(200, 70, 60, 0.45); }
+.gt-body .coupon-validity.gt-validity.is-expired svg { color: #c8463c; }
+.gt-body .coupon-validity.gt-validity.is-expired strong { color: inherit; }
+
 .gt-foot {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   width: 100%;
-  margin-top: auto;
-  padding-top: 4px;
+  margin-top: 2px;
 }
 
 .gt-code {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  flex: 1 1 150px;
   max-width: 100%;
-  min-height: 38px;
-  padding: 0 14px;
-  border-radius: 11px;
+  min-height: 46px;
+  padding: 0 16px;
+  border: 1px solid rgba(160, 118, 16, 0.6);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--gt-ink);
   font-family: ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 800;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   overflow-wrap: anywhere;
 }
 
@@ -243,15 +275,16 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  min-height: 38px;
-  padding: 0 16px;
+  flex: 1 1 150px;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 18px;
   border: 0;
-  border-radius: 11px;
-  background: linear-gradient(180deg, #f1cd62, #d4a017 60%, #b98a14);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 3px 8px rgba(185, 138, 20, 0.35);
+  border-radius: 12px;
+  background: linear-gradient(180deg, #f3d06a, #d4a017 58%, #b58612);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 3px 8px rgba(160, 118, 16, 0.35);
   color: #1c1507;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   white-space: nowrap;
   transition: filter 150ms ease, transform 150ms ease;
@@ -259,118 +292,19 @@
 
 .gt-copy:hover { filter: brightness(1.06); }
 .gt-copy:active { transform: translateY(1px); }
-.gt-copy svg { width: 16px; height: 16px; flex: none; }
-
-/* ---------- MODO CLARO: Black Card (ticket escuro, fio dourado, divisória) ---------- */
-
-.gt-face {
-  background:
-    radial-gradient(90% 120% at 100% 0%, rgba(229, 184, 66, 0.1), transparent 55%),
-    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 4px),
-    #14110c;
-}
-
-.gt-stub {
-  background: none;
-}
-
-.gt-stub::after {
-  content: '';
-  position: absolute;
-  top: 20px;
-  right: 0;
-  bottom: 20px;
-  width: 1px;
-  background: linear-gradient(180deg, transparent, rgba(229, 184, 66, 0.75) 20%, rgba(229, 184, 66, 0.75) 80%, transparent);
-}
-
-.gt-body::before {
-  content: 'G+';
-  position: absolute;
-  right: -6px;
-  bottom: -22px;
-  font-family: var(--gps-display, 'Cormorant Garamond', Georgia, serif);
-  font-size: 120px;
-  font-weight: 700;
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(229, 184, 66, 0.22);
-  pointer-events: none;
-}
-
-.gt-tag { color: var(--gt-gold); }
-.gt-title { color: #fff; }
-.gt-rule { color: #b9b2a6; }
-.gt-body > * { position: relative; }
-
-.gt-code {
-  border: 1px solid rgba(229, 184, 66, 0.7);
-  background: rgba(229, 184, 66, 0.06);
-  color: #f6ecd2;
-}
-
-.gt-body .coupon-validity.gt-validity { color: #f0cd6a; }
-.gt-body .coupon-validity.gt-validity svg { color: #e5b842; }
-.gt-body .coupon-validity.gt-validity.is-soon { color: #f5a65b; background: rgba(217, 130, 43, 0.16); border-color: rgba(245, 166, 91, 0.5); }
-.gt-body .coupon-validity.gt-validity.is-soon svg { color: #f5a65b; }
-.gt-body .coupon-validity.gt-validity.is-expired { color: #f08a80; background: rgba(200, 70, 60, 0.16); border-color: rgba(240, 138, 128, 0.45); }
-.gt-body .coupon-validity.gt-validity.is-expired svg { color: #f08a80; }
-
-/* ---------- MODO ESCURO: Ticket Gold (lado escuro + painel creme) ---------- */
-
-html[data-theme='dark'] .gt-ticket {
-  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 1px rgba(229, 184, 66, 0.35));
-}
-
-html[data-theme='dark'] .gt-ticket:hover {
-  filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 8px rgba(229, 184, 66, 0.28));
-}
-
-html[data-theme='dark'] .gt-shape {
-  background: linear-gradient(140deg, rgba(240, 205, 106, 0.55), rgba(185, 138, 20, 0.18) 50%, rgba(240, 205, 106, 0.4));
-}
-
-html[data-theme='dark'] .gt-face {
-  background:
-    radial-gradient(120% 90% at 30% 0%, rgba(229, 184, 66, 0.14), transparent 40%) left / var(--gt-stub) 100% no-repeat,
-    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 4px) left / var(--gt-stub) 100% no-repeat,
-    linear-gradient(#15120d, #15120d) left / var(--gt-stub) 100% no-repeat,
-    linear-gradient(135deg, #fcf5e6, #f3e6cb);
-}
-
-html[data-theme='dark'] .gt-stub::after,
-html[data-theme='dark'] .gt-body::before { display: none; }
-
-html[data-theme='dark'] .gt-tag { color: #8a640e; }
-html[data-theme='dark'] .gt-title { color: #1d1710; }
-html[data-theme='dark'] .gt-rule { color: #6a5f4d; }
-
-html[data-theme='dark'] .gt-code {
-  border: 1px solid rgba(138, 100, 14, 0.55);
-  background: rgba(255, 255, 255, 0.55);
-  color: #1d1710;
-}
-
-html[data-theme='dark'] .gt-body .coupon-validity.gt-validity { color: #4a4033; background: none; border-color: transparent; }
-html[data-theme='dark'] .gt-body .coupon-validity.gt-validity svg { color: #6a5f4d; }
-html[data-theme='dark'] .gt-body .coupon-validity.gt-validity.is-soon { color: #a3561a; background: rgba(217, 130, 43, 0.14); border-color: rgba(217, 130, 43, 0.55); }
-html[data-theme='dark'] .gt-body .coupon-validity.gt-validity.is-soon svg { color: #d9822b; }
-html[data-theme='dark'] .gt-body .coupon-validity.gt-validity.is-expired { color: #a8392f; background: rgba(200, 70, 60, 0.12); border-color: rgba(200, 70, 60, 0.45); }
-html[data-theme='dark'] .gt-body .coupon-validity.gt-validity.is-expired svg { color: #c8463c; }
+.gt-copy svg { width: 18px; height: 18px; flex: none; }
 
 /* ---------- celular ---------- */
 
 @media (max-width: 560px) {
-  .gt-ticket { --gt-stub: 34%; }
-  .gt-face { min-height: 176px; }
-  .gt-stub { padding: 14px 4px 14px 10px; }
-  .gt-logo { margin-left: 2px; font-size: 11px; }
-  .gt-logo b { font-size: 13px; }
-  .gt-body { padding: 14px 14px 14px 18px; gap: 6px; }
+  .gt-ticket { --gt-stub: 35%; }
+  .gt-face { min-height: 184px; }
+  .gt-stub { padding: 14px 4px 14px 12px; }
+  .gt-body { padding: 16px 14px 16px 18px; gap: 9px; }
   .gt-tag { font-size: 9px; letter-spacing: 0.16em; }
-  .gt-title { font-size: 20px; }
+  .gt-title { font-size: 21px; }
   .gt-foot { flex-direction: column; align-items: stretch; gap: 8px; }
-  .gt-code, .gt-copy { justify-content: center; width: 100%; min-height: 36px; }
+  .gt-code, .gt-copy { flex: none; width: 100%; min-height: 40px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

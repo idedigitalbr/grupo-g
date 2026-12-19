@@ -62,18 +62,19 @@ export function CouponTicket({ tag, title, rule, validity, code, action, onCopy 
   };
 
   return (
-    <article className="gt-ticket">
+    <article className="gt-ticket" title={rule}>
       <div className="gt-shape">
         <div className="gt-face">
           <div className={`gt-stub is-${head.kind}`}>
             <span className="gt-logo" aria-hidden="true">Grupo <b>G+</b></span>
-            <span className="gt-big">{head.big}</span>
+            <span className="gt-big">
+              {head.kind === 'percent' ? <><span>{head.big.slice(0, -1)}</span><sup>%</sup></> : head.big}
+            </span>
             <span className="gt-small">{head.small}</span>
           </div>
           <div className="gt-body">
             <div className="gt-tag"><span>{tag}</span><i aria-hidden="true" /></div>
             <h3 className="gt-title">{head.title}</h3>
-            {rule && <p className="gt-rule">{rule}</p>}
             <CouponValidity value={validity} className="gt-validity" />
             <div className="gt-foot">
               {code ? <code className="gt-code">{code}</code> : null}

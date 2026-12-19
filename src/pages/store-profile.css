@@ -1636,7 +1636,7 @@ html[data-theme='dark'] .gps-reviews-kicker {
 
 .gps-coupon-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
   gap: 16px;
 }
 
