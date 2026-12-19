@@ -108,7 +108,7 @@ Atualizado em 19/12/2026, conferido no código. Usar este arquivo para ir marcan
 - [✅] Banners promocionais a cada 3 linhas, com campanhas em `src/data/campaigns.ts`
 - [✅] Sem preço em nenhum lugar do site (cards, produto, seleção, janela da loja, cupons): o grupo não trabalha com preços (19/12)
 - [✅] Categorias dos cards viraram badge fino (`CategoryBadge`); vitrine da loja voltou ao mosaico: "Seleção especial" com 4 cards e "Materiais" com 3 (um grande, dois menores), sem banner nem "Ver mais" entre seções; 18 + "Ver mais" fica só nas listas (19/12)
-- [✅] Chips de filtro (Todos, Planejados...) da aba Produtos/Serviços da loja ficam centralizados na mesma largura da grade de cards, no desktop (barra flutuante ou encostada) e no celular; com a barra lateral solta, o topo dela desce até o topo dos cards (altura dos chips medida em `FilterChipsRow`) (19/12)
+- [✅] Chips de filtro (Todos, Planejados...) da aba Produtos/Serviços da loja ficam centralizados na mesma largura da grade de cards, no desktop (barra flutuante ou encostada) e no celular; com a barra lateral solta, o topo dela desce até o topo do primeiro bloco de cards da aba (Vitrine: cards de categorias; Produtos e Serviços: grade de cards; Cupons, Dicas e Sobre: topo do conteúdo). A distância é medida por `AsideAlign` a partir do elemento com `data-aside-anchor` (19/12)
 - [✅] Documentos de QA e assets atualizados (em `docs/`, só no PC)
 
 ---

@@ -189,7 +189,7 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
             <h2 id="gps-categorias">Explore nossas soluções</h2>
           </div>
         </div>
-        <ul className="gpv-categories">
+        <ul className="gpv-categories" data-aside-anchor>
           {CATEGORIES.map(({ label, category, image, Icon }) => (
             <li key={label}>
               <a className="gpv-card gpv-category" href={productsHref} onClick={() => onCategory(category)}>

@@ -471,26 +471,36 @@ function readSidebarMode(): 'integrada' | 'flutuante' {
   }
 }
 
-/* Linha de chips de filtro acima dos cards. Publica a própria altura (mais o espaço até os cards)
-   em --gps-chips-h no .gps-body, para a barra lateral começar na mesma altura do topo dos cards. */
-function FilterChipsRow({ children, label }: { children: ReactNode; label: string }) {
-  const rowRef = useRef<HTMLDivElement>(null);
+/* A barra lateral da loja começa na mesma altura do primeiro bloco de cards da aba: o bloco leva
+   data-aside-anchor e este componente publica a distância até ele em --gps-aside-shift (no .gps-body).
+   Abas sem âncora (Cupons, Dicas, Sobre) ficam com 0: barra e conteúdo começam juntos. */
+function AsideAlign({ watch }: { watch: string }) {
+  const marker = useRef<HTMLSpanElement>(null);
   useLayoutEffect(() => {
-    const row = rowRef.current;
-    const body = row?.closest<HTMLElement>('.gps-body');
-    if (!row || !body) return undefined;
-    const publish = () => body.style.setProperty('--gps-chips-h', `${row.offsetHeight + 20}px`);
-    publish();
-    const observer = new ResizeObserver(publish);
-    observer.observe(row);
-    return () => {
-      observer.disconnect();
-      body.style.removeProperty('--gps-chips-h');
+    const grid = marker.current?.closest<HTMLElement>('.gps-main-grid');
+    const body = grid?.closest<HTMLElement>('.gps-body');
+    if (!grid || !body) return undefined;
+    const publish = () => {
+      const anchor = grid.querySelector<HTMLElement>('[data-aside-anchor]');
+      const start = grid.getBoundingClientRect().top + parseFloat(getComputedStyle(grid).paddingTop);
+      const shift = anchor ? Math.max(0, anchor.getBoundingClientRect().top - start) : 0;
+      body.style.setProperty('--gps-aside-shift', `${shift}px`);
     };
-  }, []);
-  return <div ref={rowRef} className="gps-filter-chips" role="group" aria-label={label}>{children}</div>;
+    publish();
+    const resize = new ResizeObserver(publish);
+    resize.observe(grid);
+    const mutation = new MutationObserver(publish);
+    mutation.observe(grid, { childList: true, subtree: true });
+    window.addEventListener('resize', publish);
+    return () => {
+      resize.disconnect();
+      mutation.disconnect();
+      window.removeEventListener('resize', publish);
+      body.style.removeProperty('--gps-aside-shift');
+    };
+  }, [watch]);
+  return <span ref={marker} hidden />;
 }
-
 function couponCodeOf(coupon: CouponRecord): string {
   const withCode = coupon as CouponRecord & { code?: string };
   return withCode.code || coupon.id;
@@ -1115,7 +1125,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
         {/* CONTEÚDO PRINCIPAL EM 2 COLUNAS */}
         <div className="gps-container gps-main-grid">
           {isCatalogTab && (
-            <FilterChipsRow label="Filtrar por categoria">
+            <div className="gps-filter-chips" role="group" aria-label="Filtrar por categoria">
               {categoryOptions.map((category) => {
                 const count = category === 'Todos'
                   ? allCatalogItems.length
@@ -1134,9 +1144,10 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                   </Button>
                 );
               })}
-            </FilterChipsRow>
+            </div>
           )}
 
+          <AsideAlign watch={activeTab} />
           <div className="gps-main-col">
             {activeTab === 'vitrine' && (
               <>
@@ -1179,7 +1190,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
             )}
 
             {isCatalogTab && (
-              <section className="gps-tab-panel" aria-labelledby="gps-produtos-heading">
+              <section className="gps-tab-panel" aria-labelledby="gps-produtos-heading" data-aside-anchor>
                 <h2 id="gps-produtos-heading" className="sr-only">Produtos e serviços</h2>
 
                 <PromoGrid placement="loja-perfil" className="gps-catalog-grid">
