@@ -193,9 +193,6 @@ button, input:where([type='button'], [type='reset'], [type='submit']), ::file-se
 .mt-6 {
   margin-top: calc(var(--spacing) * 6);
 }
-.mt-7 {
-  margin-top: calc(var(--spacing) * 7);
-}
 .mt-8 {
   margin-top: calc(var(--spacing) * 8);
 }
@@ -325,9 +322,6 @@ button, input:where([type='button'], [type='reset'], [type='submit']), ::file-se
   font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 }
-.text-\[8px\] {
-  font-size: 8px;
-}
 .leading-5 {
   --tw-leading: calc(var(--spacing) * 5);
   line-height: calc(var(--spacing) * 5);
@@ -359,9 +353,6 @@ button, input:where([type='button'], [type='reset'], [type='submit']), ::file-se
 }
 .text-yellow-300 {
   color: var(--color-yellow-300);
-}
-.underline {
-  text-decoration-line: underline;
 }
 .md\:grid-cols-2 {
   @media (width >= 48rem) {

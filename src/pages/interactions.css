@@ -157,18 +157,6 @@ html body .gpd-cat-card.is-active::after {
   line-height: 1;
 }
 
-html body .gpd-view-toggle button {
-  transition: transform .25s ease, border-color .25s ease, background-color .25s ease, color .25s ease;
-}
-
-html body .gpd-view-toggle button:hover {
-  transform: scale(1.07);
-}
-
-html body .gpd-view-toggle button:active {
-  transform: scale(.95);
-}
-
 /* ---------- Botões de ação dos cards ---------- */
 
 /*

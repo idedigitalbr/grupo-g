@@ -204,22 +204,6 @@
 
 /* ---------- Hero ---------- */
 
-.gpa-hero {
-  position: relative;
-  overflow: hidden;
-  background: var(--gpa-bg);
-}
-
-.gpa-hero-kicker {
-  display: block;
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: .24em;
-  text-transform: uppercase;
-  color: var(--gpa-gold);
-}
-
 .gpa-hero-chips {
   display: flex;
   flex-wrap: wrap;
@@ -526,20 +510,12 @@
   border-bottom: 1px solid #1C1915;
 }
 
-.gpa-tab-head {
-  margin-bottom: 24px;
-}
-
 .gpa-tab-copy {
   max-width: 620px;
   margin-top: 10px;
   color: #B9B2A6;
   font-size: 13px;
   line-height: 1.6;
-}
-
-.gpa-portfolio-body {
-  padding: 14px 16px 16px;
 }
 
 .gpa-portfolio-meta {
@@ -549,81 +525,6 @@
   font-weight: 700;
   letter-spacing: .14em;
   text-transform: uppercase;
-}
-
-.gpa-portfolio-body h3 {
-  margin-top: 6px;
-  color: #fff;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-.gpa-portfolio-body p {
-  margin-top: 6px;
-  color: #B9B2A6;
-  font-size: 12px;
-  line-height: 1.55;
-}
-
-.gpa-service-card {
-  border: 1px solid #231E18;
-  border-radius: 14px;
-  overflow: hidden;
-  background: #15120E;
-}
-
-.gpa-service-media {
-  height: 190px;
-  overflow: hidden;
-}
-
-.gpa-service-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.gpa-service-body {
-  padding: 16px 18px 18px;
-}
-
-.gpa-service-body h3 {
-  color: #fff;
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-.gpa-service-body p {
-  margin-top: 6px;
-  color: #B9B2A6;
-  font-size: 12px;
-  line-height: 1.55;
-}
-
-.gpa-service-body .gpa-btn-sm,
-.gpa-service-body .gpa-pill-outline {
-  margin-top: 14px;
-}
-
-.gpa-tip-body {
-  padding: 14px 16px 18px;
-}
-
-.gpa-tip-body h3 {
-  margin-top: 8px;
-  color: #fff;
-  font-size: 13.5px;
-  font-weight: 700;
-  line-height: 1.35;
-}
-
-.gpa-tip-body p {
-  margin-top: 6px;
-  color: #B9B2A6;
-  font-size: 12px;
-  line-height: 1.55;
 }
 
 .gpa-text-link {
@@ -639,13 +540,6 @@
 .gpa-text-link svg {
   width: 11px;
   height: 11px;
-}
-
-.gpa-panel {
-  padding: 24px 26px;
-  border: 1px solid #231E18;
-  border-radius: 14px;
-  background: #15120E;
 }
 
 .gpa-panel-text {

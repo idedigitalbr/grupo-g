@@ -269,15 +269,6 @@ html[data-theme='dark'] .gps-tab-link.is-active {
   border-bottom-color: var(--gps-primary);
 }
 
-html[data-theme='dark'] .gps-btn-dark {
-  border: 1px solid #2C2720;
-  background: #221E18;
-}
-
-html[data-theme='dark'] .gps-btn-dark:hover {
-  background: #2C261E;
-}
-
 html[data-theme='dark'] .gps-metrics-strip {
   background: rgba(29, 26, 21, .92);
 }
@@ -310,8 +301,7 @@ html[data-theme='dark'] .gpd-hero-search.is-light .gpd-hs-select select {
 }
 
 html[data-theme='dark'] .gpd-hero-search.is-light .gpd-hs-field input::placeholder,
-html[data-theme='dark'] .gpd-hero-search.is-light .gpd-hs-field > svg,
-html[data-theme='dark'] .gpd-hero-search.is-light .gpd-chevron {
+html[data-theme='dark'] .gpd-hero-search.is-light .gpd-hs-field > svg {
   color: #B9B2A6;
 }
 
@@ -346,9 +336,7 @@ html[data-theme='dark'] .gpd-cat-card.is-active .gpd-cat-icon {
 
 html[data-theme='dark'] .gpd-count,
 html[data-theme='dark'] .gpd-card-body h3,
-html[data-theme='dark'] .gpd-pro-rating,
-html[data-theme='dark'] .gpd-empty strong,
-html[data-theme='dark'] .gpd-page-arrow {
+html[data-theme='dark'] .gpd-empty strong {
   color: #F4F0E8;
 }
 
@@ -361,8 +349,6 @@ html[data-theme='dark'] .gpd-empty p {
 }
 
 html[data-theme='dark'] .gpd-card,
-html[data-theme='dark'] .gpd-view-toggle button,
-html[data-theme='dark'] .gpd-sort,
 html[data-theme='dark'] .gpd-loading,
 html[data-theme='dark'] .gpd-empty {
   border-color: #2C2720;
@@ -397,24 +383,6 @@ html[data-theme='dark'] .gpd-empty button:hover {
   color: #0E0D0B;
 }
 
-html[data-theme='dark'] .gpd-view-toggle button,
-html[data-theme='dark'] .gpd-sort select,
-html[data-theme='dark'] .gpd-page-btn {
-  color: #C4BCB0;
-}
-
-html[data-theme='dark'] .gpd-sort select option {
-  background: #171512;
-  color: #F4F0E8;
-}
-
-html[data-theme='dark'] .gpd-view-toggle button.is-active,
-html[data-theme='dark'] .gpd-page-btn.is-active {
-  background: #E5B842;
-  border-color: #E5B842;
-  color: #0E0D0B;
-}
-
 html[data-theme='dark'] .gpd-page-btn:hover:not(.is-active) {
   background: #1D1A15;
   border-color: #2C2720;
@@ -432,31 +400,25 @@ html[data-theme='dark'] .auth-form-wrap {
 }
 
 html[data-theme='dark'] .photo-card,
-html[data-theme='dark'] .soft-card,
 html[data-theme='dark'] .panel,
 html[data-theme='dark'] .kpi-card,
 html[data-theme='dark'] .benefit-card,
 html[data-theme='dark'] .event-card,
 html[data-theme='dark'] .project-card,
 html[data-theme='dark'] .filter-box,
-html[data-theme='dark'] .campaign-mini-card,
 html[data-theme='dark'] .monetization-card,
 html[data-theme='dark'] .roadmap-preview-card,
 html[data-theme='dark'] .store-switch-card,
 html[data-theme='dark'] .store-live-preview,
 html[data-theme='dark'] .banner-admin-card,
 html[data-theme='dark'] .track-card,
-html[data-theme='dark'] .detail-side,
 html[data-theme='dark'] .wizard-form,
-html[data-theme='dark'] .map-result-list,
 html[data-theme='dark'] .store-summary-strip > div,
 html[data-theme='dark'] .role-option,
 html[data-theme='dark'] .coupon-pass,
 html[data-theme='dark'] .mission-level,
 html[data-theme='dark'] .pg-quick a,
-html[data-theme='dark'] .pg-contact-card,
 html[data-theme='dark'] .segmented,
-html[data-theme='dark'] .view-toggle-btn,
 html[data-theme='dark'] .kanban-card,
 html[data-theme='dark'] .pg-kanban-card,
 html[data-theme='dark'] .value-light,
@@ -464,8 +426,7 @@ html[data-theme='dark'] .conversation-pane,
 html[data-theme='dark'] .chat-pane,
 html[data-theme='dark'] .chat-head,
 html[data-theme='dark'] .chat-compose-wrap,
-html[data-theme='dark'] .modal-card,
-html[data-theme='dark'] .modal-overlay .modal-card {
+html[data-theme='dark'] .modal-card {
   background: #171512;
   border-color: #2C2720;
   color: #F4F0E8;
@@ -476,9 +437,7 @@ html[data-theme='dark'] .pg-kanban-col,
 html[data-theme='dark'] .kanban-column-head span,
 html[data-theme='dark'] .pg-kanban-head span,
 html[data-theme='dark'] .detail-side-note,
-html[data-theme='dark'] .filter-note,
 html[data-theme='dark'] .empty-panel,
-html[data-theme='dark'] .empty-state,
 html[data-theme='dark'] .benefit-rule,
 html[data-theme='dark'] .track-note,
 html[data-theme='dark'] .pg-search-alternatives,
@@ -489,8 +448,7 @@ html[data-theme='dark'] .funnel-list > div,
 html[data-theme='dark'] .ranking-prize,
 html[data-theme='dark'] .chat-messages,
 html[data-theme='dark'] .chat-bubble:not(.mine),
-html[data-theme='dark'] .pg-coupon-code,
-html[data-theme='dark'] .pg-offer {
+html[data-theme='dark'] .pg-coupon-code {
   background: #1D1A15;
   border-color: #2C2720;
   color: #E8E1D5;
@@ -502,18 +460,15 @@ html[data-theme='dark'] .topbar {
 }
 
 html[data-theme='dark'] .topbar-search,
-html[data-theme='dark'] .search-input,
 html[data-theme='dark'] .input-control,
 html[data-theme='dark'] .chat-compose input,
-html[data-theme='dark'] .stage-select,
 html[data-theme='dark'] .nps-scale label span {
   background: #171512;
   border-color: #2C2720;
   color: #F4F0E8;
 }
 
-html[data-theme='dark'] .input-control option,
-html[data-theme='dark'] .stage-select option {
+html[data-theme='dark'] .input-control option {
   background: #171512;
   color: #F4F0E8;
 }
@@ -546,20 +501,17 @@ html[data-theme='dark'] .chip-neutral {
 }
 
 html[data-theme='dark'] .segmented a.selected,
-html[data-theme='dark'] .segmented button.selected,
-html[data-theme='dark'] .view-toggle-btn.active {
+html[data-theme='dark'] .segmented button.selected {
   background: #E5B842;
   border-color: #E5B842;
   color: #0E0D0B;
 }
 
 html[data-theme='dark'] .display-title,
-html[data-theme='dark'] .section-title,
 html[data-theme='dark'] .page-title,
 html[data-theme='dark'] .panel-title,
 html[data-theme='dark'] .photo-card h3,
 html[data-theme='dark'] .photo-card-body h3,
-html[data-theme='dark'] .pro-card-top h3,
 html[data-theme='dark'] .benefit-card h3,
 html[data-theme='dark'] .event-card h3,
 html[data-theme='dark'] .value-light h3,
@@ -587,11 +539,8 @@ html[data-theme='dark'] .breadcrumb a {
 
 html[data-theme='dark'] .section-kicker,
 html[data-theme='dark'] .eyebrow,
-html[data-theme='dark'] .card-foot a,
 html[data-theme='dark'] .text-link,
-html[data-theme='dark'] .filter-clear-btn,
 html[data-theme='dark'] .pg-quick svg,
-html[data-theme='dark'] .pg-contact-fact svg,
 html[data-theme='dark'] .pg-search-alternatives a {
   color: #E5B842;
 }
@@ -600,15 +549,12 @@ html[data-theme='dark'] .section-copy,
 html[data-theme='dark'] .static-copy,
 html[data-theme='dark'] .panel-subtitle,
 html[data-theme='dark'] .muted-line,
-html[data-theme='dark'] .pro-card-spec,
 html[data-theme='dark'] .data-table td,
 html[data-theme='dark'] .auth-form > p,
 html[data-theme='dark'] .auth-switch,
 html[data-theme='dark'] .demo-access button,
 html[data-theme='dark'] .pg-article p,
-html[data-theme='dark'] .pg-faq p,
-html[data-theme='dark'] .pg-contact-fact,
-html[data-theme='dark'] .filter-check {
+html[data-theme='dark'] .pg-faq p {
   color: #C4BCB0;
 }
 
@@ -617,8 +563,7 @@ html[data-theme='dark'] .data-table td,
 html[data-theme='dark'] .activity-row,
 html[data-theme='dark'] .quick-links > a,
 html[data-theme='dark'] .quick-links > button,
-html[data-theme='dark'] .pg-selection-row,
-html[data-theme='dark'] .photo-card .card-foot {
+html[data-theme='dark'] .pg-selection-row {
   border-color: #2C2720;
 }
 
@@ -631,7 +576,6 @@ html[data-theme='dark'] .conversation.active {
   background: rgba(229, 184, 66, .14);
 }
 
-html[data-theme='dark'] .bar-chart,
 html[data-theme='dark'] .chart-bars {
   border-bottom-color: #2C2720;
   background: repeating-linear-gradient(to bottom, transparent 0, transparent 43px, #231E18 44px);

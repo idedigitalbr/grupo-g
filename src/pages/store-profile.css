@@ -159,31 +159,7 @@
   background: rgba(229, 184, 66, 0.26);
 }
 
-.gps-btn-dark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  width: 100%;
-  min-height: 30px;
-  padding: 6px 10px;
-  border: 0;
-  border-radius: 9999px;
-  background: var(--gps-secondary);
-  color: var(--gps-on-secondary-muted);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 14px;
-  letter-spacing: 0.2px;
-  transition: background 150ms ease-out;
-}
-
-.gps-btn-dark:hover {
-  background: var(--gps-secondary-card);
-}
-
-.gps-btn-soft svg,
-.gps-btn-dark svg {
+.gps-btn-soft svg {
   width: 13px;
   height: 13px;
   flex: none;
@@ -575,121 +551,7 @@
 
 /* ---------- 1. Banner secundário + 4 diferenciais ---------- */
 
-.gps-feature-card {
-  background: var(--gps-surface-lowest);
-  border: 1px solid var(--gps-outline);
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 2px 8px rgba(14, 13, 11, 0.04);
-}
-
-.gps-feature-banner {
-  position: relative;
-  min-height: 164px;
-  padding: 20px 24px;
-  display: flex;
-  align-items: center;
-  background: var(--gps-secondary);
-}
-
-.gps-feature-banner img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
-.gps-feature-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(14, 13, 11, 0.95) 0%, rgba(14, 13, 11, 0.85) 52%, rgba(14, 13, 11, 0.28) 100%);
-}
-
-.gps-feature-copy {
-  position: relative;
-  z-index: 1;
-  max-width: 310px;
-}
-
-.gps-feature-copy h2 {
-  font-family: var(--gps-display);
-  font-size: 27px;
-  font-weight: 600;
-  line-height: 1.16;
-  letter-spacing: -0.25px;
-  color: #FFFFFF;
-  margin-bottom: 12px;
-}
-
-.gps-feature-copy h2 span {
-  font-weight: 400;
-}
-
-.gps-props-strip {
-  background: var(--gps-surface-low);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 0;
-  padding: 14px 8px;
-}
-
-@media (min-width: 640px) {
-  .gps-props-strip {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0;
-    padding: 14px 4px;
-  }
-}
-
-.gps-prop-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 0 8px;
-  gap: 5px;
-}
-
-@media (min-width: 640px) {
-  .gps-prop-item + .gps-prop-item {
-    border-left: 1px solid var(--gps-outline);
-  }
-}
-
-.gps-prop-item svg {
-  width: 22px;
-  height: 22px;
-  color: var(--gps-primary-deep);
-}
-
-.gps-prop-item span {
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 14px;
-  letter-spacing: 0.2px;
-  color: var(--gps-on-surface);
-}
-
 /* ---------- 2. Produtos e Serviços em Destaque ---------- */
-
-.gps-section-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.gps-section-head h2 {
-  font-family: var(--gps-display);
-  font-size: 21px;
-  font-weight: 600;
-  line-height: 26px;
-  letter-spacing: -0.15px;
-  color: var(--gps-on-surface);
-}
 
 .gps-link-all {
   display: inline-flex;
@@ -709,81 +571,6 @@
 .gps-link-all svg {
   width: 14px;
   height: 14px;
-}
-
-.gps-featured-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
-  align-items: stretch;
-}
-
-@media (min-width: 520px) {
-  .gps-featured-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 900px) {
-  .gps-featured-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-.gps-service-card {
-  background: var(--gps-surface-lowest);
-  border: 1px solid var(--gps-outline);
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 2px 6px rgba(14, 13, 11, 0.04);
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-
-.gps-service-photo {
-  display: block;
-  width: 100%;
-  height: 112px;
-  overflow: hidden;
-  background: var(--gps-surface-container);
-}
-
-.gps-service-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.gps-service-body {
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.gps-service-body h3 {
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 17px;
-  color: var(--gps-on-surface);
-}
-
-.gps-service-body h3 a:hover {
-  color: var(--gps-primary-deep);
-}
-
-.gps-service-body p {
-  margin-top: 4px;
-  margin-bottom: 10px;
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 15px;
-  color: var(--gps-on-surface-muted);
-}
-
-.gps-service-foot {
-  margin-top: auto;
 }
 
 /* ---------- 3. Cupons & Cashback ---------- */
@@ -1849,11 +1636,6 @@
   color: var(--gps-primary-deep);
   font-size: 11px;
   font-weight: 600;
-}
-
-.gps-coupon-valid {
-  font-size: 11.5px;
-  color: var(--gps-on-surface-muted);
 }
 
 .gps-coupon-card h3 {
