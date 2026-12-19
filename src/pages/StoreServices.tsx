@@ -1,6 +1,6 @@
 /* Aba "Serviços" da loja: uma abertura só ("Do material ao projeto" + "Como funciona", num cartão) no topo, depois o filtro por tipo de serviço
    (com título) e a lista de serviços no estilo do mosaico (foto grande com degradê), em ritmo de 11 cards: mosaico 1+2, linha de 3,
-   linha de 2 e linha de 3 menores. Abre com um ritmo e o "Ver mais" carrega o próximo. Fecha com a chamada para orçamento. */
+   linha de 2 e linha de 3 menores. Abre com um ritmo e o "Ver mais" carrega o próximo. */
 import type { ComponentType, CSSProperties } from 'react';
 import { useState } from 'react';
 import { ArrowRight, ClipboardList, FileText, PencilRuler, SquareCheckBig } from 'lucide-react';
@@ -74,8 +74,6 @@ function chunkByRhythm<T>(list: T[]) {
   }
   return chunks;
 }
-
-const photo = (id: string) => assetUrl(`assets/img/stitch/photo-${id}.webp`);
 
 type Props = {
   storeId: string;
@@ -178,16 +176,6 @@ export default function StoreServices({ storeId, items: catalog, onOpen }: Props
             </div>
           )))}
         {visible.length > limit && <LoadMoreButton onClick={more} />}
-      </section>
-
-      <section className="gpv-help gsv-cta" aria-labelledby="gsv-orcamento">
-        <img src={photo('10')} alt="" />
-        <h2 id="gsv-orcamento">Vamos conversar sobre o <em>seu projeto?</em></h2>
-        <p>Envie uma solicitação e receba uma proposta personalizada, de acordo com as suas necessidades.</p>
-        <Button variant="bare" type="button" className="gps-btn-gold" data-action="request-store-contact" data-id={storeId}>
-          <span>Solicitar orçamento</span>
-          <ArrowRight aria-hidden="true" />
-        </Button>
       </section>
     </>
   );
