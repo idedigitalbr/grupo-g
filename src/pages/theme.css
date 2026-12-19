@@ -399,6 +399,64 @@ html[data-theme='dark'] .auth-form-wrap {
   color: #F4F0E8;
 }
 
+/*
+ * `--plum` é a "tinta escura" do tema claro (texto de títulos, chips, abas ativas). No escuro ela
+ * ficava preta sobre fundo preto e o texto sumia; nas áreas de conteúdo ela vira a cor clara.
+ * Os blocos que usam `--plum` como FUNDO (heróis, selo, balão próprio do chat etc.) continuam escuros.
+ */
+html[data-theme='dark'] :is(.page-content, .topbar, .public-page, .modal-card, .auth-page) {
+  --plum: #F4F0E8;
+}
+
+/* O mesmo vale para `--secondary` (texto e ícones dos painéis), sem mexer nas páginas públicas. */
+html[data-theme='dark'] :is(.page-content, .topbar, .modal-card) {
+  --secondary: #F4F0E8;
+}
+
+html[data-theme='dark'] :is(.game-hero, .ranking-hero, .omni-banner, .feature-mini, .star-summary, .wizard-aside, .store-seal, .chat-bubble.mine, .badge-preview, .postlaunch-hero, .ide-promo, .feature-banner, .toast, .pill-dark, .pill-primary, .notification-button > span, .activity-icon, .map-pin, .nps-scale, .portfolio-filter.active) {
+  --plum: #0E0D0B;
+  --secondary: #0E0D0B;
+}
+
+/* Blocos claros que não tinham versão escura. */
+html[data-theme='dark'] :is(.store-context-strip, .omni-strip, .portfolio-card, .portfolio-filter:not(.active)) {
+  background: #171512;
+  border-color: #2C2720;
+  color: #F4F0E8;
+}
+
+html[data-theme='dark'] .portfolio-year,
+html[data-theme='dark'] .project-image > span,
+html[data-theme='dark'] .conversation.active .conversation-initials {
+  background: #242019;
+  color: #F4F0E8;
+}
+
+html[data-theme='dark'] .notification-button svg {
+  color: #F4F0E8;
+}
+
+html[data-theme='dark'] .kpi-icon.tone-plum {
+  background: #242019;
+}
+
+html[data-theme='dark'] .store-tip p,
+html[data-theme='dark'] .omni-strip p {
+  color: #C4BCB0;
+}
+
+html[data-theme='dark'] .governance-alert {
+  color: #F0D58A;
+}
+
+html[data-theme='dark'] .governance-alert strong {
+  color: #F4D16B;
+}
+
+html[data-theme='dark'] .governance-alert p {
+  color: #D8CBA3;
+}
+
 html[data-theme='dark'] .photo-card,
 html[data-theme='dark'] .panel,
 html[data-theme='dark'] .kpi-card,

@@ -69,6 +69,8 @@ Detalhes em `DESIGN.md`.
 - Hover padrão em todos os cards e blocos.
 - **19/12, sem preço e badges:** removidos preços e "Sob consulta" do catálogo, produto, seleção, janela da loja e cupons. Categorias dos cards viraram `CategoryBadge`. Na vitrine da loja, "Seleção especial" e "Materiais" têm 24 itens de demonstração, 18 de início e "Ver mais"; "Saber mais" só aparece no hover (`interactions.css`). Os materiais agora são grade de 3 colunas (não mais mosaico). Ficaram de fora, por serem valores de negócio e não preço de produto: faixa de investimento do briefing do cliente, valor estimado do CRM e valor da compra do comprovante de pontos; e o `price` do `appStore`/`marketplaceService` (camada antiga, só usada em testes).
 
+- **19/12, varredura geral (todas as rotas e painéis, claro, escuro e 390px):** sem erro de console, sem estouro lateral e sem botão morto. Achado e corrigido: no modo escuro dos painéis, títulos, chips, abas ativas, botões dourados e ícones saíam em preto sobre preto, porque `--plum` e `--secondary` são a "tinta escura" do tema claro. Em `src/pages/theme.css` as duas variáveis viram a cor clara dentro de `.page-content`, `.topbar` e `.modal-card`, e os blocos que usam a variável como FUNDO (heróis, `.pill-primary`, `.activity-icon` etc.) ficam fixados no escuro. Bloco claro novo no painel: se aparecer texto sumido no escuro, entrar na lista de "pinados" ou ganhar fundo escuro em `theme.css`.
+
 ## 5. Testes e publicação (estado no fim do dia)
 
 | Verificação | Situação |
