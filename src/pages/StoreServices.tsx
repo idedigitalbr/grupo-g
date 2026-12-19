@@ -1,5 +1,5 @@
-/* Aba "Serviços" da loja: banner "Do material ao projeto" + mosaico de destaques no topo,
-   depois "Como funciona", filtro por tipo de serviço, lista detalhada (3 cards + "Ver mais") e chamada para orçamento. */
+/* Aba "Serviços" da loja: banner "Do material ao projeto", "Como funciona" e mosaico de destaques no topo,
+   depois filtro por tipo de serviço, lista detalhada (3 cards + "Ver mais") e chamada para orçamento. */
 import type { ComponentType } from 'react';
 import { useState } from 'react';
 import {
@@ -129,6 +129,22 @@ export default function StoreServices({ storeId, items, onOpen }: Props) {
           </ul>
         </section>
 
+        <section className="gpv-card gsv-steps" aria-labelledby="gsv-como">
+          <div className="gsv-steps-head">
+            <p className="gpv-kicker">Passo a passo</p>
+            <h2 id="gsv-como">Como funciona</h2>
+          </div>
+          <ol>
+            {STEPS.map(({ Icon, title, text }, index) => (
+              <li key={title}>
+                <span className="gsv-step-icon"><Icon aria-hidden /></span>
+                <strong>{index + 1}. {title}</strong>
+                <span>{text}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+
         <div className="gpv-mosaic">
           {FEATURED.map(([eyebrow, title, text, image]) => (
             <Button variant="bare"
@@ -150,21 +166,6 @@ export default function StoreServices({ storeId, items, onOpen }: Props) {
         </div>
       </div>
 
-      <section className="gpv-card gsv-steps" aria-labelledby="gsv-como">
-        <div className="gsv-steps-head">
-          <p className="gpv-kicker">Passo a passo</p>
-          <h2 id="gsv-como">Como funciona</h2>
-        </div>
-        <ol>
-          {STEPS.map(({ Icon, title, text }, index) => (
-            <li key={title}>
-              <span className="gsv-step-icon"><Icon aria-hidden /></span>
-              <strong>{index + 1}. {title}</strong>
-              <span>{text}</span>
-            </li>
-          ))}
-        </ol>
-      </section>
 
       <div className="gps-filter-chips" role="group" aria-label="Filtrar por tipo de serviço">
         {types.map((name) => {
@@ -217,7 +218,6 @@ export default function StoreServices({ storeId, items, onOpen }: Props) {
         </PromoGrid>
         {visible.length > limit && <LoadMoreButton onClick={more} />}
       </section>
-
 
       <section className="gpv-help gsv-cta" aria-labelledby="gsv-orcamento">
         <img src={photo('10')} alt="" />
