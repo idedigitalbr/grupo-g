@@ -281,11 +281,11 @@ Detalhes em `docs/PENDENCIAS-PARA-VALIDACAO.md`.
 
 ## Em andamento: layout da loja no perfil do arquiteto (19/12, pausado)
 
-Pedido do cliente: no perfil do arquiteto (`src/pages/ProfessionalProfilePage.tsx`), o **rodapé, header, topo e o banner** que já fizemos **ficam fixos** (iguais no claro e no escuro). Só o **conteúdo** muda: trazer o mesmo layout aprovado da loja (**Vitrine, Produtos, Serviços, Cupons, Dicas e Sobre**) e substituir o que está lá hoje, só adaptando o texto (loja → profissional/escritório). Diferença: **sem a sidebar da direita**, conteúdo em largura livre.
+Pedido do cliente: no perfil do arquiteto (`src/pages/ProfessionalProfilePage.tsx`), o **rodapé, header, topo e o banner** que já fizemos **ficam fixos** (iguais no claro e no escuro). Só o **conteúdo** muda: trazer o mesmo layout aprovado da loja (**Vitrine, Produtos, Serviços, Cupons, Dicas e Sobre**) e substituir o que está lá hoje, só adaptando o texto (loja → profissional/escritório). O perfil do arquiteto já não tem sidebar (é one page): manter assim, sem trazer a sidebar da loja.
 
 - [x] Componentes da loja aceitam modo "profissional" (sem quebrar a loja; `tsc` passando): `DetailViews.tsx` (props `contact` e `owner`), `StoreCardModal.tsx` (repassa `contact`/`owner`), `StoreServices.tsx` (`getType`, `showSteps`, `label`, `detailKind`), `StoreVitrine.tsx` (textos do tour parametrizados, "Tour pelo escritório")
 - [ ] Usar `StoreVitrine`, `StoreProducts`/produtos, `StoreServices`, cupons (ticket novo), dicas e a aba Sobre nova dentro de `ProfessionalProfilePage.tsx`, sem sidebar
-- [ ] Ajustar CSS (`professional-profile.css`) para largura total sem a coluna da direita
+- [ ] Não trazer a sidebar da loja (o perfil já é one page, sem sidebar)
 - [ ] Conferir claro/escuro, mobile e o modal de detalhe com textos "o profissional"
 - [ ] Atualizar `CHANGELOG.md`, deploy e validar no GitHub Pages
 
