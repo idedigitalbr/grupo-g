@@ -4,6 +4,9 @@ import { Button } from './ui/button';
 import { CouponValidity } from './CouponValidity';
 import './coupon-ticket.css';
 
+/** Cupons abrem com 8 (4 linhas de 2 colunas) e o "Ver mais" carrega mais 8; exceção pedida à regra de 18. */
+export const COUPON_PAGE_SIZE = 8;
+
 /** Códigos como SOBMEDIDA10 ou BONT05G carregam o percentual; acima de 25 é tratado como número de série. */
 function codePercent(code: string) {
   const match = /(?<!\d)(\d{1,2})(?!\d)/.exec(code);

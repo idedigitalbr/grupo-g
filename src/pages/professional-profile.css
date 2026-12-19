@@ -990,7 +990,7 @@
 .gpa-about-content .gpa-btn-ghost { margin-top: 18px; }
 
 /* Cupons: formato ticket */
-.gpa-coupon-tickets { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); gap: 16px; }
+.gpa-coupon-tickets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 
 @media (max-width: 900px) {
   .gpa-services-layout { grid-template-columns: 1fr; }
@@ -1123,4 +1123,8 @@ html body .gpd-pro-hero .gpd-pro-btn::after {
 
 html body .gpd-pro-hero .gpd-card-body > * {
   flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .gpa-coupon-tickets { grid-template-columns: minmax(0, 1fr); }
 }

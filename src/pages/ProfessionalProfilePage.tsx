@@ -4,7 +4,7 @@ import PublicLayout from './PublicLayout';
 import { photoUrl, tips } from './TipsPage';
 import { assetUrl, useDemoData, type PortfolioRecord, type ProfessionalRecord } from './useDemoData';
 import ctaArt from '../assets/professional/cta-art.webp';
-import { CouponTicket } from '../components/CouponTicket';
+import { CouponTicket, COUPON_PAGE_SIZE } from '../components/CouponTicket';
 import { EXTRA_COUPONS, EXTRA_PROJECTS, EXTRA_SERVICES } from '../data/professionalDemo';
 import { LoadMoreButton, useListLimit } from './LoadMore';
 import ProfessionalCard from '../components/ProfessionalCard';
@@ -152,7 +152,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
   const knownTab = TABS.some((item) => item.slug === tab) || tab === 'cupons';
   const activeTab = knownTab ? tab : 'vitrine';
   const servicesLimit = useListLimit(id);
-  const couponsLimit = useListLimit(id);
+  const couponsLimit = useListLimit(id, COUPON_PAGE_SIZE);
   const projectsLimit = useListLimit(`${id}|${tab}`);
   const tipsLimit = useListLimit(id);
 

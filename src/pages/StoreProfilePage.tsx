@@ -11,7 +11,7 @@ import StoreServices, { ServiceChips } from './StoreServices';
 import StoreCardModal, { type CardDetail } from './StoreCardModal';
 import { PanelRight } from 'lucide-react';
 import { reviewsLabel, storeRatingOf } from '../lib/storeRating';
-import { CouponTicket } from '../components/CouponTicket';
+import { CouponTicket, COUPON_PAGE_SIZE } from '../components/CouponTicket';
 import './store-profile.css';
 import { Input } from '@/components/ui/input';
 
@@ -864,7 +864,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
   const [serviceType, setServiceType] = useState('Todos');
   const catalogLimit = useListLimit(`${id}|${tab}|${selectedCategory}`);
   const tipsLimit = useListLimit(id);
-  const couponsLimit = useListLimit(id);
+  const couponsLimit = useListLimit(id, COUPON_PAGE_SIZE);
   const [copiedCode, setCopiedCode] = useState('');
   const [cashbackActive, setCashbackActive] = useState(false);
   const [sidebarMode, setSidebarMode] = useState(readSidebarMode);
