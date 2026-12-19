@@ -1154,13 +1154,13 @@ html body .gpd-pro-hero .gpd-card-body > * {
   .gpa-coupon-tickets { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Conteúdo com o layout da loja: mesma largura do topo e das abas do perfil (não os 1240px da loja) */
+/* Conteúdo com o layout da loja: mesma largura do topo e das abas do perfil e do banner "Vamos conversar" (942px), não os 1240px da loja */
 .gpa-shop .gps-container {
-  width: min(940px, calc(100% - 34px));
+  width: min(942px, calc(100% - 34px));
 }
 
 @media (min-width: 640px) {
   .gpa-shop .gps-container {
-    width: min(940px, calc(100% - 48px));
+    width: min(942px, calc(100% - 48px));
   }
 }
