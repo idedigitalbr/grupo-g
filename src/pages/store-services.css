@@ -98,19 +98,26 @@
 .gps-page .gsv-list-wrap {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
   container-type: inline-size;
   container-name: gsvl;
+}
+
+.gps-page .gsv-list-wrap .gpv-mosaic {
+  gap: 16px;
+  grid-auto-rows: 175px;
 }
 
 .gps-page .gsv-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
+  gap: 16px;
 }
 
+/* proporção do cartão de referência (2 largos em cima, 3 embaixo), um pouco mais alta para o texto respirar */
 .gps-page .gsv-grid > .gpv-material {
-  height: 200px;
+  height: auto;
+  aspect-ratio: 1.3 / 1;
 }
 
 @container gsvl (min-width: 560px) {
@@ -118,32 +125,83 @@
     grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
   }
 
-  .gps-page .gsv-grid.is-medium > .gpv-material {
-    height: 230px;
+  .gps-page .gsv-grid > .gpv-material {
+    aspect-ratio: 1.25 / 1;
   }
 
   .gps-page .gsv-grid.is-wide > .gpv-material {
-    height: 260px;
-  }
-
-  .gps-page .gsv-grid.is-small > .gpv-material {
-    height: 215px;
+    aspect-ratio: 1.85 / 1;
   }
 }
 
-/* linha de 2 grandes: título maior */
-.gps-page .gsv-grid.is-wide .gpv-material-copy strong {
+/* ---------- Cartão de foto limpa: só o título tem destaque ---------- */
+
+.gps-page .gsv-list-wrap .gpv-material {
+  border-radius: 22px;
+  box-shadow: 0 14px 30px rgba(14, 13, 11, 0.28);
+}
+
+/* degradê suave só na base, para o texto ler sem escurecer a foto */
+.gps-page .gsv-list-wrap .gpv-material::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  height: 62%;
+  background: linear-gradient(180deg, transparent, rgba(10, 9, 7, 0.82));
+  pointer-events: none;
+}
+
+.gps-page .gsv-list-wrap .gpv-material-copy {
+  z-index: 2;
+  gap: 5px;
+  padding: 0 70px 22px 24px;
+  background: none;
+}
+
+.gps-page .gsv-list-wrap .gpv-material-copy strong {
   font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #FFFFFF;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
 }
 
+.gps-page .gsv-grid.is-wide .gpv-material-copy strong {
+  font-size: 20px;
+}
+
+/* tudo o que não é título fica secundário: menor e de cor suave */
 .gps-page .gsv-list-wrap .gpv-material-copy > span:last-child {
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  line-height: 1.35;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.68);
 }
 
+html body .gps-page .gsv-list-wrap .chip.chip-category[data-tone='photo'] {
+  height: 16px;
+  padding: 0 7px;
+  border-color: rgba(255, 255, 255, 0.26);
+  background: rgba(14, 13, 11, 0.28);
+  color: rgba(255, 255, 255, 0.66);
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.gps-page .gsv-list-wrap .gpv-material-go {
+  z-index: 2;
+  right: 20px;
+  bottom: 20px;
+  width: 38px;
+  height: 38px;
+  border-color: rgba(255, 255, 255, 0.85);
+  background: rgba(14, 13, 11, 0.18);
+}
 /* ---------- Como funciona ---------- */
 
 .gps-page .gsv-steps {
