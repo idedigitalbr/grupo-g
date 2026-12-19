@@ -30,7 +30,7 @@ function quoteItems(data: DemoSnapshot | null): DrawerItem[] {
     const product = data.products.find((item) => item.id === id);
     if (!product) return [];
     const store = data.stores.find((item) => item.id === product.store);
-    return [{ id, name: product.name, detail: `${store?.name || 'Loja parceira'} · Sob consulta`, img: product.img, href: `#/produto/${id}` }];
+    return [{ id, name: product.name, detail: store?.name || 'Loja parceira', img: product.img, href: `#/produto/${id}` }];
   });
 }
 

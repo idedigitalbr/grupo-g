@@ -11,6 +11,7 @@ const badgeVariants = cva("chip", {
       warning: "chip-warning",
       danger: "chip-danger",
       blue: "chip-blue",
+      category: "chip-category",
     },
   },
   defaultVariants: { variant: "neutral" },

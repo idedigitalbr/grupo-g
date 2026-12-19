@@ -225,7 +225,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
     </>
   ) : activeTab === 'produtos' ? (
     <>
-      <TabHeading kicker="SERVIÇOS" title="Serviços oferecidos" copy="Serviços ilustrativos · condições e disponibilidade sob consulta." />
+      <TabHeading kicker="SERVIÇOS" title="Serviços oferecidos" copy="Serviços ilustrativos · fale com o profissional para saber mais." />
       <div className="gpa-services-layout">
         <div>
         <PromoGrid placement="profissional-perfil" as="ul" className="gpa-service-list">
@@ -253,7 +253,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
             <li><strong>3. Execução</strong><span>Acompanhamento do projeto até a entrega.</span></li>
           </ol>
           <Button variant="bare" className="gpa-btn-gold" type="button" data-action="request-professional" data-id={professional.id}>Solicitar orçamento <ArrowRightIcon /></Button>
-          <p className="gpa-aside-note">Perfil demonstrativo · valores sob consulta.</p>
+          <p className="gpa-aside-note">Perfil demonstrativo.</p>
         </aside>
       </div>
     </>

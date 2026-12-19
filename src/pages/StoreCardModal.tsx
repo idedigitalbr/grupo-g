@@ -4,13 +4,13 @@ import { Dialog as DialogPrimitive } from 'radix-ui';
 import { Dialog, DialogClose, DialogDescription, DialogTitle } from '../components/ui/dialog';
 import './store-card-modal.css';
 import { Button } from '@/components/ui/button';
+import CategoryBadge from '../components/CategoryBadge';
 
 export type CardDetail = {
   image: string;
   eyebrow: string;
   title: string;
   text: string;
-  price?: string;
   /** produto cadastrado: permite juntar à seleção de orçamento */
   productId?: string;
 };
@@ -34,10 +34,9 @@ export default function StoreCardModal({ detail, storeId, selection, onClose }: 
             <DialogClose className="gcm-close" aria-label="Fechar"><X aria-hidden="true" /></DialogClose>
             <img className="gcm-photo" src={detail.image} alt={detail.title} />
             <div className="gcm-body">
-              <p className="gcm-kicker">{detail.eyebrow}</p>
+              <CategoryBadge>{detail.eyebrow}</CategoryBadge>
               <DialogTitle className="gcm-title">{detail.title}</DialogTitle>
               <DialogDescription className="gcm-text">{detail.text}</DialogDescription>
-              {detail.price && <strong className="gcm-price">{detail.price}</strong>}
               <div className="gcm-actions">
                 <Button variant="bare" type="button" className="gcm-gold" data-action="request-store-contact" data-id={storeId} onClick={onClose}>
                   <span>Solicitar orçamento</span>

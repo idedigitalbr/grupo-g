@@ -1,0 +1,38 @@
+/* Badge de categoria dos cards: pílula fina, sem peso, no tom dourado do tema. */
+
+html body .chip.chip-category {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  height: 18px;
+  padding: 0 8px;
+  border: 1px solid color-mix(in srgb, #B8901F 45%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, #E5B842 14%, transparent);
+  color: #6B4F0A;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html[data-theme='dark'] body .chip.chip-category {
+  border-color: rgba(229, 184, 66, 0.4);
+  background: rgba(229, 184, 66, 0.1);
+  color: #E5B842;
+}
+
+/* sobre foto escura (materiais) */
+html body .chip.chip-category[data-tone='photo'] {
+  border-color: rgba(229, 184, 66, 0.55);
+  background: rgba(14, 13, 11, 0.45);
+  color: #F2CB5C;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}

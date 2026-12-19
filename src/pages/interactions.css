@@ -177,13 +177,13 @@ html body .gpd-view-toggle button:active {
  * O espaço é reservado, para o card não pular.
  */
 @media (hover: hover) and (pointer: fine) {
-  html body :is(.gpd-card .gpd-card-btn, .pg-card-actions, .benefit-card-body > button, .gps-catalog-actions, .gps-service-foot) {
+  html body :is(.gpd-card .gpd-card-btn, .pg-card-actions, .benefit-card-body > button, .gps-catalog-actions, .gps-service-foot, .gpv-product .gps-btn-soft) {
     opacity: 0;
     transform: translateY(8px);
     transition: opacity .3s ease, transform .3s cubic-bezier(.2, .85, .25, 1), background-color .2s ease, border-color .2s ease, color .2s ease;
   }
 
-  html body :is(.gpd-card, .photo-card, .benefit-card, .gps-catalog-card, .gps-service-card):is(:hover, :focus-within) :is(.gpd-card-btn, .pg-card-actions, .benefit-card-body > button, .gps-catalog-actions, .gps-service-foot),
+  html body :is(.gpd-card, .photo-card, .benefit-card, .gps-catalog-card, .gps-service-card, .gpv-product):is(:hover, :focus-within) :is(.gpd-card-btn, .pg-card-actions, .benefit-card-body > button, .gps-catalog-actions, .gps-service-foot, .gpv-product .gps-btn-soft),
   /* item já marcado continua à mostra */
   html body :is(.pg-card-actions, .gps-catalog-actions):has([aria-pressed='true']) {
     opacity: 1;
@@ -192,7 +192,7 @@ html body .gpd-view-toggle button:active {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html body :is(.gpd-cat-card, .gpd-view-toggle button, .gpd-card-btn, .pg-card-actions, .benefit-card-body > button, .gps-catalog-actions, .gps-service-foot, .gpd-hs-field, .gpd-dark-input) {
+  html body :is(.gpd-cat-card, .gpd-view-toggle button, .gpd-card-btn, .pg-card-actions, .benefit-card-body > button, .gps-catalog-actions, .gps-service-foot, .gpv-product .gps-btn-soft, .gpd-hs-field, .gpd-dark-input) {
     transition: none !important;
   }
 

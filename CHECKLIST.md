@@ -105,6 +105,8 @@ Atualizado em 19/12/2026, conferido no código. Usar este arquivo para ir marcan
 - [✅] Nomes "Legacy" saíram do código: `useLegacyData` virou `useDemoData` (`src/pages/useDemoData.ts`) e os tipos viraram `StoreRecord`, `ProfessionalRecord` etc.
 - [✅] Destaque de hover e foco em todos os cards e blocos clicáveis
 - [✅] Banners promocionais a cada 3 linhas, com campanhas em `src/data/campaigns.ts`
+- [✅] Sem preço em nenhum lugar do site (cards, produto, seleção, janela da loja, cupons): o grupo não trabalha com preços (19/12)
+- [✅] Categorias dos cards viraram badge fino (`CategoryBadge`); "Seleção especial" e "Materiais" da loja com 18 cards e "Ver mais" (19/12)
 - [✅] Documentos de QA e assets atualizados (em `docs/`, só no PC)
 
 ---

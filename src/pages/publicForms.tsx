@@ -49,7 +49,7 @@ export function registerQuote(engine: Engine, data: { name: string; contact: str
     const own = items.filter((item) => item.store === store);
     const id = `ORC-${Date.now()}-${index}`;
     state.quoteRequests.unshift({ id, store, items: own.map((item) => item.id), date: new Date().toLocaleDateString('pt-BR') });
-    state.leads.unshift({ id, name: data.name, contact: data.contact, detail: `${own.map((item) => item.name).join(', ')} — ${data.message}`, value: 'Sob consulta', stage: 'Novo contato', store });
+    state.leads.unshift({ id, name: data.name, contact: data.contact, detail: `${own.map((item) => item.name).join(', ')} — ${data.message}`, value: '—', stage: 'Novo contato', store });
     engine.addAudit(`Solicitação ${id}`, 'Orçamentos');
   });
   state.quoteSelection = [];

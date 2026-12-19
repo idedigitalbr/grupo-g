@@ -5,6 +5,7 @@ import { photoUrl, tips } from './TipsPage';
 import { assetUrl, useDemoData, type CouponRecord, type ProductRecord, type StoreRecord } from './useDemoData';
 import { LoadMoreButton, useListLimit } from './LoadMore';
 import PromoGrid from '../components/PromoGrid';
+import CategoryBadge from '../components/CategoryBadge';
 import { Button } from '../components/ui/button';
 import StoreVitrine from './StoreVitrine';
 import StoreCardModal, { type CardDetail } from './StoreCardModal';
@@ -362,7 +363,7 @@ function dateFromToday(days: number) {
 
 const EXTRA_COUPON_SEEDS: [string, string, string][] = [
   ['Relâmpago', '15% OFF em Porcelanatos', 'Linha de grandes formatos em estoque, retirada ou entrega agendada.'],
-  ['Últimos dias', 'Frete grátis na região', 'Pedidos acima de R$ 2.000 com entrega em Belém e Ananindeua.'],
+  ['Últimos dias', 'Frete grátis na região', 'Entrega em Belém e Ananindeua nos pedidos elegíveis.'],
   ['Iluminação', '12% OFF em Luminárias', 'Pendentes, perfis de LED e arandelas selecionados pela curadoria.'],
   ['Metais', '8% OFF em Metais Sanitários', 'Torneiras, misturadores e duchas das linhas premium.'],
   ['Revestimentos', 'Amostra grátis de revestimento', 'Até 3 amostras por projeto para aprovação com o cliente.'],
@@ -373,12 +374,12 @@ const EXTRA_COUPON_SEEDS: [string, string, string][] = [
   ['Cozinha', 'Cuba gourmet com 6% OFF', 'Cubas em inox e granito para bancadas planejadas.'],
   ['Área externa', '11% OFF em Deck e Pergolado', 'Materiais para áreas externas, varandas e piscinas.'],
   ['Pintura', '5% OFF em Tintas Premium', 'Tintas acrílicas e texturas em cores da paleta da estação.'],
-  ['Primeira compra', 'R$ 150 OFF na primeira compra', 'Válido para compras acima de R$ 1.500 em qualquer categoria.'],
+  ['Primeira compra', 'Desconto na primeira compra', 'Válido para a primeira compra em qualquer categoria.'],
   ['Projeto', 'Visita técnica gratuita', 'Medição e orientação técnica para obras na região metropolitana.'],
   ['Têxteis', '10% OFF em Cortinas e Persianas', 'Tecidos, persianas rolô e motorização sob medida.'],
   ['Decoração', '8% OFF em Objetos de Decor', 'Vasos, quadros e peças assinadas da vitrine.'],
   ['Clube G+', 'Cashback em dobro no fim de semana', 'Compras de sexta a domingo acumulam cashback em dobro.'],
-  ['Atacado', '14% OFF para obras grandes', 'Pedidos para obras acima de 200 m² com o mesmo cronograma.'],
+  ['Atacado', '14% OFF para obras grandes', 'Pedidos para obras de grande porte com o mesmo cronograma.'],
   ['Mármore', '9% OFF em Pedras Naturais', 'Mármores, granitos e quartzitos para bancadas e escadas.'],
   ['Aniversário', 'Mês do cliente: 6% OFF', 'Desconto extra para clientes no mês do aniversário.'],
 ];
@@ -934,7 +935,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
       id: item.id,
       title: item.name,
       category: item.category,
-      description: item.description || `${item.category} com atendimento sob consulta pela loja ${store.name}.`,
+      description: item.description || `${item.category} com atendimento pela loja ${store.name}.`,
       image: item.img,
       realProduct: item,
     })),
@@ -949,7 +950,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
       id: `${store.id}-demo-${index}`,
       title: item.title,
       category: item.category,
-      description: `${item.description} Atendimento sob consulta pela loja ${store.name}.`,
+      description: `${item.description} Atendimento pela loja ${store.name}.`,
       image: `assets/img/stitch/photo-${item.photo}.webp`,
     })),
   ];
@@ -1176,7 +1177,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                     const selected = real ? data.quoteSelection.includes(real.id) : false;
                     const compared = real ? data.compareItems.includes(real.id) : false;
                     const open = () => setDetail({
-                      image: assetUrl(item.image), eyebrow: `${item.category} · Sob consulta`, title: item.title,
+                      image: assetUrl(item.image), eyebrow: item.category, title: item.title,
                       text: item.description, productId: real?.id,
                     });
                     return (
@@ -1190,7 +1191,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                         </Button>
 
                         <div className="gps-catalog-body">
-                          <span className="gps-catalog-eyebrow">{item.category} · Sob consulta</span>
+                          <CategoryBadge>{item.category}</CategoryBadge>
                           <h3><Button variant="bare" type="button" className="gps-title-btn" aria-haspopup="dialog" onClick={open}>{item.title}</Button></h3>
                           <p className="gps-catalog-desc">{item.description}</p>
                           <div className="gps-catalog-actions">

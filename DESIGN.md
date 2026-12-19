@@ -56,6 +56,8 @@ Usar HTML semântico, rótulos, alt, estados de foco e botão com ação identif
 - **Header:** sempre escuro nos dois temas; só a home é transparente sobre o vídeo. Some ao rolar para baixo.
 - **Mega menu:** só no clique, modal centralizado, animação fluida, X no canto, fundo bem escuro com blur.
 - **Hover:** cresce no lugar, borda dourada e sombra, igual no foco por teclado (`src/pages/card-glow.css`, classes `.gp-hover` e `.gp-hover-wide`). Painéis e formulários ficam de fora.
+- **Sem preço:** a plataforma não mostra preço, "Sob consulta" nem valor em lugar nenhum; a negociação é direta com a loja. Cupons só em percentual ou benefício.
+- **Categoria nos cards:** sempre em `CategoryBadge` (`src/components/CategoryBadge.tsx`), pílula fina de 18px; sobre foto escura usa `onPhoto`. Nunca texto solto em amarelo.
 - **Respiro dos cards:** `src/card-padding.css`.
 - **Arquitetos:** card preto nos dois temas; ao abrir o perfil, o card vira o topo da página.
 - **Lojas:** cards horizontais em 2 colunas, com selo e tags.

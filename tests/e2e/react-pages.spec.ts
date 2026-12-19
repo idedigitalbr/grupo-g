@@ -557,7 +557,14 @@ test('página da loja segue o layout da vitrine do print em desktop e celular', 
     await expect(page.getByRole('heading', { name, level: 2 })).toBeVisible();
   }
   await expect(page.locator('.gpv-category')).toHaveCount(4);
-  await expect(page.locator('.gpv-product')).toHaveCount(4);
+  // 18 cards de início e "Ver mais" nas duas seções; nada de preço; categoria em badge
+  await expect(page.locator('.gpv-product')).toHaveCount(18);
+  await expect(page.locator('.gpv-material')).toHaveCount(18);
+  await expect(page.locator('.gpv-product .chip-category').first()).toBeVisible();
+  await expect(page.locator('.gps-page')).not.toContainText(/R\$|Sob consulta/);
+  await expect(page.locator('.gpv-product .gps-btn-soft').first()).toHaveCSS('opacity', '0');
+  await page.getByRole('button', { name: 'Ver mais' }).first().click();
+  await expect(page.locator('.gpv-product')).toHaveCount(24);
 
   // Barra lateral: alterna entre integrada e flutuante e guarda a escolha
   const toggle = page.getByRole('button', { name: 'Barra lateral integrada' });

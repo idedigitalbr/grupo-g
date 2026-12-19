@@ -66,6 +66,7 @@ Detalhes em `DESIGN.md`.
 - Arquitetos em lista escura (preta).
 - **Arquiteto one page**: o card do diretório virou o topo do perfil (preto nos dois temas); ao clicar em "Ver perfil" ele sobe crescendo até o topo (`src/components/ProfessionalCard.tsx`, `cardFlight.ts`). Falta a pessoa ver a animação.
 - Hover padrão em todos os cards e blocos.
+- **19/12, sem preço e badges:** removidos preços e "Sob consulta" do catálogo, produto, seleção, janela da loja e cupons. Categorias dos cards viraram `CategoryBadge`. Na vitrine da loja, "Seleção especial" e "Materiais" têm 24 itens de demonstração, 18 de início e "Ver mais"; "Saber mais" só aparece no hover (`interactions.css`). Os materiais agora são grade de 3 colunas (não mais mosaico). Ficaram de fora, por serem valores de negócio e não preço de produto: faixa de investimento do briefing do cliente, valor estimado do CRM e valor da compra do comprovante de pontos; e o `price` do `appStore`/`marketplaceService` (camada antiga, só usada em testes).
 
 ## 5. Testes e publicação (estado no fim do dia)
 
@@ -83,7 +84,7 @@ Detalhes em `DESIGN.md`.
 ## 6. Cards da loja em modal (feito)
 
 - Os cards da loja (Seleção especial, materiais, produtos, serviços e dicas) abrem uma janela em vez de ir para outra página: `src/pages/StoreCardModal.tsx` e `store-card-modal.css`; os cards chamam `onOpen`/`setDetail` em `StoreVitrine.tsx` e `StoreProfilePage.tsx`.
-- A janela mostra foto, tipo, título, texto e preço, com "Solicitar orçamento" e, em produto cadastrado, "Adicionar à seleção". Fecha com X, Esc ou clique fora.
+- A janela mostra foto, categoria (badge), título e texto, **sem preço** (o grupo não trabalha com preços; em nenhum lugar do site aparece valor), com "Solicitar orçamento" e, em produto cadastrado, "Adicionar à seleção". Fecha com X, Esc ou clique fora.
 - Conferido no navegador em `/lojas/breton` (claro, escuro e celular). Lint, typecheck e 104 testes passam.
 - A página da loja está liberada para trocar botões por shadcn/ui.
 

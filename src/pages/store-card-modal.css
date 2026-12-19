@@ -53,15 +53,6 @@ html[data-theme='dark'] .gcm {
   padding: 24px;
 }
 
-.gcm-kicker {
-  margin: 0;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--gcm-accent);
-}
-
 .gcm-title {
   margin: 0;
   font-family: 'GPS Display', 'Cormorant Garamond', Georgia, serif;
@@ -75,11 +66,6 @@ html[data-theme='dark'] .gcm {
   font-size: 14px;
   line-height: 1.6;
   color: var(--gcm-muted);
-}
-
-.gcm-price {
-  font-size: 20px;
-  font-weight: 800;
 }
 
 .gcm-actions {

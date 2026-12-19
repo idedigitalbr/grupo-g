@@ -7,6 +7,7 @@ import { LoadMoreButton, useLoadMore } from './LoadMore';
 import PublicLayout from './PublicLayout';
 import { assetUrl, useDemoData } from './useDemoData';
 import GSelect from '../components/GSelect';
+import CategoryBadge from '../components/CategoryBadge';
 import PromoGrid from '../components/PromoGrid';
 
 export default function CatalogPage({ ready }: { ready: boolean }) {
@@ -43,7 +44,7 @@ export default function CatalogPage({ ready }: { ready: boolean }) {
           const storeName = stores.find((store) => store.id === item.store)?.name ?? 'Loja';
           return <article className="photo-card pg-product" key={item.id}>
             <a className="pg-product-photo" href={`#/produto/${item.id}`}><img src={assetUrl(item.img)} alt={`Referência ilustrativa de ${item.name}`} /></a>
-            <div className="photo-card-body"><div className="eyebrow">{item.category}</div><h3><a href={`#/produto/${item.id}`}>{item.name}</a></h3><p className="muted-line">{storeName}</p><div className="pg-card-price">Sob consulta</div>
+            <div className="photo-card-body"><CategoryBadge>{item.category}</CategoryBadge><h3><a href={`#/produto/${item.id}`}>{item.name}</a></h3><p className="muted-line">{storeName}</p>
               <div className="pg-card-actions"><Button asChild variant="outline"><a href={`#/produto/${item.id}`}>Ver detalhes</a></Button><Button variant="bare" className={`pg-icon-button${selected ? ' selected' : ''}`} type="button" data-action="pg-add" data-id={item.id} aria-pressed={selected} aria-label={`${selected ? 'Remover' : 'Adicionar'} ${item.name} ${selected ? 'da' : 'à'} seleção`}>{selected ? '✓' : '+'}</Button><Button variant="bare" className={`pg-icon-button${compared ? ' selected' : ''}`} type="button" data-action="pg-compare" data-id={item.id} aria-pressed={compared} aria-label={`${compared ? 'Remover' : 'Adicionar'} ${item.name} ${compared ? 'da' : 'à'} comparação`}>⚖</Button></div>
             </div>
           </article>;

@@ -1,4 +1,5 @@
 import { Button } from '@/components/ui/button';
+import CategoryBadge from '../components/CategoryBadge';
 import { Label } from '@/components/ui/label';
 import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
@@ -11,7 +12,7 @@ import { Input } from '@/components/ui/input';
 export function StoreCard({ item, favorite }: { item: StoreRecord; favorite: boolean }) {
   const confirmed = item.status.startsWith('Vínculo');
   return <article className="photo-card store-card"><div className="store-image"><img src={assetUrl(item.img)} alt="Referência ilustrativa de ambiente" /><span className={`image-chip${confirmed ? '' : ' is-dark'}`}>{confirmed ? 'Vínculo confirmado' : 'Cadastro histórico'}</span><Button variant="bare" className="favorite-btn" type="button" data-action="favorite" data-id={item.id} aria-label={`${favorite ? 'Remover dos favoritos' : 'Favoritar'} ${item.name}`} aria-pressed={favorite}>♥</Button></div>
-    <div className="photo-card-body"><div className="eyebrow">{item.segment}</div><h3>{item.name}</h3><p className="pro-card-meta">{item.city}</p><div className="card-foot"><span>{item.instagram}</span><a href={`#/lojas/${item.id}`}>Visitar ↗</a></div></div>
+    <div className="photo-card-body"><CategoryBadge>{item.segment}</CategoryBadge><h3>{item.name}</h3><p className="pro-card-meta">{item.city}</p><div className="card-foot"><span>{item.instagram}</span><a href={`#/lojas/${item.id}`}>Visitar ↗</a></div></div>
   </article>;
 }
 
