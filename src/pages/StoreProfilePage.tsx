@@ -506,6 +506,8 @@ function StoreSidebar({ store }: { store: StoreRecord }) {
 
   return (
     <aside className="gps-sidebar" aria-label="Informações de localização e contato">
+      {/* Só o miolo rola; o botão "Solicitar orçamento" fica sempre visível, fixo embaixo */}
+      <div className="gps-sidebar-scroll">
       <div className="gps-sidebar-head">
         <p className="gps-sidebar-kicker">
           <PinIcon />
@@ -733,11 +735,6 @@ function StoreSidebar({ store }: { store: StoreRecord }) {
         </Button>
       </div>
 
-      <Button variant="bare" type="button" className="gps-btn-gold gps-sidebar-cta" data-action="request-store-contact" data-id={store.id}>
-        <span>Solicitar orçamento</span>
-        <ArrowRightIcon />
-      </Button>
-
       <div className="gps-perks">
         <h3>Diferenciais da loja</h3>
         <ul>
@@ -755,6 +752,14 @@ function StoreSidebar({ store }: { store: StoreRecord }) {
         </div>
         <span className="gps-chevron-muted"><ChevronRightIcon /></span>
       </a>
+      </div>
+
+      <div className="gps-sidebar-foot">
+        <Button variant="bare" type="button" className="gps-btn-gold gps-sidebar-cta" data-action="request-store-contact" data-id={store.id}>
+          <span>Solicitar orçamento</span>
+          <ArrowRightIcon />
+        </Button>
+      </div>
     </aside>
   );
 }
@@ -818,20 +823,6 @@ function StoreReviews({ storeId }: { storeId: string }) {
       </div>
     </section>
   );
-}
-
-/* Barra flutuante mais alta que a tela: prende pelo pé, para ser vista inteira sem rolagem interna. */
-function stickWhole(element: HTMLDivElement | null) {
-  if (!element) return undefined;
-  const update = () => element.style.setProperty('--gps-aside-top', `${Math.min(70, window.innerHeight - element.offsetHeight - 16)}px`);
-  update();
-  window.addEventListener('resize', update);
-  const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(update) : null;
-  observer?.observe(element);
-  return () => {
-    window.removeEventListener('resize', update);
-    observer?.disconnect();
-  };
 }
 
 /* ---------- Página principal ---------- */
@@ -1441,7 +1432,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
         </div>
 
           <div className="gps-aside">
-            <div className="gps-aside-inner" ref={stickWhole}>
+            <div className="gps-aside-inner">
               <Button
                 type="button"
                 className="gps-sidebar-toggle"

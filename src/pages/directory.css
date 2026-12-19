@@ -290,7 +290,10 @@
   width: min(1240px, calc(100% - 48px));
   margin: 0 auto;
   padding: 30px 0 64px;
-  scroll-margin-top: 70px;
+}
+
+.gpd-results-main {
+  scroll-margin-top: 100px;
 }
 
 .gpd-layout {
@@ -1157,24 +1160,52 @@ html body .gpd-filter-head .gpd-sidebar-toggle {
     height: 16px;
   }
 
-  /* integrada: coluna escura encostada na borda direita da tela */
-  .gpd-results.is-integrada {
-    width: 100%;
-    margin: 0;
-    padding: 0 0 0 max(24px, calc((100vw - 1240px) / 2));
+  /* integrada: coluna escura encostada na borda direita da tela, do fim do banner até o rodapé.
+     Categorias e resultados dividem a coluna da esquerda, centralizados, e a grade de cards
+     reaproveita toda a largura (colunas automáticas). */
+  .gpd-body.is-integrada {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-rows: auto 1fr;
+    align-items: start;
   }
 
+  .is-integrada > .gpd-results,
   .is-integrada .gpd-layout {
-    grid-template-columns: minmax(0, 1fr) 320px;
-    gap: 40px;
+    display: contents;
+  }
+
+  .is-integrada > .gpd-categories,
+  .is-integrada .gpd-results-main {
+    grid-column: 1;
+    width: min(1240px, calc(100% - 64px));
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .is-integrada > .gpd-categories {
+    grid-row: 1;
   }
 
   .is-integrada .gpd-results-main {
+    grid-row: 2;
     padding: 30px 0 64px;
+    scroll-margin-top: 100px;
   }
 
   .is-integrada .gpd-aside {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: stretch;
     background: #171512;
+  }
+
+  html body .is-integrada .gpd-grid.is-stores {
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  }
+
+  html body .is-integrada .gpd-grid.is-pros {
+    grid-template-columns: repeat(auto-fill, minmax(560px, 1fr));
   }
 
   .is-integrada .gpd-filter-panel {

@@ -43,8 +43,10 @@ const DiamondIcon = ({ className }: { className?: string }) => <Ico className={c
 
 /* ---------- Categorias e dados ---------- */
 
-const STORE_CATEGORIES = ['Móveis e planejados', 'Revestimentos', 'Pedras e mármores', 'Decoração', 'Iluminação', 'Vidros e esquadrias', 'Construção', 'Paisagismo'] as const;
+const STORE_CATEGORIES = ['Móveis e planejados', 'Revestimentos', 'Pedras e mármores', 'Decoração', 'Iluminação', 'Vidros e esquadrias', 'Construção', 'Paisagismo', 'Segmento a confirmar'] as const;
 type StoreCategory = (typeof STORE_CATEGORIES)[number];
+/* Lojas cujo segmento ainda não foi confirmado: entram aqui para a soma das categorias bater com o total */
+const UNSORTED_CATEGORY: StoreCategory = 'Segmento a confirmar';
 
 const PROJECT_TYPES = ['Residencial', 'Comercial', 'Interiores', 'Reforma', 'Paisagismo', 'Consultoria'] as const;
 type ProjectType = (typeof PROJECT_TYPES)[number];
@@ -76,6 +78,7 @@ const STORE_ICONS: Record<StoreCategory, ReactNode> = {
   'Vidros e esquadrias': <GridIcon />,
   Construção: <HomeIcon />,
   Paisagismo: <PlantIcon />,
+  'Segmento a confirmar': <LayersIcon />,
 };
 
 /* Imagem e texto do card de destaque de cada item do mega menu */
@@ -88,6 +91,7 @@ const CATEGORY_MEDIA: Record<StoreCategory, { image: string; text: string }> = {
   'Vidros e esquadrias': { image: 'assets/img/stitch/photo-16.webp', text: 'Vidros, portas e esquadrias com acabamento de alto padrão.' },
   Construção: { image: 'assets/img/stitch/photo-14.webp', text: 'Materiais, gesso, tintas e automação para tirar a obra do papel.' },
   Paisagismo: { image: 'assets/img/stitch/photo-06.webp', text: 'Jardins, áreas externas e projetos verdes para respirar melhor.' },
+  'Segmento a confirmar': { image: 'assets/img/stitch/photo-19.webp', text: 'Parceiros que o G+ ainda está validando o segmento de atuação.' },
 };
 
 const TYPE_MEDIA: Record<ProjectType, { image: string; text: string }> = {
@@ -127,6 +131,11 @@ function storeCategoryOf(segment: string): StoreCategory | '' {
   if (s.includes('paisag')) return 'Paisagismo';
   if (s.includes('constru') || s.includes('gesso') || s.includes('tinta') || s.includes('porta') || s.includes('material') || s.includes('automa')) return 'Construção';
   return '';
+}
+
+/** Categoria usada nos filtros e contadores: quem não casa com nenhuma vai para "Segmento a confirmar". */
+function storeFilterCategoryOf(segment: string): StoreCategory {
+  return storeCategoryOf(segment) || UNSORTED_CATEGORY;
 }
 
 function projectTypesOf(item: ProfessionalRecord): ProjectType[] {
@@ -223,7 +232,7 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
   const filtered = useMemo(() => {
     const term = normalize(query.trim());
     return source.filter((item) => {
-      const category = isStore ? storeCategoryOf((item as StoreRecord).segment) : '';
+      const category = isStore ? storeFilterCategoryOf((item as StoreRecord).segment) : '';
       const itemTypes = isStore ? [] : projectTypesOf(item as ProfessionalRecord);
       const place = isStore ? (item as StoreRecord).city : (item as ProfessionalRecord).place;
       const haystack = normalize(isStore
@@ -331,7 +340,7 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
       value: category,
       label: category,
       icon: STORE_ICONS[category],
-      count: isStore ? source.filter((item) => storeCategoryOf((item as StoreRecord).segment) === category).length : 0,
+      count: isStore ? source.filter((item) => storeFilterCategoryOf((item as StoreRecord).segment) === category).length : 0,
       image: assetUrl(CATEGORY_MEDIA[category].image),
       description: CATEGORY_MEDIA[category].text,
     })),
@@ -448,6 +457,8 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
           </div>
         </section>
 
+        {/* Categorias + resultados + barra de filtros; encostada, a barra sobe até o banner */}
+        <div className={`gpd-body is-${sidebarMode}`}>
         <section className="gpd-categories is-dark" aria-label={isStore ? 'Categorias de lojas' : 'Tipos de projeto'}>
           <div className="gpd-categories-grid">
             {tiles.map((tile) => (
@@ -469,9 +480,9 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
           </div>
         </section>
 
-        <section className={`gpd-results is-${sidebarMode}`} ref={resultsRef}>
+        <section className="gpd-results">
           <div className="gpd-layout">
-            <div className="gpd-results-main">
+            <div className="gpd-results-main" ref={resultsRef}>
               <h2 className="sr-only">{isStore ? 'Lojas e showrooms encontrados' : 'Profissionais encontrados'}</h2>
               {!data ? (
                 <div className="gpd-loading" role="status">Carregando diretório demonstrativo…</div>
@@ -641,6 +652,7 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
           </div>
         </div>
         </section>
+        </div>
       </main>
     </PublicLayout>
   );

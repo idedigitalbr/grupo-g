@@ -45,7 +45,7 @@ Atualizado em 19/12/2026, conferido no código. Usar este arquivo para ir marcan
 - [✅] [`/lojas`](https://idedigitalbr.github.io/grupo-g/#/lojas) Diretório das 24 lojas, com busca e filtros
 - [✅] [`/lojas`](https://idedigitalbr.github.io/grupo-g/#/lojas) Banner de publicidade a cada 3 linhas (demonstração) em lojas, arquitetos, catálogo, benefícios, campanhas, agenda, Connect, dicas e nas subpáginas de lojas e arquitetos
 - [✅] [`/lojas/:loja`](https://idedigitalbr.github.io/grupo-g/#/lojas/breton) (vitrine) Página da loja no layout de referência: categorias, ajuda, tour em vídeo, seleção, serviços, materiais, cupom e cashback
-- [✅] [`/lojas/:loja`](https://idedigitalbr.github.io/grupo-g/#/lojas/breton) Barra lateral direita com botão: integrada ou flutuante (a escolha fica salva)
+- [✅] [`/lojas/:loja`](https://idedigitalbr.github.io/grupo-g/#/lojas/breton) Barra lateral direita com botão: integrada ou flutuante (a escolha fica salva); engatada nos dois modos, só o miolo rola e "Solicitar orçamento" fica fixo embaixo (19/12)
 - [✅] [`/lojas`](https://idedigitalbr.github.io/grupo-g/#/lojas) e [`/profissionais`](https://idedigitalbr.github.io/grupo-g/#/profissionais) Barra de filtros com título fixo em cima, botão fixo embaixo e só o miolo rola (também no catálogo); botão para encostar ou soltar a barra; "Limpar tudo" só com filtro ativo
 - [✅] [`/lojas`](https://idedigitalbr.github.io/grupo-g/#/lojas) Card da loja com nota em estrela e total de avaliações (demonstrativo, igual ao da loja); ordenação "Mais populares (melhores avaliações)" em lojas e arquitetos
 - [✅] Busca do header com o mesmo anel dourado arredondado da busca das listas

@@ -876,11 +876,26 @@
   color: #FFFFFF;
   border: 1px solid rgba(236, 200, 101, 0.4);
   border-radius: 16px;
-  padding: 14px;
+  padding: 0;
   box-shadow: 0 12px 26px rgba(14, 13, 11, 0.14);
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+}
+
+.gps-sidebar-scroll {
+  display: flex;
+  flex-direction: column;
   gap: 12px;
+  min-height: 0;
+  padding: 14px;
+}
+
+.gps-sidebar-foot {
+  flex: none;
+  padding: 12px 14px 14px;
+  border-top: 1px solid rgba(236, 200, 101, 0.25);
+  background: var(--gps-secondary);
 }
 
 .gps-sidebar-head {
@@ -2121,11 +2136,41 @@
     position: static;
   }
 
-  /* só a flutuante acompanha a rolagem; a integrada fica inteira, como no layout */
-  .is-flutuante .gps-aside-inner {
+  /* a barra fica engatada na lateral nos dois modos: acompanha a rolagem da página.
+     Só o miolo rola por dentro; o botão "Solicitar orçamento" fica fixo embaixo. */
+  .gps-aside-inner {
     position: sticky;
-    /* sem rolagem própria: desce junto com a página até o fim dela aparecer */
-    top: var(--gps-aside-top, 70px);
+    top: 70px;
+    transition: top .32s cubic-bezier(.4, 0, .2, 1);
+  }
+
+  html.gp-header-hidden .gps-aside-inner {
+    top: 16px;
+  }
+
+  .gps-aside .gps-sidebar {
+    max-height: calc(100vh - 86px);
+  }
+
+  html.gp-header-hidden .gps-aside .gps-sidebar {
+    max-height: calc(100vh - 32px);
+  }
+
+  .gps-sidebar-scroll {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #4A3F2A transparent;
+  }
+
+  .gps-sidebar-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .gps-sidebar-scroll::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: #4A3F2A;
   }
 
   /* botão discreto no canto direito: aparece só com o mouse na barra (ou pelo teclado) */
@@ -2233,7 +2278,26 @@
     border: 0;
     border-radius: 0;
     box-shadow: none;
-    padding: 44px 18px 24px;
+  }
+
+  .is-integrada .gps-aside .gps-sidebar {
+    max-height: calc(100vh - 70px);
+  }
+
+  html.gp-header-hidden .is-integrada .gps-aside .gps-sidebar {
+    max-height: 100vh;
+  }
+
+  html.gp-header-hidden .is-integrada .gps-aside-inner {
+    top: 0;
+  }
+
+  .is-integrada .gps-sidebar-scroll {
+    padding: 44px 18px 18px;
+  }
+
+  .is-integrada .gps-sidebar-foot {
+    padding: 12px 18px 18px;
   }
 
 }
