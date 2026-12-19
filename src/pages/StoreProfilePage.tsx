@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { useParams } from 'react-router-dom';
 import PublicLayout from './PublicLayout';
 import { photoUrl, tips } from './TipsPage';
@@ -469,6 +469,26 @@ function readSidebarMode(): 'integrada' | 'flutuante' {
   } catch {
     return 'flutuante';
   }
+}
+
+/* Linha de chips de filtro acima dos cards. Publica a própria altura (mais o espaço até os cards)
+   em --gps-chips-h no .gps-body, para a barra lateral começar na mesma altura do topo dos cards. */
+function FilterChipsRow({ children, label }: { children: ReactNode; label: string }) {
+  const rowRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const row = rowRef.current;
+    const body = row?.closest<HTMLElement>('.gps-body');
+    if (!row || !body) return undefined;
+    const publish = () => body.style.setProperty('--gps-chips-h', `${row.offsetHeight + 20}px`);
+    publish();
+    const observer = new ResizeObserver(publish);
+    observer.observe(row);
+    return () => {
+      observer.disconnect();
+      body.style.removeProperty('--gps-chips-h');
+    };
+  }, []);
+  return <div ref={rowRef} className="gps-filter-chips" role="group" aria-label={label}>{children}</div>;
 }
 
 function couponCodeOf(coupon: CouponRecord): string {
@@ -1095,7 +1115,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
         {/* CONTEÚDO PRINCIPAL EM 2 COLUNAS */}
         <div className="gps-container gps-main-grid">
           {isCatalogTab && (
-            <div className="gps-filter-chips" role="group" aria-label="Filtrar por categoria">
+            <FilterChipsRow label="Filtrar por categoria">
               {categoryOptions.map((category) => {
                 const count = category === 'Todos'
                   ? allCatalogItems.length
@@ -1114,7 +1134,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                   </Button>
                 );
               })}
-            </div>
+            </FilterChipsRow>
           )}
 
           <div className="gps-main-col">

@@ -2249,7 +2249,8 @@
     grid-row: 2;
     width: 100%;
     margin: 0;
-    padding: 24px 0 40px;
+    /* com chips de filtro acima dos cards, o topo da barra desce até o topo dos cards */
+    padding: calc(24px + var(--gps-chips-h, 0px)) 0 40px;
   }
 
   /* integrada: coluna escura encostada na direita, logo abaixo do banner */
