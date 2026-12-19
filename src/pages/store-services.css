@@ -141,14 +141,20 @@
   box-shadow: 0 14px 30px rgba(14, 13, 11, 0.26);
 }
 
-/* foto clara e nítida: o degradê escuro só cobre a faixa de baixo (≈38%) */
+/* foto clara na parte de cima; o degradê quase preto só sobe até uns 48% do card, firme na base para o texto ler em qualquer foto */
 .gps-page .gsv-list-wrap .gpv-material::before {
   content: '';
   position: absolute;
   inset: auto 0 0;
   z-index: 1;
-  height: 38%;
-  background: linear-gradient(180deg, transparent, rgba(10, 9, 7, 0.78));
+  height: 48%;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(10, 9, 7, 0.28) 30%,
+    rgba(10, 9, 7, 0.68) 62%,
+    rgba(10, 9, 7, 0.94) 100%
+  );
   pointer-events: none;
 }
 
