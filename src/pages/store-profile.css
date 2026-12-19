@@ -1387,8 +1387,14 @@
    para os cards e a barra "Lojas mais perto de você" começarem na mesma altura. */
 .gps-filter-chips {
   grid-column: 1 / -1;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
 }
 
