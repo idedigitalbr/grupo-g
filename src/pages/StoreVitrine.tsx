@@ -8,6 +8,7 @@ import { Dialog, DialogClose, DialogTitle, DialogTrigger } from '../components/u
 import { assetUrl, type LegacyProduct } from './useLegacyData';
 import type { CardDetail } from './StoreCardModal';
 import './store-vitrine.css';
+import { Button } from '@/components/ui/button';
 
 /* número = foto do acervo; nome = recorte do layout de referência */
 const photo = (id: string) => assetUrl(/^\d+$/.test(id) ? `assets/img/stitch/photo-${id}.webp` : `assets/img/loja/${id}.webp`);
@@ -76,14 +77,14 @@ function TourPlayer({ storeName }: { storeName: string }) {
         onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
       />
       {!playing && (
-        <button type="button" className="gpv-play" aria-label="Continuar o vídeo" onClick={toggle}>
+        <Button variant="bare" type="button" className="gpv-play" aria-label="Continuar o vídeo" onClick={toggle}>
           <Play aria-hidden="true" />
-        </button>
+        </Button>
       )}
       <div className="gpv-controls">
-        <button type="button" aria-label={playing ? 'Pausar' : 'Reproduzir'} onClick={toggle}>
+        <Button variant="bare" type="button" aria-label={playing ? 'Pausar' : 'Reproduzir'} onClick={toggle}>
           {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
-        </button>
+        </Button>
         <input
           type="range"
           min={0}
@@ -99,12 +100,12 @@ function TourPlayer({ storeName }: { storeName: string }) {
           }}
         />
         <span>{clock(time)} / {clock(duration)}</span>
-        <button type="button" aria-label={muted ? 'Ativar o som' : 'Desativar o som'} onClick={() => setMuted((value) => !value)}>
+        <Button variant="bare" type="button" aria-label={muted ? 'Ativar o som' : 'Desativar o som'} onClick={() => setMuted((value) => !value)}>
           {muted ? <VolumeX aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
-        </button>
-        <button type="button" aria-label="Tela cheia" onClick={() => void frame.current?.requestFullscreen?.()}>
+        </Button>
+        <Button variant="bare" type="button" aria-label="Tela cheia" onClick={() => void frame.current?.requestFullscreen?.()}>
           <Maximize aria-hidden="true" />
-        </button>
+        </Button>
       </div>
     </div>
   );
@@ -117,7 +118,7 @@ function StoreTour({ storeName }: { storeName: string }) {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <button type="button" className="gpv-tour" aria-label="Reproduzir o tour em vídeo">
+        <Button variant="bare" type="button" className="gpv-tour" aria-label="Reproduzir o tour em vídeo">
           <video
             src={assetUrl(TOUR_VIDEO)}
             poster={photo('14')}
@@ -136,7 +137,7 @@ function StoreTour({ storeName }: { storeName: string }) {
             <Volume2 />
             <Maximize />
           </span>
-        </button>
+        </Button>
       </DialogTrigger>
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay className="gpv-modal-backdrop" />
@@ -214,10 +215,10 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
         <img src={photo('05')} alt="" />
         <h2 id="gpv-ajuda">Precisa de ajuda para o <em>seu projeto?</em></h2>
         <p>Fale com nossa equipe e receba uma proposta personalizada, de acordo com suas necessidades.</p>
-        <button type="button" className="gps-btn-gold" data-action="request-store-contact" data-id={storeId}>
+        <Button variant="bare" type="button" className="gps-btn-gold" data-action="request-store-contact" data-id={storeId}>
           <span>Solicitar orçamento</span>
           <ArrowRight aria-hidden="true" />
-        </button>
+        </Button>
       </section>
 
       <section aria-labelledby="gpv-selecao">
@@ -242,7 +243,7 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
               >
                 <div className="gpv-product-photo">
                   <img src={item.image} alt={`Referência ilustrativa de ${item.title}`} />
-                  <button
+                  <Button variant="bare"
                     type="button"
                     className={`gpv-heart${isLiked ? ' is-on' : ''}`}
                     aria-label={`${isLiked ? 'Remover dos' : 'Adicionar aos'} favoritos: ${item.title}`}
@@ -252,15 +253,15 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
                       : { onClick: () => setLiked((list) => (isLiked ? list.filter((id) => id !== item.id) : [...list, item.id])) })}
                   >
                     <Heart aria-hidden="true" />
-                  </button>
+                  </Button>
                 </div>
                 <div className="gpv-product-body">
                   <p className="gpv-kicker">{item.eyebrow}</p>
                   <h3>{item.title}</h3>
                   <strong>{item.price}</strong>
-                  <button type="button" className="gps-btn-soft" aria-haspopup="dialog" onClick={() => onOpen(detailOf(item))}>
+                  <Button variant="bare" type="button" className="gps-btn-soft" aria-haspopup="dialog" onClick={() => onOpen(detailOf(item))}>
                     <span>Saber mais</span><ArrowRight aria-hidden="true" />
-                  </button>
+                  </Button>
                 </div>
               </article>
             );
@@ -277,7 +278,7 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
         </div>
         <div className="gpv-mosaic">
           {MATERIALS.map((item) => (
-            <button
+            <Button variant="bare"
               type="button"
               className="gpv-material"
               key={item.title}
@@ -291,7 +292,7 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
                 <span>{item.text}</span>
               </span>
               <span className="gpv-material-go" aria-hidden="true"><ArrowRight /></span>
-            </button>
+            </Button>
           ))}
         </div>
       </section>

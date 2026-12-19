@@ -137,7 +137,7 @@ function Portfolio({ engine }: ScreenProps) {
       <div className="portfolio-toolbar">
         <div className="portfolio-filters">
           {['Todos', ...new Set(items.map((item) => item.category))].map((category) => (
-            <button type="button" key={category} className={`portfolio-filter${category === active ? ' active' : ''}`} data-action="portfolio-filter" data-id={category}>{category}</button>
+            <Button variant="bare" type="button" key={category} className={`portfolio-filter${category === active ? ' active' : ''}`} data-action="portfolio-filter" data-id={category}>{category}</Button>
           ))}
         </div>
       </div>
@@ -148,9 +148,9 @@ function Portfolio({ engine }: ScreenProps) {
             <div className="portfolio-body">
               <h3>{item.title}</h3><p>{item.description || 'Projeto demonstrativo do portfólio.'}</p>
               {engine.state.pendingDeletePortfolio === item.id ? (
-                <div className="portfolio-confirm"><span>Excluir este projeto?</span><button type="button" className="confirm" data-action="confirm-delete-portfolio" data-id={item.id}>Excluir</button><button type="button" className="cancel" data-action="cancel-delete-portfolio">Cancelar</button></div>
+                <div className="portfolio-confirm"><span>Excluir este projeto?</span><Button variant="bare" type="button" className="confirm" data-action="confirm-delete-portfolio" data-id={item.id}>Excluir</Button><Button variant="bare" type="button" className="cancel" data-action="cancel-delete-portfolio">Cancelar</Button></div>
               ) : (
-                <div className="portfolio-actions"><button type="button" data-action="edit-portfolio" data-id={item.id}><Icon engine={engine} name="pencil" className="w-3 h-3" /> Editar</button><button type="button" className="danger" data-action="delete-portfolio" data-id={item.id}><Icon engine={engine} name="trash-2" className="w-3 h-3" /> Excluir</button></div>
+                <div className="portfolio-actions"><Button variant="bare" type="button" data-action="edit-portfolio" data-id={item.id}><Icon engine={engine} name="pencil" className="w-3 h-3" /> Editar</Button><Button variant="bare" type="button" className="danger" data-action="delete-portfolio" data-id={item.id}><Icon engine={engine} name="trash-2" className="w-3 h-3" /> Excluir</Button></div>
               )}
             </div>
           </article>
@@ -174,7 +174,7 @@ function Points({ engine }: ScreenProps) {
         <Kpi engine={engine} label="Lojas com pontuação" value="04 de 24" delta="Lojas distintas no exemplo" icon="store" tone="green" />
       </div>
       <div className="grid xl:grid-cols-[1fr_.8fr] gap-5 mt-5">
-        <Panel title="Extrato de pontuação" sub="Registros por loja, data e status" action={<button type="button" className="text-link" data-action="export-points">Exportar <Icon engine={engine} name="download" /></button>}>
+        <Panel title="Extrato de pontuação" sub="Registros por loja, data e status" action={<Button variant="bare" type="button" className="text-link" data-action="export-points">Exportar <Icon engine={engine} name="download" /></Button>}>
           <Table headers={['Registro', 'Loja', 'Valor informado', 'Pontos', 'Data', 'Status']} rows={points.map((item) => [item.id, engine.storeName(item.store), item.amount, <strong>{item.points}</strong>, item.date, <StatusChip status={item.status} />])} />
         </Panel>
         <div className="space-y-5">
@@ -322,7 +322,7 @@ function Benefits({ engine }: ScreenProps) {
               <div className="benefit-card-body">
                 <div className="flex justify-between"><Pill text={`${benefit.stars} estrela(s)`} kind="info" /><Pill text={eligible ? 'Elegível' : 'Nível necessário'} kind={eligible ? 'success' : 'warning'} /></div>
                 <h3>{benefit.name}</h3><p>{benefit.partner} · {benefit.category}</p><div className="benefit-rule">{benefit.rule}</div>
-                <button type="button" className={`pill-btn ${eligible ? 'pill-primary' : 'pill-outline'} w-full`} data-action="activate-benefit" data-id={benefit.id} disabled={!eligible}>{eligible ? 'Ativar benefício' : `Desbloqueia no nível ${benefit.stars}`}</button>
+                <Button variant="bare" type="button" className={`pill-btn ${eligible ? 'pill-primary' : 'pill-outline'} w-full`} data-action="activate-benefit" data-id={benefit.id} disabled={!eligible}>{eligible ? 'Ativar benefício' : `Desbloqueia no nível ${benefit.stars}`}</Button>
               </div>
             </article>
           );

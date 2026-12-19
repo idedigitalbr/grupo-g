@@ -526,10 +526,10 @@ function StoreSidebar({ store }: { store: LegacyStore }) {
             }}
           />
         </div>
-        <button type="button" className="gps-near-btn" onClick={handleNearMe}>
+        <Button variant="bare" type="button" className="gps-near-btn" onClick={handleNearMe}>
           <NearMeIcon />
           <span>Perto de mim</span>
-        </button>
+        </Button>
       </div>
 
       {nearNotice && (
@@ -541,11 +541,11 @@ function StoreSidebar({ store }: { store: LegacyStore }) {
       {matchingUnits.length === 0 ? (
         <div className="gps-unit-empty">
           <p>Nenhuma unidade encontrada para “{unitSearch}”.</p>
-          <button type="button" onClick={() => setUnitSearch('')}>Limpar busca</button>
+          <Button variant="bare" type="button" onClick={() => setUnitSearch('')}>Limpar busca</Button>
         </div>
       ) : (
         <>
-          <button
+          <Button variant="bare"
             type="button"
             className="gps-unit-active"
             data-action="request-store-contact"
@@ -570,7 +570,7 @@ function StoreSidebar({ store }: { store: LegacyStore }) {
               <span className="gps-open-pill">{activeUnit.status}</span>
             </div>
             <span className="gps-chevron-muted"><ChevronRightIcon /></span>
-          </button>
+          </Button>
 
           <div className="gps-map-wrap">
             <div className="gps-map-box" aria-label={`Mapa ilustrativo da unidade ${activeUnit.title}`}>
@@ -657,7 +657,7 @@ function StoreSidebar({ store }: { store: LegacyStore }) {
 
           <div className="gps-other-units">
             {otherUnits.map((unit) => (
-              <button
+              <Button variant="bare"
                 key={unit.id}
                 type="button"
                 className="gps-unit-row"
@@ -678,14 +678,14 @@ function StoreSidebar({ store }: { store: LegacyStore }) {
                   <span className="gps-unit-rate">{unit.shortRate}</span>
                   <span className="gps-chevron-muted"><ChevronDownIcon /></span>
                 </div>
-              </button>
+              </Button>
             ))}
           </div>
         </>
       )}
 
       <div className="gps-contact-list">
-        <button type="button" className="gps-contact-item" data-action="request-store-contact" data-id={store.id}>
+        <Button variant="bare" type="button" className="gps-contact-item" data-action="request-store-contact" data-id={store.id}>
           <div className="gps-contact-left">
             <span className="gps-contact-circle"><ClockIcon /></span>
             <div className="min-w-0">
@@ -694,9 +694,9 @@ function StoreSidebar({ store }: { store: LegacyStore }) {
             </div>
           </div>
           <span className="gps-chevron-muted"><ChevronRightIcon /></span>
-        </button>
+        </Button>
 
-        <button type="button" className="gps-contact-item" data-action="request-store-contact" data-id={store.id}>
+        <Button variant="bare" type="button" className="gps-contact-item" data-action="request-store-contact" data-id={store.id}>
           <div className="gps-contact-left">
             <span className="gps-contact-circle is-whatsapp"><WhatsAppIcon /></span>
             <div className="min-w-0">
@@ -705,9 +705,9 @@ function StoreSidebar({ store }: { store: LegacyStore }) {
             </div>
           </div>
           <span className="gps-chevron-muted"><ChevronRightIcon /></span>
-        </button>
+        </Button>
 
-        <button type="button" className="gps-contact-item" data-action="request-store-contact" data-id={store.id}>
+        <Button variant="bare" type="button" className="gps-contact-item" data-action="request-store-contact" data-id={store.id}>
           <div className="gps-contact-left">
             <span className="gps-contact-circle"><PhoneIcon /></span>
             <div className="min-w-0">
@@ -716,9 +716,9 @@ function StoreSidebar({ store }: { store: LegacyStore }) {
             </div>
           </div>
           <span className="gps-chevron-muted"><ChevronRightIcon /></span>
-        </button>
+        </Button>
 
-        <button type="button" className="gps-contact-item" data-action="request-store-contact" data-id={store.id}>
+        <Button variant="bare" type="button" className="gps-contact-item" data-action="request-store-contact" data-id={store.id}>
           <div className="gps-contact-left">
             <span className="gps-contact-circle"><MailIcon /></span>
             <div className="min-w-0">
@@ -727,13 +727,13 @@ function StoreSidebar({ store }: { store: LegacyStore }) {
             </div>
           </div>
           <span className="gps-chevron-muted"><ChevronRightIcon /></span>
-        </button>
+        </Button>
       </div>
 
-      <button type="button" className="gps-btn-gold gps-sidebar-cta" data-action="request-store-contact" data-id={store.id}>
+      <Button variant="bare" type="button" className="gps-btn-gold gps-sidebar-cta" data-action="request-store-contact" data-id={store.id}>
         <span>Solicitar orçamento</span>
         <ArrowRightIcon />
-      </button>
+      </Button>
 
       <div className="gps-perks">
         <h3>Diferenciais da loja</h3>
@@ -801,16 +801,16 @@ function StoreReviews({ storeId }: { storeId: string }) {
       </div>
 
       <div className="gps-reviews-cta">
-        <button type="button" className="gps-reviews-arrow" aria-label="Avaliações anteriores" onClick={() => move(-1)}>
+        <Button variant="bare" type="button" className="gps-reviews-arrow" aria-label="Avaliações anteriores" onClick={() => move(-1)}>
           <ChevronLeftIcon />
-        </button>
-        <button type="button" className="gps-btn-whatsapp" data-action="request-store-contact" data-id={storeId}>
+        </Button>
+        <Button variant="bare" type="button" className="gps-btn-whatsapp" data-action="request-store-contact" data-id={storeId}>
           <WhatsAppIcon />
           <span>Pedir orçamento</span>
-        </button>
-        <button type="button" className="gps-reviews-arrow" aria-label="Próximas avaliações" onClick={() => move(1)}>
+        </Button>
+        <Button variant="bare" type="button" className="gps-reviews-arrow" aria-label="Próximas avaliações" onClick={() => move(1)}>
           <ChevronRightIcon />
-        </button>
+        </Button>
       </div>
     </section>
   );
@@ -1002,23 +1002,23 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
           />
           <div className="gps-hero-scrim" aria-hidden="true" />
 
-          <button
+          <Button variant="bare"
             type="button"
             className="gps-hero-arrow gps-hero-arrow-prev"
             aria-label="Slide anterior"
             onClick={() => setSlideIndex((prev) => (prev + slides.length - 1) % slides.length)}
           >
             <ChevronLeftIcon />
-          </button>
+          </Button>
 
-          <button
+          <Button variant="bare"
             type="button"
             className="gps-hero-arrow gps-hero-arrow-next"
             aria-label="Próximo slide"
             onClick={() => setSlideIndex((prev) => (prev + 1) % slides.length)}
           >
             <ChevronRightIcon />
-          </button>
+          </Button>
 
           <div className="gps-container gps-hero-inner">
             <div className="gps-hero-identity">
@@ -1051,7 +1051,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
             </p>
 
             <div>
-              <button
+              <Button variant="bare"
                 type="button"
                 className="gps-btn-gold"
                 data-action="request-store-contact"
@@ -1059,13 +1059,13 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
               >
                 <span>Solicitar cotação</span>
                 <ArrowRightIcon />
-              </button>
+              </Button>
             </div>
           </div>
 
           <div className="gps-hero-dots" role="group" aria-label="Selecionar slide">
             {slides.map((_, index) => (
-              <button
+              <Button variant="bare"
                 key={index}
                 type="button"
                 className={`gps-hero-dot${slideIndex === index ? ' is-active' : ''}`}
@@ -1106,7 +1106,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                   : allCatalogItems.filter((item) => item.category === category).length;
                 const active = activeCategory === category;
                 return (
-                  <button
+                  <Button variant="bare"
                     key={category}
                     type="button"
                     aria-pressed={active}
@@ -1115,7 +1115,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                   >
                     <span>{category}</span>
                     <span className="gps-chip-count" aria-hidden="true">{count}</span>
-                  </button>
+                  </Button>
                 );
               })}
             </div>
@@ -1139,9 +1139,9 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                       <span className="gps-promo-title">Cupom de Boas-Vindas</span>
                       <strong className="gps-promo-value">5% OFF</strong>
                       <span className="gps-promo-sub">em serviços selecionados</span>
-                      <button type="button" className="gps-promo-btn" onClick={() => handleCopyCoupon(primaryCouponCode)}>
+                      <Button variant="bare" type="button" className="gps-promo-btn" onClick={() => handleCopyCoupon(primaryCouponCode)}>
                         {copiedCode === primaryCouponCode ? `Copiado: ${primaryCouponCode}` : 'Pegar cupom'}
-                      </button>
+                      </Button>
                     </div>
                     <CouponTicketSvg />
                   </div>
@@ -1181,19 +1181,19 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                         key={item.id}
                         onClick={(event) => { if (!(event.target as HTMLElement).closest('a, button')) open(); }}
                       >
-                        <button type="button" className="gps-catalog-photo" aria-label={`Ver detalhes de ${item.title}`} aria-haspopup="dialog" onClick={open}>
+                        <Button variant="bare" type="button" className="gps-catalog-photo" aria-label={`Ver detalhes de ${item.title}`} aria-haspopup="dialog" onClick={open}>
                           <img src={assetUrl(item.image)} alt={real ? `Referência ilustrativa de ${item.title}` : item.title} />
-                        </button>
+                        </Button>
 
                         <div className="gps-catalog-body">
                           <span className="gps-catalog-eyebrow">{item.category} · Sob consulta</span>
-                          <h3><button type="button" className="gps-title-btn" aria-haspopup="dialog" onClick={open}>{item.title}</button></h3>
+                          <h3><Button variant="bare" type="button" className="gps-title-btn" aria-haspopup="dialog" onClick={open}>{item.title}</Button></h3>
                           <p className="gps-catalog-desc">{item.description}</p>
                           <div className="gps-catalog-actions">
                             {real ? (
                               <>
-                                <button type="button" className="gps-btn-gold" aria-haspopup="dialog" onClick={open}>Ver detalhes</button>
-                                <button
+                                <Button variant="bare" type="button" className="gps-btn-gold" aria-haspopup="dialog" onClick={open}>Ver detalhes</Button>
+                                <Button variant="bare"
                                   type="button"
                                   className={`gps-mini-icon-btn${selected ? ' is-selected' : ''}`}
                                   data-action="pg-add"
@@ -1202,8 +1202,8 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                                   aria-pressed={selected}
                                 >
                                   {selected ? '✓' : '+'}
-                                </button>
-                                <button
+                                </Button>
+                                <Button variant="bare"
                                   type="button"
                                   className={`gps-mini-icon-btn${compared ? ' is-selected' : ''}`}
                                   data-action="pg-compare"
@@ -1212,10 +1212,10 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                                   aria-pressed={compared}
                                 >
                                   ⇄
-                                </button>
+                                </Button>
                               </>
                             ) : (
-                              <button
+                              <Button variant="bare"
                                 type="button"
                                 className="gps-btn-soft"
                                 data-action="request-store-contact"
@@ -1223,7 +1223,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                               >
                                 <span>Solicitar orçamento</span>
                                 <ArrowRightIcon />
-                              </button>
+                              </Button>
                             )}
                           </div>
                         </div>
@@ -1251,13 +1251,13 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                       Solicite projetos, marcenaria sob medida ou revestimentos com a loja {store.name} pelo ecossistema G+ e acumule créditos demonstrativos para novos acabamentos.
                     </p>
                     <div className="gps-cashback-foot">
-                      <button
+                      <Button variant="bare"
                         type="button"
                         className="gps-btn-gold"
                         onClick={() => setCashbackActive((prev) => !prev)}
                       >
                         <span>{cashbackActive ? 'Cashback G+ ativado ✓' : 'Ativar Cashback G+'}</span>
-                      </button>
+                      </Button>
                       <small>Simulação demonstrativa · confirme elegibilidade na loja</small>
                     </div>
                   </div>
@@ -1283,14 +1283,14 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                       </div>
                       <div className="gps-coupon-foot">
                         <code className="gps-coupon-code">{coupon.code}</code>
-                        <button
+                        <Button variant="bare"
                           type="button"
                           className="gps-promo-btn"
                           onClick={() => handleCopyCoupon(coupon.code)}
                         >
                           <CopyIcon />
                           <span>{copiedCode === coupon.code ? 'Copiado!' : 'Copiar código'}</span>
-                        </button>
+                        </Button>
                       </div>
                     </article>
                   ))}
@@ -1315,7 +1315,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                       <img className="gps-tip-img" src={photoUrl(tip.photo)} alt={tip.title} />
                       <div className="gps-tip-body">
                         <span className="gps-tip-tag">Guia G+</span>
-                        <h3><button type="button" className="gps-title-btn" aria-haspopup="dialog" onClick={open}>{tip.title}</button></h3>
+                        <h3><Button variant="bare" type="button" className="gps-title-btn" aria-haspopup="dialog" onClick={open}>{tip.title}</Button></h3>
                         <p>{tip.text}</p>
                         <span className="gps-tip-meta">Curadoria editorial · {store.name}</span>
                       </div>

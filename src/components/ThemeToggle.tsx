@@ -1,5 +1,6 @@
 import { useLocation } from 'react-router-dom';
 import { useTheme } from '../lib/theme';
+import { Button } from '@/components/ui/button';
 
 export default function ThemeToggle() {
   const location = useLocation();
@@ -7,7 +8,7 @@ export default function ThemeToggle() {
   const isDark = theme === 'dark';
 
   return (
-    <button
+    <Button variant="bare"
       type="button"
       role="switch"
       aria-checked={isDark}
@@ -27,6 +28,6 @@ export default function ThemeToggle() {
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
         </svg>
       </span>
-    </button>
+    </Button>
   );
 }

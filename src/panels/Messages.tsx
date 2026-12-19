@@ -55,11 +55,11 @@ export default function Messages({ engine, role }: { engine: Engine; role: 'clie
           <div className="conversation-pane-head"><h2>Conversas</h2></div>
           <div className="conversation-list-items">
             {list.map((item, index) => (
-              <button type="button" key={index} className={`conversation${index === activeIndex ? ' active' : ''}`} onClick={() => select(index)}>
+              <Button variant="bare" type="button" key={index} className={`conversation${index === activeIndex ? ' active' : ''}`} onClick={() => select(index)}>
                 {avatar(item)}
                 <span className="conversation-meta"><strong>{peerName(item)}</strong><small>{item.project}</small></span>
                 {item.unread ? <span className="conversation-dot" aria-label="Não lida" /> : <span className="conversation-time">{item.time}</span>}
-              </button>
+              </Button>
             ))}
           </div>
         </aside>

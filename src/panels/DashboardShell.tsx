@@ -6,6 +6,7 @@ import Overlays, { type Overlay } from './Overlays';
 import '../components/coupon-validity.css';
 import type { Engine, Role } from './engine';
 import { Icon } from './ui';
+import { Button } from '@/components/ui/button';
 
 const logoUrl = `${import.meta.env.BASE_URL}assets/img/gplus-logo-gold.webp`;
 
@@ -69,29 +70,29 @@ export default function DashboardShell({ engine, role, path, children }: { engin
           })}
         </nav>
         <div className="sidebar-bottom">
-          <button type="button" className="sidebar-switch" data-action="role-menu"><Icon engine={engine} name="repeat" /><span>Trocar perfil</span></button>
+          <Button variant="bare" type="button" className="sidebar-switch" data-action="role-menu"><Icon engine={engine} name="repeat" /><span>Trocar perfil</span></Button>
           <a className="sidebar-public" href="#/"><Icon engine={engine} name="external-link" /> Voltar ao portal público</a>
           <div className="sidebar-user">
             <span className="avatar avatar-yellow">{info.initials}</span>
             <div><strong>{info.name}</strong><small>{info.label}</small></div>
-            <button type="button" data-action="role-menu" aria-label="Trocar perfil"><Icon engine={engine} name="chevrons-up-down" /></button>
+            <Button variant="bare" type="button" data-action="role-menu" aria-label="Trocar perfil"><Icon engine={engine} name="chevrons-up-down" /></Button>
           </div>
         </div>
       </aside>
       <div className="dashboard-main">
         <header className="topbar">
           <div className="flex items-center gap-3 min-w-0">
-            <button type="button" className="mobile-menu-btn" data-action="mobile-menu" aria-label="Abrir menu"><Icon engine={engine} name="menu" /></button>
+            <Button variant="bare" type="button" className="mobile-menu-btn" data-action="mobile-menu" aria-label="Abrir menu"><Icon engine={engine} name="menu" /></Button>
             <div><div className="topbar-overline">G+ ECOSSISTEMA</div><div className="topbar-title">{info.sub}</div></div>
           </div>
           <div className="topbar-actions">
             <label className="topbar-search"><Icon engine={engine} name="search" /><input id="dashboard-search" placeholder="Buscar nesta área..." aria-label="Buscar nesta área" /></label>
-            <button type="button" className="notification-button" data-action="notifications" aria-label={`Avisos: ${unread} não lidos`}><Icon engine={engine} name="bell" /><span>{unread}</span></button>
-            <button type="button" className="topbar-user" data-action="role-menu">
+            <Button variant="bare" type="button" className="notification-button" data-action="notifications" aria-label={`Avisos: ${unread} não lidos`}><Icon engine={engine} name="bell" /><span>{unread}</span></Button>
+            <Button variant="bare" type="button" className="topbar-user" data-action="role-menu">
               {photo ? <img className="avatar object-cover" src={photo} alt={info.name} /> : <span className="avatar">{info.initials}</span>}
               <span><strong>{info.name}</strong><small>{info.label}</small></span>
               <Icon engine={engine} name="chevron-down" />
-            </button>
+            </Button>
           </div>
         </header>
         <main className="page-content" id="page-content">

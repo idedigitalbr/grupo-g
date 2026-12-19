@@ -64,8 +64,8 @@ export function Crm({ engine, role }: { engine: Engine; role: 'admin' | 'profiss
       </div>
       <div className="pg-crm-toolbar">
         <div className="segmented">
-          <button type="button" className={mode === 'kanban' ? 'selected' : ''} onClick={() => setMode('kanban')}>Kanban</button>
-          <button type="button" className={mode === 'list' ? 'selected' : ''} onClick={() => setMode('list')}>Lista</button>
+          <Button variant="bare" type="button" className={mode === 'kanban' ? 'selected' : ''} onClick={() => setMode('kanban')}>Kanban</Button>
+          <Button variant="bare" type="button" className={mode === 'list' ? 'selected' : ''} onClick={() => setMode('list')}>Lista</Button>
         </div>
       </div>
       {mode === 'kanban' ? (

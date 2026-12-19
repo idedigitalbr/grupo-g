@@ -3,6 +3,7 @@ import { ArrowRight, X } from 'lucide-react';
 import { Dialog as DialogPrimitive } from 'radix-ui';
 import { Dialog, DialogClose, DialogDescription, DialogTitle } from '../components/ui/dialog';
 import './store-card-modal.css';
+import { Button } from '@/components/ui/button';
 
 export type CardDetail = {
   image: string;
@@ -38,14 +39,14 @@ export default function StoreCardModal({ detail, storeId, selection, onClose }: 
               <DialogDescription className="gcm-text">{detail.text}</DialogDescription>
               {detail.price && <strong className="gcm-price">{detail.price}</strong>}
               <div className="gcm-actions">
-                <button type="button" className="gcm-gold" data-action="request-store-contact" data-id={storeId} onClick={onClose}>
+                <Button variant="bare" type="button" className="gcm-gold" data-action="request-store-contact" data-id={storeId} onClick={onClose}>
                   <span>Solicitar orçamento</span>
                   <ArrowRight aria-hidden="true" />
-                </button>
+                </Button>
                 {detail.productId && (
-                  <button type="button" className="gcm-ghost" data-action="pg-add" data-id={detail.productId} aria-pressed={selected}>
+                  <Button variant="bare" type="button" className="gcm-ghost" data-action="pg-add" data-id={detail.productId} aria-pressed={selected}>
                     {selected ? 'Na seleção ✓' : 'Adicionar à seleção'}
-                  </button>
+                  </Button>
                 )}
               </div>
             </div>

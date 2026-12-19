@@ -12,7 +12,7 @@ import { Icon, Kpi, PageHeading, Panel, Pill, QuickLink, StatusChip, Table, Vali
 const activeStore = (engine: Engine): StoreRecord => engine.stores.find((store) => store.id === engine.state.activeStoreId) ?? engine.stores[0];
 
 const action = (engine: Engine, name: string, label: string, icon = 'plus', variant = 'primary', id?: string) => (
-  <button type="button" className={`pill-btn pill-${variant}`} data-action={name} data-id={id}>{label} <Icon engine={engine} name={icon} /></button>
+  <Button variant="bare" type="button" className={`pill-btn pill-${variant}`} data-action={name} data-id={id}>{label} <Icon engine={engine} name={icon} /></Button>
 );
 
 function Home({ engine }: ScreenProps) {
@@ -67,7 +67,7 @@ function Stores({ engine }: ScreenProps) {
           return (
             <article className={`store-switch-card card-glow${selected ? ' selected' : ''}`} key={store.id}>
               <img src={assetUrl(store.img)} alt="" />
-              <div><span className="eyebrow">{store.segment}</span><h3>{store.name}</h3><p>Representante: {store.rep}</p><small>{selected ? 'Contexto ativo' : 'Contexto demonstrativo'}</small><button type="button" className={`pill-btn ${selected ? 'pill-dark' : 'pill-outline'} w-full mt-4`} data-action="switch-store" data-id={store.id}>{selected ? 'Loja selecionada' : 'Abrir painel desta loja'}</button></div>
+              <div><span className="eyebrow">{store.segment}</span><h3>{store.name}</h3><p>Representante: {store.rep}</p><small>{selected ? 'Contexto ativo' : 'Contexto demonstrativo'}</small><Button variant="bare" type="button" className={`pill-btn ${selected ? 'pill-dark' : 'pill-outline'} w-full mt-4`} data-action="switch-store" data-id={store.id}>{selected ? 'Loja selecionada' : 'Abrir painel desta loja'}</Button></div>
             </article>
           );
         })}
@@ -115,7 +115,7 @@ function Catalog({ engine }: ScreenProps) {
   return (
     <>
       <PageHeading title="Catálogo e soluções" subtitle="Cadastre produtos, serviços e soluções para compor sua vitrine." action={action(engine, 'new-product', 'Adicionar item')} />
-      <div className="panel"><Table headers={['Item', 'Categoria', 'Descrição', 'Status', 'Ação']} rows={items.map((item) => [item.name, item.category, item.description, <StatusChip status={item.status} />, <button type="button" className="text-link" data-action="edit-product" data-id={item.id}>Editar</button>])} /></div>
+      <div className="panel"><Table headers={['Item', 'Categoria', 'Descrição', 'Status', 'Ação']} rows={items.map((item) => [item.name, item.category, item.description, <StatusChip status={item.status} />, <Button variant="bare" type="button" className="text-link" data-action="edit-product" data-id={item.id}>Editar</Button>])} /></div>
       <div className="detail-side-note mt-5">O G+ funciona como vitrine e origem de contato. Não há carrinho, checkout ou pagamento intermediado nesta proposta.</div>
     </>
   );
@@ -180,7 +180,7 @@ function Coupons({ engine }: ScreenProps) {
     <>
       <PageHeading title="Promoções e cupons" subtitle="Crie condições exclusivas, defina validade e acompanhe utilizações." action={action(engine, 'new-store-coupon', 'Novo cupom')} />
       <div className="panel">
-        <Table headers={['Cupom', 'Código', 'Regra', 'Validade', 'Usos', 'Status', 'Ação']} rows={items.map((item) => [item.name, <code>{item.code}</code>, item.rule, <Validity engine={engine} value={item.validity} />, String(item.uses), <StatusChip status={item.status} />, <button type="button" className="text-link" data-action="validate-store-coupon" data-id={item.id}>Validar código</button>])} />
+        <Table headers={['Cupom', 'Código', 'Regra', 'Validade', 'Usos', 'Status', 'Ação']} rows={items.map((item) => [item.name, <code>{item.code}</code>, item.rule, <Validity engine={engine} value={item.validity} />, String(item.uses), <StatusChip status={item.status} />, <Button variant="bare" type="button" className="text-link" data-action="validate-store-coupon" data-id={item.id}>Validar código</Button>])} />
       </div>
       <div className="detail-side-note mt-5">A validação pode ocorrer por QR ou código. Regras de validade, limite de uso e antifraude devem ser configuradas no sistema real.</div>
     </>
@@ -223,7 +223,7 @@ function Points({ engine }: ScreenProps) {
             <Table headers={['Registro', 'Profissional', 'Valor', 'Pontos', 'Data', 'Status']} rows={own.map((item) => [item.id, item.professional, item.amount, String(item.points), item.date, <StatusChip status={item.status} />])} />
           </Panel>
           <Panel title="Comprovantes enviados por arquitetos" sub="Solicitações para conferência">
-            <Table headers={['Profissional', 'Valor', 'Arquivo', 'Status', 'Ação']} rows={requests.map((item) => [item.professional, item.amount, item.file, <StatusChip status={item.status} />, <button type="button" className="text-link" data-action="review-point-request" data-id={item.id}>Analisar</button>])} />
+            <Table headers={['Profissional', 'Valor', 'Arquivo', 'Status', 'Ação']} rows={requests.map((item) => [item.professional, item.amount, item.file, <StatusChip status={item.status} />, <Button variant="bare" type="button" className="text-link" data-action="review-point-request" data-id={item.id}>Analisar</Button>])} />
           </Panel>
         </div>
       </div>

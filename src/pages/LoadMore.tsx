@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import './load-more.css';
+import { Button } from '@/components/ui/button';
 
 /** Padrão da plataforma: toda lista mostra 18 cards de início e o "Ver mais" carrega os próximos 18 abaixo (nunca paginação). */
 export const LIST_PAGE_SIZE = 18;
@@ -27,12 +28,12 @@ export function useListLimit(resetKey = '', pageSize = LIST_PAGE_SIZE) {
 export function LoadMoreButton({ onClick }: { onClick: () => void }) {
   return (
     <div className="g-load-more">
-      <button type="button" className="g-load-more-btn" onClick={onClick}>
+      <Button variant="bare" type="button" className="g-load-more-btn" onClick={onClick}>
         <span>Ver mais</span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
           <path d="m6 9 6 6 6-6" />
         </svg>
-      </button>
+      </Button>
     </div>
   );
 }

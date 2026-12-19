@@ -2,6 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { assetUrl, type LegacySnapshot } from './useLegacyData';
 import './header-panels.css';
+import { Button } from '@/components/ui/button';
 
 /* Painéis laterais do header: "Sua lista / Carrinho de cotação" e "Seus favoritos".
    Abrem pela direita, fecham no X, no fundo escuro ou com Esc. Ficam num portal no
@@ -71,7 +72,7 @@ function Drawer({ title, eyebrow, onClose, children, footer }: { title: string; 
           <span className="ghp-eyebrow">{eyebrow}</span>
           <h2>{title}</h2>
         </div>
-        <button ref={closeRef} type="button" className="ghp-close" aria-label="Fechar" onClick={onClose}><CloseIcon /></button>
+        <Button variant="bare" ref={closeRef} type="button" className="ghp-close" aria-label="Fechar" onClick={onClose}><CloseIcon /></Button>
       </header>
       <div className="ghp-drawer-body">{children}</div>
       {footer && <footer className="ghp-drawer-foot">{footer}</footer>}
@@ -96,7 +97,7 @@ function ItemList({ items, removeAction, removeLabel, onClose }: { items: Drawer
         <strong>{item.name}</strong>
         <span>{item.detail}</span>
       </a>
-      <button type="button" className="ghp-remove" data-action={removeAction} data-id={item.id} aria-label={`${removeLabel} ${item.name}`}><CloseIcon /></button>
+      <Button variant="bare" type="button" className="ghp-remove" data-action={removeAction} data-id={item.id} aria-label={`${removeLabel} ${item.name}`}><CloseIcon /></Button>
     </li>)}
   </ul>;
 }

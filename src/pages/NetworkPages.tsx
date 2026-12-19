@@ -6,7 +6,7 @@ import { CouponValidity } from '../components/CouponValidity';
 import { assetUrl, useLegacyData, type LegacyEvent } from './useLegacyData';
 
 function EventCard({ event, action }: { event: LegacyEvent; action: boolean }) {
-  return <article className="event-card"><img src={assetUrl('assets/img/stitch/photo-20.webp')} alt="Encontro G+" /><div className="event-card-body"><span className="eyebrow">{event.date} · {event.time}</span><h3>{event.name}</h3><p>{event.place}</p><div className="flex justify-between items-center mt-4"><span className="chip chip-neutral">{event.status}</span>{action ? <button className="text-link" type="button" data-action="event-public-rsvp" data-id={event.id}>Tenho interesse ↗</button> : <a className="text-link" href="#/eventos">Ver agenda ↗</a>}</div></div></article>;
+  return <article className="event-card"><img src={assetUrl('assets/img/stitch/photo-20.webp')} alt="Encontro G+" /><div className="event-card-body"><span className="eyebrow">{event.date} · {event.time}</span><h3>{event.name}</h3><p>{event.place}</p><div className="flex justify-between items-center mt-4"><span className="chip chip-neutral">{event.status}</span>{action ? <Button variant="bare" className="text-link" type="button" data-action="event-public-rsvp" data-id={event.id}>Tenho interesse ↗</Button> : <a className="text-link" href="#/eventos">Ver agenda ↗</a>}</div></div></article>;
 }
 
 export function BenefitsPage({ ready }: { ready: boolean }) {

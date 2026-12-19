@@ -8,6 +8,7 @@ import { LIST_PAGE_SIZE, LoadMoreButton } from './LoadMore';
 import GSelect, { type GSelectMega, type GSelectOption } from '../components/GSelect';
 import './directory.css';
 import './store-card.css';
+import { Button } from '@/components/ui/button';
 
 /* ---------- Ícones de linha (SVG local) ---------- */
 
@@ -411,7 +412,7 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
         <section className="gpd-categories is-dark" aria-label={isStore ? 'Categorias de lojas' : 'Tipos de projeto'}>
           <div className="gpd-categories-grid">
             {tiles.map((tile) => (
-              <button
+              <Button variant="bare"
                 type="button"
                 key={tile.label}
                 className={`gpd-cat-card${activeTile(tile.label) ? ' is-active' : ''}`}
@@ -424,7 +425,7 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
               >
                 <span className="gpd-cat-icon">{tile.icon}</span>
                 <span>{tile.label}</span>
-              </button>
+              </Button>
             ))}
           </div>
         </section>
@@ -448,7 +449,7 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
                     <div className="gpd-empty">
                       <strong>Nenhum resultado encontrado</strong>
                       <p>Tente outro termo de busca ou limpe os filtros.</p>
-                      <button type="button" onClick={clearAll}>Limpar filtros</button>
+                      <Button variant="bare" type="button" onClick={clearAll}>Limpar filtros</Button>
                     </div>
                   ) : (
                     <>
@@ -468,7 +469,7 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
               <form className="gpd-filter-panel" onSubmit={(event) => { event.preventDefault(); goToResults(); }}>
                 <div className="gpd-filter-head">
                   <h2 className="gpd-filter-title">{!isStore && <FunnelIcon />}{isStore ? 'Filtros' : 'Filtrar resultados'}</h2>
-                  <button type="button" onClick={clearAll}>Limpar tudo</button>
+                  <Button variant="bare" type="button" onClick={clearAll}>Limpar tudo</Button>
                 </div>
 
                 <label className="gpd-field-label" htmlFor="gpd-side-search">Buscar</label>
@@ -571,7 +572,7 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
                   </>
                 )}
 
-                <button className="gpd-apply-btn" type="submit"><FunnelIcon />Aplicar filtros</button>
+                <Button variant="bare" className="gpd-apply-btn" type="submit"><FunnelIcon />Aplicar filtros</Button>
               </form>
 
               {!isStore && (

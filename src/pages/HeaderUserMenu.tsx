@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { setDemoRole, useDemoRole, type DemoRole } from './demoSession';
 import './header-panels.css';
+import { Button } from '@/components/ui/button';
 
 /* Menu suspenso da conta no header. O conteúdo muda conforme o perfil que fez login
    (cliente, arquiteto, lojista, parceiro, colaborador ou admin), com o perfil bem
@@ -153,7 +154,7 @@ export default function HeaderUserMenu() {
   }, [open]);
 
   return <div className="ghp-user" ref={wrapRef}>
-    <button
+    <Button variant="bare"
       type="button"
       className={`gph-icon gph-account${open ? ' is-open' : ''}${profile ? ' is-logged' : ''}`}
       aria-label={profile ? `Minha conta: ${profile.label}` : 'Minha conta'}
@@ -161,7 +162,7 @@ export default function HeaderUserMenu() {
       aria-expanded={open}
       aria-controls="gph-user-menu"
       onClick={() => setOpen(!open)}
-    >{profile ? <span className="ghp-avatar-sm" aria-hidden="true">{profile.initials}</span> : <UserIcon />}</button>
+    >{profile ? <span className="ghp-avatar-sm" aria-hidden="true">{profile.initials}</span> : <UserIcon />}</Button>
 
     {open && <div id="gph-user-menu" className="ghp-menu" role="menu" aria-label="Menu da conta">
       {profile ? <>
@@ -175,7 +176,7 @@ export default function HeaderUserMenu() {
         <div className="ghp-role">
           <Icon name={profile.icon} />
           <span aria-label={`Você entrou como ${profile.label}`}>Você entrou como <b>{profile.label}</b></span>
-          <button type="button" className="ghp-switch" role="menuitem" data-action="role-menu" onClick={close}><Icon name="users" />Trocar perfil</button>
+          <Button variant="bare" type="button" className="ghp-switch" role="menuitem" data-action="role-menu" onClick={close}><Icon name="users" />Trocar perfil</Button>
         </div>
 
         <a className="ghp-panel-link" role="menuitem" href={`#/${role}`} onClick={close}>

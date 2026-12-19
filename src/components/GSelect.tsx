@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import './gselect.css';
+import { Button } from '@/components/ui/button';
 
 /*
  * GSelect: dropdown próprio do G+ (Premium Gold) no lugar do <select> nativo.
@@ -199,7 +200,7 @@ export default function GSelect({ options, value, defaultValue, onChange, name, 
   const showIcon = selected?.icon && selected.value !== '' && variant !== 'dark' && !lead;
 
   const trigger = (
-    <button
+    <Button variant="bare"
       ref={triggerRef}
       id={triggerId}
       type="button"
@@ -217,7 +218,7 @@ export default function GSelect({ options, value, defaultValue, onChange, name, 
       {showIcon && <span className="gs-lead gs-lead-gold">{selected.icon}</span>}
       <span className="gs-value">{triggerLabel}</span>
       <Chevron />
-    </button>
+    </Button>
   );
 
   let panel: ReactNode = null;
@@ -233,11 +234,11 @@ export default function GSelect({ options, value, defaultValue, onChange, name, 
         <div className={`gs-modal-layer${closing ? ' is-closing' : ''}`}>
           <div className="gs-backdrop" onMouseDown={() => closeMenu(true)} aria-hidden="true" />
           <div ref={panelRef} className="gs-mega-wrap" role="dialog" aria-modal="true" aria-label={`${mega.kicker} ${mega.title}`}>
-            <button ref={chipRef} type="button" className="gs-mega-chip" tabIndex={-1} aria-label={`Fechar ${mega.title}`} onClick={() => closeMenu(true)}>
+            <Button variant="bare" ref={chipRef} type="button" className="gs-mega-chip" tabIndex={-1} aria-label={`Fechar ${mega.title}`} onClick={() => closeMenu(true)}>
               {selected?.icon && selected.value !== '' && <span className="gs-mega-chip-icon">{selected.icon}</span>}
               <span className="gs-mega-chip-label">{triggerLabel}</span>
               <span className="gs-mega-chip-x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg></span>
-            </button>
+            </Button>
             <div className="gs-mega">
             <div className="gs-mega-body">
               <div className="gs-mega-main">
@@ -245,9 +246,9 @@ export default function GSelect({ options, value, defaultValue, onChange, name, 
                   <span className="gs-mega-badge">{mega.icon}</span>
                   <span className="gs-mega-headtext"><small>{mega.kicker}</small><strong>{mega.title}</strong></span>
                   {allOption && (
-                    <button type="button" className={`gs-mega-all${current === '' ? ' is-selected' : ''}`} onClick={() => choose('')}>
+                    <Button variant="bare" type="button" className={`gs-mega-all${current === '' ? ' is-selected' : ''}`} onClick={() => choose('')}>
                       {mega.allLabel}{totalCount > 0 ? ` (${totalCount})` : ''} <Arrow />
-                    </button>
+                    </Button>
                   )}
                 </div>
                 <ul id={listId} role="listbox" aria-label={ariaLabel} className="gs-mega-list">
@@ -279,9 +280,9 @@ export default function GSelect({ options, value, defaultValue, onChange, name, 
                   <strong>{card.title}</strong>
                   <p>{card.text}</p>
                   {card.option && (
-                    <button type="button" tabIndex={-1} className="gs-mega-cta" onClick={() => choose(card.option!.value)}>
+                    <Button variant="bare" type="button" tabIndex={-1} className="gs-mega-cta" onClick={() => choose(card.option!.value)}>
                       {mega.ctaLabel ? mega.ctaLabel(card.option) : `Explorar ${card.option.label}`} <SmallChevron />
-                    </button>
+                    </Button>
                   )}
                 </div>
               </aside>

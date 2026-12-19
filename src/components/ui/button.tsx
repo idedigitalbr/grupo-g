@@ -13,6 +13,8 @@ const buttonVariants = cva("", {
       soft: "pill-btn pill-soft",
       destructive: "pill-btn pill-danger",
       link: "text-link",
+      /* Sem visual próprio: a tela dá o estilo pela classe (botões de cards, abas, ícones). */
+      bare: "",
     },
   },
   defaultVariants: { variant: "default" },

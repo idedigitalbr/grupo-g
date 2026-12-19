@@ -17,7 +17,7 @@ import { EmptyState, Icon, Kpi, PageHeading, Panel, Pill, StatusChip, Table, Val
 
 /* Botão cuja ação (e janela) ainda é tratada pelo motor legado. */
 function Action({ name, id, className = 'text-link', children }: { name: string; id?: string; className?: string; children: ReactNode }) {
-  return <button type="button" className={className} data-action={name} data-id={id}>{children}</button>;
+  return <Button variant="bare" type="button" className={className} data-action={name} data-id={id}>{children}</Button>;
 }
 
 const primary = (engine: Engine, name: string, label: string, icon = 'plus') => (

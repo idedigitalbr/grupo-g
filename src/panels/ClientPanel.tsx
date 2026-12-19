@@ -134,7 +134,7 @@ function Requests({ engine }: { engine: Engine }) {
     <>
       <PageHeading title="Solicitações e propostas" subtitle="Acompanhe os profissionais que receberam seus pedidos e as respostas." action={<Button asChild><a href="#/cliente/projetos/novo">Novo projeto</a></Button>} />
       <div className="tab-row">
-        {REQUEST_TABS.map(([id, label]) => <button type="button" key={id} className={`tab-button${tab === id ? ' active' : ''}`} aria-pressed={tab === id} onClick={() => { engine.state.activeTab = id; engine.commit(); }}>{label}</button>)}
+        {REQUEST_TABS.map(([id, label]) => <Button variant="bare" type="button" key={id} className={`tab-button${tab === id ? ' active' : ''}`} aria-pressed={tab === id} onClick={() => { engine.state.activeTab = id; engine.commit(); }}>{label}</Button>)}
       </div>
       <div className="panel"><Table headers={['Projeto / solicitação', 'Cliente', 'Faixa de investimento', 'Status', 'Ação']} rows={rows} /></div>
     </>
@@ -261,7 +261,7 @@ function Privacy({ engine }: { engine: Engine }) {
         <Panel title="Seus direitos">
           <div className="quick-links">
             {([['access', 'file-search', 'Solicitar acesso aos meus dados'], ['correction', 'pencil', 'Solicitar correção'], ['deletion', 'trash-2', 'Solicitar exclusão ou anonimização']] as const).map(([kind, icon, label]) => (
-              <button type="button" key={kind} onClick={() => request(kind)}><Icon engine={engine} name={icon} /><span>{label}</span><Icon engine={engine} name="chevron-right" /></button>
+              <Button variant="bare" type="button" key={kind} onClick={() => request(kind)}><Icon engine={engine} name={icon} /><span>{label}</span><Icon engine={engine} name="chevron-right" /></Button>
             ))}
           </div>
         </Panel>

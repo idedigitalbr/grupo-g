@@ -3,6 +3,7 @@ import { assetUrl, type LegacyProfessional } from '../pages/useLegacyData';
 import { flyIn, rememberCard } from './cardFlight';
 import '../pages/directory.css';
 import '../pages/store-card.css';
+import { Button } from '@/components/ui/button';
 
 function Ico({ children, className }: { children: ReactNode; className?: string }) {
   return <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{children}</svg>;
@@ -49,15 +50,15 @@ export default function ProfessionalCard({ item, hero = false, favorite = false 
         <div className="gpd-pro-actions">
           {hero ? (
             <>
-              <button className="gpd-card-btn gpd-pro-btn" type="button" data-action="request-professional" data-id={item.id}>Solicitar contato <ArrowRightIcon /></button>
-              <button className="gpd-pro-ghost gpd-pro-save" type="button" data-action="favorite" data-id={item.id} aria-pressed={favorite}>
+              <Button variant="bare" className="gpd-card-btn gpd-pro-btn" type="button" data-action="request-professional" data-id={item.id}>Solicitar contato <ArrowRightIcon /></Button>
+              <Button variant="bare" className="gpd-pro-ghost gpd-pro-save" type="button" data-action="favorite" data-id={item.id} aria-pressed={favorite}>
                 <BookmarkIcon filled={favorite} /> {favorite ? 'Perfil salvo' : 'Salvar perfil'}
-              </button>
+              </Button>
             </>
           ) : (
             <>
               <a className="gpd-card-btn gpd-pro-btn" href={`#/profissionais/${item.id}`} aria-label={`Ver perfil de ${item.name}`}>Ver perfil <ArrowRightIcon /></a>
-              <button className="gpd-pro-ghost" type="button" data-action="request-professional" data-id={item.id}>Solicitar contato</button>
+              <Button variant="bare" className="gpd-pro-ghost" type="button" data-action="request-professional" data-id={item.id}>Solicitar contato</Button>
             </>
           )}
         </div>

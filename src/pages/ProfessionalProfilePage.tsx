@@ -10,6 +10,7 @@ import { LoadMoreButton, useListLimit } from './LoadMore';
 import ProfessionalCard from '../components/ProfessionalCard';
 import PromoGrid from '../components/PromoGrid';
 import './professional-profile.css';
+import { Button } from '@/components/ui/button';
 
 /* ---------- Ícones de linha (SVG local) ---------- */
 
@@ -136,7 +137,7 @@ function CtaBanner({ id }: { id: string }) {
           <h2 className="gpa-cta-title" id="gpa-cta-title">Vamos conversar{' '}<br />sobre o <em>seu projeto?</em></h2>
           <span className="gpa-cta-divider" aria-hidden="true" />
           <p className="gpa-cta-copy">Envie uma solicitação e receba uma proposta personalizada, de acordo com as suas necessidades.</p>
-          <button className="gpa-btn-gold gpa-cta-btn" type="button" data-action="request-professional" data-id={id}>Solicitar orçamento <ArrowRightIcon /></button>
+          <Button variant="bare" className="gpa-btn-gold gpa-cta-btn" type="button" data-action="request-professional" data-id={id}>Solicitar orçamento <ArrowRightIcon /></Button>
         </div>
       </div>
     </section>
@@ -235,9 +236,9 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
                 <strong>{service.label}</strong>
                 <span>{service.note}</span>
               </span>
-              <button className="gpa-service-row-cta" type="button" data-action="request-professional" data-id={professional.id} aria-label={`Solicitar orçamento para ${service.label}`}>
+              <Button variant="bare" className="gpa-service-row-cta" type="button" data-action="request-professional" data-id={professional.id} aria-label={`Solicitar orçamento para ${service.label}`}>
                 Solicitar <ArrowRightIcon />
-              </button>
+              </Button>
             </li>
           ))}
         </PromoGrid>
@@ -251,7 +252,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
             <li><strong>2. Proposta</strong><span>Escopo, prazo e valor combinados antes de começar.</span></li>
             <li><strong>3. Execução</strong><span>Acompanhamento do projeto até a entrega.</span></li>
           </ol>
-          <button className="gpa-btn-gold" type="button" data-action="request-professional" data-id={professional.id}>Solicitar orçamento <ArrowRightIcon /></button>
+          <Button variant="bare" className="gpa-btn-gold" type="button" data-action="request-professional" data-id={professional.id}>Solicitar orçamento <ArrowRightIcon /></Button>
           <p className="gpa-aside-note">Perfil demonstrativo · valores sob consulta.</p>
         </aside>
       </div>
@@ -290,7 +291,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
                 {coupon.code ? (
                   <code className="gpa-coupon-code">{coupon.code}</code>
                 ) : (
-                  <button className="gpa-btn-ghost gpa-btn-sm" type="button" data-action="pg-copy-coupon" data-id={coupon.id}>Ver código <ArrowRightIcon /></button>
+                  <Button variant="bare" className="gpa-btn-ghost gpa-btn-sm" type="button" data-action="pg-copy-coupon" data-id={coupon.id}>Ver código <ArrowRightIcon /></Button>
                 )}
               </div>
             </article>
@@ -360,7 +361,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
             <div><dt>Projetos cadastrados</dt><dd>{professional.projects}</dd></div>
           </dl>
           <p className="gpa-panel-note">Informações oficiais, contatos, registro profissional e materiais precisam de validação antes da publicação.</p>
-          <button className="gpa-btn-ghost" type="button" data-action="request-professional" data-id={professional.id}>Falar com o profissional <ArrowRightIcon /></button>
+          <Button variant="bare" className="gpa-btn-ghost" type="button" data-action="request-professional" data-id={professional.id}>Falar com o profissional <ArrowRightIcon /></Button>
         </div>
       </div>
     </>
