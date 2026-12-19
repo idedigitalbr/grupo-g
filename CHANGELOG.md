@@ -1,5 +1,11 @@
 # Changelog
 
+## Perfil do arquiteto com o layout da loja (19/12/2026)
+
+- O conteúdo do perfil do arquiteto agora usa o mesmo layout aprovado da loja: Vitrine, Projetos (catálogo com filtros), Serviços (grade em ritmo com "Como funciona"), Cupons (cashback e tickets novos), Dicas e Sobre (história, números, missão e visão, ficha e avaliações).
+- Topo, banner, abas, banner final, header e rodapé do perfil continuam como estavam. Sem sidebar (one page).
+- Textos adaptados para o profissional e o escritório; o botão de orçamento abre o pedido ao profissional. `/portfolio` abre a aba Projetos.
+
 ## Limpeza do código antigo (19/12/2026)
 
 - Removidos ExplorePage, storeDemo, hero-art e a função clearSavedTheme, que ninguém usava.

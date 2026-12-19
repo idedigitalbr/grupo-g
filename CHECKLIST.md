@@ -279,15 +279,17 @@ Detalhes em `docs/PENDENCIAS-PARA-VALIDACAO.md`.
 - [ ] Liquid Glass: aplicar nos próximos lugares de destaque (modais, mega menu, barras fixas, painéis flutuantes, cards sobre imagem na home), sempre com FPS alto
 - [✅] Topo do perfil do arquiteto: faixa sempre escura (nos dois temas) com a foto do projeto (cadeiras) escurecida ao fundo; o card tem fundo escuro em degradê (esquerda para direita), filtro da foto mais claro à direita, nome menor e efeito Liquid Glass no card
 
-## Em andamento: layout da loja no perfil do arquiteto (19/12, pausado)
+## Layout da loja no perfil do arquiteto (19/12, feito)
 
 Pedido do cliente: no perfil do arquiteto (`src/pages/ProfessionalProfilePage.tsx`), o **rodapé, header, topo e o banner** que já fizemos **ficam fixos** (iguais no claro e no escuro). Só o **conteúdo** muda: trazer o mesmo layout aprovado da loja (**Vitrine, Produtos, Serviços, Cupons, Dicas e Sobre**) e substituir o que está lá hoje, só adaptando o texto (loja → profissional/escritório). O perfil do arquiteto já não tem sidebar (é one page): manter assim, sem trazer a sidebar da loja.
 
 - [x] Componentes da loja aceitam modo "profissional" (sem quebrar a loja; `tsc` passando): `DetailViews.tsx` (props `contact` e `owner`), `StoreCardModal.tsx` (repassa `contact`/`owner`), `StoreServices.tsx` (`getType`, `showSteps`, `label`, `detailKind`), `StoreVitrine.tsx` (textos do tour parametrizados, "Tour pelo escritório")
-- [ ] Usar `StoreVitrine`, `StoreProducts`/produtos, `StoreServices`, cupons (ticket novo), dicas e a aba Sobre nova dentro de `ProfessionalProfilePage.tsx`, sem sidebar
-- [ ] Não trazer a sidebar da loja (o perfil já é one page, sem sidebar)
-- [ ] Conferir claro/escuro, mobile e o modal de detalhe com textos "o profissional"
-- [ ] Atualizar `CHANGELOG.md`, deploy e validar no GitHub Pages
+- [x] Usar `StoreVitrine`, `StoreProducts`/produtos, `StoreServices`, cupons (ticket novo), dicas e a aba Sobre nova dentro de `ProfessionalProfilePage.tsx`, sem sidebar
+- [x] Não trazer a sidebar da loja (o perfil já é one page, sem sidebar)
+- [x] `tsc`, lint e 106 testes passando
+- [ ] Conferir no navegador claro/escuro, mobile e o modal de detalhe
+- [x] Atualizar `CHANGELOG.md` e push no main
+- [ ] Validar no GitHub Pages
 
 Também já feitos antes desta pausa: cupons antigos substituídos pelo ticket novo (`c0ce946`) e aba Sobre da loja recriada igual à referência (`1cfe735`).
 

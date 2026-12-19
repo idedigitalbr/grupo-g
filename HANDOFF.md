@@ -22,3 +22,6 @@ Repositório: `idedigitalbr/grupo-g` (branch `main`, publicado no GitHub Pages e
 2. Não trazer a sidebar da loja: o perfil já é one page, sem sidebar. Ajustar só o necessário em `src/pages/professional-profile.css`.
 3. Testar claro/escuro, mobile e modais. Rodar `npx tsc --noEmit` e os testes.
 4. Atualizar `CHECKLIST.md` e `CHANGELOG.md`, commitar em português (estilo `feat:`/`style:`/`docs:`) e dar push no `main`.
+
+## Atualização (19/12, depois da passagem)
+Perfil do arquiteto feito: `ProfessionalProfilePage.tsx` usa StoreVitrine, catálogo de projetos, StoreServices, cupons, dicas e StoreAbout (`owner="profissional"`) dentro de `.gps-page.gpa-shop`. Falta só conferir no navegador (claro/escuro, mobile, modais) e ajustar CSS se algo destoar.

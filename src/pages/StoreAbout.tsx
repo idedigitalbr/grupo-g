@@ -237,19 +237,22 @@ type StoreAboutProps = {
   store: StoreRecord;
   badge: StoreBadge;
   segment: string;
+  /** perfil do arquiteto: troca os textos de loja por escritório e profissional */
+  owner?: 'loja' | 'profissional';
 };
 
-export default function StoreAbout({ store, badge, segment }: StoreAboutProps) {
+export default function StoreAbout({ store, badge, segment, owner = 'loja' }: StoreAboutProps) {
+  const pro = owner === 'profissional';
   const record = [
     [
-      { label: 'Segmento', value: store.segment, icon: <LayersIcon /> },
+      { label: pro ? 'Especialidade' : 'Segmento', value: store.segment, icon: <LayersIcon /> },
       { label: 'Instagram', value: store.instagram, icon: <InstagramIcon /> },
     ],
     [
       { label: 'Cidade', value: store.city, icon: <CityIcon /> },
       { label: 'Status', value: store.status, icon: <ActivityIcon /> },
     ],
-    [{ label: 'Representante', value: store.rep, icon: <UserIcon /> }],
+    [{ label: pro ? 'Atuação' : 'Representante', value: store.rep, icon: <UserIcon /> }],
   ];
 
   return (
@@ -259,7 +262,7 @@ export default function StoreAbout({ store, badge, segment }: StoreAboutProps) {
           <figure className="gsa-photo gsa-photo-main">
             <img
               src={assetUrl('assets/img/stitch/photo-19.webp')}
-              alt={`Showroom ${store.name} com amostras de madeira e mármores`}
+              alt={pro ? `Escritório de ${store.name} com amostras de madeira e mármores` : `Showroom ${store.name} com amostras de madeira e mármores`}
             />
             <div className="gsa-scrim" aria-hidden="true" />
             <div className="gps-store-badge gsa-brand" role="img" aria-label={`Marca ${store.name}`}>
@@ -282,7 +285,9 @@ export default function StoreAbout({ store, badge, segment }: StoreAboutProps) {
 
         <div className="gsa-copy">
           <p className="gsa-lead">
-            A <strong>{store.name}</strong> integra o ecossistema Grupo G+ conectando especificadores, arquitetos e clientes a soluções de {segment.toLowerCase()} em Belém e região.
+            {pro
+              ? <><strong>{store.name}</strong> faz parte da rede de profissionais do Grupo G+ e assina projetos de {segment.toLowerCase()} em {store.city}.</>
+              : <>A <strong>{store.name}</strong> integra o ecossistema Grupo G+ conectando especificadores, arquitetos e clientes a soluções de {segment.toLowerCase()} em Belém e região.</>}
           </p>
           <p className="gsa-note">{store.description}</p>
         </div>
@@ -309,10 +314,12 @@ export default function StoreAbout({ store, badge, segment }: StoreAboutProps) {
               <h3>Nossa Missão</h3>
             </div>
             <p>
-              Atender projetos residenciais e corporativos com especificação precisa, transparência comercial e materiais selecionados para valorizar cada ambiente.
+              {pro
+                ? 'Criar projetos que traduzem a rotina de cada cliente em ambientes bonitos, funcionais e possíveis de executar, do briefing à entrega da obra.'
+                : 'Atender projetos residenciais e corporativos com especificação precisa, transparência comercial e materiais selecionados para valorizar cada ambiente.'}
             </p>
           </div>
-          <p className="gsa-purpose-foot">Atendimento integrado com arquitetos G+</p>
+          <p className="gsa-purpose-foot">{pro ? 'Projeto e obra acompanhados de perto' : 'Atendimento integrado com arquitetos G+'}</p>
         </article>
 
         <article className="gsa-purpose-card gsa-vision">
@@ -323,7 +330,9 @@ export default function StoreAbout({ store, badge, segment }: StoreAboutProps) {
               <h3>Nossa Visão</h3>
             </div>
             <p>
-              Consolidar parcerias duradouras com clientes e profissionais da construção civil no Pará, unindo showroom físico e jornada digital no G+.
+              {pro
+                ? 'Ser referência em arquitetura no Pará, com parceiros G+ confiáveis e uma jornada de projeto clara para quem contrata.'
+                : 'Consolidar parcerias duradouras com clientes e profissionais da construção civil no Pará, unindo showroom físico e jornada digital no G+.'}
             </p>
           </div>
           <p className="gsa-purpose-foot">Qualidade e compromisso com prazos</p>
