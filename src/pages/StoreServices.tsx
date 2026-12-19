@@ -4,7 +4,6 @@
 import type { ComponentType, CSSProperties } from 'react';
 import { useState } from 'react';
 import { ArrowRight, ClipboardList, FileText, PencilRuler, SquareCheckBig } from 'lucide-react';
-import CategoryBadge from '../components/CategoryBadge';
 import { Button } from '@/components/ui/button';
 import { assetUrl } from './useDemoData';
 import { LoadMoreButton } from './LoadMore';
@@ -108,7 +107,6 @@ export default function StoreServices({ storeId, items: catalog, onOpen }: Props
     >
       <img src={assetUrl(item.image)} alt="" loading="lazy" />
       <span className="gpv-material-copy">
-        <CategoryBadge onPhoto>{typeOf(item)}</CategoryBadge>
         <strong>{item.title}</strong>
         <span>{shortText(item)}</span>
       </span>

@@ -98,26 +98,26 @@
 .gps-page .gsv-list-wrap {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 22px;
   container-type: inline-size;
   container-name: gsvl;
 }
 
 .gps-page .gsv-list-wrap .gpv-mosaic {
-  gap: 16px;
-  grid-auto-rows: 175px;
+  gap: 22px;
+  grid-auto-rows: 170px;
 }
 
 .gps-page .gsv-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+  gap: 22px;
 }
 
-/* proporção do cartão de referência (2 largos em cima, 3 embaixo), um pouco mais alta para o texto respirar */
+/* proporções do cartão de referência: 2 largos (2,1:1) em cima e 3 (1,46:1) embaixo */
 .gps-page .gsv-grid > .gpv-material {
   height: auto;
-  aspect-ratio: 1.3 / 1;
+  aspect-ratio: 1.5 / 1;
 }
 
 @container gsvl (min-width: 560px) {
@@ -126,81 +126,89 @@
   }
 
   .gps-page .gsv-grid > .gpv-material {
-    aspect-ratio: 1.25 / 1;
+    aspect-ratio: 1.46 / 1;
   }
 
   .gps-page .gsv-grid.is-wide > .gpv-material {
-    aspect-ratio: 1.85 / 1;
+    aspect-ratio: 2.1 / 1;
   }
 }
 
-/* ---------- Cartão de foto limpa: só o título tem destaque ---------- */
+/* ---------- Cartão de foto limpa: só o título tem destaque (sem badge sobre a foto) ---------- */
 
 .gps-page .gsv-list-wrap .gpv-material {
   border-radius: 22px;
-  box-shadow: 0 14px 30px rgba(14, 13, 11, 0.28);
+  box-shadow: 0 14px 30px rgba(14, 13, 11, 0.26);
 }
 
-/* degradê suave só na base, para o texto ler sem escurecer a foto */
+/* foto clara e nítida: o degradê escuro só cobre a faixa de baixo (≈38%) */
 .gps-page .gsv-list-wrap .gpv-material::before {
   content: '';
   position: absolute;
   inset: auto 0 0;
   z-index: 1;
-  height: 62%;
-  background: linear-gradient(180deg, transparent, rgba(10, 9, 7, 0.82));
+  height: 38%;
+  background: linear-gradient(180deg, transparent, rgba(10, 9, 7, 0.78));
   pointer-events: none;
 }
 
+/* duas linhas só: título e subtítulo curto, bem embaixo e com margem lateral generosa */
 .gps-page .gsv-list-wrap .gpv-material-copy {
   z-index: 2;
-  gap: 5px;
-  padding: 0 70px 22px 24px;
+  gap: 3px;
+  padding: 0 20px 22px 26px;
   background: none;
 }
 
 .gps-page .gsv-list-wrap .gpv-material-copy strong {
-  font-size: 18px;
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 17px;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.25;
   color: #FFFFFF;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.3);
 }
 
-.gps-page .gsv-grid.is-wide .gpv-material-copy strong {
+.gps-page .gsv-grid:not(.is-wide) .gpv-material-copy strong {
+  padding-right: 42px;
+}
+
+.gps-page .gsv-grid.is-wide .gpv-material-copy strong,
+.gps-page .gsv-list-wrap .gpv-mosaic .gpv-material-copy strong {
   font-size: 20px;
 }
 
-/* tudo o que não é título fica secundário: menor e de cor suave */
+/* o subtítulo fica menor e mais apagado, e deixa espaço para a seta */
 .gps-page .gsv-list-wrap .gpv-material-copy > span:last-child {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  display: block;
+  max-width: 100%;
   overflow: hidden;
-  font-size: 12px;
+  padding-right: 46px;
+  font-size: 13px;
   font-weight: 400;
-  line-height: 1.4;
-  color: rgba(255, 255, 255, 0.68);
-}
-
-html body .gps-page .gsv-list-wrap .chip.chip-category[data-tone='photo'] {
-  height: 16px;
-  padding: 0 7px;
-  border-color: rgba(255, 255, 255, 0.26);
-  background: rgba(14, 13, 11, 0.28);
-  color: rgba(255, 255, 255, 0.66);
-  font-size: 9px;
-  font-weight: 500;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.72);
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .gps-page .gsv-list-wrap .gpv-material-go {
   z-index: 2;
-  right: 20px;
-  bottom: 20px;
-  width: 38px;
-  height: 38px;
+  right: 18px;
+  bottom: 18px;
+  width: 34px;
+  height: 34px;
   border-color: rgba(255, 255, 255, 0.85);
-  background: rgba(14, 13, 11, 0.18);
+  background: rgba(14, 13, 11, 0.12);
+}
+
+.gps-page .gsv-list-wrap .gpv-material-go svg {
+  width: 15px;
+  height: 15px;
 }
 /* ---------- Como funciona ---------- */
 
