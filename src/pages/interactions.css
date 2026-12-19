@@ -188,3 +188,24 @@ html body .gpd-cat-card.is-active::after {
     transform: none;
   }
 }
+/* ---------- Setinha redonda dos cards de foto (mosaico, Serviços) ---------- */
+
+/* Só com mouse: aparece no hover ou no foco do teclado, com fade e leve deslocamento. Em toque fica sempre visível. */
+@media (hover: hover) and (pointer: fine) {
+  html body .gpv-material .gpv-material-go {
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: opacity .3s ease, transform .3s cubic-bezier(.2, .85, .25, 1), background-color .2s ease;
+  }
+
+  html body .gpv-material:is(:hover, :focus-visible) .gpv-material-go {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body .gpv-material .gpv-material-go {
+    transition: none !important;
+  }
+}
