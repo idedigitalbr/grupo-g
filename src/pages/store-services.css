@@ -98,20 +98,25 @@
 .gps-page .gsv-list-wrap {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 18px;
   container-type: inline-size;
   container-name: gsvl;
 }
 
 .gps-page .gsv-list-wrap .gpv-mosaic {
-  gap: 22px;
+  gap: 18px;
   grid-auto-rows: 170px;
 }
 
 .gps-page .gsv-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 22px;
+  gap: 18px;
+}
+
+/* o primeiro card de cada linha NÃO ocupa 2 linhas (isso é só do mosaico): era o que abria um vão extra entre as linhas */
+.gps-page .gsv-grid > .gpv-material:first-child {
+  grid-row: auto;
 }
 
 /* proporções do cartão de referência: 2 largos (2,1:1) em cima e 3 (1,46:1) embaixo */
