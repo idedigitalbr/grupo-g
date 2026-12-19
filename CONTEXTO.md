@@ -162,3 +162,5 @@ Material interno (só no PC, em `docs/`): `REGRAS-E-PREMISSAS.md`, `PENDENCIAS-P
 - Falta: texto próprio por produto (hoje por família) e uma rota própria para serviço.
 
 - 19/12 (ajuste): barra de abas do produto ocupa a largura toda e vira abas de verdade (mostra só a seção clicada, padrão Descrição, indicador dourado). Toda página de detalhe tem galeria de 5 fotos com ampliação (Galeria do serviço, do produto e da dica). As fotos 04 (logotipo) e 16 (moedas) de public/assets/img/stitch não são fotos de ambiente e ficam fora do sorteio.
+
+- **Topo do perfil do arquiteto:** a faixa (.gpa-top) é sempre escura, nos dois temas, com a foto de capa (cover) escurecida ao fundo; o card do arquiteto no topo não tem fundo próprio (19/12).

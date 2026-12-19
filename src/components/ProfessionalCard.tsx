@@ -33,7 +33,7 @@ export default function ProfessionalCard({ item, hero = false, favorite = false 
         if (!(event.target as HTMLElement).closest('button')) rememberCard(event.currentTarget, item.id);
       }}
     >
-      {item.cover && <img className="gpd-pro-bg" src={assetUrl(item.cover)} alt="" aria-hidden="true" loading="lazy" />}
+      {item.cover && !hero && <img className="gpd-pro-bg" src={assetUrl(item.cover)} alt="" aria-hidden="true" loading="lazy" />}
       <div className="gpd-card-media gpd-pro-media">
         <img src={assetUrl(item.img)} alt={`Foto de ${item.name}`} loading={hero ? undefined : 'lazy'} />
       </div>

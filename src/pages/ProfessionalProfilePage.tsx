@@ -364,6 +364,8 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
     <PublicLayout>
       <main className="gpa-page">
         <section className="gpa-top">
+          {professional.cover && <img className="gpa-top-bg" src={assetUrl(professional.cover)} alt="" aria-hidden="true" />}
+          <span className="gpa-top-shade" aria-hidden="true" />
           <div className="gpa-container">
             <ProfessionalCard item={professional} hero favorite={favorite} key={professional.id} />
           </div>
