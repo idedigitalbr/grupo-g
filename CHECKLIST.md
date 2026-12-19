@@ -19,6 +19,7 @@ Atualizado em 19/12/2026, conferido no código. Usar este arquivo para ir marcan
 | Listas com 18 cards e "Ver mais" | ✅ públicas e dos painéis (19/12) |
 | Publicação do site | ✅ CI e Deploy verdes |
 | Técnico | ✅ shadcn/ui, React Hook Form + Zod e auditoria de acessibilidade (inclui `/orcamento` e `/validar-cupom`) fechados em 19/12 |
+| Código antigo | ✅ limpeza de 19/12: arquivos, cópias e CSS do protótipo sem uso removidos (ver CHANGELOG) |
 | Produção (backend, login, banco etc.) | [ ] não começou |
 | Cliente | ⏳ 15 itens aguardando resposta |
 

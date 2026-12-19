@@ -1,5 +1,11 @@
 # Changelog
 
+## Limpeza do código antigo (19/12/2026)
+
+- Removidos ExplorePage, storeDemo, hero-art e a função clearSavedTheme, que ninguém usava.
+- Removidas as cópias duplicadas de CSS (`public/assets/css`) e de fotos (`assets/img`); o CSS base foi para `src/styles/`.
+- Tiradas do CSS cerca de 1.000 linhas de regras de classes que nenhuma tela usa mais, restos do protótipo em HTML. Conferido por estilos computados em 36 telas, claro e escuro, desktop e celular.
+
 ## V4.1: tudo em React (18/12/2026)
 
 - Painéis e prévias migrados para React; motor JavaScript antigo removido e dados no Zustand.

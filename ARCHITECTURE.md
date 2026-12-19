@@ -12,6 +12,10 @@ A migração para React terminou: o motor JavaScript antigo foi removido.
 | `src/stores/`, `src/services/` | Estado (Zustand) e serviços simulados |
 | `src/data/` | Dados de demonstração e campanhas |
 | `src/lib/` | Regras de banners, tema e armazenamento seguro |
+| `src/styles/` | CSS base herdado do protótipo (Tailwind compilado, `styles.css` e tokens Premium Gold em `premium.css`) |
+| `public/` | Fotos, logo, vídeo e favicon servidos como estão |
+| `src/styles/` | CSS base herdado do protótipo (Tailwind compilado, `styles.css` e tokens Premium Gold em `premium.css`) |
+| `public/` | Fotos, logo, vídeo e favicon servidos como estão |
 | `tests/e2e/` | Testes de navegador (Playwright) |
 
 ## Base
@@ -23,7 +27,7 @@ A migração para React terminou: o motor JavaScript antigo foi removido.
 - Zustand com persistência versionada em `src/stores/appStore.ts` e camada de serviços mockados em `src/services/`.
 - Vite usa `/grupo-g/` como base de publicação.
 - TypeScript valida todo o código React.
-- CSS e ativos atuais foram mantidos; as telas não foram descartadas.
+- O CSS base fica em `src/styles/` e é carregado por `src/global-styles.css`. Não há mais cópias de CSS ou fotos fora de `src/` e `public/`.
 
 ## shadcn/ui
 
