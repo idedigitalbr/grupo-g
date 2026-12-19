@@ -41,7 +41,7 @@ Detalhes em `DESIGN.md`.
 
 - **shadcn/ui é o padrão para tudo**, vestido com o tema Premium Gold. Sem segundo estilo visual.
 - **Nada com cara de Windows antigo** (select, checkbox, radio, scrollbar, data): sempre componente ou estilo próprio (`native-ui.css`, `GSelect`).
-- **Listas e diretórios**: 18 cards de início e botão **"Ver mais"** (nunca paginação). `src/pages/LoadMore.tsx`. Com poucos itens, completar com dados de demonstração.
+- **Listas e diretórios**: 18 cards de início e botão **"Ver mais"** (nunca paginação). `src/pages/LoadMore.tsx`. Com poucos itens, completar com dados de demonstração. **Exceção:** a vitrine one page da loja (aba Vitrine) não é lista: mantém o mosaico (Seleção especial com 4 cards, Materiais com 3, um grande e dois menores), sem banner promocional e sem "Ver mais" de carregar entre seções (19/12, voltou ao layout anterior ao commit 1ae1c5b, mantendo sem preço, badge de categoria e "Saber mais" no hover).
 - Sem título de seção com contador acima das listas; filtros no topo.
 - **Banner promocional a cada 3 linhas** de cards: usar `PromoGrid`; campanhas em `src/data/campaigns.ts`.
 - **Fundo creme `#F7E7CC`** no modo claro do site todo (`--gp-page-bg` em `src/pages/theme.css`).

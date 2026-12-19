@@ -52,7 +52,8 @@ Usar HTML semântico, rótulos, alt, estados de foco e botão com ação identif
 - **shadcn/ui** para botões, campos, janelas e demais controles, com o tema acima. Sem segundo estilo visual.
 - **Sem UI nativa antiga** (select, checkbox, radio, scrollbar, data). Ver `src/native-ui.css` e `GSelect`.
 - **Listas:** 18 cards de início e "Ver mais" (`src/pages/LoadMore.tsx`), nunca paginação. Sem título de seção com contador.
-- **Banners:** um a cada 3 linhas completas (`PromoGrid`), campanhas em `src/data/campaigns.ts`.
+- **Vitrine one page não é lista:** na aba Vitrine da loja (`/lojas/:loja`, `StoreVitrine.tsx`) as seções mantêm o mosaico: "Seleção especial" com 4 cards em linha, "Materiais" com 3 cards (um grande e dois menores) e banner do topo padronizado. Sem `PromoGrid`, sem banner promocional e sem botão "Ver mais" de carregar no meio. O único "Ver mais" ali é o link do título da seção, que leva para a aba Produtos. A regra de 18 + "Ver mais" vale só para listas e diretórios (abas Produtos, Cupons, Dicas, diretórios, catálogo).
+- **Banners:** um a cada 3 linhas completas (`PromoGrid`), só em listas e diretórios, campanhas em `src/data/campaigns.ts`.
 - **Header:** sempre escuro nos dois temas; só a home é transparente sobre o vídeo. Some ao rolar para baixo.
 - **Mega menu:** só no clique, modal centralizado, animação fluida, X no canto, fundo bem escuro com blur.
 - **Hover:** cresce no lugar, borda dourada e sombra, igual no foco por teclado (`src/pages/card-glow.css`, classes `.gp-hover` e `.gp-hover-wide`). Painéis e formulários ficam de fora.

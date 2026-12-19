@@ -107,7 +107,7 @@ Atualizado em 19/12/2026, conferido no código. Usar este arquivo para ir marcan
 - [✅] Destaque de hover e foco em todos os cards e blocos clicáveis
 - [✅] Banners promocionais a cada 3 linhas, com campanhas em `src/data/campaigns.ts`
 - [✅] Sem preço em nenhum lugar do site (cards, produto, seleção, janela da loja, cupons): o grupo não trabalha com preços (19/12)
-- [✅] Categorias dos cards viraram badge fino (`CategoryBadge`); "Seleção especial" e "Materiais" da loja com 18 cards e "Ver mais" (19/12)
+- [✅] Categorias dos cards viraram badge fino (`CategoryBadge`); vitrine da loja voltou ao mosaico: "Seleção especial" com 4 cards e "Materiais" com 3 (um grande, dois menores), sem banner nem "Ver mais" entre seções; 18 + "Ver mais" fica só nas listas (19/12)
 - [✅] Documentos de QA e assets atualizados (em `docs/`, só no PC)
 
 ---

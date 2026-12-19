@@ -11,8 +11,6 @@ import './store-vitrine.css';
 import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
 import CategoryBadge from '../components/CategoryBadge';
-import PromoGrid from '../components/PromoGrid';
-import { LoadMoreButton, useLoadMore } from './LoadMore';
 
 /* número = foto do acervo; nome = recorte do layout de referência */
 const photo = (id: string) => assetUrl(/^\d+$/.test(id) ? `assets/img/stitch/photo-${id}.webp` : `assets/img/loja/${id}.webp`);
@@ -25,61 +23,22 @@ const CATEGORIES = [
   { label: 'Iluminação', category: 'Decoração', image: 'pendente', Icon: Lamp },
 ];
 
-/* Itens demonstrativos da "Seleção especial" (completam os produtos reais da loja). [categoria, título, texto, foto] */
+/* Vitrine one page: poucos cards, sem "Ver mais" nem banners no meio (a regra de 18 + Ver mais é só das listas).
+   Itens demonstrativos da "Seleção especial" (completam os produtos reais da loja). [categoria, título, texto, foto] */
 const SELECTION_DATA: [string, string, string, string][] = [
   ['Revestimentos', 'Porcelanato Marmorizado Calacatta Gold', 'Porcelanato de grande formato com veios dourados, acabamento premium para pisos e paredes.', 'porcelanato'],
   ['Painéis', 'Painel Ripado Amadeirado', 'Painel ripado em tom amadeirado para salas, halls e cabeceiras.', 'painel'],
   ['Metais', 'Torneira Monocomando Premium', 'Torneira monocomando em acabamento dourado, com design moderno e alta durabilidade.', 'torneira'],
   ['Iluminação', 'Pendente Circular LED Dourado', 'Pendente circular em LED com acabamento dourado, para mesas de jantar e ambientes de estar.', 'pendente'],
-  ['Mobiliário', 'Mesa de Jantar em Carvalho', 'Mesa de jantar em madeira maciça, com acabamento fosco e bordas suavizadas.', '02'],
-  ['Marcenaria', 'Nicho Planejado em Freijó', 'Nicho sob medida com iluminação embutida para salas e corredores.', '07'],
-  ['Iluminação', 'Arandela Linear Dourada', 'Arandela linear com difusor fosco, ideal para cabeceiras e corredores.', '08'],
-  ['Revestimentos', 'Porcelanato Amadeirado Natural', 'Régua amadeirada com textura realista, para áreas internas e varandas.', '13'],
-  ['Mobiliário', 'Poltrona Bouclé Areia', 'Poltrona acolhedora em tecido bouclé, com base em madeira.', '05'],
-  ['Decoração', 'Espelho Orgânico com Moldura', 'Espelho de formato orgânico com moldura em acabamento bronze.', '15'],
-  ['Marcenaria', 'Bancada Planejada Sob Medida', 'Bancada em MDF de alta resistência, com acabamento e ferragens premium.', '18'],
-  ['Iluminação', 'Luminária de Piso Escultural', 'Luminária de piso com luz difusa e base em metal escovado.', '17'],
-  ['Mobiliário', 'Sofá Modular Linho Cru', 'Sofá modular em linho, com assentos removíveis e fácil manutenção.', '04'],
-  ['Mobiliário', 'Aparador Ripado Compacto', 'Aparador com portas ripadas e tampo em acabamento amadeirado.', '12'],
-  ['Portas', 'Porta Pivotante Amadeirada', 'Porta pivotante de grande altura, com puxador embutido.', '19'],
-  ['Tintas', 'Tinta Acrílica Premium Areia', 'Tinta acrílica de acabamento acetinado na paleta da estação.', '10'],
-  ['Vidros', 'Box de Vidro Temperado', 'Box de vidro temperado com perfis em acabamento escovado.', '09'],
-  ['Revestimentos', 'Revestimento 3D Branco Gesso', 'Revestimento texturizado para paredes de destaque e fundos de estante.', '03'],
-  ['Decoração', 'Vaso Escultórico em Cerâmica', 'Vaso artesanal em cerâmica esmaltada, peça única para aparadores.', '01'],
-  ['Mobiliário', 'Banco Curvo Estofado', 'Banco estofado com base curva, para hall de entrada e quartos.', '06'],
-  ['Iluminação', 'Spot Trilho Articulável', 'Spot articulável para trilho, com direcionamento preciso da luz.', '11'],
-  ['Marcenaria', 'Painel de TV em Madeira', 'Painel com rack suspenso e passagem oculta de cabos.', '20'],
-  ['Decoração', 'Tapete Artesanal Natural', 'Tapete em fibras naturais, textura macia e tons neutros.', '21'],
-  ['Metais', 'Misturador de Parede Escovado', 'Misturador de parede em acabamento escovado, linha premium.', '22'],
 ];
 
-/* [categoria, título, texto, foto] dos cards de materiais */
+/* Mosaico de materiais: 3 cards, o primeiro grande e dois menores. [categoria, título, texto, foto] */
 const MATERIALS_DATA: [string, string, string, string][] = [
   ['Revestimentos', 'Porcelanato Calacatta', 'Acabamento premium | 120 × 120 cm', '14'],
   ['Painéis ripados', 'MDF Amadeirado', 'Diversas tonalidades', 'painel'],
   ['Metais', 'Torneira Monocomando', 'Design moderno e alta durabilidade', 'torneira'],
-  ['Pedras', 'Quartzito Natural', 'Chapas selecionadas para bancadas', '15'],
-  ['Madeiras', 'Freijó Maciço', 'Peças de grande formato', '07'],
-  ['Revestimentos', 'Cerâmica Texturizada', 'Relevos suaves para paredes internas', '03'],
-  ['Iluminação', 'Perfil de LED Embutido', 'Luz contínua para nichos e forros', '08'],
-  ['Vidros', 'Vidro Canelado', 'Privacidade com leveza visual', '09'],
-  ['Tintas', 'Tinta Mineral Fosca', 'Cores da paleta da estação', '10'],
-  ['Mobiliário', 'Linha Estofados', 'Tecidos de alta resistência', '05'],
-  ['Marcenaria', 'Laminado Natural', 'Acabamento com toque de madeira', '18'],
-  ['Portas', 'Folha Pivotante', 'Altura especial sob medida', '19'],
-  ['Revestimentos', 'Mármore Branco Polido', 'Brilho e veios marcantes', '13'],
-  ['Iluminação', 'Pendentes Escultóricos', 'Peças assinadas para pé-direito alto', '17'],
-  ['Mobiliário', 'Mesas e Aparadores', 'Linhas retas e acabamento fosco', '12'],
-  ['Decoração', 'Objetos e Vasos', 'Peças autorais para compor ambientes', '16'],
-  ['Mobiliário', 'Poltronas Acolhedoras', 'Conforto e design em uma peça', '04'],
-  ['Revestimentos', 'Pastilhas de Vidro', 'Cores profundas para áreas molhadas', '02'],
-  ['Marcenaria', 'Painéis Acústicos', 'Conforto sonoro com visual ripado', '06'],
-  ['Metais', 'Chuveiro de Embutir', 'Acabamento dourado escovado', 'torneira'],
-  ['Iluminação', 'Fitas de LED Premium', 'Temperatura de cor ajustável', 'pendente'],
-  ['Pedras', 'Travertino Bruto', 'Textura natural para fachadas', 'porcelanato'],
-  ['Tintas', 'Texturas Decorativas', 'Efeitos de cimento queimado e areia', '20'],
-  ['Decoração', 'Quadros e Espelhos', 'Molduras em acabamento bronze', '21'],
 ];
+
 const clock = (seconds: number) => {
   const total = Number.isFinite(seconds) ? Math.floor(seconds) : 0;
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
@@ -215,8 +174,6 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
   }));
   const selection = [...real, ...demo];
   const materials = MATERIALS_DATA.map(([eyebrow, title, text, image], index) => ({ id: `mat-${index}`, eyebrow, title, text, image: photo(image) }));
-  const selectionPager = useLoadMore(selection);
-  const materialsPager = useLoadMore(materials);
 
   const detailOf = (item: (typeof selection)[number]): CardDetail => ({
     image: item.image, eyebrow: item.eyebrow, title: item.title, text: item.text,
@@ -275,9 +232,13 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
             <p className="gpv-kicker">Produtos em destaque</p>
             <h2 id="gpv-selecao">Seleção especial</h2>
           </div>
+          <a className="gps-link-all" href={productsHref}>
+            <span>Ver mais</span>
+            <ArrowRight width={14} height={14} aria-hidden="true" />
+          </a>
         </div>
-        <PromoGrid placement="loja-perfil" className="gpv-products">
-          {selectionPager.shown.map((item) => {
+        <div className="gpv-products">
+          {selection.map((item) => {
             const isLiked = item.real ? favorites.includes(item.id) : liked.includes(item.id);
             return (
               <article
@@ -309,8 +270,7 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
               </article>
             );
           })}
-        </PromoGrid>
-        {selectionPager.hasMore && <LoadMoreButton onClick={selectionPager.more} />}
+        </div>
       </section>
 
       <section aria-labelledby="gpv-materiais">
@@ -320,8 +280,8 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
             <h2 id="gpv-materiais">Materiais que valorizam seu projeto</h2>
           </div>
         </div>
-        <PromoGrid placement="loja-perfil" className="gpv-mosaic">
-          {materialsPager.shown.map((item) => (
+        <div className="gpv-mosaic">
+          {materials.map((item) => (
             <Button variant="bare"
               type="button"
               className="gpv-material"
@@ -338,8 +298,7 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
               <span className="gpv-material-go" aria-hidden="true"><ArrowRight /></span>
             </Button>
           ))}
-        </PromoGrid>
-        {materialsPager.hasMore && <LoadMoreButton onClick={materialsPager.more} />}
+        </div>
       </section>
 
       <section className="gpv-card gpv-services" aria-labelledby="gpv-servicos">
