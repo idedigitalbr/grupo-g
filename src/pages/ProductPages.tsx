@@ -4,6 +4,7 @@ import CategoryBadge from '../components/CategoryBadge';
 import { Button } from '@/components/ui/button';
 import { useParams } from 'react-router-dom';
 import PublicLayout from './PublicLayout';
+import { ProductView } from '../components/detail/DetailViews';
 import { assetUrl, useDemoData, type ProductRecord, type DemoSnapshot } from './useDemoData';
 
 export function ProductCard({ product, data }: { product: ProductRecord; data: DemoSnapshot }) {
@@ -23,13 +24,11 @@ export function ProductDetailPage({ ready }: { ready: boolean }) {
   const store = data?.stores.find((item) => item.id === product?.store);
   const selected = data?.quoteSelection.includes(id || '') ?? false;
   const gallery = product ? [product.img, 'assets/img/stitch/photo-18.webp', store?.img || product.img] : [];
-  const imageIndex = data?.productGallery[id || ''] || 0;
   return <PublicLayout><main className="public-page"><div className="container-wide">
     {!data ? <p role="status">Carregando produto…</p> : !product ? <><PageHead title="Item indisponível" copy="Este item não está publicado." /><Button asChild variant="outline"><a href="#/catalogo">Voltar ao catálogo</a></Button></> : <>
       <div className="breadcrumb"><a href="#/catalogo">Catálogo</a> / <a href={`#/lojas/${product.store}`}>{store?.name || 'Loja'}</a> / {product.name}</div>
-      <div className="pg-product-detail"><div><div className="pg-gallery-main"><img src={assetUrl(gallery[imageIndex] || gallery[0])} alt={`Imagem ilustrativa de ${product.name}`} /></div><div className="pg-thumbs">{gallery.map((image, index) => <Button variant="bare" className={index === imageIndex ? 'selected' : ''} type="button" key={`${image}-${index}`} data-action="pg-product-image" data-id={product.id} data-index={index} aria-label={`Imagem ${index + 1}`}><img src={assetUrl(image)} alt={`Miniatura ${index + 1}`} /></Button>)}</div></div>
-        <div className="panel pg-product-info"><CategoryBadge>{product.category}</CategoryBadge><h1 className="display-title">{product.name}</h1><p className="section-copy">{product.description || 'Consulte a disponibilidade e as características com a loja.'}</p><p>{store?.name} · {store?.city}</p><Button className="w-full" type="button" data-action="pg-add" data-id={product.id} aria-pressed={selected}>{selected ? 'Remover da seleção' : 'Adicionar à seleção de orçamento'} +</Button><Button variant="outline" className="w-full mt-3" type="button" data-action="request-store-contact" data-id={product.store}>Solicitar contato</Button><Button asChild variant="outline"><a href={`#/lojas/${product.store}`}>Visitar loja</a></Button><p className="detail-side-note mt-4">Imagem e descrição demonstrativas; contratação direta com a loja.</p></div>
-      </div><section className="mt-8"><span className="section-kicker">VEJA TAMBÉM</span><h2 className="display-title">Outras soluções</h2><div className="grid-cards-4">{data.products.filter((item) => item.id !== product.id).slice(0, 4).map((item) => <ProductCard key={item.id} product={item} data={data} />)}</div></section>
+      <ProductView level={1} title={product.name} eyebrow={product.category} text={product.description || 'Consulte a disponibilidade e as características com a loja.'} image={assetUrl(product.img)} storeId={product.store} storeName={store?.name} productId={product.id} selected={selected} gallery={gallery.map((image) => assetUrl(image))}
+        related={<div className="grid-cards-4">{data.products.filter((item) => item.id !== product.id).slice(0, 4).map((item) => <ProductCard key={item.id} product={item} data={data} />)}</div>} />
     </>}
   </div></main></PublicLayout>;
 }

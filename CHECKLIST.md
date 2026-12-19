@@ -267,3 +267,9 @@ Detalhes em `docs/PENDENCIAS-PARA-VALIDACAO.md`.
 - [⏳] Acesso ao CRM legado
 - [⏳] LGPD e política de privacidade
 - [⏳] Cronograma das 12 sprints e ata da reunião de 16/12
+
+## Atualização: páginas completas de serviço, produto e dica (19/12)
+
+- Clicar em um card de serviço, produto ou dica da loja abre um modal grande com rolagem, com conteúdo completo e layout próprio: **serviço** (dossiê escuro, linha do tempo, incluso e não incluso, referências), **produto** (galeria, abas, especificações, materiais, onde usar) e **dica** (artigo de blog com índice, citação e checklist).
+- As rotas /produto/:id e /dicas/:id usam os mesmos componentes (src/components/detail/DetailViews.tsx); o texto de exemplo fica em src/content/ (serviceContent, productContent, tipContent). Sem preço.
+- Falta: texto próprio por produto (hoje por família) e uma rota própria para serviço.

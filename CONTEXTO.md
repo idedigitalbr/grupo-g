@@ -151,3 +151,9 @@ gh run list        # a publicação passou?
 ```
 
 Material interno (só no PC, em `docs/`): `REGRAS-E-PREMISSAS.md`, `PENDENCIAS-PARA-VALIDACAO.md`, `MATRIZ-DE-ESCOPO.md`, `MAPA-DE-TELAS.md`.
+
+## Atualização: páginas completas de serviço, produto e dica (19/12)
+
+- Clicar em um card de serviço, produto ou dica da loja abre um modal grande com rolagem, com conteúdo completo e layout próprio: **serviço** (dossiê escuro, linha do tempo, incluso e não incluso, referências), **produto** (galeria, abas, especificações, materiais, onde usar) e **dica** (artigo de blog com índice, citação e checklist).
+- As rotas /produto/:id e /dicas/:id usam os mesmos componentes (src/components/detail/DetailViews.tsx); o texto de exemplo fica em src/content/ (serviceContent, productContent, tipContent). Sem preço.
+- Falta: texto próprio por produto (hoje por família) e uma rota própria para serviço.
