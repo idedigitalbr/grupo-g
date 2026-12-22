@@ -66,11 +66,28 @@ export function loadDemoData(): any {
   }
 }
 
+/**
+ * Ganchos da camada de API (`src/api/dataSync.ts`). Sem API configurada ninguém os registra
+ * e tudo funciona só no navegador, como sempre foi.
+ */
+type DemoHooks = {
+  /** Depois de gravar no navegador: a API envia o que mudou ao banco. */
+  afterCommit?: (data: any) => void;
+  /** Quem trata o "restaurar dados". Retorna true se tratou (ex.: recarregar do banco). */
+  onReset?: () => boolean;
+};
+const hooks: DemoHooks = {};
+export const setDemoHooks = (next: DemoHooks) => { Object.assign(hooks, next); };
+
 type DemoStore = {
   data: any;
   version: number;
   commit: () => void;
   reset: () => void;
+  /** Volta aos dados de exemplo, só no navegador. */
+  resetLocal: () => void;
+  /** Troca os dados (ex.: vindos do banco) e guarda uma cópia no navegador. */
+  hydrate: (data: any) => void;
 };
 
 export const useDemoStore = create<DemoStore>()((set, get) => ({
@@ -79,9 +96,18 @@ export const useDemoStore = create<DemoStore>()((set, get) => ({
   commit: () => {
     safeLocalStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(get().data));
     set({ version: get().version + 1 });
+    hooks.afterCommit?.(get().data);
   },
   reset: () => {
+    if (hooks.onReset?.()) return;
+    get().resetLocal();
+  },
+  resetLocal: () => {
     safeLocalStorage.removeItem(DEMO_STORAGE_KEY);
     set({ data: loadDemoData(), version: get().version + 1 });
+  },
+  hydrate: (data) => {
+    safeLocalStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(data));
+    set({ data, version: get().version + 1 });
   },
 }));

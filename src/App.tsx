@@ -19,6 +19,7 @@ import ArchitectPanel from './panels/ArchitectPanel';
 import StorePanel from './panels/StorePanel';
 import { PartnerPanel, EmployeePanel } from './panels/PartnerPanels';
 import AdminPanel, { EvolutionPanel } from './panels/AdminPanel';
+import PanelGate from './api/PanelGate';
 import { useTheme } from './lib/theme';
 import NotFoundPage from './pages/NotFoundPage';
 import PublicActions from './panels/PublicActions';
@@ -83,12 +84,12 @@ function AppRoutes() {
         <Route path="/orcamento" element={<ClientPanel ready />} />
         <Route path="/validar-cupom" element={<ValidateCouponPage ready />} />
         <Route path="/evolucao/*" element={<EvolutionPanel ready />} />
-        <Route path="/cliente/*" element={<ClientPanel ready />} />
-        <Route path="/profissional/*" element={<ArchitectPanel ready />} />
-        <Route path="/lojista/*" element={<StorePanel ready />} />
-        <Route path="/parceiro/*" element={<PartnerPanel ready />} />
-        <Route path="/colaborador/*" element={<EmployeePanel ready />} />
-        <Route path="/admin/*" element={<AdminPanel ready />} />
+        <Route path="/cliente/*" element={<PanelGate role="CLIENTE"><ClientPanel ready /></PanelGate>} />
+        <Route path="/profissional/*" element={<PanelGate role="ARQUITETO"><ArchitectPanel ready /></PanelGate>} />
+        <Route path="/lojista/*" element={<PanelGate role="LOJISTA"><StorePanel ready /></PanelGate>} />
+        <Route path="/parceiro/*" element={<PanelGate role="PARCEIRO"><PartnerPanel ready /></PanelGate>} />
+        <Route path="/colaborador/*" element={<PanelGate role="COLABORADOR"><EmployeePanel ready /></PanelGate>} />
+        <Route path="/admin/*" element={<PanelGate role="ADMIN"><AdminPanel ready /></PanelGate>} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </>

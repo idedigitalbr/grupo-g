@@ -25,6 +25,9 @@ interface SessionState {
 const initialStatus = (): SessionStatus => (isApiConfigured() ? 'checking' : 'demo');
 
 let inflight: Promise<void> | null = null;
+const beforeLogout = new Set<() => Promise<void>>();
+/** A sincronização registra aqui o envio final antes de sair da conta. */
+export const onBeforeLogout = (run: () => Promise<void>) => { beforeLogout.add(run); return () => { beforeLogout.delete(run); }; };
 
 async function fetchMe(): Promise<ApiMe> {
   return apiFetch<ApiMe>('/api/v1/me');
@@ -81,6 +84,11 @@ export const useSession = create<SessionState>()((set, get) => ({
   },
 
   logout: async () => {
+    /* deixa a sincronização enviar o que faltar antes de sair (no máximo 3 segundos) */
+    await Promise.race([
+      Promise.allSettled([...beforeLogout].map((run) => run())),
+      new Promise((resolve) => setTimeout(resolve, 3000)),
+    ]);
     try {
       await apiFetch('/api/auth/sign-out', { method: 'POST', body: {} });
     } catch {
