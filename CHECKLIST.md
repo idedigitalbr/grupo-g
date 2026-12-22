@@ -274,7 +274,7 @@ Detalhes em `docs/PENDENCIAS-PARA-VALIDACAO.md`.
 
 - Clicar em um card de serviço, produto ou dica da loja abre um modal grande com rolagem, com conteúdo completo e layout próprio: **serviço** (dossiê escuro, linha do tempo, incluso e não incluso, referências), **produto** (galeria, abas, especificações, materiais, onde usar) e **dica** (artigo de blog com índice, citação e checklist).
 - As rotas /produto/:id e /dicas/:id usam os mesmos componentes (src/components/detail/DetailViews.tsx); o texto de exemplo fica em src/content/ (serviceContent, productContent, tipContent). Sem preço.
-- Falta: texto próprio por produto (hoje por família) e uma rota própria para serviço.
+- Feito em 22/12: texto próprio dos 37 produtos e rota própria do serviço (`/lojas/:loja/servicos/:servico`). Produto novo do lojista continua com o texto por família.
 - [✅] Liquid Glass virou padrão da identidade visual (19/12): classe reutilizável `.lg-glass` (`src/liquid-glass.css`), regras de FPS no `DESIGN.md`. Aplicado em: topo do arquiteto, busca do hero dos diretórios, setas do slider da loja e badge de categoria sobre foto (sem blur)
 - [✔️] Liquid Glass: modais (botão de fechar) e painéis flutuantes do header feitos em 22/12; falta mega menu, barras fixas e cards sobre imagem na home, sempre com FPS alto
 - [✅] Topo do perfil do arquiteto: faixa sempre escura (nos dois temas) com a foto do projeto (cadeiras) escurecida ao fundo; o card tem fundo escuro em degradê (esquerda para direita), filtro da foto mais claro à direita, nome menor e efeito Liquid Glass no card
