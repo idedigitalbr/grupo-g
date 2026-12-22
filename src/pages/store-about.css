@@ -380,37 +380,55 @@ html[data-theme='dark'] .gsa-metric dt {
   line-height: 1.4;
   color: #F2CB5C;
   max-width: 420px;
+  /* duas linhas de altura: a linha dourada fica na mesma altura em todos os cartões da fileira */
+  min-height: 54px;
+  box-sizing: border-box;
 }
 
-/* Em 3 colunas o cartão fica estreito: a foto vira fundo e o escuro cobre mais, para o texto continuar legível */
+/* Em 3 colunas o cartão fica estreito: a foto vira o topo do cartão (visível, com fade para o preto) e o texto desce para baixo dela */
 @container gsa-purpose (min-width: 880px) {
+  .gps-page .gsa-purpose-card {
+    min-height: 372px;
+  }
+
   .gsa-purpose-img {
     width: 100%;
-    opacity: 0.95;
-    -webkit-mask-image: none;
-    mask-image: none;
+    height: 48%;
+    opacity: 1;
+    filter: saturate(0.95) brightness(0.9);
+    -webkit-mask-image: linear-gradient(180deg, #000 38%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 38%, transparent 100%);
   }
 
   .gsa-purpose-card::after {
-    background:
-      linear-gradient(180deg, rgba(14, 13, 11, 0.93) 0%, rgba(14, 13, 11, 0.8) 52%, rgba(14, 13, 11, 0.5) 100%),
-      linear-gradient(90deg, rgba(14, 13, 11, 0.35) 0%, rgba(14, 13, 11, 0) 70%);
+    background: linear-gradient(180deg, rgba(14, 13, 11, 0.12) 0%, rgba(14, 13, 11, 0.55) 26%, #0E0D0B 52%);
   }
 
+  .gsa-purpose-body {
+    margin-top: 92px;
+  }
 }
-
 @media (max-width: 719px) {
-  .gsa-purpose-img {
-    width: 100%;
-    opacity: 0.55;
-  }
-
-  .gsa-purpose-card::after {
-    background: linear-gradient(90deg, rgba(14, 13, 11, 0.93) 0%, rgba(14, 13, 11, 0.8) 100%);
-  }
-
+  /* celular: um cartão por linha, com a foto no topo (mesma composição das 3 colunas) */
   .gps-page .gsa-purpose-card {
     min-height: 0;
+  }
+
+  .gsa-purpose-img {
+    width: 100%;
+    height: 150px;
+    opacity: 1;
+    filter: saturate(0.95) brightness(0.9);
+    -webkit-mask-image: linear-gradient(180deg, #000 38%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 38%, transparent 100%);
+  }
+
+  .gsa-purpose-card::after {
+    background: linear-gradient(180deg, rgba(14, 13, 11, 0.12) 0%, rgba(14, 13, 11, 0.55) 70px, #0E0D0B 150px);
+  }
+
+  .gsa-purpose-body {
+    margin-top: 84px;
   }
 }
 /* ---------- 3. Ficha cadastral ---------- */

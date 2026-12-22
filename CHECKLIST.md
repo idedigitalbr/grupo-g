@@ -324,6 +324,7 @@ Passagem para outra conta: ver `HANDOFF.md`.
 - [x] Foto errada trocada (22/12): `photo-04.webp` era um logo verde escrito 'LEEROY JENKINS' (paródia de marca) usado no card 'Sofá modular linho', na dica 'Como escolher o sofá' e em outros cards; agora é a mesma foto de ambiente do projeto (cópia da `photo-05.webp`). Conferido na loja, no catálogo e nas dicas. Reversível pelo git
 - [ ] Trocar as fotos repetidas por fotos reais de cada produto (hoje várias peças compartilham as mesmas imagens ilustrativas; aguarda as fotos do cliente)
 - [x] Animações **aprovadas pelo usuário em 22/12** (hover dourado dos cards, zoom do ícone, topo do perfil que sobe do diretório). Não mexer sem pedido
+- [x] Cards Missão, Visão e Valores reajustados (22/12): em 3 colunas e no celular a foto vira o topo do cartão (visível, com fade para o preto), ícone de vidro e texto embaixo; a linha dourada do rodapé fica alinhada entre os cartões; com 2 colunas (loja com sidebar) Valores ocupa a faixa inteira
 - [ ] **Nada disto foi enviado ao GitHub.** Combinado em 22/12: trabalhar só em localhost; o push só quando o cliente mandar
 - [x] Decidido em 22/12 pelo usuário: as faixas "Vamos conversar sobre o seu projeto?" (arquiteto) e "Precisa de ajuda para o seu projeto?" (loja) **ficam**. Não mexer nelas
 - [⏳] Os 15 itens do cliente da seção 4 continuam aguardando resposta
