@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+﻿import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { assetUrl, type StoreRecord } from './useDemoData';
 import { Button } from '../components/ui/button';
 import { reviewsLabel, storeRatingOf } from '../lib/storeRating';
@@ -300,51 +300,42 @@ export default function StoreAbout({ store, badge, segment, owner = 'loja' }: St
       <div className="gsa-purpose-wrap">
       <div className="gsa-purpose">
         <article className="gsa-purpose-card gsa-mission">
-          <img className="gsa-purpose-img" src={assetUrl('assets/img/stitch/photo-07.webp')} alt="" aria-hidden="true" loading="lazy" />
+          <img className="gsa-purpose-img" src={assetUrl('assets/img/stitch/photo-12.webp')} alt="" aria-hidden="true" loading="lazy" />
           <div className="gsa-purpose-body">
-            <div className="gsa-purpose-head">
-              <span className="gsa-purpose-icon lg-glass lg-glass--flat"><ToolsIcon /></span>
-              <h3>Nossa Missão</h3>
-            </div>
+            <span className="gsa-purpose-icon lg-glass lg-glass--flat"><ToolsIcon /></span>
+            <h3>Missão</h3>
             <p>
               {pro
                 ? 'Criar projetos que traduzem a rotina de cada cliente em ambientes bonitos, funcionais e possíveis de executar, do briefing à entrega da obra.'
                 : 'Atender projetos residenciais e corporativos com especificação precisa, transparência comercial e materiais selecionados para valorizar cada ambiente.'}
             </p>
           </div>
-          <p className="gsa-purpose-foot">{pro ? 'Projeto e obra acompanhados de perto' : 'Atendimento integrado com arquitetos G+'}</p>
         </article>
 
         <article className="gsa-purpose-card gsa-vision">
-          <img className="gsa-purpose-img" src={assetUrl('assets/img/stitch/photo-05.webp')} alt="" aria-hidden="true" loading="lazy" />
+          <img className="gsa-purpose-img" src={assetUrl('assets/img/stitch/photo-00.webp')} alt="" aria-hidden="true" loading="lazy" />
           <div className="gsa-purpose-body">
-            <div className="gsa-purpose-head">
-              <span className="gsa-purpose-icon lg-glass lg-glass--flat"><ShieldIcon /></span>
-              <h3>Nossa Visão</h3>
-            </div>
+            <span className="gsa-purpose-icon lg-glass lg-glass--flat"><ShieldIcon /></span>
+            <h3>Visão</h3>
             <p>
               {pro
                 ? 'Ser referência em arquitetura no Pará, com parceiros G+ confiáveis e uma jornada de projeto clara para quem contrata.'
                 : 'Consolidar parcerias duradouras com clientes e profissionais da construção civil no Pará, unindo showroom físico e jornada digital no G+.'}
             </p>
           </div>
-          <p className="gsa-purpose-foot">Qualidade e compromisso com prazos</p>
         </article>
 
         <article className="gsa-purpose-card gsa-values">
-          <img className="gsa-purpose-img" src={assetUrl('assets/img/stitch/photo-18.webp')} alt="" aria-hidden="true" loading="lazy" />
+          <img className="gsa-purpose-img" src={assetUrl('assets/img/stitch/photo-20.webp')} alt="" aria-hidden="true" loading="lazy" />
           <div className="gsa-purpose-body">
-            <div className="gsa-purpose-head">
-              <span className="gsa-purpose-icon lg-glass lg-glass--flat"><HeartIcon /></span>
-              <h3>Nossos Valores</h3>
-            </div>
+            <span className="gsa-purpose-icon lg-glass lg-glass--flat"><HeartIcon /></span>
+            <h3>Valores</h3>
             <p>
               {pro
                 ? 'Escuta atenta, clareza nas decisões e responsabilidade técnica: cada etapa do projeto é explicada, registrada e combinada com você.'
                 : 'Transparência com o cliente, respeito aos prazos combinados e curadoria técnica em cada material indicado, sempre com atendimento próximo.'}
             </p>
           </div>
-          <p className="gsa-purpose-foot">{pro ? 'Clareza, escuta e responsabilidade' : 'Transparência e cuidado com o cliente'}</p>
         </article>
       </div>
       </div>

@@ -620,7 +620,7 @@ test('página da loja segue o layout da vitrine do print em desktop e celular', 
   await expect(page.getByRole('heading', { name: 'O que nossos clientes dizem no Google.', level: 2 })).toBeVisible();
   await expect(page.locator('.gsa-review')).toHaveCount(6);
   await expect(page.locator('.gsa-purpose-card')).toHaveCount(3);
-  await expect(page.getByRole('heading', { name: 'Nossos Valores' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Valores', exact: true })).toBeVisible();
   const reviews = page.getByRole('group', { name: 'Avaliações de clientes' });
   await page.getByRole('button', { name: 'Próximas avaliações' }).click();
   await expect.poll(() => reviews.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
