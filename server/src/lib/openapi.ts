@@ -120,6 +120,14 @@ export function buildOpenApi(baseUrl = process.env.BETTER_AUTH_URL ?? 'http://lo
           responses: { '200': ok({ type: 'object', properties: { items: { type: 'array', items: { type: 'object' } }, total: { type: 'integer' }, nextCursor: { type: ['string', 'null'] }, pageSize: { type: 'integer' } } }), '401': errorResponses['401'], '403': errorResponses['403'] },
         },
       },
+      '/api/v1/admin/users/{id}': {
+        patch: {
+          tags: ['Administração'], operationId: 'adminUpdateUser', summary: 'Mudar papel, status ou vínculos de uma conta (só administração; auditado)',
+          parameters: [idParam],
+          requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', additionalProperties: false, properties: { role: { type: 'string', enum: [...ROLES] }, status: { type: 'string', enum: ['ativo', 'pendente', 'suspenso'] }, storeSlug: { type: ['string', 'null'] }, professionalSlug: { type: ['string', 'null'] } } } } } },
+          responses: { '200': ok({ type: 'object' }), '400': errorResponses['403'], '401': errorResponses['401'], '403': errorResponses['403'], '404': errorResponses['404'] },
+        },
+      },
       '/api/v1/dashboard': {
         get: { tags: ['Conta'], operationId: 'dashboard', summary: 'Resumo do painel do meu perfil', responses: { '200': ok({ type: 'object', properties: { role: { type: 'string' }, counts: { type: 'object', additionalProperties: { type: 'integer' } }, unreadNotifications: { type: 'integer' } } }), '401': errorResponses['401'] } },
       },

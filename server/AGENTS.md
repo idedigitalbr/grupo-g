@@ -22,7 +22,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 Esta pasta contém a API da plataforma Grupo G+ (arquitetos, lojas e clientes). Se você é um agente (Codex, Claude, ChatGPT ou outro), opere os dados **pela CLI `gplus` ou pelo servidor MCP**, nunca direto no banco nem importando `src/lib/*` dentro de scripts de dados.
 
-Guia completo: `../docs/IA-E-API.md`. Resumo da API para IAs: `llms.txt`.
+Guia completo: `../docs/IA-E-API.md`. Resumo da API para IAs: `public/llms.txt` (servido em `/llms.txt`).
 
 ### Primeiros passos
 

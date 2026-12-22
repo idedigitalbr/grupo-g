@@ -30,11 +30,32 @@ async function adminCall<T>(run: () => Promise<T>, what: string): Promise<T> {
 export const users: Command = {
   name: 'users',
   summary: 'Contas da plataforma (só administração): listar por perfil e situação',
-  usage: ['gplus users [list] [--role LOJISTA] [--status ativo] [--limit 18] [--after <cursor>]'],
-  options: { role: { type: 'string' }, status: { type: 'string' }, limit: { type: 'string' }, after: { type: 'string' } },
+  usage: [
+    'gplus users [list] [--role LOJISTA] [--status ativo] [--limit 18] [--after <cursor>]',
+    'gplus users set <id> [--role LOJISTA] [--status ativo|pendente|suspenso] [--store breton|none] [--professional slug|none] [--yes]',
+  ],
+  options: { role: { type: 'string' }, status: { type: 'string' }, limit: { type: 'string' }, after: { type: 'string' }, store: { type: 'string' }, professional: { type: 'string' }, yes: { type: 'boolean', short: 'y' } },
   async run(ctx) {
     const action = ctx.positionals[0] ?? 'list';
-    if (action !== 'list') throw new UsageError(`Ação desconhecida: "${action}".`, 'Por enquanto só existe: list (mudar perfil de uma conta ainda é feito pelo servidor).');
+    if (action === 'set') {
+      const id = ctx.positionals[1];
+      if (!id) throw new UsageError('Falta o id da conta.', 'Use: gplus users set <id> --role LOJISTA');
+      const patch: { role?: string; status?: string; storeSlug?: string | null; professionalSlug?: string | null } = {};
+      const newRole = ctx.str('role')?.toUpperCase();
+      if (newRole) {
+        if (!(ROLES as readonly string[]).includes(newRole)) throw new UsageError(`Perfil inválido: ${newRole}.`, `Perfis: ${ROLES.join(', ')}`);
+        patch.role = newRole;
+      }
+      if (ctx.str('status')) patch.status = ctx.str('status');
+      if (ctx.str('store')) patch.storeSlug = ctx.str('store') === 'none' ? null : ctx.str('store');
+      if (ctx.str('professional')) patch.professionalSlug = ctx.str('professional') === 'none' ? null : ctx.str('professional');
+      if (!Object.keys(patch).length) throw new UsageError('Nada para alterar.', 'Informe --role, --status, --store ou --professional.');
+      if (!(await confirm(ctx, `Alterar a conta ${id}: ${JSON.stringify(patch)}?`))) return void ctx.print('Cancelado.\n', { cancelled: true });
+      const updated = await adminCall(() => ctx.client().adminUpdateUser(id, patch), 'a alteração de contas');
+      ctx.print(`Conta atualizada: ${String(updated.email)} → ${String(updated.role)} (${String(updated.status)})\n`, updated);
+      return;
+    }
+    if (action !== 'list') throw new UsageError(`Ação desconhecida: "${action}".`, 'Ações: list, set.');
     const role = ctx.str('role')?.toUpperCase();
     if (role && !(ROLES as readonly string[]).includes(role)) throw new UsageError(`Perfil inválido: ${role}.`, `Perfis: ${ROLES.join(', ')}`);
     const page = await adminCall(() => ctx.client().adminUsers({ role, status: ctx.str('status'), limit: ctx.num('limit'), after: ctx.str('after') }), 'a lista de contas');

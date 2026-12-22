@@ -264,6 +264,11 @@ export class GplusClient {
     return this.request('GET', '/api/v1/admin/users', { query: { ...options } });
   }
 
+  /** Muda papel, situação ou vínculos de uma conta (só administração). */
+  adminUpdateUser(id: string, patch: { role?: string; status?: string; storeSlug?: string | null; professionalSlug?: string | null }): Promise<Record<string, unknown>> {
+    return this.request('PATCH', `/api/v1/admin/users/${encodeURIComponent(id)}`, { body: patch });
+  }
+
   adminAudit(options: { limit?: number; after?: string; collection?: string; via?: string; action?: string; actorId?: string } = {}): Promise<AdminPage> {
     return this.request('GET', '/api/v1/admin/audit', { query: { ...options } });
   }

@@ -10,7 +10,7 @@ Peças desta entrega (todas em `server/`):
 | CLI `gplus` | terminal, scripts, Codex e agentes de código | `server/cli/`, comando `gplus` |
 | Servidor MCP | Claude (Code e Desktop), Codex e outras IAs com MCP | `gplus mcp` |
 | Pacote ChatGPT (Actions) | GPT personalizado que lê e escreve na plataforma | `gplus actions` |
-| `AGENTS.md` e `llms.txt` | instruções para agentes de código e IAs que leem o site | `server/AGENTS.md`, `server/llms.txt` |
+| `AGENTS.md` e `llms.txt` | instruções para agentes de código e IAs que leem o site | `server/AGENTS.md`, `server/public/llms.txt` (servido em `/llms.txt`) |
 
 ## 1. Antes de tudo: servidor no ar e uma chave
 
@@ -180,7 +180,7 @@ Pontos importantes:
 
 ## 6. Codex e outros agentes de código
 
-- O arquivo `server/AGENTS.md` ensina o agente a operar a plataforma pela CLI. O `server/llms.txt` resume a API para IAs que leem o site.
+- O arquivo `server/AGENTS.md` ensina o agente a operar a plataforma pela CLI. O `server/public/llms.txt` (servido em `/llms.txt`) resume a API para IAs que leem o site.
 - Dê ao agente uma chave própria com escopo mínimo e use `--json`:
 
 ```powershell

@@ -64,17 +64,17 @@ Legenda: `[ ]` a fazer · `[x]` feito · `[c]` depende do cliente (não começar
 
 ## Fase 7: CLI `gplus`
 
-- [ ] 7.1 CLI base: `login --token`, `whoami`, `config`; saída legível e `--json`. (25 min)
-- [ ] 7.2 Comandos de dados: `list`, `get`, `create`, `update`, `delete`, `export`, `import` por coleção. (30 min)
-- [ ] 7.3 Comandos de administração: `keys` (criar, listar, revogar), `users`, `backup`, `restore`, `seed`, `audit`. (25 min)
-- [ ] 7.4 Testes da CLI contra a API local. (20 min)
+- [x] 7.1 CLI base: `login --token`, `whoami`, `config`; saída legível e `--json`. (25 min)
+- [x] 7.2 Comandos de dados: `list`, `get`, `create`, `update`, `delete`, `export`, `import` por coleção. (30 min)
+- [x] 7.3 Comandos de administração: `keys` (criar, listar, revogar), `users`, `backup`, `restore`, `seed`, `audit`. (25 min)
+- [x] 7.4 Testes da CLI contra a API local. (20 min)
 
 ## Fase 8: IA (ChatGPT, Codex, Claude e outros)
 
-- [ ] 8.1 Servidor MCP (`gplus mcp`): ferramentas por coleção (listar, ler, criar, editar, apagar), sempre com a chave e o perfil de quem conectou. (30 min)
-- [ ] 8.2 Pacote para ChatGPT (Actions: OpenAPI + esquema de autenticação por chave) e para agentes de código (`AGENTS.md` e `llms.txt` do servidor). (20 min)
-- [ ] 8.3 `docs/IA-E-API.md`: guia passo a passo para ligar ChatGPT, Codex, Claude e scripts, com exemplos por perfil e regras de segurança (uma chave por pessoa e por ferramenta, escopo mínimo, revogar sempre que sair). (25 min)
-- [ ] 8.4 Teste de ponta a ponta: chave de cada um dos 6 perfis opera dentro do seu limite via API, CLI e MCP. (25 min)
+- [x] 8.1 Servidor MCP (`gplus mcp`): ferramentas por coleção (listar, ler, criar, editar, apagar), sempre com a chave e o perfil de quem conectou. (30 min)
+- [x] 8.2 Pacote para ChatGPT (Actions: OpenAPI + esquema de autenticação por chave) e para agentes de código (`AGENTS.md` e `llms.txt` do servidor). (20 min)
+- [x] 8.3 `docs/IA-E-API.md`: guia passo a passo para ligar ChatGPT, Codex, Claude e scripts, com exemplos por perfil e regras de segurança (uma chave por pessoa e por ferramenta, escopo mínimo, revogar sempre que sair). (25 min)
+- [x] 8.4 Teste de ponta a ponta: chave de cada um dos 6 perfis opera dentro do seu limite via API, CLI e MCP. (25 min)
 
 ## Fase 9: front lê e grava no banco (site continua funcionando sem API)
 

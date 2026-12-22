@@ -4,6 +4,7 @@ import { db } from '@/lib/db';
 import type { Actor } from '@/lib/actor';
 import { scopeAllows } from '@/lib/apikeys';
 import { ApiError, badRequest, forbidden, notFound } from '@/lib/errors';
+import { audit } from '@/lib/audit';
 import { can } from '@/lib/policy';
 import { MAX_PAGE_SIZE, PAGE_SIZE, getRecord, listRecords, toApi, updateRecord, type ListOptions } from '@/lib/records';
 
@@ -99,6 +100,45 @@ export async function adminUsers(actor: Actor | null, url: URL) {
   const more = rows.length > limit;
   const page = more ? rows.slice(0, limit) : rows;
   return { items: page, total, nextCursor: more ? page[page.length - 1].id : null, pageSize: limit };
+}
+
+const ROLE_VALUES = ['CLIENTE', 'ARQUITETO', 'LOJISTA', 'PARCEIRO', 'COLABORADOR', 'ADMIN'] as const;
+const STATUS_VALUES = ['ativo', 'pendente', 'suspenso'] as const;
+const userPatch = z
+  .object({
+    role: z.enum(ROLE_VALUES).optional(),
+    status: z.enum(STATUS_VALUES).optional(),
+    storeSlug: z.string().min(1).max(80).nullable().optional(),
+    professionalSlug: z.string().min(1).max(80).nullable().optional(),
+  })
+  .strict();
+
+/**
+ * Muda papel, status e vínculos (loja, perfil público) de uma conta. Só administração e com escopo `users:update`.
+ * A administração não rebaixa nem suspende a si mesma (evita ficar sem ninguém no comando).
+ * Suspender encerra as sessões abertas da pessoa; as chaves de acesso deixam de valer pelo status.
+ */
+export async function adminUpdateUser(actor: Actor | null, id: string, body: unknown) {
+  if (!actor) throw unauthenticated();
+  if (actor.role !== 'ADMIN' || !scopeAllows(actor.scopes, 'users', 'update')) throw forbidden('Só a administração altera contas.');
+  const parsed = userPatch.safeParse(body);
+  if (!parsed.success) throw badRequest('Envie role, status, storeSlug ou professionalSlug válidos.', parsed.error.issues);
+  const patch = parsed.data;
+  if (!Object.keys(patch).length) throw badRequest('Nada para alterar.');
+  const current = await db.user.findUnique({ where: { id } });
+  if (!current) throw notFound('Conta');
+  if (current.id === actor.id && ((patch.role && patch.role !== 'ADMIN') || (patch.status && patch.status !== 'ativo'))) {
+    throw forbidden('A administração não pode rebaixar nem suspender a própria conta.');
+  }
+  if (patch.storeSlug && !(await db.record.findUnique({ where: { collection_key: { collection: 'stores', key: patch.storeSlug } } }))) throw badRequest('Loja não encontrada.');
+  const updated = await db.user.update({
+    where: { id },
+    data: patch,
+    select: { id: true, name: true, email: true, role: true, status: true, storeSlug: true, professionalSlug: true, createdAt: true },
+  });
+  if (patch.status && patch.status !== 'ativo') await db.session.deleteMany({ where: { userId: id } });
+  await audit({ actor, action: 'user.update', summary: `Alterou a conta ${updated.email}`, meta: { userId: id, de: { role: current.role, status: current.status }, para: patch } });
+  return updated;
 }
 
 export { notFound };

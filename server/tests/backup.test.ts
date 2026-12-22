@@ -102,6 +102,7 @@ describe('restauração (backup, apagar, restaurar, comparar)', () => {
   it('devolve exatamente os dados do backup e só com a frase de confirmação', async () => {
     const admin = await actorByEmail('admin@gplus.local');
     const session = await db.session.create({ data: { id: 'sessao-teste-backup', token: 'tok-backup-test', userId: admin.id, expiresAt: new Date(Date.now() + 3_600_000) } });
+    const safetyBefore = await db.backupRun.count({ where: { note: { startsWith: 'Cópia automática antes' } } });
     const original = await digest();
     const countsBefore = { user: await db.user.count(), record: await db.record.count(), apiKey: await db.apiKey.count() };
     const m = await createBackup({ kind: 'json', note: 'ponto de restauração do teste' });
@@ -123,7 +124,7 @@ describe('restauração (backup, apagar, restaurar, comparar)', () => {
     const dry = await restoreBackup(m.id, { dryRun: true });
     expect(dry).toMatchObject({ restored: false, dryRun: true, expected: m.counts });
     expect(await digest()).toBe(broken);
-    expect(await db.backupRun.count({ where: { note: { startsWith: 'Cópia automática antes' } } })).toBe(0);
+    expect(await db.backupRun.count({ where: { note: { startsWith: 'Cópia automática antes' } } })).toBe(safetyBefore);
 
     /* restaura de verdade */
     const result = await restoreBackup(m.id, { confirm: restoreConfirmation(m.id) });
@@ -152,6 +153,7 @@ describe('restauração (backup, apagar, restaurar, comparar)', () => {
   });
 
   it('a cópia de segurança desfaz uma restauração', async () => {
+    const safetyBefore = await db.backupRun.count({ where: { note: { startsWith: 'Cópia automática antes' } } });
     const original = await digest();
     const m = await createBackup({ kind: 'json' });
     await db.record.deleteMany({ where: { collection: 'banners' } });

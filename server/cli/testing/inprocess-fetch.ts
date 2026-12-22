@@ -8,6 +8,7 @@ import * as adminBackups from '@/app/api/v1/admin/backups/route';
 import * as adminBackup from '@/app/api/v1/admin/backups/[id]/route';
 import * as adminRestore from '@/app/api/v1/admin/backups/[id]/restore/route';
 import * as adminUsers from '@/app/api/v1/admin/users/route';
+import * as adminUserById from '@/app/api/v1/admin/users/[id]/route';
 import * as collectionsRoute from '@/app/api/v1/collections/route';
 import * as dashboard from '@/app/api/v1/dashboard/route';
 import * as record from '@/app/api/v1/[collection]/[id]/route';
@@ -20,7 +21,6 @@ import * as sync from '@/app/api/v1/sync/route';
 
 type Handler = (req: Request, ctx?: { params: Promise<Record<string, string>> }) => Promise<Response>;
 type Module = Partial<Record<'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE', Handler>>;
-
 const FIXED: Record<string, Module> = {
   '/api/v1/me': me as unknown as Module,
   '/api/v1/collections': collectionsRoute as unknown as Module,
@@ -46,6 +46,9 @@ export const inProcessFetch: typeof fetch = async (input, init) => {
   } else if (!mod && parts[0] === 'api' && parts[1] === 'v1') {
     if (parts[2] === 'admin' && parts[3] === 'backups' && parts.length >= 5) {
       mod = (parts[5] === 'restore' ? adminRestore : adminBackup) as unknown as Module;
+      params = { id: decodeURIComponent(parts[4]) };
+    } else if (parts[2] === 'admin' && parts[3] === 'users' && parts.length === 5) {
+      mod = adminUserById as unknown as Module;
       params = { id: decodeURIComponent(parts[4]) };
     } else if (parts[2] === 'keys' && parts.length === 4) {
       mod = keyById as unknown as Module;

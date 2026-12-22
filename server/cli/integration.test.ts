@@ -124,6 +124,16 @@ describe('cada perfil opera só dentro do seu limite', () => {
 });
 
 describe('administração pela CLI', () => {
+  it('users set muda perfil e situação pela CLI (só administração, com --yes)', async () => {
+    const target = await db.user.findUniqueOrThrow({ where: { email: 'colaborador@gplus.local' } });
+    const done = (await gplus(people.admin, 'users', 'set', target.id, '--status', 'pendente', '--yes', '--json')).json<{ status: string }>();
+    expect(done.status).toBe('pendente');
+    await gplus(people.admin, 'users', 'set', target.id, '--status', 'ativo', '--yes');
+    expect((await db.user.findUniqueOrThrow({ where: { id: target.id } })).status).toBe('ativo');
+    expect((await gplus(people.lojista, 'users', 'set', target.id, '--role', 'ADMIN', '--yes')).code).toBe(1);
+    expect((await gplus(people.admin, 'users', 'set', target.id, '--role', 'SUPER', '--yes')).code).toBe(2);
+  });
+
   it('users e audit só funcionam para a administração', async () => {
     const users = (await gplus(people.admin, 'users', '--role', 'LOJISTA', '--json')).json<{ items: { role: string; email: string }[] }>();
     expect(users.items.length).toBeGreaterThan(0);
