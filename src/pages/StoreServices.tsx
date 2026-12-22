@@ -32,7 +32,7 @@ const TYPE_BY_TITLE: Record<string, string> = {
   'Impermeabilização de Lajes': 'Obra',
   'Gesso e Forro Rebaixado': 'Obra',
 };
-const typeOf = (item: ServiceItem) => TYPE_BY_TITLE[item.title] ?? (item.category === 'Serviço' ? 'Consultoria' : 'Reformas');
+export const typeOf = (item: ServiceItem) => TYPE_BY_TITLE[item.title] ?? (item.category === 'Serviço' ? 'Consultoria' : 'Reformas');
 
 /* Destaques que abrem a lista, na ordem do mosaico, com o texto curto que aparece sobre a foto. */
 const FEATURED_SHORT: Record<string, string> = {

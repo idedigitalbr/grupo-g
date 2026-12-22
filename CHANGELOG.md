@@ -1,4 +1,11 @@
-# Changelog
+﻿# Changelog
+
+## Texto por produto, rota do serviço e Liquid Glass (22/12/2026)
+
+- Os 37 produtos do catálogo de demonstração têm texto próprio na ficha (introdução, características, especificações e uma pergunta específica) em `src/content/productOverrides.ts`. Produtos novos cadastrados pelo lojista continuam usando o texto por família.
+- Serviço com rota própria: `/lojas/:loja/servicos/:servico` abre a página completa do serviço (link que pode ser copiado). Ao fechar, volta para `/lojas/:loja/servicos`.
+- Liquid Glass aplicado no botão de fechar da janela dos cards da loja e no painel lateral do header (cotação, favoritos e conta), com um único blur por tela (regras de FPS do DESIGN.md).
+- Novo teste garante que todo produto do catálogo tem texto próprio.
 
 ## Perfil do arquiteto com o layout da loja (19/12/2026)
 

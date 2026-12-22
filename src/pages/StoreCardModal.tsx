@@ -56,7 +56,7 @@ export default function StoreCardModal({ detail, storeId, selection, onClose, co
         <DialogPrimitive.Portal>
           <DialogPrimitive.Overlay className="gcm-backdrop" />
           <DialogPrimitive.Content className="gcm" data-kind={kind}>
-            <DialogClose className="gcm-close" aria-label="Fechar"><X aria-hidden="true" /></DialogClose>
+            <DialogClose className="gcm-close lg-glass" aria-label="Fechar"><X aria-hidden="true" /></DialogClose>
             <DialogTitle className="sr-only">{detail.title}</DialogTitle>
             <DialogDescription className="sr-only">{detail.text}</DialogDescription>
             <div className="gcm-scroll">{view}</div>

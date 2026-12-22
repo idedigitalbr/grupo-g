@@ -72,7 +72,7 @@ function AppRoutes() {
         <Route path="/eventos" element={<EventsPage ready />} />
         <Route path="/connect" element={<ConnectPage ready />} />
         <Route path="/lojas/:id" element={<StoreProfilePage ready />} />
-        <Route path="/lojas/:id/:tab" element={<StoreProfilePage ready />} />
+        <Route path="/lojas/:id/:tab/:item?" element={<StoreProfilePage ready />} />
         <Route path="/profissionais/:id" element={<ProfessionalProfilePage ready />} />
         <Route path="/profissionais/:id/:tab" element={<ProfessionalProfilePage ready />} />
         <Route path="/produto/:id" element={<ProductDetailPage ready />} />

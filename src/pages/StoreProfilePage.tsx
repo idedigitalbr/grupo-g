@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import PublicLayout from './PublicLayout';
 import { photoUrl, tips } from './TipsPage';
 import { assetUrl, useDemoData, type CouponRecord, type ProductRecord, type StoreRecord } from './useDemoData';
@@ -8,7 +8,7 @@ import CategoryBadge from '../components/CategoryBadge';
 import { Button } from '../components/ui/button';
 import StoreVitrine from './StoreVitrine';
 import StoreAbout from './StoreAbout';
-import StoreServices, { ServiceChips } from './StoreServices';
+import StoreServices, { ServiceChips, typeOf as serviceTypeOf } from './StoreServices';
 import StoreCardModal, { type CardDetail } from './StoreCardModal';
 import { PanelRight } from 'lucide-react';
 import { reviewsLabel, storeRatingOf } from '../lib/storeRating';
@@ -641,7 +641,8 @@ function StoreSidebar({ store }: { store: StoreRecord }) {
 /* ---------- Página principal ---------- */
 
 export default function StoreProfilePage({ ready }: { ready: boolean }) {
-  const { id = '', tab = 'vitrine' } = useParams();
+  const { id = '', tab = 'vitrine', item: itemParam } = useParams();
+  const navigate = useNavigate();
   const data = useDemoData(ready);
   const [slideIndex, setSlideIndex] = useState(0);
   const [selectedCategory, setSelectedCategory] = useState('Todos');
@@ -749,6 +750,16 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
   ];
   /* Aba Produtos mostra peças e materiais; aba Serviços mostra projetos, reformas e consultorias */
   const allCatalogItems = catalogAll.filter((item) => SERVICE_CATEGORIES.includes(item.category) === (activeTab === 'servicos'));
+  /* Rota própria do serviço: /lojas/:loja/servicos/:servico abre a página completa do serviço (link que pode ser copiado) */
+  const routeService = itemParam ? catalogAll.find((item) => item.id === itemParam && SERVICE_CATEGORIES.includes(item.category)) : undefined;
+  const routeDetail: CardDetail | null = routeService
+    ? { image: assetUrl(routeService.image), eyebrow: serviceTypeOf(routeService), title: routeService.title, text: routeService.description }
+    : null;
+  const openService = (next: CardDetail) => {
+    const row = allCatalogItems.find((item) => item.title === next.title);
+    if (row) navigate(`/lojas/${store.id}/servicos/${row.id}`);
+    else setDetail(next);
+  };
   const categoryOptions = ['Todos', ...Array.from(new Set(allCatalogItems.map((item) => item.category)))];
   const activeCategory = categoryOptions.includes(selectedCategory) ? selectedCategory : 'Todos';
   const visibleCatalogItems = activeCategory === 'Todos'
@@ -956,7 +967,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
             )}
 
             {activeTab === 'servicos' && (
-              <StoreServices storeId={store.id} storeName={store.name} items={allCatalogItems} type={serviceType} onOpen={setDetail} />
+              <StoreServices storeId={store.id} storeName={store.name} items={allCatalogItems} type={serviceType} onOpen={openService} />
             )}
 
             {activeTab === 'produtos' && (
@@ -1132,7 +1143,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
           </div>
         </div>
       </main>
-      <StoreCardModal detail={detail} storeId={store.id} selection={data.quoteSelection} onClose={() => setDetail(null)} />
+      <StoreCardModal detail={detail ?? routeDetail} storeId={store.id} selection={data.quoteSelection} onClose={() => { setDetail(null); if (itemParam) navigate(`/lojas/${store.id}/servicos`); }} />
     </PublicLayout>
   );
 }

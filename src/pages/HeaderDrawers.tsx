@@ -66,13 +66,13 @@ function Drawer({ title, eyebrow, onClose, children, footer }: { title: string; 
 
   return createPortal(<div className="ghp-drawer-root">
     <div className="ghp-backdrop" onClick={onClose} aria-hidden="true" />
-    <aside className="ghp-drawer" role="dialog" aria-modal="true" aria-label={title}>
+    <aside className="ghp-drawer lg-glass" role="dialog" aria-modal="true" aria-label={title}>
       <header className="ghp-drawer-head">
         <div>
           <span className="ghp-eyebrow">{eyebrow}</span>
           <h2>{title}</h2>
         </div>
-        <Button variant="bare" ref={closeRef} type="button" className="ghp-close" aria-label="Fechar" onClick={onClose}><CloseIcon /></Button>
+        <Button variant="bare" ref={closeRef} type="button" className="ghp-close lg-glass lg-glass--flat" aria-label="Fechar" onClick={onClose}><CloseIcon /></Button>
       </header>
       <div className="ghp-drawer-body">{children}</div>
       {footer && <footer className="ghp-drawer-foot">{footer}</footer>}

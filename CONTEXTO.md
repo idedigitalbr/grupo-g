@@ -20,6 +20,7 @@ Ler nesta ordem: este arquivo, `CHECKLIST.md`, `DESIGN.md`, `ARCHITECTURE.md`.
 - Repositório local: `D:\.GITHUB\grupo-g` (Windows).
 - Remoto: https://github.com/idedigitalbr/grupo-g (branch `main`, repositório **público**).
 - Site: https://idedigitalbr.github.io/grupo-g/ (publica sozinho a cada push na `main`, se os testes passarem).
+- **Combinado em 22/12:** trabalhar só em localhost, sem enviar nada ao GitHub até o cliente pedir (os commits ficam locais).
 - Servidor local: http://localhost:3001/grupo-g/ (`npm run dev -- --port 3001`, rodando oculto; padrão do vite é 5173).
 
 ## 2. Regras permanentes de trabalho

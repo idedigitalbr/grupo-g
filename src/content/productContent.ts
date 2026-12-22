@@ -1,6 +1,8 @@
 /* Conteúdo completo da ficha de um produto (modal grande e /produto/:id). Texto de demonstração por família de produto.
    Sem preço: o valor sai sempre do orçamento da loja. */
 
+import { productOverrideFor } from './productOverrides';
+
 export type ProductFamily = 'mobiliario' | 'planejados' | 'revestimentos' | 'iluminacao' | 'decoracao' | 'tecnico';
 
 export type ProductContent = {
@@ -237,5 +239,7 @@ export function buildProductContent(input: { title: string; category: string; de
   const family = productFamilyOf(input.category, input.title);
   const base = FAMILIES[family];
   const description = input.description.replace(/\s*Atendimento pela loja .*$/, '').trim();
+  const own = productOverrideFor(input.title);
+  if (own) return { ...base, family, intro: own.intro, highlights: own.highlights, specs: own.specs, faq: [own.faq, ...base.faq.slice(0, 3)] };
   return { ...base, family, intro: base.intro(input.title, description) };
 }

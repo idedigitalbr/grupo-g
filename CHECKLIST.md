@@ -276,7 +276,7 @@ Detalhes em `docs/PENDENCIAS-PARA-VALIDACAO.md`.
 - As rotas /produto/:id e /dicas/:id usam os mesmos componentes (src/components/detail/DetailViews.tsx); o texto de exemplo fica em src/content/ (serviceContent, productContent, tipContent). Sem preço.
 - Falta: texto próprio por produto (hoje por família) e uma rota própria para serviço.
 - [✅] Liquid Glass virou padrão da identidade visual (19/12): classe reutilizável `.lg-glass` (`src/liquid-glass.css`), regras de FPS no `DESIGN.md`. Aplicado em: topo do arquiteto, busca do hero dos diretórios, setas do slider da loja e badge de categoria sobre foto (sem blur)
-- [ ] Liquid Glass: aplicar nos próximos lugares de destaque (modais, mega menu, barras fixas, painéis flutuantes, cards sobre imagem na home), sempre com FPS alto
+- [✔️] Liquid Glass: modais (botão de fechar) e painéis flutuantes do header feitos em 22/12; falta mega menu, barras fixas e cards sobre imagem na home, sempre com FPS alto
 - [✅] Topo do perfil do arquiteto: faixa sempre escura (nos dois temas) com a foto do projeto (cadeiras) escurecida ao fundo; o card tem fundo escuro em degradê (esquerda para direita), filtro da foto mais claro à direita, nome menor e efeito Liquid Glass no card
 
 ## Layout da loja no perfil do arquiteto (19/12, feito)
@@ -302,7 +302,10 @@ Passagem para outra conta: ver `HANDOFF.md`.
 - [x] Perfil do arquiteto (banner + layout da loja) conferido no navegador
 - [x] Servidor local rodando oculto em http://localhost:3001/grupo-g/ (`npm run dev -- --port 3001`)
 - [ ] Testes de navegador (Playwright) não rodados nesta conferência; rodam no CI
-- [ ] Texto próprio por produto (hoje por família) e rota própria para serviço
-- [ ] Liquid Glass nos próximos lugares de destaque (modais, mega menu, barras fixas)
+- [x] Texto próprio dos 37 produtos do catálogo (`src/content/productOverrides.ts`, 22/12); produto novo do lojista continua com o texto por família
+- [x] Rota própria do serviço: `/lojas/:loja/servicos/:servico` (22/12, testado no navegador: abrir pelo card, link direto e fechar)
+- [x] Liquid Glass no botão de fechar dos cards da loja e no painel lateral do header (cotação, favoritos e conta), claro e escuro (22/12)
+- [ ] Liquid Glass: ainda falta nos cards sobre imagem da home e nas barras fixas; o mega menu ainda não existe no código (quando for criado, nasce com `.lg-glass`)
+- [ ] **Nada disto foi enviado ao GitHub.** Combinado em 22/12: trabalhar só em localhost; o push só quando o cliente mandar
 - [⏳] Dúvida aberta: tirar ou não as faixas "Vamos conversar sobre o seu projeto?" (arquiteto) e "Precisa de ajuda para o seu projeto?" (loja)
 - [⏳] Os 15 itens do cliente da seção 4 continuam aguardando resposta
