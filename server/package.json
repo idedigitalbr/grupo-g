@@ -18,6 +18,7 @@
     "db:migrate": "prisma migrate deploy",
     "db:generate": "prisma generate",
     "seed": "tsx scripts/seed.ts",
+    "backup": "tsx scripts/backup.ts",
     "db:reset": "tsx scripts/db.ts reset && prisma migrate deploy && tsx scripts/seed.ts",
     "setup": "tsx scripts/db.ts start && prisma migrate deploy && tsx scripts/seed.ts"
   },

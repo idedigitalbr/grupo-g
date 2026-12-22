@@ -1,4 +1,4 @@
-import { COLLECTIONS, COLLECTION_NAMES, type Rule } from '@/lib/collections';
+﻿import { COLLECTIONS, COLLECTION_NAMES, type Rule } from '@/lib/collections';
 import { PAGE_SIZE, MAX_PAGE_SIZE } from '@/lib/records';
 
 /* Especificação OpenAPI 3.1 da API do Grupo G+, montada do mesmo registro de coleções que as rotas usam. */
@@ -133,6 +133,16 @@ export function buildOpenApi(baseUrl = process.env.BETTER_AUTH_URL ?? 'http://lo
       },
       '/api/v1/keys/{id}': {
         delete: { tags: ['Chaves'], operationId: 'revokeKey', summary: 'Revogar chave', parameters: [idParam], responses: { '200': ok({ type: 'object' }), '404': errorResponses['404'] } },
+      },
+      '/api/v1/admin/backups': {
+        get: { tags: ['Administração'], operationId: 'listBackups', summary: 'Listar backups (só administração)', responses: { '200': ok({ type: 'object', properties: { items: { type: 'array', items: { type: 'object' } }, pgDump: { type: 'boolean' } } }), '401': errorResponses['401'], '403': errorResponses['403'] } },
+        post: { tags: ['Administração'], operationId: 'createBackup', summary: 'Criar backup agora, com manifesto e checksum (só administração)', requestBody: { content: { 'application/json': { schema: { type: 'object', properties: { note: { type: 'string' }, kind: { type: 'string', enum: ['json', 'pg_dump', 'auto'] } } } } } }, responses: { '201': ok({ type: 'object' }, 'Criado'), '401': errorResponses['401'], '403': errorResponses['403'] } },
+      },
+      '/api/v1/admin/backups/{id}': {
+        get: { tags: ['Administração'], operationId: 'getBackup', summary: 'Detalhes e conferência de integridade de um backup', parameters: [idParam], responses: { '200': ok({ type: 'object' }), '403': errorResponses['403'], '404': errorResponses['404'] } },
+      },
+      '/api/v1/admin/backups/{id}/restore': {
+        post: { tags: ['Administração'], operationId: 'restoreBackup', summary: 'Restaurar um backup (exige confirm = "RESTAURAR <id>"; dryRun só simula)', parameters: [idParam], requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', properties: { confirm: { type: 'string' }, dryRun: { type: 'boolean' } } } } } }, responses: { '200': ok({ type: 'object' }), '400': errorResponses['403'], '403': errorResponses['403'], '404': errorResponses['404'], '409': errorResponses['403'] } },
       },
       '/api/saude': { get: { tags: ['Site'], operationId: 'health', summary: 'Saúde do servidor e do banco', security: [], responses: { '200': ok({ type: 'object' }), '503': { description: 'Banco fora do ar' } } } },
     },
