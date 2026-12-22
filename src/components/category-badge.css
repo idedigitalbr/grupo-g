@@ -1,4 +1,4 @@
-/* Badge de categoria dos cards: pílula fina, sem peso, no tom dourado do tema. */
+﻿/* Badge de categoria dos cards: pílula fina, sem peso, no tom dourado do tema. */
 
 html body .chip.chip-category {
   display: inline-flex;
@@ -6,13 +6,13 @@ html body .chip.chip-category {
   align-self: flex-start;
   width: fit-content;
   max-width: 100%;
-  height: 18px;
-  padding: 0 8px;
+  height: 20px;
+  padding: 0 9px;
   border: 1px solid color-mix(in srgb, #B8901F 45%, transparent);
   border-radius: 999px;
   background: color-mix(in srgb, #E5B842 14%, transparent);
   color: #6B4F0A;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   line-height: 1;
   letter-spacing: 0.07em;

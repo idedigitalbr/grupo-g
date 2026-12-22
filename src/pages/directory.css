@@ -567,10 +567,10 @@
 .gpd-soon {
   display: inline-block;
   margin-left: 5px;
-  padding: 1px 6px;
+  padding: 1px 7px;
   border: 1px solid #3A342B;
   border-radius: 999px;
-  font-size: 7.5px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: .04em;
   text-transform: uppercase;
@@ -689,7 +689,7 @@
   gap: 8px;
   padding: 4.5px 0;
   font-family: var(--font-ui);
-  font-size: 10.5px;
+  font-size: 11px;
   color: #C4BCB0;
   cursor: pointer;
 }
@@ -802,7 +802,7 @@
 .gpd-promo p {
   margin: 0 0 16px;
   font-family: var(--font-ui);
-  font-size: 10.5px;
+  font-size: 11px;
   line-height: 1.65;
   color: #C4BCB0;
 }
@@ -817,7 +817,7 @@
   background: #E5B842;
   color: #0E0D0B;
   font-family: var(--font-ui);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 700;
   text-decoration: none;
 }

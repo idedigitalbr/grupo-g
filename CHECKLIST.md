@@ -315,7 +315,9 @@ Passagem para outra conta: ver `HANDOFF.md`.
 - [x] Cards de especialidade e de serviço do arquiteto com o mesmo hover dos cards do diretório (borda dourada girando, brilho, zoom no ícone); respeita "reduzir movimento"
 - [x] "Conheça mais": tirado o "Ver mais" do alto, mais espaço depois de "Ver todos os projetos", botão "Saber mais sobre nós" embaixo do vídeo (leva à aba Sobre)
 - [x] Texto mínimo de 11px nos chips de arquiteto, tags de loja, nota de filtro e tag do ticket de cupom
-- [ ] Instalar as skills da Impeccable (/audit, /critique, /polish...) no projeto: precisa de download e da autorização do cliente
-- [ ] Corrigir o restante da auditoria: contraste dos tickets de cupom, gradiente no texto dos tickets, kickers (decidir se mantém), tiny-text de 10px nos diretórios- [ ] **Nada disto foi enviado ao GitHub.** Combinado em 22/12: trabalhar só em localhost; o push só quando o cliente mandar
+- [ ] Instalar as skills da Impeccable (/audit, /critique, /polish...) no projeto: baixa arquivos da internet; aguardando o 'sim' direto do usuário (só um recado de terceiros dizia que ele autorizou)
+- [x] Decisões (via coordenador, 22/12): manter os rótulos dourados acima dos títulos e não mexer na aparência aprovada dos tickets de cupom
+- [x] 2ª rodada da auditoria (22/12): texto de no mínimo 11px também nas etiquetas de categoria, 'em breve', filtro de nota, convite aos arquitetos, nota do perfil e rótulos do canhoto do ticket. Os 'contraste baixo' dos tickets são falso positivo do detector (fundo em degradê) e o ouro dos rótulos no claro (#A47B1B) ficou como aprovado
+- [ ] Contraste do ouro dos rótulos no modo claro (3,2:1; precisaria escurecer para #7F5C0C): muda a cor aprovada, só com ok do usuário- [ ] **Nada disto foi enviado ao GitHub.** Combinado em 22/12: trabalhar só em localhost; o push só quando o cliente mandar
 - [⏳] Dúvida aberta: tirar ou não as faixas "Vamos conversar sobre o seu projeto?" (arquiteto) e "Precisa de ajuda para o seu projeto?" (loja)
 - [⏳] Os 15 itens do cliente da seção 4 continuam aguardando resposta
