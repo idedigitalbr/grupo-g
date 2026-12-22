@@ -28,15 +28,17 @@ html body .gpd-store-card .gpd-card-media::before {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(0deg, rgba(10, 9, 7, .92) 0%, rgba(10, 9, 7, .55) 38%, rgba(10, 9, 7, 0) 70%);
+  background: linear-gradient(0deg, rgba(10, 9, 7, .94) 0%, rgba(10, 9, 7, .78) 34%, rgba(10, 9, 7, 0) 74%);
   pointer-events: none;
 }
 
 .gpd-store-head {
   position: absolute;
-  right: 18px;
-  bottom: 16px;
-  left: 18px;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 44px 18px 16px;
+  background: linear-gradient(0deg, rgba(10, 9, 7, .9) 0%, rgba(10, 9, 7, .78) 55%, rgba(10, 9, 7, 0) 100%);
   z-index: 2;
   display: flex;
   align-items: center;

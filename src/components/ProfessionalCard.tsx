@@ -38,8 +38,8 @@ export default function ProfessionalCard({ item, hero = false, favorite = false 
         <img src={assetUrl(item.img)} alt={`Foto de ${item.name}`} loading={hero ? undefined : 'lazy'} />
       </div>
       <div className="gpd-card-body">
-        <span className="gpd-pro-kicker">{item.role}</span>
         <Title className="gpd-pro-name">{item.name}</Title>
+        <span className="gpd-pro-kicker">{item.role}</span>
         <p className="gpd-pro-desc">{item.specialty}</p>
         <div className="gpd-pro-meta">
           <span><PinIcon />{item.place}</span>

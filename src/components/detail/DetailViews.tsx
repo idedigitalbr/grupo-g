@@ -179,8 +179,8 @@ export function ProductView({ title, eyebrow, text, image, level = 2, storeId, o
           )}
         </div>
         <div className="gdv-p-info">
-          <CategoryBadge>{eyebrow}</CategoryBadge>
           <Title level={level} className="gdv-p-title">{title}</Title>
+          <CategoryBadge>{eyebrow}</CategoryBadge>
           {storeName && <p className="gdv-p-store">Disponível em {storeName}</p>}
           <p className="gdv-p-summary">{c.intro[0]}</p>
           <ul className="gdv-p-bullets">{c.highlights.map((item) => <li key={item}><Check aria-hidden="true" />{item}</li>)}</ul>

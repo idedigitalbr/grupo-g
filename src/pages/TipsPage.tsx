@@ -40,7 +40,7 @@ export default function TipsPage() {
       <h2 className="sr-only">Artigos de inspiração e conhecimento</h2>
       <PromoGrid placement="dicas" className="grid-cards-3">{pager.shown.map((item) => <article className="photo-card" key={item.id}>
         <a href={`#/dicas/${item.id}`} className="pg-product-photo"><img loading="lazy" src={photoUrl(item.photo)} alt="Referência visual de arquitetura" /></a>
-        <div className="photo-card-body"><div className="eyebrow">GUIA G+</div><h3>{item.title}</h3><p className="section-copy">{item.text.slice(0, 92)}…</p><a className="text-link" href={`#/dicas/${item.id}`}>Ler artigo ↗</a></div>
+        <div className="photo-card-body"><h3>{item.title}</h3><p className="section-copy">{item.text.slice(0, 92)}…</p><a className="text-link" href={`#/dicas/${item.id}`}>Ler artigo ↗</a></div>
       </article>)}</PromoGrid>
       {pager.hasMore && <LoadMoreButton onClick={pager.more} />}
     </> : tip ? <>
