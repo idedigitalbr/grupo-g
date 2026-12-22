@@ -24,30 +24,30 @@ Legenda: `[ ]` a fazer · `[x]` feito · `[c]` depende do cliente (não começar
 
 ## Fase 1: projeto `server/` e banco local (5 pedaços)
 
-- [ ] 1.1 Criar `server/` com Next.js (App Router), TypeScript estrito, ESLint, Vitest, scripts ocultos; ajustar `.gitignore` e liberar este plano no Git. (20 min)
-- [ ] 1.2 PostgreSQL local sem Docker: scripts `db:start`, `db:stop`, `db:status` (pasta de dados em `server/.data/`, fora do Git). (20 min)
-- [ ] 1.3 `docker-compose.yml` (db, mailpit, web), `.env.example`, `README` "do zero ao site" e `Dockerfile` do app. (25 min)
-- [ ] 1.4 Prisma instalado e ligado ao banco local; esquema inicial (usuário, sessão, conta, verificação, chave de acesso, registro, auditoria, backup); primeira migração. (25 min)
-- [ ] 1.5 Teste de fumaça: banco sobe, migra e responde; `/api/saude` retorna ok. (15 min)
+- [x] 1.1 Criar `server/` com Next.js (App Router), TypeScript estrito, ESLint, Vitest, scripts ocultos; ajustar `.gitignore` e liberar este plano no Git. (20 min)
+- [x] 1.2 PostgreSQL local sem Docker: scripts `db:start`, `db:stop`, `db:status` (pasta de dados em `server/.data/`, fora do Git). (20 min)
+- [x] 1.3 `docker-compose.yml` (db, mailpit, web), `.env.example`, `README` "do zero ao site" e `Dockerfile` do app. (25 min)
+- [x] 1.4 Prisma instalado e ligado ao banco local; esquema inicial (usuário, sessão, conta, verificação, chave de acesso, registro, auditoria, backup); primeira migração. (25 min)
+- [x] 1.5 Teste de fumaça: banco sobe, migra e responde; `/api/saude` retorna ok. (15 min)
 
 ## Fase 2: dados reais no banco (seed)
 
-- [ ] 2.1 Seed dos dados de demonstração existentes (`initialState.json`, `stores.json`, `professionals.json`) como coleções, sem inventar nada. (25 min)
-- [ ] 2.2 Contas de demonstração, uma por perfil (cliente, arquiteto, lojista, parceiro, colaborador, administração), com senha de teste só local, e vínculo conta-loja (lojista) e conta-profissional (arquiteto). (20 min)
-- [ ] 2.3 Comando único `npm run setup` (sobe banco, migra, semeia) e `npm run db:reset`. (15 min)
+- [x] 2.1 Seed dos dados de demonstração existentes (`initialState.json`, `stores.json`, `professionals.json`) como coleções, sem inventar nada. (25 min)
+- [x] 2.2 Contas de demonstração, uma por perfil (cliente, arquiteto, lojista, parceiro, colaborador, administração), com senha de teste só local, e vínculo conta-loja (lojista) e conta-profissional (arquiteto). (20 min)
+- [x] 2.3 Comando único `npm run setup` (sobe banco, migra, semeia) e `npm run db:reset`. (15 min)
 
 ## Fase 3: login e chaves de acesso
 
-- [ ] 3.1 Better Auth: cadastro, entrada, saída e sessão com e-mail e senha, papel no usuário. (30 min)
-- [ ] 3.2 Resolvedor de ator único: aceita cookie de sessão **ou** `Authorization: Bearer gplus_...`. (20 min)
-- [ ] 3.3 Chaves de acesso: criar (mostra o valor uma vez), listar, revogar, validade e escopos; uso grava "último uso". (30 min)
-- [ ] 3.4 Limite de tentativas e de requisições por chave/IP; erros padronizados em JSON. (20 min)
+- [x] 3.1 Better Auth: cadastro, entrada, saída e sessão com e-mail e senha, papel no usuário. (30 min)
+- [x] 3.2 Resolvedor de ator único: aceita cookie de sessão **ou** `Authorization: Bearer gplus_...`. (20 min)
+- [x] 3.3 Chaves de acesso: criar (mostra o valor uma vez), listar, revogar, validade e escopos; uso grava "último uso". (30 min)
+- [x] 3.4 Limite de tentativas e de requisições por chave/IP; erros padronizados em JSON. (20 min)
 
 ## Fase 4: permissões e auditoria
 
-- [ ] 4.1 Matriz papel × coleção × ação (ler, criar, editar, apagar) e escopo (próprio, da loja, público, tudo); função `can()`. (30 min)
-- [ ] 4.2 Testes de isolamento: cliente não lê dado de outro cliente, lojista não lê outra loja, arquiteto não edita loja, chave de um perfil não faz o que o perfil não pode. (25 min)
-- [ ] 4.3 Auditoria automática de toda escrita (quem, o quê, por qual meio: site, API, CLI, IA). (20 min)
+- [x] 4.1 Matriz papel × coleção × ação (ler, criar, editar, apagar) e escopo (próprio, da loja, público, tudo); função `can()`. (30 min)
+- [x] 4.2 Testes de isolamento: cliente não lê dado de outro cliente, lojista não lê outra loja, arquiteto não edita loja, chave de um perfil não faz o que o perfil não pode. (25 min)
+- [x] 4.3 Auditoria automática de toda escrita (quem, o quê, por qual meio: site, API, CLI, IA). (20 min)
 
 ## Fase 5: API REST
 

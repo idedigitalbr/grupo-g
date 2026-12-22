@@ -109,6 +109,7 @@ model ApiKey {
 /// Registro de qualquer coleção (projects, proposals, coupons, products...).
 model Record {
   id         String    @id @default(cuid())
+  seq        Int       @unique @default(autoincrement())
   collection String
   key        String // id de negócio, ex.: "PRJ-0248" ou o slug da loja
   ownerId    String? // dono (cliente, arquiteto, parceiro...) quando a coleção é privada

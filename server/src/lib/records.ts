@@ -1,0 +1,135 @@
+import { randomBytes } from 'node:crypto';
+import type { Prisma, Record as DbRecord } from '@/generated/prisma/client';
+import { db } from '@/lib/db';
+import type { Actor } from '@/lib/actor';
+import { COLLECTIONS, isCollection } from '@/lib/collections';
+import { can, readFilter } from '@/lib/policy';
+import { ApiError, badRequest, forbidden, notFound } from '@/lib/errors';
+import { audit } from '@/lib/audit';
+
+export const PAGE_SIZE = 18;
+export const MAX_PAGE_SIZE = 100;
+const MAX_BODY_BYTES = 200_000;
+const KEY_RE = /^[\w.@:-]{1,120}$/;
+
+export type ApiRecord = Record<string, unknown> & { id: string; _meta: { ownerId: string | null; storeSlug: string | null; createdAt: string; updatedAt: string } };
+
+export function toApi(r: DbRecord): ApiRecord {
+  const data = (r.data && typeof r.data === 'object' && !Array.isArray(r.data) ? r.data : {}) as Record<string, unknown>;
+  return { ...data, id: r.key, _meta: { ownerId: r.ownerId, storeSlug: r.storeSlug, createdAt: r.createdAt.toISOString(), updatedAt: r.updatedAt.toISOString() } };
+}
+
+function assertCollection(collection: string): void {
+  if (!isCollection(collection)) throw new ApiError(404, 'colecao_desconhecida', `Coleção "${collection}" não existe.`);
+}
+
+/** Valida o corpo e separa o que é dado do que é controle (`id`, `_meta`). */
+export function parseBody(body: unknown): { key: string | null; data: Record<string, unknown>; meta: { ownerId?: string | null; storeSlug?: string | null } } {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) throw badRequest('O corpo precisa ser um objeto JSON.');
+  if (JSON.stringify(body).length > MAX_BODY_BYTES) throw new ApiError(413, 'corpo_grande', 'Registro grande demais (máximo 200 KB).');
+  const { id, _meta, ...data } = body as Record<string, unknown>;
+  if (id !== undefined && (typeof id !== 'string' || !KEY_RE.test(id))) throw badRequest('`id` deve ser texto com letras, números, ponto, traço ou arroba (até 120).');
+  const meta = (_meta && typeof _meta === 'object' ? _meta : {}) as { ownerId?: string | null; storeSlug?: string | null };
+  return { key: (id as string | undefined) ?? null, data, meta };
+}
+
+export function newKey(collection: string): string {
+  const prefix = collection.replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase() || 'REG';
+  return `${prefix}-${randomBytes(4).toString('hex').toUpperCase()}`;
+}
+
+export type ListOptions = { limit?: number; after?: number; q?: string; where?: Record<string, string> };
+
+export async function listRecords(actor: Actor | null, collection: string, opts: ListOptions = {}) {
+  assertCollection(collection);
+  const filter = readFilter(actor, collection);
+  if (!filter) throw actor ? forbidden() : new ApiError(401, 'nao_autenticado', 'Entre com sua conta ou envie uma chave de acesso.');
+  const limit = Math.min(Math.max(opts.limit ?? PAGE_SIZE, 1), MAX_PAGE_SIZE);
+  const and: Prisma.RecordWhereInput[] = [filter, { collection, deletedAt: null }];
+  if (opts.q) and.push({ data: { string_contains: opts.q, mode: 'insensitive' } as never });
+  for (const [field, value] of Object.entries(opts.where ?? {})) {
+    if (/^[\w]+$/.test(field)) and.push({ data: { path: [field], equals: value } });
+  }
+  const where: Prisma.RecordWhereInput = { AND: and };
+  const total = await db.record.count({ where });
+  const rows = await db.record.findMany({ where: { AND: [where, ...(opts.after ? [{ seq: { gt: opts.after } }] : [])] }, orderBy: { seq: 'asc' }, take: limit + 1 });
+  const more = rows.length > limit;
+  const page = more ? rows.slice(0, limit) : rows;
+  return { items: page.map(toApi), total, nextCursor: more ? page[page.length - 1].seq : null, pageSize: limit };
+}
+
+async function find(collection: string, key: string): Promise<DbRecord | null> {
+  const r = await db.record.findUnique({ where: { collection_key: { collection, key } } });
+  return r && !r.deletedAt ? r : null;
+}
+
+export async function getRecord(actor: Actor | null, collection: string, key: string) {
+  assertCollection(collection);
+  const r = await find(collection, key);
+  if (!r) {
+    if (!can(actor, 'read', collection, null) && !actor) throw new ApiError(401, 'nao_autenticado', 'Entre com sua conta ou envie uma chave de acesso.');
+    throw notFound();
+  }
+  if (!can(actor, 'read', collection, r)) throw notFound(); // não revela que existe
+  return toApi(r);
+}
+
+/** Dono e loja do novo registro: quem cria é o dono; a loja vem do perfil (lojista) ou do campo de destino. */
+function ownership(actor: Actor, collection: string, key: string, data: Record<string, unknown>, meta: { ownerId?: string | null; storeSlug?: string | null }) {
+  const def = COLLECTIONS[collection];
+  if (actor.role === 'ADMIN') {
+    const target = def.storeField ? data[def.storeField] : undefined;
+    return {
+      ownerId: meta.ownerId === undefined ? null : meta.ownerId,
+      storeSlug: meta.storeSlug ?? (collection === 'stores' ? key : typeof target === 'string' ? target : null),
+    };
+  }
+  const target = def.storeField ? data[def.storeField] : undefined;
+  const storeSlug = actor.role === 'LOJISTA' ? actor.storeSlug : typeof target === 'string' ? target : null;
+  return { ownerId: actor.id, storeSlug };
+}
+
+export async function createRecord(actor: Actor, collection: string, body: unknown) {
+  assertCollection(collection);
+  const { key: given, data, meta } = parseBody(body);
+  const key = given ?? newKey(collection);
+  const own = ownership(actor, collection, key, data, meta);
+  if (!can(actor, 'create', collection, { ownerId: own.ownerId, storeSlug: own.storeSlug })) throw forbidden();
+  if (actor.role === 'LOJISTA' && COLLECTIONS[collection].storeField) data[COLLECTIONS[collection].storeField as string] = actor.storeSlug;
+  const existing = await db.record.findUnique({ where: { collection_key: { collection, key } } });
+  if (existing && !existing.deletedAt) throw new ApiError(409, 'ja_existe', `Já existe ${collection}/${key}.`);
+  const saved = existing
+    ? await db.record.update({ where: { id: existing.id }, data: { data: data as Prisma.InputJsonValue, ownerId: own.ownerId, storeSlug: own.storeSlug, deletedAt: null } })
+    : await db.record.create({ data: { collection, key, data: data as Prisma.InputJsonValue, ownerId: own.ownerId, storeSlug: own.storeSlug } });
+  await audit({ actor, action: 'create', collection, recordKey: key, summary: `Criou ${collection}/${key}` });
+  return toApi(saved);
+}
+
+export async function updateRecord(actor: Actor, collection: string, key: string, body: unknown, mode: 'replace' | 'merge' = 'merge') {
+  assertCollection(collection);
+  const current = await find(collection, key);
+  if (!current || !can(actor, 'read', collection, current)) throw notFound();
+  if (!can(actor, 'update', collection, current)) throw forbidden();
+  const { data, meta } = parseBody(body);
+  const base = (current.data && typeof current.data === 'object' && !Array.isArray(current.data) ? current.data : {}) as Record<string, unknown>;
+  const next = mode === 'merge' ? { ...base, ...data } : data;
+  const storeField = COLLECTIONS[collection].storeField;
+  if (actor.role !== 'ADMIN' && storeField && current.storeSlug) next[storeField] = current.storeSlug; // ninguém muda a loja do registro
+  const patch: Prisma.RecordUpdateInput = { data: next as Prisma.InputJsonValue };
+  if (actor.role === 'ADMIN') {
+    if (meta.ownerId !== undefined) patch.owner = meta.ownerId ? { connect: { id: meta.ownerId } } : { disconnect: true };
+    if (meta.storeSlug !== undefined) patch.storeSlug = meta.storeSlug;
+  }
+  const saved = await db.record.update({ where: { id: current.id }, data: patch });
+  await audit({ actor, action: 'update', collection, recordKey: key, summary: `Alterou ${collection}/${key}`, meta: { campos: Object.keys(data) } });
+  return toApi(saved);
+}
+
+export async function deleteRecord(actor: Actor, collection: string, key: string): Promise<void> {
+  assertCollection(collection);
+  const current = await find(collection, key);
+  if (!current || !can(actor, 'read', collection, current)) throw notFound();
+  if (!can(actor, 'delete', collection, current)) throw forbidden();
+  await db.record.update({ where: { id: current.id }, data: { deletedAt: new Date() } });
+  await audit({ actor, action: 'delete', collection, recordKey: key, summary: `Apagou ${collection}/${key}` });
+}

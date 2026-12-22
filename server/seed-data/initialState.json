@@ -1,0 +1,3741 @@
+{
+ "activeStoreId": "bontempo",
+ "storeOverrides": {},
+ "customStores": [],
+ "migrationSteps": [
+  false,
+  false,
+  false,
+  false,
+  false
+ ],
+ "crmSegment": "Todos os arquitetos",
+ "mapMode": false,
+ "quoteSelection": [],
+ "compareItems": [],
+ "quoteRequests": [],
+ "supportRequests": [],
+ "heroSlide": 0,
+ "exploreSort": "relevance",
+ "activeTab": "all",
+ "projects": [
+  {
+   "id": "PRJ-0248",
+   "name": "Apartamento no Umarizal",
+   "type": "Interiores",
+   "date": "16 dez, 2026",
+   "status": "Em andamento",
+   "recipients": 2,
+   "description": "Projeto de interiores para apartamento residencial.",
+   "professional": "Marina Cavalcante"
+  },
+  {
+   "id": "PRJ-0241",
+   "name": "Reforma de casa",
+   "type": "Reforma residencial",
+   "date": "12 dez, 2026",
+   "status": "Aguardando propostas",
+   "recipients": 3,
+   "description": "Reforma de cozinha, área gourmet e integração.",
+   "professional": "A definir"
+  },
+  {
+   "id": "PRJ-0236",
+   "name": "Consultoria para sala",
+   "type": "Consultoria",
+   "date": "08 dez, 2026",
+   "status": "Concluído",
+   "recipients": 1,
+   "description": "Consultoria de mobiliário e decoração.",
+   "professional": "Lucas Ferreira"
+  },
+  {
+   "id": "PRJ-0230",
+   "name": "Cobertura em Nazaré",
+   "type": "Interiores",
+   "date": "01 nov, 2026",
+   "status": "Em andamento",
+   "recipients": 1,
+   "description": "Cobertura em Nazaré: briefing enviado pela plataforma, negociação direta com o profissional.",
+   "professional": "Marina Cavalcante"
+  },
+  {
+   "id": "PRJ-0229",
+   "name": "Casa de praia em Salinas",
+   "type": "Arquitetura",
+   "date": "27 nov, 2026",
+   "status": "Aguardando propostas",
+   "recipients": 2,
+   "description": "Casa de praia em Salinas: briefing enviado pela plataforma, negociação direta com o profissional.",
+   "professional": "A definir"
+  },
+  {
+   "id": "PRJ-0228",
+   "name": "Escritório de advocacia",
+   "type": "Comercial",
+   "date": "25 nov, 2026",
+   "status": "Em andamento",
+   "recipients": 3,
+   "description": "Escritório de advocacia: briefing enviado pela plataforma, negociação direta com o profissional.",
+   "professional": "Caio Nascimento"
+  },
+  {
+   "id": "PRJ-0227",
+   "name": "Cozinha gourmet",
+   "type": "Interiores",
+   "date": "23 nov, 2026",
+   "status": "Concluído",
+   "recipients": 1,
+   "description": "Cozinha gourmet: briefing enviado pela plataforma, negociação direta com o profissional.",
+   "professional": "Lucas Ferreira"
+  },
+  {
+   "id": "PRJ-0226",
+   "name": "Varanda e jardim vertical",
+   "type": "Paisagismo",
+   "date": "21 nov, 2026",
+   "status": "Aguardando propostas",
+   "recipients": 2,
+   "description": "Varanda e jardim vertical: briefing enviado pela plataforma, negociação direta com o profissional.",
+   "professional": "A definir"
+  },
+  {
+   "id": "PRJ-0225",
+   "name": "Loja de roupas no shopping",
+   "type": "Comercial",
+   "date": "19 nov, 2026",
+   "status": "Em andamento",
+   "recipients": 3,
+   "description": "Loja de roupas no shopping: briefing enviado pela plataforma, negociação direta com o profissional.",
+   "professional": "Ana Beatriz Lima"
+  },
+  {
+   "id": "PRJ-0224",
+   "name": "Closet do casal",
+   "type": "Marcenaria",
+   "date": "17 out, 2026",
+   "status": "Concluído",
+   "recipients": 1,
+   "description": "Closet do casal: briefing enviado pela plataforma, negociação direta com o profissional.",
+   "professional": "Marina Cavalcante"
+  },
+  {
+   "id": "PRJ-0223",
+   "name": "Home office compacto",
+   "type": "Interiores",
+   "date": "15 out, 2026",
+   "status": "Em andamento",
+   "recipients": 2,
+   "description": "Home office compacto: briefing enviado pela plataforma, negociação direta com o profissional.",
+   "professional": "Lucas Ferreira"
+  },
+  {
+   "id": "PRJ-0222",
+   "name": "Fachada de sobrado",
+   "type": "Arquitetura",
+   "date": "13 out, 2026",
+   "status": "Aguardando propostas",
+   "recipients": 3,
+   "description": "Fachada de sobrado: briefing enviado pela plataforma, negociação direta com o profissional.",
+   "professional": "A definir"
+  },
+  {
+   "id": "PRJ-0221",
+   "name": "Clínica odontológica",
+   "type": "Comercial",
+   "date": "11 out, 2026",
+   "status": "Em andamento",
+   "recipients": 1,
+   "description": "Clínica odontológica: briefing enviado pela plataforma, negociação direta com o profissional.",
+   "professional": "Caio Nascimento"
+  },
+  {
+   "id": "PRJ-0220",
+   "name": "Banheiro da suíte",
+   "type": "Reforma residencial",
+   "date": "09 out, 2026",
+   "status": "Concluído",
+   "recipients": 2,
+   "description": "Banheiro da suíte: briefing enviado pela plataforma, negociação direta com o profissional.",
+   "professional": "Marina Cavalcante"
+  },
+  {
+   "id": "PRJ-0219",
+   "name": "Sala de estar integrada",
+   "type": "Interiores",
+   "date": "07 out, 2026",
+   "status": "Em andamento",
+   "recipients": 3,
+   "description": "Sala de estar integrada: briefing enviado pela plataforma, negociação direta com o profissional.",
+   "professional": "Ana Beatriz Lima"
+  },
+  {
+   "id": "PRJ-0218",
+   "name": "Iluminação da área externa",
+   "type": "Luminotécnico",
+   "date": "05 set, 2026",
+   "status": "Aguardando propostas",
+   "recipients": 1,
+   "description": "Iluminação da área externa: briefing enviado pela plataforma, negociação direta com o profissional.",
+   "professional": "A definir"
+  },
+  {
+   "id": "PRJ-0217",
+   "name": "Restaurante de bairro",
+   "type": "Comercial",
+   "date": "03 set, 2026",
+   "status": "Em andamento",
+   "recipients": 2,
+   "description": "Restaurante de bairro: briefing enviado pela plataforma, negociação direta com o profissional.",
+   "professional": "Lucas Ferreira"
+  },
+  {
+   "id": "PRJ-0216",
+   "name": "Quarto infantil",
+   "type": "Interiores",
+   "date": "01 set, 2026",
+   "status": "Concluído",
+   "recipients": 3,
+   "description": "Quarto infantil: briefing enviado pela plataforma, negociação direta com o profissional.",
+   "professional": "Marina Cavalcante"
+  },
+  {
+   "id": "PRJ-0215",
+   "name": "Reforma de apartamento antigo",
+   "type": "Reforma residencial",
+   "date": "27 set, 2026",
+   "status": "Aguardando propostas",
+   "recipients": 1,
+   "description": "Reforma de apartamento antigo: briefing enviado pela plataforma, negociação direta com o profissional.",
+   "professional": "A definir"
+  }
+ ],
+ "opportunities": [
+  {
+   "id": "OP-0821",
+   "title": "Projeto de interiores: apartamento",
+   "client": "Mariana Costa",
+   "location": "Umarizal, Belém",
+   "budget": "R$ 35 mil – R$ 50 mil",
+   "date": "Hoje, 10:42",
+   "status": "Nova",
+   "detail": "Apartamento de 120 m². Busca por projeto completo de interiores."
+  },
+  {
+   "id": "OP-0819",
+   "title": "Reforma de cozinha e área gourmet",
+   "client": "Rafael Almeida",
+   "location": "Nazaré, Belém",
+   "budget": "A definir",
+   "date": "Ontem, 16:18",
+   "status": "Nova",
+   "detail": "Integração dos ambientes e atualização de acabamentos."
+  },
+  {
+   "id": "OP-0812",
+   "title": "Consultoria de iluminação",
+   "client": "Camila Rocha",
+   "location": "Batista Campos, Belém",
+   "budget": "R$ 8 mil – R$ 12 mil",
+   "date": "15 dez, 2026",
+   "status": "Em conversa",
+   "detail": "Estudo de iluminação para apartamento."
+  },
+  {
+   "id": "OP-0800",
+   "title": "Projeto de interiores: cobertura",
+   "client": "Helena Prado",
+   "location": "Batista Campos, Belém",
+   "budget": "R$ 20 mil – R$ 30 mil",
+   "date": "15 dez, 09:00",
+   "status": "Nova",
+   "detail": "Projeto de interiores — cobertura. Cliente aguarda retorno com proposta e prazo estimado."
+  },
+  {
+   "id": "OP-0799",
+   "title": "Reforma de banheiro e lavabo",
+   "client": "Bruno Tavares",
+   "location": "Nazaré, Belém",
+   "budget": "R$ 50 mil – R$ 80 mil",
+   "date": "15 dez, 10:07",
+   "status": "Em conversa",
+   "detail": "Reforma de banheiro e lavabo. Cliente aguarda retorno com proposta e prazo estimado."
+  },
+  {
+   "id": "OP-0798",
+   "title": "Layout de escritório",
+   "client": "Carla Mendonça",
+   "location": "Marco, Belém",
+   "budget": "A definir",
+   "date": "14 dez, 11:14",
+   "status": "Nova",
+   "detail": "Layout de escritório. Cliente aguarda retorno com proposta e prazo estimado."
+  },
+  {
+   "id": "OP-0797",
+   "title": "Projeto de fachada",
+   "client": "Diego Furtado",
+   "location": "Pedreira, Belém",
+   "budget": "R$ 12 mil – R$ 18 mil",
+   "date": "14 dez, 12:21",
+   "status": "Proposta enviada",
+   "detail": "Projeto de fachada. Cliente aguarda retorno com proposta e prazo estimado."
+  },
+  {
+   "id": "OP-0796",
+   "title": "Paisagismo de varanda",
+   "client": "Elisa Barros",
+   "location": "Ananindeua",
+   "budget": "R$ 90 mil – R$ 120 mil",
+   "date": "13 dez, 13:28",
+   "status": "Nova",
+   "detail": "Paisagismo de varanda. Cliente aguarda retorno com proposta e prazo estimado."
+  },
+  {
+   "id": "OP-0795",
+   "title": "Cozinha planejada",
+   "client": "Fábio Siqueira",
+   "location": "Cidade Nova, Ananindeua",
+   "budget": "R$ 8 mil – R$ 12 mil",
+   "date": "13 dez, 14:35",
+   "status": "Em conversa",
+   "detail": "Cozinha planejada. Cliente aguarda retorno com proposta e prazo estimado."
+  },
+  {
+   "id": "OP-0794",
+   "title": "Home office em casa",
+   "client": "Gisele Amaral",
+   "location": "Umarizal, Belém",
+   "budget": "R$ 20 mil – R$ 30 mil",
+   "date": "12 dez, 15:42",
+   "status": "Nova",
+   "detail": "Home office em casa. Cliente aguarda retorno com proposta e prazo estimado."
+  },
+  {
+   "id": "OP-0793",
+   "title": "Closet e suíte",
+   "client": "Henrique Lobo",
+   "location": "Condor, Belém",
+   "budget": "R$ 50 mil – R$ 80 mil",
+   "date": "12 dez, 16:49",
+   "status": "Proposta enviada",
+   "detail": "Closet e suíte. Cliente aguarda retorno com proposta e prazo estimado."
+  },
+  {
+   "id": "OP-0792",
+   "title": "Loja de roupas",
+   "client": "Isabela Ramos",
+   "location": "Batista Campos, Belém",
+   "budget": "A definir",
+   "date": "11 dez, 17:56",
+   "status": "Nova",
+   "detail": "Loja de roupas. Cliente aguarda retorno com proposta e prazo estimado."
+  },
+  {
+   "id": "OP-0791",
+   "title": "Consultório médico",
+   "client": "Jonas Teixeira",
+   "location": "Nazaré, Belém",
+   "budget": "R$ 12 mil – R$ 18 mil",
+   "date": "11 dez, 09:03",
+   "status": "Em conversa",
+   "detail": "Consultório médico. Cliente aguarda retorno com proposta e prazo estimado."
+  },
+  {
+   "id": "OP-0790",
+   "title": "Área gourmet",
+   "client": "Karen Medeiros",
+   "location": "Marco, Belém",
+   "budget": "R$ 90 mil – R$ 120 mil",
+   "date": "10 dez, 10:10",
+   "status": "Nova",
+   "detail": "Área gourmet. Cliente aguarda retorno com proposta e prazo estimado."
+  },
+  {
+   "id": "OP-0789",
+   "title": "Retrofit de apartamento",
+   "client": "Leandro Pires",
+   "location": "Pedreira, Belém",
+   "budget": "R$ 8 mil – R$ 12 mil",
+   "date": "10 dez, 11:17",
+   "status": "Proposta enviada",
+   "detail": "Retrofit de apartamento. Cliente aguarda retorno com proposta e prazo estimado."
+  },
+  {
+   "id": "OP-0788",
+   "title": "Quarto infantil",
+   "client": "Mônica Duarte",
+   "location": "Ananindeua",
+   "budget": "R$ 20 mil – R$ 30 mil",
+   "date": "9 dez, 12:24",
+   "status": "Nova",
+   "detail": "Quarto infantil. Cliente aguarda retorno com proposta e prazo estimado."
+  },
+  {
+   "id": "OP-0787",
+   "title": "Iluminação residencial",
+   "client": "Nelson Castro",
+   "location": "Cidade Nova, Ananindeua",
+   "budget": "R$ 50 mil – R$ 80 mil",
+   "date": "9 dez, 13:31",
+   "status": "Em conversa",
+   "detail": "Iluminação residencial. Cliente aguarda retorno com proposta e prazo estimado."
+  },
+  {
+   "id": "OP-0786",
+   "title": "Sala de jantar integrada",
+   "client": "Olívia Santana",
+   "location": "Umarizal, Belém",
+   "budget": "A definir",
+   "date": "8 dez, 14:38",
+   "status": "Nova",
+   "detail": "Sala de jantar integrada. Cliente aguarda retorno com proposta e prazo estimado."
+  },
+  {
+   "id": "OP-0785",
+   "title": "Restaurante pequeno",
+   "client": "Paulo Gentil",
+   "location": "Condor, Belém",
+   "budget": "R$ 12 mil – R$ 18 mil",
+   "date": "8 dez, 15:45",
+   "status": "Proposta enviada",
+   "detail": "Restaurante pequeno. Cliente aguarda retorno com proposta e prazo estimado."
+  }
+ ],
+ "portfolioProjects": [
+  {
+   "id": "PF-01",
+   "title": "Apartamento integrado",
+   "category": "Residencial",
+   "description": "Integração de ambientes, marcenaria sob medida e materiais naturais.",
+   "image": "assets/img/stitch/photo-05.webp",
+   "year": "2026"
+  },
+  {
+   "id": "PF-02",
+   "title": "Casa contemporânea",
+   "category": "Arquitetura",
+   "description": "Projeto residencial de linhas contemporâneas com pátio interno.",
+   "image": "assets/img/stitch/photo-06.webp",
+   "year": "2025"
+  },
+  {
+   "id": "PF-03",
+   "title": "Interiores afetivos",
+   "category": "Interiores",
+   "description": "Composição de mobiliário, têxteis e iluminação aconchegante.",
+   "image": "assets/img/stitch/photo-09.webp",
+   "year": "2026"
+  },
+  {
+   "id": "PF-04",
+   "title": "Sala de estar essencial",
+   "category": "Residencial",
+   "description": "Layout aberto com paleta neutra e peças autorais.",
+   "image": "assets/img/stitch/photo-15.webp",
+   "year": "2024"
+  },
+  {
+   "id": "PF-05",
+   "title": "Cozinha funcional",
+   "category": "Interiores",
+   "description": "Cozinha planejada com ilha central e circulação otimizada.",
+   "image": "assets/img/stitch/photo-07.webp",
+   "year": "2025"
+  },
+  {
+   "id": "PF-06",
+   "title": "Detalhes de acabamento",
+   "category": "Comercial",
+   "description": "Estudo de materiais e detalhamento para showroom.",
+   "image": "assets/img/stitch/photo-08.webp",
+   "year": "2024"
+  },
+  {
+   "id": "PF-07",
+   "title": "Casa de campo",
+   "category": "Residencial",
+   "description": "Casa de campo: estudo de materiais, luz natural e circulação, com referências ilustrativas.",
+   "image": "assets/img/stitch/photo-01.webp",
+   "year": "2022"
+  },
+  {
+   "id": "PF-08",
+   "title": "Loft industrial",
+   "category": "Interiores",
+   "description": "Loft industrial: estudo de materiais, luz natural e circulação, com referências ilustrativas.",
+   "image": "assets/img/stitch/photo-02.webp",
+   "year": "2023"
+  },
+  {
+   "id": "PF-09",
+   "title": "Edifício corporativo",
+   "category": "Comercial",
+   "description": "Edifício corporativo: estudo de materiais, luz natural e circulação, com referências ilustrativas.",
+   "image": "assets/img/stitch/photo-03.webp",
+   "year": "2024"
+  },
+  {
+   "id": "PF-10",
+   "title": "Pousada em Soure",
+   "category": "Arquitetura",
+   "description": "Pousada em Soure: estudo de materiais, luz natural e circulação, com referências ilustrativas.",
+   "image": "assets/img/stitch/photo-04.webp",
+   "year": "2025"
+  },
+  {
+   "id": "PF-11",
+   "title": "Cobertura duplex",
+   "category": "Residencial",
+   "description": "Cobertura duplex: estudo de materiais, luz natural e circulação, com referências ilustrativas.",
+   "image": "assets/img/stitch/photo-05.webp",
+   "year": "2026"
+  },
+  {
+   "id": "PF-12",
+   "title": "Restaurante autoral",
+   "category": "Comercial",
+   "description": "Restaurante autoral: estudo de materiais, luz natural e circulação, com referências ilustrativas.",
+   "image": "assets/img/stitch/photo-06.webp",
+   "year": "2022"
+  },
+  {
+   "id": "PF-13",
+   "title": "Apartamento compacto",
+   "category": "Interiores",
+   "description": "Apartamento compacto: estudo de materiais, luz natural e circulação, com referências ilustrativas.",
+   "image": "assets/img/stitch/photo-07.webp",
+   "year": "2023"
+  },
+  {
+   "id": "PF-14",
+   "title": "Clínica de estética",
+   "category": "Comercial",
+   "description": "Clínica de estética: estudo de materiais, luz natural e circulação, com referências ilustrativas.",
+   "image": "assets/img/stitch/photo-08.webp",
+   "year": "2024"
+  },
+  {
+   "id": "PF-15",
+   "title": "Casa de vila",
+   "category": "Arquitetura",
+   "description": "Casa de vila: estudo de materiais, luz natural e circulação, com referências ilustrativas.",
+   "image": "assets/img/stitch/photo-09.webp",
+   "year": "2025"
+  },
+  {
+   "id": "PF-16",
+   "title": "Estúdio de pilates",
+   "category": "Interiores",
+   "description": "Estúdio de pilates: estudo de materiais, luz natural e circulação, com referências ilustrativas.",
+   "image": "assets/img/stitch/photo-10.webp",
+   "year": "2026"
+  },
+  {
+   "id": "PF-17",
+   "title": "Sala de cinema em casa",
+   "category": "Interiores",
+   "description": "Sala de cinema em casa: estudo de materiais, luz natural e circulação, com referências ilustrativas.",
+   "image": "assets/img/stitch/photo-11.webp",
+   "year": "2022"
+  },
+  {
+   "id": "PF-18",
+   "title": "Fachada em cobogó",
+   "category": "Arquitetura",
+   "description": "Fachada em cobogó: estudo de materiais, luz natural e circulação, com referências ilustrativas.",
+   "image": "assets/img/stitch/photo-12.webp",
+   "year": "2023"
+  },
+  {
+   "id": "PF-19",
+   "title": "Hall de edifício",
+   "category": "Residencial",
+   "description": "Hall de edifício: estudo de materiais, luz natural e circulação, com referências ilustrativas.",
+   "image": "assets/img/stitch/photo-13.webp",
+   "year": "2024"
+  },
+  {
+   "id": "PF-20",
+   "title": "Jardim de inverno",
+   "category": "Residencial",
+   "description": "Jardim de inverno: estudo de materiais, luz natural e circulação, com referências ilustrativas.",
+   "image": "assets/img/stitch/photo-14.webp",
+   "year": "2025"
+  }
+ ],
+ "portfolioSeed": 2,
+ "portfolioFilter": "Todos",
+ "pendingDeletePortfolio": null,
+ "corrections": [],
+ "proposalsSeed": 2,
+ "proposals": [
+  {
+   "id": "PROP-031",
+   "project": "Apartamento no Umarizal",
+   "client": "Mariana Costa",
+   "value": "R$ 42.000",
+   "status": "Em conversa",
+   "date": "Hoje",
+   "validity": "15 dias"
+  },
+  {
+   "id": "PROP-029",
+   "project": "Reforma de cozinha",
+   "client": "Rafael Almeida",
+   "value": "R$ 18.500",
+   "status": "Pendente",
+   "date": "15 dez",
+   "validity": "10 dias"
+  },
+  {
+   "id": "PROP-024",
+   "project": "Consultoria de iluminação",
+   "client": "Camila Rocha",
+   "value": "R$ 9.800",
+   "status": "Concluído",
+   "date": "12 dez",
+   "validity": "Aprovada"
+  },
+  {
+   "id": "PROP-020",
+   "project": "Projeto de interiores — cobertura",
+   "client": "Helena Prado",
+   "value": "R$ 9.000",
+   "status": "Em conversa",
+   "date": "14 dez",
+   "validity": "15 dias"
+  },
+  {
+   "id": "PROP-019",
+   "project": "Reforma de banheiro e lavabo",
+   "client": "Bruno Tavares",
+   "value": "R$ 12.000",
+   "status": "Pendente",
+   "date": "14 dez",
+   "validity": "10 dias"
+  },
+  {
+   "id": "PROP-018",
+   "project": "Layout de escritório",
+   "client": "Carla Mendonça",
+   "value": "R$ 15.000",
+   "status": "Concluído",
+   "date": "13 dez",
+   "validity": "Aprovada"
+  },
+  {
+   "id": "PROP-017",
+   "project": "Projeto de fachada",
+   "client": "Diego Furtado",
+   "value": "R$ 18.000",
+   "status": "Enviada",
+   "date": "13 dez",
+   "validity": "30 dias"
+  },
+  {
+   "id": "PROP-016",
+   "project": "Paisagismo de varanda",
+   "client": "Elisa Barros",
+   "value": "R$ 21.000",
+   "status": "Em conversa",
+   "date": "12 dez",
+   "validity": "15 dias"
+  },
+  {
+   "id": "PROP-015",
+   "project": "Cozinha planejada",
+   "client": "Fábio Siqueira",
+   "value": "R$ 24.000",
+   "status": "Pendente",
+   "date": "12 dez",
+   "validity": "10 dias"
+  },
+  {
+   "id": "PROP-014",
+   "project": "Home office em casa",
+   "client": "Gisele Amaral",
+   "value": "R$ 27.000",
+   "status": "Concluído",
+   "date": "11 dez",
+   "validity": "Aprovada"
+  },
+  {
+   "id": "PROP-013",
+   "project": "Closet e suíte",
+   "client": "Henrique Lobo",
+   "value": "R$ 30.000",
+   "status": "Enviada",
+   "date": "11 dez",
+   "validity": "30 dias"
+  },
+  {
+   "id": "PROP-012",
+   "project": "Loja de roupas",
+   "client": "Isabela Ramos",
+   "value": "R$ 33.000",
+   "status": "Em conversa",
+   "date": "10 dez",
+   "validity": "15 dias"
+  },
+  {
+   "id": "PROP-011",
+   "project": "Consultório médico",
+   "client": "Jonas Teixeira",
+   "value": "R$ 36.000",
+   "status": "Pendente",
+   "date": "10 dez",
+   "validity": "10 dias"
+  },
+  {
+   "id": "PROP-010",
+   "project": "Área gourmet",
+   "client": "Karen Medeiros",
+   "value": "R$ 39.000",
+   "status": "Concluído",
+   "date": "9 dez",
+   "validity": "Aprovada"
+  },
+  {
+   "id": "PROP-009",
+   "project": "Retrofit de apartamento",
+   "client": "Leandro Pires",
+   "value": "R$ 42.000",
+   "status": "Enviada",
+   "date": "9 dez",
+   "validity": "30 dias"
+  },
+  {
+   "id": "PROP-008",
+   "project": "Quarto infantil",
+   "client": "Mônica Duarte",
+   "value": "R$ 45.000",
+   "status": "Em conversa",
+   "date": "8 dez",
+   "validity": "15 dias"
+  },
+  {
+   "id": "PROP-007",
+   "project": "Iluminação residencial",
+   "client": "Nelson Castro",
+   "value": "R$ 48.000",
+   "status": "Pendente",
+   "date": "8 dez",
+   "validity": "10 dias"
+  },
+  {
+   "id": "PROP-006",
+   "project": "Sala de jantar integrada",
+   "client": "Olívia Santana",
+   "value": "R$ 51.000",
+   "status": "Concluído",
+   "date": "05 dez",
+   "validity": "Aprovada"
+  },
+  {
+   "id": "PROP-005",
+   "project": "Restaurante pequeno",
+   "client": "Paulo Gentil",
+   "value": "R$ 54.000",
+   "status": "Enviada",
+   "date": "05 dez",
+   "validity": "30 dias"
+  }
+ ],
+ "leadsSeed": 2,
+ "leads": [
+  {
+   "id": "LD-094",
+   "name": "Mariana Costa",
+   "detail": "Cozinha planejada • Apartamento no Umarizal",
+   "stage": "Novo contato",
+   "value": "R$ 42.000",
+   "store": "bontempo"
+  },
+  {
+   "id": "LD-093",
+   "name": "Lucas Ferreira",
+   "detail": "Painel ripado e closet • Residencial",
+   "stage": "Em atendimento",
+   "value": "R$ 26.800",
+   "store": "bontempo"
+  },
+  {
+   "id": "LD-091",
+   "name": "Mariana Costa",
+   "detail": "Revestimentos • Apartamento",
+   "stage": "Novo contato",
+   "value": "R$ 18.500",
+   "store": "forma-home-boutique"
+  },
+  {
+   "id": "LD-088",
+   "name": "Rafael Almeida",
+   "detail": "Iluminação • Casa",
+   "stage": "Em atendimento",
+   "value": "R$ 9.800",
+   "store": "lighting"
+  },
+  {
+   "id": "LD-082",
+   "name": "Camila Rocha",
+   "detail": "Mobiliário • Sala de estar",
+   "stage": "Proposta enviada",
+   "value": "R$ 12.400",
+   "store": "breton"
+  },
+  {
+   "id": "LD-079",
+   "name": "Pedro Nascimento",
+   "detail": "Metais • Banheiro",
+   "stage": "Concluído",
+   "value": "R$ 6.200",
+   "store": "actual-home"
+  },
+  {
+   "id": "LD-078",
+   "name": "Diego Furtado",
+   "detail": "Cozinha planejada • Apartamento",
+   "stage": "Novo contato",
+   "value": "R$ 4.800",
+   "store": "bontempo"
+  },
+  {
+   "id": "LD-077",
+   "name": "Elisa Barros",
+   "detail": "Painel ripado e closet • Residencial",
+   "stage": "Em atendimento",
+   "value": "R$ 6.800",
+   "store": "bontempo"
+  },
+  {
+   "id": "LD-076",
+   "name": "Fábio Siqueira",
+   "detail": "Porcelanato • Sala e varanda",
+   "stage": "Proposta enviada",
+   "value": "R$ 8.800",
+   "store": "bontempo"
+  },
+  {
+   "id": "LD-075",
+   "name": "Gisele Amaral",
+   "detail": "Metais e louças • Banheiros",
+   "stage": "Concluído",
+   "value": "R$ 10.800",
+   "store": "bontempo"
+  },
+  {
+   "id": "LD-074",
+   "name": "Henrique Lobo",
+   "detail": "Iluminação • Loja comercial",
+   "stage": "Novo contato",
+   "value": "R$ 12.800",
+   "store": "bontempo"
+  },
+  {
+   "id": "LD-073",
+   "name": "Isabela Ramos",
+   "detail": "Marcenaria • Home office",
+   "stage": "Em atendimento",
+   "value": "R$ 14.800",
+   "store": "bontempo"
+  },
+  {
+   "id": "LD-072",
+   "name": "Jonas Teixeira",
+   "detail": "Revestimentos • Fachada",
+   "stage": "Proposta enviada",
+   "value": "R$ 16.800",
+   "store": "bontempo"
+  },
+  {
+   "id": "LD-071",
+   "name": "Karen Medeiros",
+   "detail": "Pedras naturais • Bancada",
+   "stage": "Concluído",
+   "value": "R$ 18.800",
+   "store": "bontempo"
+  },
+  {
+   "id": "LD-070",
+   "name": "Leandro Pires",
+   "detail": "Piso vinílico • Escritório",
+   "stage": "Novo contato",
+   "value": "R$ 20.800",
+   "store": "bontempo"
+  },
+  {
+   "id": "LD-069",
+   "name": "Mônica Duarte",
+   "detail": "Decoração • Cobertura",
+   "stage": "Em atendimento",
+   "value": "R$ 22.800",
+   "store": "bontempo"
+  },
+  {
+   "id": "LD-068",
+   "name": "Nelson Castro",
+   "detail": "Cortinas • Quartos",
+   "stage": "Proposta enviada",
+   "value": "R$ 24.800",
+   "store": "bontempo"
+  },
+  {
+   "id": "LD-067",
+   "name": "Olívia Santana",
+   "detail": "Deck • Área externa",
+   "stage": "Concluído",
+   "value": "R$ 26.800",
+   "store": "bontempo"
+  },
+  {
+   "id": "LD-066",
+   "name": "Paulo Gentil",
+   "detail": "Mobiliário • Sala de jantar",
+   "stage": "Novo contato",
+   "value": "R$ 28.800",
+   "store": "bontempo"
+  },
+  {
+   "id": "LD-065",
+   "name": "Helena Prado",
+   "detail": "Tintas • Reforma geral",
+   "stage": "Em atendimento",
+   "value": "R$ 30.800",
+   "store": "bontempo"
+  }
+ ],
+ "campaigns": [
+  {
+   "id": "CMP-041",
+   "name": "Semana dos ambientes",
+   "audience": "Arquitetos e clientes",
+   "period": "10–22 dez, 2026",
+   "status": "Ativa",
+   "reach": "1.240",
+   "store": "bontempo",
+   "channels": [
+    "Portal",
+    "Instagram",
+    "WhatsApp"
+   ]
+  },
+  {
+   "id": "CMP-042",
+   "name": "Condição especial em revestimentos",
+   "audience": "Profissionais",
+   "period": "01–31 jan, 2027",
+   "status": "Agendada",
+   "reach": "—",
+   "store": "forma-home-boutique",
+   "channels": [
+    "Portal",
+    "E-mail"
+   ]
+  },
+  {
+   "id": "CMP-039",
+   "name": "Novidades da coleção 2027",
+   "audience": "Todos",
+   "period": "01–15 nov, 2026",
+   "status": "Encerrada",
+   "reach": "860",
+   "store": "breton",
+   "channels": [
+    "Portal"
+   ]
+  },
+  {
+   "id": "CMP-50",
+   "name": "Mês da cozinha planejada",
+   "audience": "Arquitetos e clientes",
+   "period": "2027",
+   "status": "Ativa",
+   "reach": "—",
+   "store": "bontempo",
+   "channels": [
+    "Portal",
+    "Instagram"
+   ]
+  },
+  {
+   "id": "CMP-51",
+   "name": "Liquida iluminação",
+   "audience": "Profissionais",
+   "period": "2027",
+   "status": "Agendada",
+   "reach": "—",
+   "store": "lighting",
+   "channels": [
+    "Portal",
+    "Instagram"
+   ]
+  },
+  {
+   "id": "CMP-52",
+   "name": "Semana dos revestimentos",
+   "audience": "Arquitetos e clientes",
+   "period": "2027",
+   "status": "Agendada",
+   "reach": "—",
+   "store": "forma-home-boutique",
+   "channels": [
+    "Portal",
+    "Instagram"
+   ]
+  },
+  {
+   "id": "CMP-53",
+   "name": "Black Friday G+",
+   "audience": "Profissionais",
+   "period": "2027",
+   "status": "Ativa",
+   "reach": "—",
+   "store": "breton",
+   "channels": [
+    "Portal",
+    "Instagram"
+   ]
+  },
+  {
+   "id": "CMP-54",
+   "name": "Especial pedras naturais",
+   "audience": "Arquitetos e clientes",
+   "period": "2027",
+   "status": "Agendada",
+   "reach": "—",
+   "store": "art-pedras",
+   "channels": [
+    "Portal",
+    "Instagram"
+   ]
+  },
+  {
+   "id": "CMP-55",
+   "name": "Festival de cortinas",
+   "audience": "Profissionais",
+   "period": "2027",
+   "status": "Agendada",
+   "reach": "—",
+   "store": "chamsi-brunini",
+   "channels": [
+    "Portal",
+    "Instagram"
+   ]
+  },
+  {
+   "id": "CMP-56",
+   "name": "Mês do paisagismo",
+   "audience": "Arquitetos e clientes",
+   "period": "2027",
+   "status": "Ativa",
+   "reach": "—",
+   "store": "oca-paisagismo",
+   "channels": [
+    "Portal",
+    "Instagram"
+   ]
+  },
+  {
+   "id": "CMP-57",
+   "name": "Condição para arquitetos",
+   "audience": "Profissionais",
+   "period": "2027",
+   "status": "Agendada",
+   "reach": "—",
+   "store": "casa-bela",
+   "channels": [
+    "Portal",
+    "Instagram"
+   ]
+  },
+  {
+   "id": "CMP-58",
+   "name": "Semana do colchão",
+   "audience": "Arquitetos e clientes",
+   "period": "2027",
+   "status": "Agendada",
+   "reach": "—",
+   "store": "simmons",
+   "channels": [
+    "Portal",
+    "Instagram"
+   ]
+  },
+  {
+   "id": "CMP-59",
+   "name": "Portas sob medida",
+   "audience": "Profissionais",
+   "period": "2027",
+   "status": "Ativa",
+   "reach": "—",
+   "store": "voraus-door",
+   "channels": [
+    "Portal",
+    "Instagram"
+   ]
+  },
+  {
+   "id": "CMP-60",
+   "name": "Tintas em promoção",
+   "audience": "Arquitetos e clientes",
+   "period": "2027",
+   "status": "Agendada",
+   "reach": "—",
+   "store": "studio-tintas",
+   "channels": [
+    "Portal",
+    "Instagram"
+   ]
+  },
+  {
+   "id": "CMP-61",
+   "name": "Vidros e espelhos",
+   "audience": "Profissionais",
+   "period": "2027",
+   "status": "Agendada",
+   "reach": "—",
+   "store": "belem-shopping-vidros",
+   "channels": [
+    "Portal",
+    "Instagram"
+   ]
+  },
+  {
+   "id": "CMP-62",
+   "name": "Móveis de varanda",
+   "audience": "Arquitetos e clientes",
+   "period": "2027",
+   "status": "Ativa",
+   "reach": "—",
+   "store": "new-moveis",
+   "channels": [
+    "Portal",
+    "Instagram"
+   ]
+  },
+  {
+   "id": "CMP-63",
+   "name": "Closet dos sonhos",
+   "audience": "Profissionais",
+   "period": "2027",
+   "status": "Agendada",
+   "reach": "—",
+   "store": "starflex",
+   "channels": [
+    "Portal",
+    "Instagram"
+   ]
+  },
+  {
+   "id": "CMP-64",
+   "name": "Decoração de fim de ano",
+   "audience": "Arquitetos e clientes",
+   "period": "2027",
+   "status": "Agendada",
+   "reach": "—",
+   "store": "actual-home",
+   "channels": [
+    "Portal",
+    "Instagram"
+   ]
+  },
+  {
+   "id": "CMP-65",
+   "name": "Volta às aulas home office",
+   "audience": "Profissionais",
+   "period": "2027",
+   "status": "Ativa",
+   "reach": "—",
+   "store": "muiraquita",
+   "channels": [
+    "Portal",
+    "Instagram"
+   ]
+  },
+  {
+   "id": "CMP-66",
+   "name": "Semana do piso vinílico",
+   "audience": "Arquitetos e clientes",
+   "period": "2027",
+   "status": "Agendada",
+   "reach": "—",
+   "store": "uniflex-belem",
+   "channels": [
+    "Portal",
+    "Instagram"
+   ]
+  },
+  {
+   "id": "CMP-67",
+   "name": "Especial banheiros",
+   "audience": "Profissionais",
+   "period": "2027",
+   "status": "Agendada",
+   "reach": "—",
+   "store": "utilitta",
+   "channels": [
+    "Portal",
+    "Instagram"
+   ]
+  },
+  {
+   "id": "CMP-68",
+   "name": "Verão em casa",
+   "audience": "Arquitetos e clientes",
+   "period": "01–08 jan, 2027",
+   "status": "Agendada",
+   "reach": "300",
+   "store": "bontempo",
+   "channels": [
+    "Portal",
+    "Instagram"
+   ]
+  },
+  {
+   "id": "CMP-69",
+   "name": "Dia do arquiteto",
+   "audience": "Profissionais",
+   "period": "02–09 fev, 2027",
+   "status": "Ativa",
+   "reach": "385",
+   "store": "bontempo",
+   "channels": [
+    "Portal",
+    "WhatsApp"
+   ]
+  },
+  {
+   "id": "CMP-70",
+   "name": "Black Friday de materiais",
+   "audience": "Clientes",
+   "period": "03–10 mar, 2027",
+   "status": "Encerrada",
+   "reach": "470",
+   "store": "bontempo",
+   "channels": [
+    "Portal",
+    "Instagram",
+    "WhatsApp"
+   ]
+  },
+  {
+   "id": "CMP-71",
+   "name": "Showroom noturno",
+   "audience": "Arquitetos e clientes",
+   "period": "04–11 abr, 2027",
+   "status": "Agendada",
+   "reach": "555",
+   "store": "bontempo",
+   "channels": [
+    "Portal",
+    "Instagram"
+   ]
+  },
+  {
+   "id": "CMP-72",
+   "name": "Aulas de acabamento",
+   "audience": "Profissionais",
+   "period": "05–12 jan, 2027",
+   "status": "Ativa",
+   "reach": "640",
+   "store": "bontempo",
+   "channels": [
+    "Portal",
+    "WhatsApp"
+   ]
+  },
+  {
+   "id": "CMP-73",
+   "name": "Café com projetistas",
+   "audience": "Clientes",
+   "period": "06–13 fev, 2027",
+   "status": "Encerrada",
+   "reach": "725",
+   "store": "bontempo",
+   "channels": [
+    "Portal",
+    "Instagram",
+    "WhatsApp"
+   ]
+  },
+  {
+   "id": "CMP-74",
+   "name": "Liquidação de mostruário",
+   "audience": "Arquitetos e clientes",
+   "period": "07–14 mar, 2027",
+   "status": "Agendada",
+   "reach": "810",
+   "store": "bontempo",
+   "channels": [
+    "Portal",
+    "Instagram"
+   ]
+  },
+  {
+   "id": "CMP-75",
+   "name": "Semana do banheiro",
+   "audience": "Profissionais",
+   "period": "08–15 abr, 2027",
+   "status": "Ativa",
+   "reach": "895",
+   "store": "bontempo",
+   "channels": [
+    "Portal",
+    "WhatsApp"
+   ]
+  },
+  {
+   "id": "CMP-76",
+   "name": "Mês da cozinha",
+   "audience": "Clientes",
+   "period": "09–16 jan, 2027",
+   "status": "Encerrada",
+   "reach": "980",
+   "store": "bontempo",
+   "channels": [
+    "Portal",
+    "Instagram",
+    "WhatsApp"
+   ]
+  },
+  {
+   "id": "CMP-77",
+   "name": "Luz e conforto",
+   "audience": "Arquitetos e clientes",
+   "period": "10–17 fev, 2027",
+   "status": "Agendada",
+   "reach": "1065",
+   "store": "bontempo",
+   "channels": [
+    "Portal",
+    "Instagram"
+   ]
+  },
+  {
+   "id": "CMP-78",
+   "name": "Madeiras nobres",
+   "audience": "Profissionais",
+   "period": "11–18 mar, 2027",
+   "status": "Ativa",
+   "reach": "1150",
+   "store": "bontempo",
+   "channels": [
+    "Portal",
+    "WhatsApp"
+   ]
+  },
+  {
+   "id": "CMP-79",
+   "name": "Pisos e paredes",
+   "audience": "Clientes",
+   "period": "12–19 abr, 2027",
+   "status": "Encerrada",
+   "reach": "1235",
+   "store": "bontempo",
+   "channels": [
+    "Portal",
+    "Instagram",
+    "WhatsApp"
+   ]
+  },
+  {
+   "id": "CMP-80",
+   "name": "Decoração de Natal",
+   "audience": "Arquitetos e clientes",
+   "period": "13–20 jan, 2027",
+   "status": "Agendada",
+   "reach": "1320",
+   "store": "bontempo",
+   "channels": [
+    "Portal",
+    "Instagram"
+   ]
+  },
+  {
+   "id": "CMP-81",
+   "name": "Volta às obras",
+   "audience": "Profissionais",
+   "period": "14–21 fev, 2027",
+   "status": "Ativa",
+   "reach": "1405",
+   "store": "bontempo",
+   "channels": [
+    "Portal",
+    "WhatsApp"
+   ]
+  },
+  {
+   "id": "CMP-82",
+   "name": "Especial varandas",
+   "audience": "Clientes",
+   "period": "15–22 mar, 2027",
+   "status": "Encerrada",
+   "reach": "1490",
+   "store": "bontempo",
+   "channels": [
+    "Portal",
+    "Instagram",
+    "WhatsApp"
+   ]
+  },
+  {
+   "id": "CMP-83",
+   "name": "Jardim vertical",
+   "audience": "Arquitetos e clientes",
+   "period": "16–23 abr, 2027",
+   "status": "Agendada",
+   "reach": "1575",
+   "store": "bontempo",
+   "channels": [
+    "Portal",
+    "Instagram"
+   ]
+  }
+ ],
+ "products": [
+  {
+   "id": "ST-001",
+   "name": "Cadeira Aurora",
+   "category": "Mobiliário",
+   "store": "breton",
+   "img": "assets/img/stitch/photo-02.webp",
+   "description": "Madeira e acabamento natural. Referência ilustrativa do Stitch.",
+   "status": "Publicado",
+   "demo": true
+  },
+  {
+   "id": "ST-002",
+   "name": "Cozinha planejada Linha Studio",
+   "category": "Marcenaria",
+   "store": "bontempo",
+   "img": "assets/img/stitch/photo-07.webp",
+   "description": "Projeto de marcenaria personalizado, conforme medidas do ambiente.",
+   "status": "Publicado",
+   "demo": true
+  },
+  {
+   "id": "ST-003",
+   "name": "Revestimentos naturais",
+   "category": "Revestimentos",
+   "store": "forma-home-boutique",
+   "img": "assets/img/stitch/photo-14.webp",
+   "description": "Texturas e soluções para revestimentos internos.",
+   "status": "Publicado",
+   "demo": true
+  },
+  {
+   "id": "ST-004",
+   "name": "Iluminação de interiores",
+   "category": "Iluminação",
+   "store": "lighting",
+   "img": "assets/img/stitch/photo-08.webp",
+   "description": "Composição de luz e luminárias para ambientes residenciais.",
+   "status": "Publicado",
+   "demo": true
+  },
+  {
+   "id": "ST-005",
+   "name": "Painéis e acabamentos de madeira",
+   "category": "Marcenaria",
+   "store": "new-moveis",
+   "img": "assets/img/stitch/photo-18.webp",
+   "description": "Soluções de acabamento e mobiliário.",
+   "status": "Publicado",
+   "demo": true
+  },
+  {
+   "id": "ST-006",
+   "name": "Vidros e esquadrias",
+   "category": "Reformas",
+   "store": "belem-shopping-vidros",
+   "img": "assets/img/stitch/photo-06.webp",
+   "description": "Soluções para integrar os ambientes.",
+   "status": "Publicado",
+   "demo": true
+  },
+  {
+   "id": "ST-007",
+   "name": "Pedras ornamentais",
+   "category": "Revestimentos",
+   "store": "art-pedras",
+   "img": "assets/img/stitch/photo-14.webp",
+   "description": "Amostras de materiais para projeto arquitetônico.",
+   "status": "Publicado",
+   "demo": true
+  },
+  {
+   "id": "ST-008",
+   "name": "Mesa de jantar e cadeiras",
+   "category": "Mobiliário",
+   "store": "casa-bela",
+   "img": "assets/img/stitch/photo-05.webp",
+   "description": "Conjunto ilustrativo de mobiliário para sala de jantar.",
+   "status": "Publicado",
+   "demo": true
+  },
+  {
+   "id": "ST-009",
+   "name": "Composição de interiores",
+   "category": "Decoração",
+   "store": "actual-home",
+   "img": "assets/img/stitch/photo-15.webp",
+   "description": "Referências de design e decoração.",
+   "status": "Publicado",
+   "demo": true
+  },
+  {
+   "id": "SKU-101",
+   "img": "assets/img/stitch/photo-18.webp",
+   "name": "Painel ripado natural",
+   "category": "Mobiliário",
+   "store": "bontempo",
+   "status": "Publicado",
+   "description": "Solução sob medida para ambientes residenciais."
+  },
+  {
+   "id": "SKU-102",
+   "img": "assets/img/stitch/photo-08.webp",
+   "name": "Luminária pendente",
+   "category": "Iluminação",
+   "store": "lighting",
+   "status": "Publicado",
+   "description": "Peça decorativa para salas e áreas de convivência."
+  },
+  {
+   "id": "SKU-103",
+   "img": "assets/img/stitch/photo-14.webp",
+   "name": "Revestimento mineral",
+   "category": "Revestimentos",
+   "store": "forma-home-boutique",
+   "status": "Em revisão",
+   "description": "Acabamento de superfície para projetos autorais."
+  },
+  {
+   "id": "SKU-104",
+   "img": "assets/img/stitch/photo-15.webp",
+   "name": "Mármore branco polido",
+   "category": "Pedras e mármores",
+   "store": "art-pedras",
+   "status": "Publicado",
+   "description": "Pedra natural para bancadas, pisos e painéis."
+  },
+  {
+   "id": "SKU-105",
+   "img": "assets/img/stitch/photo-07.webp",
+   "name": "Cozinha planejada gourmet",
+   "category": "Mobiliário",
+   "store": "bontempo",
+   "status": "Publicado",
+   "description": "Ilha central, torre quente e ferragens com amortecimento."
+  },
+  {
+   "id": "SKU-106",
+   "img": "assets/img/stitch/photo-13.webp",
+   "name": "Sofá modular linho",
+   "category": "Mobiliário",
+   "store": "breton",
+   "status": "Publicado",
+   "description": "Módulos combináveis com tecido de toque natural."
+  },
+  {
+   "id": "SKU-107",
+   "img": "assets/img/stitch/photo-17.webp",
+   "name": "Arandela de parede",
+   "category": "Iluminação",
+   "store": "lighting",
+   "status": "Publicado",
+   "description": "Luz indireta para corredores, quartos e fachadas."
+  },
+  {
+   "id": "SKU-108",
+   "img": "assets/img/stitch/photo-13.webp",
+   "name": "Porcelanato grande formato",
+   "category": "Revestimentos",
+   "store": "forma-home-boutique",
+   "status": "Publicado",
+   "description": "Placas de grande formato com poucas juntas."
+  },
+  {
+   "id": "SKU-109",
+   "img": "assets/img/stitch/photo-16.webp",
+   "name": "Cortina de linho sob medida",
+   "category": "Decoração",
+   "store": "chamsi-brunini",
+   "status": "Publicado",
+   "description": "Tecidos naturais com trilho manual ou motorizado."
+  },
+  {
+   "id": "SKU-110",
+   "img": "assets/img/stitch/photo-12.webp",
+   "name": "Closet planejado",
+   "category": "Mobiliário",
+   "store": "bontempo",
+   "status": "Publicado",
+   "description": "Módulos abertos, gaveteiros e iluminação em LED."
+  },
+  {
+   "id": "SKU-111",
+   "img": "assets/img/stitch/photo-22.webp",
+   "name": "Colchão de molas ensacadas",
+   "category": "Colchões",
+   "store": "simmons",
+   "status": "Publicado",
+   "description": "Conforto e suporte individual para cada lado da cama."
+  },
+  {
+   "id": "SKU-112",
+   "img": "assets/img/stitch/photo-19.webp",
+   "name": "Porta pivotante de madeira",
+   "category": "Portas",
+   "store": "voraus-door",
+   "status": "Publicado",
+   "description": "Porta de entrada sob medida com pivô e fechadura digital."
+  },
+  {
+   "id": "SKU-113",
+   "img": "assets/img/stitch/photo-10.webp",
+   "name": "Tinta acrílica premium",
+   "category": "Tintas",
+   "store": "studio-tintas",
+   "status": "Publicado",
+   "description": "Acabamento acetinado lavável para paredes internas."
+  },
+  {
+   "id": "SKU-114",
+   "img": "assets/img/stitch/photo-09.webp",
+   "name": "Box de vidro temperado",
+   "category": "Vidros",
+   "store": "belem-shopping-vidros",
+   "status": "Publicado",
+   "description": "Box sob medida com ferragens em aço inox."
+  },
+  {
+   "id": "SKU-115",
+   "img": "assets/img/stitch/photo-02.webp",
+   "name": "Porcelanato Calacatta 120x120",
+   "category": "Revestimentos",
+   "store": "bontempo",
+   "status": "Em moderação",
+   "description": "Porcelanato Calacatta 120x120. Item demonstrativo; consultar disponibilidade e condições com a loja."
+  },
+  {
+   "id": "SKU-116",
+   "img": "assets/img/stitch/photo-03.webp",
+   "name": "Painel ripado amadeirado",
+   "category": "Revestimentos",
+   "store": "bontempo",
+   "status": "Publicado",
+   "description": "Painel ripado amadeirado. Item demonstrativo; consultar disponibilidade e condições com a loja."
+  },
+  {
+   "id": "SKU-117",
+   "img": "assets/img/stitch/photo-04.webp",
+   "name": "Torneira monocomando dourada",
+   "category": "Acabamentos",
+   "store": "bontempo",
+   "status": "Publicado",
+   "description": "Torneira monocomando dourada. Item demonstrativo; consultar disponibilidade e condições com a loja."
+  },
+  {
+   "id": "SKU-118",
+   "img": "assets/img/stitch/photo-05.webp",
+   "name": "Pendente circular LED",
+   "category": "Iluminação",
+   "store": "bontempo",
+   "status": "Publicado",
+   "description": "Pendente circular LED. Item demonstrativo; consultar disponibilidade e condições com a loja."
+  },
+  {
+   "id": "SKU-119",
+   "img": "assets/img/stitch/photo-06.webp",
+   "name": "Cuba esculpida",
+   "category": "Acabamentos",
+   "store": "bontempo",
+   "status": "Publicado",
+   "description": "Cuba esculpida. Item demonstrativo; consultar disponibilidade e condições com a loja."
+  },
+  {
+   "id": "SKU-120",
+   "img": "assets/img/stitch/photo-07.webp",
+   "name": "Piso vinílico carvalho",
+   "category": "Revestimentos",
+   "store": "bontempo",
+   "status": "Publicado",
+   "description": "Piso vinílico carvalho. Item demonstrativo; consultar disponibilidade e condições com a loja."
+  },
+  {
+   "id": "SKU-121",
+   "img": "assets/img/stitch/photo-08.webp",
+   "name": "Mesa de jantar 8 lugares",
+   "category": "Mobiliário",
+   "store": "bontempo",
+   "status": "Em moderação",
+   "description": "Mesa de jantar 8 lugares. Item demonstrativo; consultar disponibilidade e condições com a loja."
+  },
+  {
+   "id": "SKU-122",
+   "img": "assets/img/stitch/photo-09.webp",
+   "name": "Sofá modular",
+   "category": "Mobiliário",
+   "store": "bontempo",
+   "status": "Publicado",
+   "description": "Sofá modular. Item demonstrativo; consultar disponibilidade e condições com a loja."
+  },
+  {
+   "id": "SKU-123",
+   "img": "assets/img/stitch/photo-10.webp",
+   "name": "Armário de cozinha planejado",
+   "category": "Marcenaria",
+   "store": "bontempo",
+   "status": "Publicado",
+   "description": "Armário de cozinha planejado. Item demonstrativo; consultar disponibilidade e condições com a loja."
+  },
+  {
+   "id": "SKU-124",
+   "img": "assets/img/stitch/photo-11.webp",
+   "name": "Kit de metais para banheiro",
+   "category": "Acabamentos",
+   "store": "bontempo",
+   "status": "Publicado",
+   "description": "Kit de metais para banheiro. Item demonstrativo; consultar disponibilidade e condições com a loja."
+  },
+  {
+   "id": "SKU-125",
+   "img": "assets/img/stitch/photo-12.webp",
+   "name": "Cortina linho sob medida",
+   "category": "Decoração",
+   "store": "bontempo",
+   "status": "Publicado",
+   "description": "Cortina linho sob medida. Item demonstrativo; consultar disponibilidade e condições com a loja."
+  },
+  {
+   "id": "SKU-126",
+   "img": "assets/img/stitch/photo-13.webp",
+   "name": "Tapete artesanal",
+   "category": "Decoração",
+   "store": "bontempo",
+   "status": "Publicado",
+   "description": "Tapete artesanal. Item demonstrativo; consultar disponibilidade e condições com a loja."
+  },
+  {
+   "id": "SKU-127",
+   "img": "assets/img/stitch/photo-14.webp",
+   "name": "Bancada em quartzo",
+   "category": "Pedras e mármores",
+   "store": "bontempo",
+   "status": "Em moderação",
+   "description": "Bancada em quartzo. Item demonstrativo; consultar disponibilidade e condições com a loja."
+  },
+  {
+   "id": "SKU-128",
+   "img": "assets/img/stitch/photo-15.webp",
+   "name": "Deck de madeira tratada",
+   "category": "Reformas",
+   "store": "bontempo",
+   "status": "Publicado",
+   "description": "Deck de madeira tratada. Item demonstrativo; consultar disponibilidade e condições com a loja."
+  }
+ ],
+ "productsSeed": 2,
+ "coupons": [
+  {
+   "id": "CUP-019",
+   "code": "GPLUS-2027",
+   "name": "Condição especial de lançamento",
+   "store": "bontempo",
+   "rule": "Condição exclusiva para profissionais G+; consultar equipe.",
+   "validity": "31/01/2027",
+   "status": "Ativo",
+   "uses": 18
+  },
+  {
+   "id": "CUP-020",
+   "code": "LUZ10",
+   "name": "Benefício em iluminação",
+   "store": "lighting",
+   "rule": "Condição especial em itens selecionados.",
+   "validity": "15/01/2027",
+   "status": "Ativo",
+   "uses": 9
+  },
+  {
+   "id": "CUP-021",
+   "code": "BONT05G",
+   "name": "Primeira compra",
+   "store": "bontempo",
+   "rule": "Condição demonstrativa para profissionais e clientes G+; consultar equipe.",
+   "validity": "01/01/2027",
+   "status": "Pausado",
+   "uses": 0
+  },
+  {
+   "id": "CUP-022",
+   "code": "BONT10G",
+   "name": "Semana do piso",
+   "store": "bontempo",
+   "rule": "Condição demonstrativa para profissionais e clientes G+; consultar equipe.",
+   "validity": "04/02/2027",
+   "status": "Ativo",
+   "uses": 7
+  },
+  {
+   "id": "CUP-023",
+   "code": "BONT15G",
+   "name": "Porcelanato em dobro",
+   "store": "bontempo",
+   "rule": "Condição demonstrativa para profissionais e clientes G+; consultar equipe.",
+   "validity": "07/03/2027",
+   "status": "Ativo",
+   "uses": 14
+  },
+  {
+   "id": "CUP-024",
+   "code": "BONT20G",
+   "name": "Frete grátis na região",
+   "store": "bontempo",
+   "rule": "Condição demonstrativa para profissionais e clientes G+; consultar equipe.",
+   "validity": "10/04/2027",
+   "status": "Ativo",
+   "uses": 21
+  },
+  {
+   "id": "CUP-025",
+   "code": "BONT25G",
+   "name": "Projeto + material",
+   "store": "bontempo",
+   "rule": "Condição demonstrativa para profissionais e clientes G+; consultar equipe.",
+   "validity": "13/05/2027",
+   "status": "Ativo",
+   "uses": 28
+  },
+  {
+   "id": "CUP-026",
+   "code": "BONT30G",
+   "name": "Metais premium",
+   "store": "bontempo",
+   "rule": "Condição demonstrativa para profissionais e clientes G+; consultar equipe.",
+   "validity": "16/06/2027",
+   "status": "Pausado",
+   "uses": 35
+  },
+  {
+   "id": "CUP-027",
+   "code": "BONT35G",
+   "name": "Kit banheiro",
+   "store": "bontempo",
+   "rule": "Condição demonstrativa para profissionais e clientes G+; consultar equipe.",
+   "validity": "19/07/2027",
+   "status": "Ativo",
+   "uses": 2
+  },
+  {
+   "id": "CUP-028",
+   "code": "BONT40G",
+   "name": "Iluminação de destaque",
+   "store": "bontempo",
+   "rule": "Condição demonstrativa para profissionais e clientes G+; consultar equipe.",
+   "validity": "22/08/2027",
+   "status": "Ativo",
+   "uses": 9
+  },
+  {
+   "id": "CUP-029",
+   "code": "BONT45G",
+   "name": "Painéis ripados",
+   "store": "bontempo",
+   "rule": "Condição demonstrativa para profissionais e clientes G+; consultar equipe.",
+   "validity": "25/09/2027",
+   "status": "Ativo",
+   "uses": 16
+  },
+  {
+   "id": "CUP-030",
+   "code": "BONT50G",
+   "name": "Pedras naturais",
+   "store": "bontempo",
+   "rule": "Condição demonstrativa para profissionais e clientes G+; consultar equipe.",
+   "validity": "01/10/2027",
+   "status": "Ativo",
+   "uses": 23
+  },
+  {
+   "id": "CUP-031",
+   "code": "BONT55G",
+   "name": "Marcenaria sob medida",
+   "store": "bontempo",
+   "rule": "Condição demonstrativa para profissionais e clientes G+; consultar equipe.",
+   "validity": "04/11/2027",
+   "status": "Pausado",
+   "uses": 30
+  },
+  {
+   "id": "CUP-032",
+   "code": "BONT60G",
+   "name": "Decoração assinada",
+   "store": "bontempo",
+   "rule": "Condição demonstrativa para profissionais e clientes G+; consultar equipe.",
+   "validity": "07/12/2027",
+   "status": "Ativo",
+   "uses": 37
+  },
+  {
+   "id": "CUP-033",
+   "code": "BONT65G",
+   "name": "Cortinas e persianas",
+   "store": "bontempo",
+   "rule": "Condição demonstrativa para profissionais e clientes G+; consultar equipe.",
+   "validity": "10/01/2027",
+   "status": "Ativo",
+   "uses": 4
+  },
+  {
+   "id": "CUP-034",
+   "code": "BONT70G",
+   "name": "Área externa",
+   "store": "bontempo",
+   "rule": "Condição demonstrativa para profissionais e clientes G+; consultar equipe.",
+   "validity": "13/02/2027",
+   "status": "Ativo",
+   "uses": 11
+  },
+  {
+   "id": "CUP-035",
+   "code": "BONT75G",
+   "name": "Obras acima de 100 m²",
+   "store": "bontempo",
+   "rule": "Condição demonstrativa para profissionais e clientes G+; consultar equipe.",
+   "validity": "16/03/2027",
+   "status": "Ativo",
+   "uses": 18
+  },
+  {
+   "id": "CUP-036",
+   "code": "BONT80G",
+   "name": "Indique um amigo",
+   "store": "bontempo",
+   "rule": "Condição demonstrativa para profissionais e clientes G+; consultar equipe.",
+   "validity": "19/04/2027",
+   "status": "Pausado",
+   "uses": 25
+  },
+  {
+   "id": "CUP-037",
+   "code": "BONT85G",
+   "name": "Aniversário do cliente",
+   "store": "bontempo",
+   "rule": "Condição demonstrativa para profissionais e clientes G+; consultar equipe.",
+   "validity": "22/05/2027",
+   "status": "Ativo",
+   "uses": 32
+  }
+ ],
+ "benefitsSeed": 2,
+ "benefits": [
+  {
+   "id": "BEN-01",
+   "name": "Café cortesia",
+   "partner": "Café Exemplo",
+   "category": "Cafeteria",
+   "stars": 1,
+   "rule": "Um café coado por visita, mediante apresentação do código ativo.",
+   "validity": "31/03/2027",
+   "img": "assets/img/stitch/photo-05.webp",
+   "limit": 1
+  },
+  {
+   "id": "BEN-02",
+   "name": "Aula experimental",
+   "partner": "Bem-Estar Exemplo",
+   "category": "Bem-estar",
+   "stars": 1,
+   "rule": "Uma aula experimental por participante.",
+   "validity": "30/04/2027",
+   "img": "assets/img/stitch/photo-15.webp",
+   "limit": 1
+  },
+  {
+   "id": "BEN-03",
+   "name": "Desconto em arranjos",
+   "partner": "Floricultura Exemplo",
+   "category": "Floricultura",
+   "stars": 2,
+   "rule": "Condição especial em arranjos selecionados.",
+   "validity": "30/04/2027",
+   "img": "assets/img/stitch/photo-06.webp",
+   "limit": 2
+  },
+  {
+   "id": "BEN-04",
+   "name": "Sala de reunião",
+   "partner": "Coworking Exemplo",
+   "category": "Coworking",
+   "stars": 3,
+   "rule": "Uma hora de uso, mediante reserva.",
+   "validity": "30/06/2027",
+   "img": "assets/img/stitch/photo-09.webp",
+   "limit": 1
+  },
+  {
+   "id": "BEN-05",
+   "name": "Ensaio de interiores",
+   "partner": "Foto Exemplo",
+   "category": "Fotografia",
+   "stars": 5,
+   "rule": "Condição premium sujeita à agenda e disponibilidade.",
+   "validity": "31/12/2027",
+   "img": "assets/img/stitch/photo-08.webp",
+   "limit": 1
+  },
+  {
+   "id": "BEN-06",
+   "name": "Vinho na compra do jantar",
+   "partner": "Restaurante Exemplo",
+   "category": "Gastronomia",
+   "stars": 1,
+   "rule": "Condição demonstrativa; confirme regras e disponibilidade com o parceiro.",
+   "validity": "31/12/2027",
+   "img": "assets/img/stitch/photo-00.webp",
+   "limit": 1
+  },
+  {
+   "id": "BEN-07",
+   "name": "Lavagem completa",
+   "partner": "Estética Automotiva Exemplo",
+   "category": "Automotivo",
+   "stars": 2,
+   "rule": "Condição demonstrativa; confirme regras e disponibilidade com o parceiro.",
+   "validity": "31/12/2027",
+   "img": "assets/img/stitch/photo-03.webp",
+   "limit": 1
+  },
+  {
+   "id": "BEN-08",
+   "name": "Day use em hotel",
+   "partner": "Hotel Exemplo",
+   "category": "Hospedagem",
+   "stars": 3,
+   "rule": "Condição demonstrativa; confirme regras e disponibilidade com o parceiro.",
+   "validity": "31/12/2027",
+   "img": "assets/img/stitch/photo-06.webp",
+   "limit": 1
+  },
+  {
+   "id": "BEN-09",
+   "name": "Avaliação física",
+   "partner": "Academia Exemplo",
+   "category": "Bem-estar",
+   "stars": 4,
+   "rule": "Condição demonstrativa; confirme regras e disponibilidade com o parceiro.",
+   "validity": "31/12/2027",
+   "img": "assets/img/stitch/photo-09.webp",
+   "limit": 1
+  },
+  {
+   "id": "BEN-10",
+   "name": "Corte e escova",
+   "partner": "Salão Exemplo",
+   "category": "Beleza",
+   "stars": 5,
+   "rule": "Condição demonstrativa; confirme regras e disponibilidade com o parceiro.",
+   "validity": "31/12/2027",
+   "img": "assets/img/stitch/photo-12.webp",
+   "limit": 1
+  },
+  {
+   "id": "BEN-11",
+   "name": "Ingresso de cinema",
+   "partner": "Cinema Exemplo",
+   "category": "Lazer",
+   "stars": 1,
+   "rule": "Condição demonstrativa; confirme regras e disponibilidade com o parceiro.",
+   "validity": "31/12/2027",
+   "img": "assets/img/stitch/photo-15.webp",
+   "limit": 1
+  },
+  {
+   "id": "BEN-12",
+   "name": "Sessão de massagem",
+   "partner": "Spa Exemplo",
+   "category": "Bem-estar",
+   "stars": 2,
+   "rule": "Condição demonstrativa; confirme regras e disponibilidade com o parceiro.",
+   "validity": "31/12/2027",
+   "img": "assets/img/stitch/photo-18.webp",
+   "limit": 1
+  },
+  {
+   "id": "BEN-13",
+   "name": "Brunch para dois",
+   "partner": "Café Exemplo",
+   "category": "Gastronomia",
+   "stars": 3,
+   "rule": "Condição demonstrativa; confirme regras e disponibilidade com o parceiro.",
+   "validity": "31/12/2027",
+   "img": "assets/img/stitch/photo-21.webp",
+   "limit": 1
+  },
+  {
+   "id": "BEN-14",
+   "name": "Aula de vinhos",
+   "partner": "Adega Exemplo",
+   "category": "Gastronomia",
+   "stars": 4,
+   "rule": "Condição demonstrativa; confirme regras e disponibilidade com o parceiro.",
+   "validity": "31/12/2027",
+   "img": "assets/img/stitch/photo-24.webp",
+   "limit": 1
+  },
+  {
+   "id": "BEN-15",
+   "name": "Check-up de bike",
+   "partner": "Bike Exemplo",
+   "category": "Esporte",
+   "stars": 5,
+   "rule": "Condição demonstrativa; confirme regras e disponibilidade com o parceiro.",
+   "validity": "31/12/2027",
+   "img": "assets/img/stitch/photo-00.webp",
+   "limit": 1
+  },
+  {
+   "id": "BEN-16",
+   "name": "Revisão de óculos",
+   "partner": "Ótica Exemplo",
+   "category": "Saúde",
+   "stars": 1,
+   "rule": "Condição demonstrativa; confirme regras e disponibilidade com o parceiro.",
+   "validity": "31/12/2027",
+   "img": "assets/img/stitch/photo-03.webp",
+   "limit": 1
+  },
+  {
+   "id": "BEN-17",
+   "name": "Kit de plantas",
+   "partner": "Garden Exemplo",
+   "category": "Floricultura",
+   "stars": 2,
+   "rule": "Condição demonstrativa; confirme regras e disponibilidade com o parceiro.",
+   "validity": "31/12/2027",
+   "img": "assets/img/stitch/photo-06.webp",
+   "limit": 1
+  },
+  {
+   "id": "BEN-18",
+   "name": "Aula de cerâmica",
+   "partner": "Ateliê Exemplo",
+   "category": "Arte",
+   "stars": 3,
+   "rule": "Condição demonstrativa; confirme regras e disponibilidade com o parceiro.",
+   "validity": "31/12/2027",
+   "img": "assets/img/stitch/photo-09.webp",
+   "limit": 1
+  },
+  {
+   "id": "BEN-19",
+   "name": "Mentoria de carreira",
+   "partner": "Escola Exemplo",
+   "category": "Educação",
+   "stars": 4,
+   "rule": "Condição demonstrativa; confirme regras e disponibilidade com o parceiro.",
+   "validity": "31/12/2027",
+   "img": "assets/img/stitch/photo-12.webp",
+   "limit": 1
+  },
+  {
+   "id": "BEN-20",
+   "name": "Desconto em livros",
+   "partner": "Livraria Exemplo",
+   "category": "Cultura",
+   "stars": 5,
+   "rule": "Condição demonstrativa; confirme regras e disponibilidade com o parceiro.",
+   "validity": "31/12/2027",
+   "img": "assets/img/stitch/photo-15.webp",
+   "limit": 1
+  },
+  {
+   "id": "BEN-21",
+   "name": "Sobremesa cortesia",
+   "partner": "Doceria Exemplo",
+   "category": "Gastronomia",
+   "stars": 1,
+   "rule": "Condição demonstrativa; confirme regras e disponibilidade com o parceiro.",
+   "validity": "31/12/2027",
+   "img": "assets/img/stitch/photo-18.webp",
+   "limit": 1
+  }
+ ],
+ "listsSeed": 2,
+ "employeeBenefits": [
+  {
+   "id": "EMP-01",
+   "name": "Consulta de bem-estar",
+   "partner": "Clínica Bem Estar",
+   "category": "Saúde",
+   "rule": "Condição especial em serviços selecionados, mediante validação de vínculo.",
+   "validity": "30/06/2027",
+   "limit": 1,
+   "img": "assets/img/stitch/photo-15.webp"
+  },
+  {
+   "id": "EMP-02",
+   "name": "Cursos e capacitação",
+   "partner": "EducaPro",
+   "category": "Educação",
+   "rule": "Desconto em cursos parceiros para colaboradores elegíveis.",
+   "validity": "31/12/2027",
+   "limit": 1,
+   "img": "assets/img/stitch/photo-09.webp"
+  },
+  {
+   "id": "EMP-03",
+   "name": "Experiência gastronômica",
+   "partner": "Restaurante Exemplo",
+   "category": "Gastronomia",
+   "rule": "Vantagem em menu selecionado, conforme disponibilidade.",
+   "validity": "31/03/2027",
+   "limit": 2,
+   "img": "assets/img/stitch/photo-05.webp"
+  },
+  {
+   "id": "EMP-04",
+   "name": "Serviços parceiros",
+   "partner": "Serviços G+",
+   "category": "Serviços",
+   "rule": "Condições especiais em serviços participantes.",
+   "validity": "31/12/2027",
+   "limit": 1,
+   "img": "assets/img/stitch/photo-19.webp"
+  },
+  {
+   "id": "EMP-05",
+   "name": "Plano odontológico",
+   "partner": "Odonto Exemplo",
+   "category": "Saúde",
+   "rule": "Condição especial mediante validação de vínculo; consultar regras com o parceiro.",
+   "validity": "28/01/2027",
+   "limit": 1,
+   "img": "assets/img/stitch/photo-03.webp"
+  },
+  {
+   "id": "EMP-06",
+   "name": "Academia e treino",
+   "partner": "Academia Exemplo",
+   "category": "Saúde",
+   "rule": "Condição especial mediante validação de vínculo; consultar regras com o parceiro.",
+   "validity": "27/02/2027",
+   "limit": 2,
+   "img": "assets/img/stitch/photo-04.webp"
+  },
+  {
+   "id": "EMP-07",
+   "name": "Curso de idiomas",
+   "partner": "Idiomas Exemplo",
+   "category": "Educação",
+   "rule": "Condição especial mediante validação de vínculo; consultar regras com o parceiro.",
+   "validity": "26/03/2027",
+   "limit": 3,
+   "img": "assets/img/stitch/photo-05.webp"
+  },
+  {
+   "id": "EMP-08",
+   "name": "Pós-graduação com desconto",
+   "partner": "Faculdade Exemplo",
+   "category": "Educação",
+   "rule": "Condição especial mediante validação de vínculo; consultar regras com o parceiro.",
+   "validity": "25/04/2027",
+   "limit": 1,
+   "img": "assets/img/stitch/photo-06.webp"
+  },
+  {
+   "id": "EMP-09",
+   "name": "Almoço executivo",
+   "partner": "Restaurante Jardim",
+   "category": "Gastronomia",
+   "rule": "Condição especial mediante validação de vínculo; consultar regras com o parceiro.",
+   "validity": "24/05/2027",
+   "limit": 2,
+   "img": "assets/img/stitch/photo-07.webp"
+  },
+  {
+   "id": "EMP-10",
+   "name": "Café da manhã especial",
+   "partner": "Cafeteria Exemplo",
+   "category": "Gastronomia",
+   "rule": "Condição especial mediante validação de vínculo; consultar regras com o parceiro.",
+   "validity": "23/06/2027",
+   "limit": 3,
+   "img": "assets/img/stitch/photo-08.webp"
+  },
+  {
+   "id": "EMP-11",
+   "name": "Lavagem automotiva",
+   "partner": "Auto Brilho",
+   "category": "Serviços",
+   "rule": "Condição especial mediante validação de vínculo; consultar regras com o parceiro.",
+   "validity": "22/07/2027",
+   "limit": 1,
+   "img": "assets/img/stitch/photo-09.webp"
+  },
+  {
+   "id": "EMP-12",
+   "name": "Lavanderia",
+   "partner": "Lavanderia Exemplo",
+   "category": "Serviços",
+   "rule": "Condição especial mediante validação de vínculo; consultar regras com o parceiro.",
+   "validity": "21/08/2027",
+   "limit": 2,
+   "img": "assets/img/stitch/photo-10.webp"
+  },
+  {
+   "id": "EMP-13",
+   "name": "Terapia e bem-estar",
+   "partner": "Espaço Equilíbrio",
+   "category": "Saúde",
+   "rule": "Condição especial mediante validação de vínculo; consultar regras com o parceiro.",
+   "validity": "20/09/2027",
+   "limit": 3,
+   "img": "assets/img/stitch/photo-11.webp"
+  },
+  {
+   "id": "EMP-14",
+   "name": "Cinema em dupla",
+   "partner": "Cinema Exemplo",
+   "category": "Lazer",
+   "rule": "Condição especial mediante validação de vínculo; consultar regras com o parceiro.",
+   "validity": "19/10/2027",
+   "limit": 1,
+   "img": "assets/img/stitch/photo-12.webp"
+  },
+  {
+   "id": "EMP-15",
+   "name": "Livraria e papelaria",
+   "partner": "Livraria Exemplo",
+   "category": "Educação",
+   "rule": "Condição especial mediante validação de vínculo; consultar regras com o parceiro.",
+   "validity": "28/11/2027",
+   "limit": 2,
+   "img": "assets/img/stitch/photo-13.webp"
+  },
+  {
+   "id": "EMP-16",
+   "name": "Floricultura",
+   "partner": "Flor de Lis",
+   "category": "Serviços",
+   "rule": "Condição especial mediante validação de vínculo; consultar regras com o parceiro.",
+   "validity": "27/12/2027",
+   "limit": 3,
+   "img": "assets/img/stitch/photo-14.webp"
+  },
+  {
+   "id": "EMP-17",
+   "name": "Pet shop",
+   "partner": "Pet Exemplo",
+   "category": "Serviços",
+   "rule": "Condição especial mediante validação de vínculo; consultar regras com o parceiro.",
+   "validity": "26/01/2027",
+   "limit": 1,
+   "img": "assets/img/stitch/photo-15.webp"
+  },
+  {
+   "id": "EMP-18",
+   "name": "Óptica",
+   "partner": "Ótica Exemplo",
+   "category": "Saúde",
+   "rule": "Condição especial mediante validação de vínculo; consultar regras com o parceiro.",
+   "validity": "25/02/2027",
+   "limit": 2,
+   "img": "assets/img/stitch/photo-16.webp"
+  }
+ ],
+ "redemptions": [],
+ "activeEmployeeVoucher": null,
+ "points": [
+  {
+   "id": "PT-1001",
+   "professional": "Marina Cavalcante",
+   "store": "bontempo",
+   "amount": "R$ 12.800",
+   "points": 128,
+   "date": "12 dez, 2026",
+   "status": "Confirmada",
+   "type": "Lançamento da loja"
+  },
+  {
+   "id": "PT-1002",
+   "professional": "Marina Cavalcante",
+   "store": "breton",
+   "amount": "R$ 8.400",
+   "points": 84,
+   "date": "10 dez, 2026",
+   "status": "Confirmada",
+   "type": "Lançamento da loja"
+  },
+  {
+   "id": "PT-1003",
+   "professional": "Lucas Ferreira",
+   "store": "lighting",
+   "amount": "R$ 5.600",
+   "points": 56,
+   "date": "08 dez, 2026",
+   "status": "Confirmada",
+   "type": "Lançamento da loja"
+  },
+  {
+   "id": "PT-1004",
+   "professional": "Ana Beatriz Lima",
+   "store": "forma-home-boutique",
+   "amount": "R$ 16.200",
+   "points": 162,
+   "date": "05 dez, 2026",
+   "status": "Confirmada",
+   "type": "Lançamento da loja"
+  }
+ ],
+ "pointRequests": [
+  {
+   "id": "NF-021",
+   "professional": "Marina Cavalcante",
+   "store": "actual-home",
+   "amount": "R$ 4.800",
+   "date": "16 dez, 2026",
+   "status": "Em análise",
+   "file": "nota-marina.pdf"
+  }
+ ],
+ "events": [
+  {
+   "id": "EVT-011",
+   "name": "Encontro G+: Tendências 2027",
+   "date": "22 jan, 2027",
+   "time": "19h",
+   "place": "Belém · local a confirmar",
+   "status": "Inscrições abertas",
+   "capacity": 60,
+   "attendees": 32,
+   "host": "G+ Connect"
+  },
+  {
+   "id": "EVT-012",
+   "name": "Visita técnica: Materiais e acabamentos",
+   "date": "18 fev, 2027",
+   "time": "16h",
+   "place": "Loja anfitriã a confirmar",
+   "status": "Em planejamento",
+   "capacity": 30,
+   "attendees": 0,
+   "host": "G+ Connect"
+  },
+  {
+   "id": "EVT-013",
+   "name": "Encontro bimestral: Top 10",
+   "date": "Março/2027",
+   "time": "A definir",
+   "place": "A confirmar",
+   "status": "Em planejamento",
+   "capacity": 20,
+   "attendees": 0,
+   "host": "G+ Connect"
+  },
+  {
+   "id": "EVT-20",
+   "name": "Talk: Iluminação residencial",
+   "date": "12 mar, 2027",
+   "time": "16h",
+   "place": "Belém · local a confirmar",
+   "status": "Inscrições abertas",
+   "capacity": 40,
+   "attendees": 8,
+   "host": "G+ Connect"
+  },
+  {
+   "id": "EVT-21",
+   "name": "Workshop: Pedras naturais",
+   "date": "26 mar, 2027",
+   "time": "19h",
+   "place": "Belém · local a confirmar",
+   "status": "Inscrições abertas",
+   "capacity": 40,
+   "attendees": 11,
+   "host": "G+ Connect"
+  },
+  {
+   "id": "EVT-22",
+   "name": "Happy hour G+ Arquitetos",
+   "date": "09 abr, 2027",
+   "time": "16h",
+   "place": "Belém · local a confirmar",
+   "status": "Inscrições abertas",
+   "capacity": 40,
+   "attendees": 14,
+   "host": "G+ Connect"
+  },
+  {
+   "id": "EVT-23",
+   "name": "Visita: Showroom de planejados",
+   "date": "23 abr, 2027",
+   "time": "19h",
+   "place": "Belém · local a confirmar",
+   "status": "Inscrições abertas",
+   "capacity": 40,
+   "attendees": 17,
+   "host": "G+ Connect"
+  },
+  {
+   "id": "EVT-24",
+   "name": "Palestra: Paisagismo tropical",
+   "date": "07 mai, 2027",
+   "time": "16h",
+   "place": "Belém · local a confirmar",
+   "status": "Em planejamento",
+   "capacity": 40,
+   "attendees": 0,
+   "host": "G+ Connect"
+  },
+  {
+   "id": "EVT-25",
+   "name": "Encontro: Revestimentos 2027",
+   "date": "21 mai, 2027",
+   "time": "19h",
+   "place": "Belém · local a confirmar",
+   "status": "Em planejamento",
+   "capacity": 40,
+   "attendees": 0,
+   "host": "G+ Connect"
+  },
+  {
+   "id": "EVT-26",
+   "name": "Café com lojistas G+",
+   "date": "04 jun, 2027",
+   "time": "16h",
+   "place": "Belém · local a confirmar",
+   "status": "Em planejamento",
+   "capacity": 40,
+   "attendees": 0,
+   "host": "G+ Connect"
+  },
+  {
+   "id": "EVT-27",
+   "name": "Tour: Obras em andamento",
+   "date": "18 jun, 2027",
+   "time": "19h",
+   "place": "Belém · local a confirmar",
+   "status": "Em planejamento",
+   "capacity": 40,
+   "attendees": 0,
+   "host": "G+ Connect"
+  },
+  {
+   "id": "EVT-28",
+   "name": "Workshop: Fotografia de interiores",
+   "date": "02 jul, 2027",
+   "time": "16h",
+   "place": "Belém · local a confirmar",
+   "status": "Em planejamento",
+   "capacity": 40,
+   "attendees": 0,
+   "host": "G+ Connect"
+  },
+  {
+   "id": "EVT-29",
+   "name": "Talk: Automação residencial",
+   "date": "16 jul, 2027",
+   "time": "19h",
+   "place": "Belém · local a confirmar",
+   "status": "Em planejamento",
+   "capacity": 40,
+   "attendees": 0,
+   "host": "G+ Connect"
+  },
+  {
+   "id": "EVT-30",
+   "name": "Encontro: Sustentabilidade na obra",
+   "date": "30 jul, 2027",
+   "time": "16h",
+   "place": "Belém · local a confirmar",
+   "status": "Em planejamento",
+   "capacity": 40,
+   "attendees": 0,
+   "host": "G+ Connect"
+  },
+  {
+   "id": "EVT-31",
+   "name": "Feira G+ de materiais",
+   "date": "13 ago, 2027",
+   "time": "19h",
+   "place": "Belém · local a confirmar",
+   "status": "Em planejamento",
+   "capacity": 40,
+   "attendees": 0,
+   "host": "G+ Connect"
+  },
+  {
+   "id": "EVT-32",
+   "name": "Mesa redonda: Retrofit",
+   "date": "27 ago, 2027",
+   "time": "16h",
+   "place": "Belém · local a confirmar",
+   "status": "Em planejamento",
+   "capacity": 40,
+   "attendees": 0,
+   "host": "G+ Connect"
+  },
+  {
+   "id": "EVT-33",
+   "name": "Visita: Fábrica de móveis",
+   "date": "10 set, 2027",
+   "time": "19h",
+   "place": "Belém · local a confirmar",
+   "status": "Em planejamento",
+   "capacity": 40,
+   "attendees": 0,
+   "host": "G+ Connect"
+  },
+  {
+   "id": "EVT-34",
+   "name": "Premiação G+ 2027",
+   "date": "24 set, 2027",
+   "time": "16h",
+   "place": "Belém · local a confirmar",
+   "status": "Em planejamento",
+   "capacity": 40,
+   "attendees": 0,
+   "host": "G+ Connect"
+  },
+  {
+   "id": "EVT-35",
+   "name": "Confraternização G+",
+   "date": "10 dez, 2027",
+   "time": "19h",
+   "place": "Belém · local a confirmar",
+   "status": "Em planejamento",
+   "capacity": 40,
+   "attendees": 0,
+   "host": "G+ Connect"
+  }
+ ],
+ "contents": [
+  {
+   "id": "CNT-001",
+   "title": "Materiais e acabamentos para novos projetos",
+   "kind": "Editorial",
+   "summary": "Referências e soluções para projetos.",
+   "image": "assets/img/stitch/photo-09.webp",
+   "status": "Publicado",
+   "date": "16 dez, 2026"
+  },
+  {
+   "id": "CNT-002",
+   "title": "Encontro G+: Tendências 2027",
+   "kind": "Evento",
+   "summary": "Agenda demonstrativa do ecossistema.",
+   "image": "assets/img/stitch/photo-20.webp",
+   "status": "Agendado",
+   "date": "22 jan, 2027"
+  },
+  {
+   "id": "CNT-003",
+   "title": "Portfólio de profissional",
+   "kind": "Perfil",
+   "summary": "Conteúdo aguardando autorização.",
+   "image": "assets/img/stitch/photo-05.webp",
+   "status": "Em revisão",
+   "date": "15 dez, 2026"
+  },
+  {
+   "id": "CNT-004",
+   "title": "Guia de iluminação residencial",
+   "kind": "Editorial",
+   "summary": "Conteúdo demonstrativo em fluxo de moderação.",
+   "image": "assets/img/stitch/photo-09.webp",
+   "status": "Publicado",
+   "date": "01 dez, 2026"
+  },
+  {
+   "id": "CNT-005",
+   "title": "Como escolher o piso certo",
+   "kind": "Evento",
+   "summary": "Conteúdo demonstrativo em fluxo de moderação.",
+   "image": "assets/img/stitch/photo-10.webp",
+   "status": "Agendado",
+   "date": "02 dez, 2026"
+  },
+  {
+   "id": "CNT-006",
+   "title": "Tendências de cores para 2027",
+   "kind": "Perfil",
+   "summary": "Conteúdo demonstrativo em fluxo de moderação.",
+   "image": "assets/img/stitch/photo-11.webp",
+   "status": "Em revisão",
+   "date": "03 dez, 2026"
+  },
+  {
+   "id": "CNT-007",
+   "title": "Entrevista com arquiteta convidada",
+   "kind": "Banner",
+   "summary": "Conteúdo demonstrativo em fluxo de moderação.",
+   "image": "assets/img/stitch/photo-12.webp",
+   "status": "Publicado",
+   "date": "04 dez, 2026"
+  },
+  {
+   "id": "CNT-008",
+   "title": "Roteiro de showrooms",
+   "kind": "Editorial",
+   "summary": "Conteúdo demonstrativo em fluxo de moderação.",
+   "image": "assets/img/stitch/photo-13.webp",
+   "status": "Agendado",
+   "date": "05 dez, 2026"
+  },
+  {
+   "id": "CNT-009",
+   "title": "Encontro G+ Connect: resumo",
+   "kind": "Evento",
+   "summary": "Conteúdo demonstrativo em fluxo de moderação.",
+   "image": "assets/img/stitch/photo-14.webp",
+   "status": "Em revisão",
+   "date": "06 dez, 2026"
+  },
+  {
+   "id": "CNT-010",
+   "title": "Novos benefícios do Clube",
+   "kind": "Perfil",
+   "summary": "Conteúdo demonstrativo em fluxo de moderação.",
+   "image": "assets/img/stitch/photo-15.webp",
+   "status": "Publicado",
+   "date": "07 dez, 2026"
+  },
+  {
+   "id": "CNT-011",
+   "title": "Checklist de reforma",
+   "kind": "Banner",
+   "summary": "Conteúdo demonstrativo em fluxo de moderação.",
+   "image": "assets/img/stitch/photo-16.webp",
+   "status": "Agendado",
+   "date": "08 dez, 2026"
+  },
+  {
+   "id": "CNT-012",
+   "title": "Portfólio em revisão: Caio",
+   "kind": "Editorial",
+   "summary": "Conteúdo demonstrativo em fluxo de moderação.",
+   "image": "assets/img/stitch/photo-17.webp",
+   "status": "Em revisão",
+   "date": "09 dez, 2026"
+  },
+  {
+   "id": "CNT-013",
+   "title": "Portfólio em revisão: Ana",
+   "kind": "Evento",
+   "summary": "Conteúdo demonstrativo em fluxo de moderação.",
+   "image": "assets/img/stitch/photo-18.webp",
+   "status": "Publicado",
+   "date": "10 dez, 2026"
+  },
+  {
+   "id": "CNT-014",
+   "title": "Banner de fim de ano",
+   "kind": "Perfil",
+   "summary": "Conteúdo demonstrativo em fluxo de moderação.",
+   "image": "assets/img/stitch/photo-19.webp",
+   "status": "Agendado",
+   "date": "11 dez, 2026"
+  },
+  {
+   "id": "CNT-015",
+   "title": "Regulamento do ranking (rascunho)",
+   "kind": "Banner",
+   "summary": "Conteúdo demonstrativo em fluxo de moderação.",
+   "image": "assets/img/stitch/photo-20.webp",
+   "status": "Em revisão",
+   "date": "12 dez, 2026"
+  },
+  {
+   "id": "CNT-016",
+   "title": "Perguntas frequentes da loja",
+   "kind": "Editorial",
+   "summary": "Conteúdo demonstrativo em fluxo de moderação.",
+   "image": "assets/img/stitch/photo-00.webp",
+   "status": "Publicado",
+   "date": "13 dez, 2026"
+  },
+  {
+   "id": "CNT-017",
+   "title": "Guia de materiais naturais",
+   "kind": "Evento",
+   "summary": "Conteúdo demonstrativo em fluxo de moderação.",
+   "image": "assets/img/stitch/photo-01.webp",
+   "status": "Agendado",
+   "date": "14 dez, 2026"
+  },
+  {
+   "id": "CNT-018",
+   "title": "Manual do lojista",
+   "kind": "Perfil",
+   "summary": "Conteúdo demonstrativo em fluxo de moderação.",
+   "image": "assets/img/stitch/photo-02.webp",
+   "status": "Em revisão",
+   "date": "15 dez, 2026"
+  },
+  {
+   "id": "CNT-019",
+   "title": "Cobertura do evento de dezembro",
+   "kind": "Banner",
+   "summary": "Conteúdo demonstrativo em fluxo de moderação.",
+   "image": "assets/img/stitch/photo-03.webp",
+   "status": "Publicado",
+   "date": "16 dez, 2026"
+  },
+  {
+   "id": "CNT-020",
+   "title": "Dicas de closet planejado",
+   "kind": "Editorial",
+   "summary": "Conteúdo demonstrativo em fluxo de moderação.",
+   "image": "assets/img/stitch/photo-04.webp",
+   "status": "Agendado",
+   "date": "17 dez, 2026"
+  }
+ ],
+ "surveys": [
+  {
+   "id": "NPS-01",
+   "name": "Pesquisa de relacionamento G+",
+   "audience": "Arquitetos",
+   "status": "Ativa",
+   "responses": 42,
+   "score": 8.7,
+   "questions": 3
+  },
+  {
+   "id": "NPS-02",
+   "name": "Pesquisa de satisfação das lojas",
+   "audience": "Arquitetos",
+   "status": "Ativa",
+   "responses": 10,
+   "score": 7.4,
+   "questions": 3
+  },
+  {
+   "id": "NPS-03",
+   "name": "NPS de eventos",
+   "audience": "Lojistas",
+   "status": "Encerrada",
+   "responses": 21,
+   "score": 7.7,
+   "questions": 4
+  },
+  {
+   "id": "NPS-04",
+   "name": "Pesquisa do Clube de Parceiros",
+   "audience": "Clientes",
+   "status": "Rascunho",
+   "responses": 32,
+   "score": 8.0,
+   "questions": 5
+  },
+  {
+   "id": "NPS-05",
+   "name": "Experiência do cliente no briefing",
+   "audience": "Colaboradores",
+   "status": "Ativa",
+   "responses": 43,
+   "score": 8.3,
+   "questions": 6
+  },
+  {
+   "id": "NPS-06",
+   "name": "Avaliação do ranking",
+   "audience": "Arquitetos",
+   "status": "Encerrada",
+   "responses": 54,
+   "score": 8.6,
+   "questions": 3
+  },
+  {
+   "id": "NPS-07",
+   "name": "Pesquisa de colaboradores",
+   "audience": "Lojistas",
+   "status": "Rascunho",
+   "responses": 65,
+   "score": 8.9,
+   "questions": 4
+  },
+  {
+   "id": "NPS-08",
+   "name": "Pesquisa de arquitetos novos",
+   "audience": "Clientes",
+   "status": "Ativa",
+   "responses": 76,
+   "score": 7.4,
+   "questions": 5
+  },
+  {
+   "id": "NPS-09",
+   "name": "NPS do marketplace",
+   "audience": "Colaboradores",
+   "status": "Encerrada",
+   "responses": 87,
+   "score": 7.7,
+   "questions": 6
+  },
+  {
+   "id": "NPS-10",
+   "name": "Pesquisa de cupons",
+   "audience": "Arquitetos",
+   "status": "Rascunho",
+   "responses": 98,
+   "score": 8.0,
+   "questions": 3
+  },
+  {
+   "id": "NPS-11",
+   "name": "Pesquisa de conteúdo",
+   "audience": "Lojistas",
+   "status": "Ativa",
+   "responses": 109,
+   "score": 8.3,
+   "questions": 4
+  },
+  {
+   "id": "NPS-12",
+   "name": "Pesquisa de atendimento",
+   "audience": "Clientes",
+   "status": "Encerrada",
+   "responses": 120,
+   "score": 8.6,
+   "questions": 5
+  },
+  {
+   "id": "NPS-13",
+   "name": "Pesquisa de showrooms",
+   "audience": "Colaboradores",
+   "status": "Rascunho",
+   "responses": 131,
+   "score": 8.9,
+   "questions": 6
+  },
+  {
+   "id": "NPS-14",
+   "name": "Pesquisa de parceiros",
+   "audience": "Arquitetos",
+   "status": "Ativa",
+   "responses": 142,
+   "score": 7.4,
+   "questions": 3
+  },
+  {
+   "id": "NPS-15",
+   "name": "NPS pós-projeto",
+   "audience": "Lojistas",
+   "status": "Encerrada",
+   "responses": 153,
+   "score": 7.7,
+   "questions": 4
+  },
+  {
+   "id": "NPS-16",
+   "name": "Pesquisa de benefícios",
+   "audience": "Clientes",
+   "status": "Rascunho",
+   "responses": 164,
+   "score": 8.0,
+   "questions": 5
+  },
+  {
+   "id": "NPS-17",
+   "name": "Pesquisa de comunicação",
+   "audience": "Colaboradores",
+   "status": "Ativa",
+   "responses": 175,
+   "score": 8.3,
+   "questions": 6
+  },
+  {
+   "id": "NPS-18",
+   "name": "Pesquisa de plataforma",
+   "audience": "Arquitetos",
+   "status": "Encerrada",
+   "responses": 186,
+   "score": 8.6,
+   "questions": 3
+  }
+ ],
+ "banners": [
+  {
+   "id": "BNR-01",
+   "title": "Arquitetura que conecta",
+   "subtitle": "Descubra as lojas e os profissionais do ecossistema G+",
+   "image": "assets/img/stitch/photo-00.webp",
+   "placement": "Home principal",
+   "status": "Publicado"
+  },
+  {
+   "id": "BNR-02",
+   "title": "Novas possibilidades para 2027",
+   "subtitle": "Campanhas, encontros e oportunidades",
+   "image": "assets/img/stitch/photo-20.webp",
+   "placement": "Home secundário",
+   "status": "Agendado"
+  },
+  {
+   "id": "BNR-03",
+   "title": "Benefícios G+",
+   "subtitle": "Vantagens que acompanham sua jornada",
+   "image": "assets/img/stitch/photo-05.webp",
+   "placement": "Área logada",
+   "status": "Publicado"
+  },
+  {
+   "id": "BNR-04",
+   "title": "Semana dos revestimentos",
+   "subtitle": "Peça demonstrativa; conteúdo e imagem sujeitos à aprovação.",
+   "image": "assets/img/stitch/photo-06.webp",
+   "placement": "Home principal",
+   "status": "Publicado"
+  },
+  {
+   "id": "BNR-05",
+   "title": "Encontro de arquitetos",
+   "subtitle": "Peça demonstrativa; conteúdo e imagem sujeitos à aprovação.",
+   "image": "assets/img/stitch/photo-07.webp",
+   "placement": "Home secundário",
+   "status": "Agendado"
+  },
+  {
+   "id": "BNR-06",
+   "title": "Clube de Parceiros",
+   "subtitle": "Peça demonstrativa; conteúdo e imagem sujeitos à aprovação.",
+   "image": "assets/img/stitch/photo-08.webp",
+   "placement": "Área logada",
+   "status": "Rascunho"
+  },
+  {
+   "id": "BNR-07",
+   "title": "Sua loja no G+",
+   "subtitle": "Peça demonstrativa; conteúdo e imagem sujeitos à aprovação.",
+   "image": "assets/img/stitch/photo-09.webp",
+   "placement": "Lojas",
+   "status": "Publicado"
+  },
+  {
+   "id": "BNR-08",
+   "title": "Novidades em iluminação",
+   "subtitle": "Peça demonstrativa; conteúdo e imagem sujeitos à aprovação.",
+   "image": "assets/img/stitch/photo-10.webp",
+   "placement": "Profissionais",
+   "status": "Agendado"
+  },
+  {
+   "id": "BNR-09",
+   "title": "Tendências 2027",
+   "subtitle": "Peça demonstrativa; conteúdo e imagem sujeitos à aprovação.",
+   "image": "assets/img/stitch/photo-11.webp",
+   "placement": "Home principal",
+   "status": "Rascunho"
+  },
+  {
+   "id": "BNR-10",
+   "title": "Showroom aberto",
+   "subtitle": "Peça demonstrativa; conteúdo e imagem sujeitos à aprovação.",
+   "image": "assets/img/stitch/photo-12.webp",
+   "placement": "Home secundário",
+   "status": "Publicado"
+  },
+  {
+   "id": "BNR-11",
+   "title": "Feira de materiais",
+   "subtitle": "Peça demonstrativa; conteúdo e imagem sujeitos à aprovação.",
+   "image": "assets/img/stitch/photo-13.webp",
+   "placement": "Área logada",
+   "status": "Agendado"
+  },
+  {
+   "id": "BNR-12",
+   "title": "Campanha de fim de ano",
+   "subtitle": "Peça demonstrativa; conteúdo e imagem sujeitos à aprovação.",
+   "image": "assets/img/stitch/photo-14.webp",
+   "placement": "Lojas",
+   "status": "Rascunho"
+  },
+  {
+   "id": "BNR-13",
+   "title": "Conheça o G+ Connect",
+   "subtitle": "Peça demonstrativa; conteúdo e imagem sujeitos à aprovação.",
+   "image": "assets/img/stitch/photo-15.webp",
+   "placement": "Profissionais",
+   "status": "Publicado"
+  },
+  {
+   "id": "BNR-14",
+   "title": "Ranking bimestral",
+   "subtitle": "Peça demonstrativa; conteúdo e imagem sujeitos à aprovação.",
+   "image": "assets/img/stitch/photo-16.webp",
+   "placement": "Home principal",
+   "status": "Agendado"
+  },
+  {
+   "id": "BNR-15",
+   "title": "Cashback nas lojas",
+   "subtitle": "Peça demonstrativa; conteúdo e imagem sujeitos à aprovação.",
+   "image": "assets/img/stitch/photo-17.webp",
+   "placement": "Home secundário",
+   "status": "Rascunho"
+  },
+  {
+   "id": "BNR-16",
+   "title": "Painel do lojista",
+   "subtitle": "Peça demonstrativa; conteúdo e imagem sujeitos à aprovação.",
+   "image": "assets/img/stitch/photo-18.webp",
+   "placement": "Área logada",
+   "status": "Publicado"
+  },
+  {
+   "id": "BNR-17",
+   "title": "Projetos premiados",
+   "subtitle": "Peça demonstrativa; conteúdo e imagem sujeitos à aprovação.",
+   "image": "assets/img/stitch/photo-19.webp",
+   "placement": "Lojas",
+   "status": "Agendado"
+  },
+  {
+   "id": "BNR-18",
+   "title": "Catálogo renovado",
+   "subtitle": "Peça demonstrativa; conteúdo e imagem sujeitos à aprovação.",
+   "image": "assets/img/stitch/photo-20.webp",
+   "placement": "Profissionais",
+   "status": "Rascunho"
+  }
+ ],
+ "missions": [
+  {
+   "id": "M1-01",
+   "star": 1,
+   "title": "Completar o perfil profissional",
+   "detail": "Preencher os dados essenciais e publicar uma foto de perfil.",
+   "progress": 1,
+   "target": 1,
+   "kind": "profile",
+   "status": "Pendente de validação"
+  },
+  {
+   "id": "M1-02",
+   "star": 1,
+   "title": "Pontuar em 2 lojas G+",
+   "detail": "Realizar a primeira pontuação do ano em duas lojas diferentes.",
+   "progress": 1,
+   "target": 2,
+   "kind": "points-stores",
+   "status": "Pendente de validação"
+  },
+  {
+   "id": "M2-01",
+   "star": 2,
+   "title": "Pontuar em 4 lojas diferentes",
+   "detail": "Registrar pontuação em quatro empresas associadas.",
+   "progress": 3,
+   "target": 4,
+   "kind": "points-stores",
+   "status": "Pendente de validação"
+  },
+  {
+   "id": "M2-02",
+   "star": 2,
+   "title": "Responder à pesquisa G+",
+   "detail": "Enviar uma resposta válida à pesquisa de relacionamento.",
+   "progress": 1,
+   "target": 1,
+   "kind": "survey",
+   "status": "Pendente de validação"
+  },
+  {
+   "id": "M3-01",
+   "star": 3,
+   "title": "Pontuar em 6 lojas",
+   "detail": "Ampliar a presença em seis empresas associadas.",
+   "progress": 4,
+   "target": 6,
+   "kind": "points-stores",
+   "status": "Pendente de validação"
+  },
+  {
+   "id": "M3-02",
+   "star": 3,
+   "title": "Enviar stories de 15 segundos",
+   "detail": "Enviar link ou comprovante de stories feito em uma das lojas; exige aprovação administrativa e autorização de imagem.",
+   "progress": 0,
+   "target": 1,
+   "kind": "proof",
+   "status": "Aguardando envio"
+  },
+  {
+   "id": "M4-01",
+   "star": 4,
+   "title": "Pontuar em 15 lojas em até 6 meses",
+   "detail": "Missão proposta com janela de janeiro a junho de 2027.",
+   "progress": 4,
+   "target": 15,
+   "kind": "points-stores",
+   "status": "Pendente de validação"
+  },
+  {
+   "id": "M5-01",
+   "star": 5,
+   "title": "Pontuar em 20 das 24 lojas",
+   "detail": "Missão proposta com janela fixa de janeiro a junho de 2027.",
+   "progress": 4,
+   "target": 20,
+   "kind": "points-stores",
+   "status": "Pendente de validação"
+  }
+ ],
+ "users": [
+  {
+   "id": "USR-001",
+   "name": "Marina Cavalcante",
+   "email": "marina@exemplo.com",
+   "role": "Profissional",
+   "status": "Aprovado"
+  },
+  {
+   "id": "USR-002",
+   "name": "Lucas Ferreira",
+   "email": "lucas@exemplo.com",
+   "role": "Profissional",
+   "status": "Pendente"
+  },
+  {
+   "id": "USR-003",
+   "name": "Casa Bela",
+   "email": "contato@exemplo.com",
+   "role": "Lojista",
+   "status": "Aprovado"
+  },
+  {
+   "id": "USR-004",
+   "name": "Parceiro Bem Viver",
+   "email": "parceiro@exemplo.com",
+   "role": "Parceiro",
+   "status": "Aprovado"
+  },
+  {
+   "id": "USR-005",
+   "name": "Mariana Costa",
+   "email": "mariana@exemplo.com",
+   "role": "Cliente",
+   "status": "Aprovado"
+  },
+  {
+   "id": "USR-006",
+   "name": "Caio Nascimento",
+   "email": "caio.nascimento@exemplo.com",
+   "role": "Profissional",
+   "status": "Pendente"
+  },
+  {
+   "id": "USR-007",
+   "name": "Aline Souza",
+   "email": "aline.souza@exemplo.com",
+   "role": "Lojista",
+   "status": "Aprovado"
+  },
+  {
+   "id": "USR-008",
+   "name": "Roberta Nunes",
+   "email": "roberta.nunes@exemplo.com",
+   "role": "Cliente",
+   "status": "Aprovado"
+  },
+  {
+   "id": "USR-009",
+   "name": "Sérgio Matos",
+   "email": "sergio.matos@exemplo.com",
+   "role": "Parceiro",
+   "status": "Aprovado"
+  },
+  {
+   "id": "USR-010",
+   "name": "Tatiane Lins",
+   "email": "tatiane.lins@exemplo.com",
+   "role": "Colaborador",
+   "status": "Pendente"
+  },
+  {
+   "id": "USR-011",
+   "name": "Vinícius Pereira",
+   "email": "vinicius.pereira@exemplo.com",
+   "role": "Profissional",
+   "status": "Aprovado"
+  },
+  {
+   "id": "USR-012",
+   "name": "Wagner Costa",
+   "email": "wagner.costa@exemplo.com",
+   "role": "Lojista",
+   "status": "Aprovado"
+  },
+  {
+   "id": "USR-013",
+   "name": "Yara Figueiredo",
+   "email": "yara.figueiredo@exemplo.com",
+   "role": "Cliente",
+   "status": "Aprovado"
+  },
+  {
+   "id": "USR-014",
+   "name": "Zélia Monteiro",
+   "email": "zelia.monteiro@exemplo.com",
+   "role": "Parceiro",
+   "status": "Pendente"
+  },
+  {
+   "id": "USR-015",
+   "name": "Alan Cardoso",
+   "email": "alan.cardoso@exemplo.com",
+   "role": "Colaborador",
+   "status": "Aprovado"
+  },
+  {
+   "id": "USR-016",
+   "name": "Bianca Ferraz",
+   "email": "bianca.ferraz@exemplo.com",
+   "role": "Profissional",
+   "status": "Aprovado"
+  },
+  {
+   "id": "USR-017",
+   "name": "César Brito",
+   "email": "cesar.brito@exemplo.com",
+   "role": "Lojista",
+   "status": "Aprovado"
+  },
+  {
+   "id": "USR-018",
+   "name": "Daniela Reis",
+   "email": "daniela.reis@exemplo.com",
+   "role": "Cliente",
+   "status": "Pendente"
+  }
+ ],
+ "partners": [
+  {
+   "id": "PAR-01",
+   "name": "Café Exemplo",
+   "category": "Cafeteria",
+   "status": "Ativo",
+   "benefits": 1,
+   "redemptions": 28
+  },
+  {
+   "id": "PAR-02",
+   "name": "Bem-Estar Exemplo",
+   "category": "Bem-estar e academia",
+   "status": "Ativo",
+   "benefits": 1,
+   "redemptions": 12
+  },
+  {
+   "id": "PAR-03",
+   "name": "Floricultura Exemplo",
+   "category": "Floricultura",
+   "status": "Ativo",
+   "benefits": 1,
+   "redemptions": 16
+  },
+  {
+   "id": "PAR-04",
+   "name": "Coworking Exemplo",
+   "category": "Coworking",
+   "status": "Pendente",
+   "benefits": 1,
+   "redemptions": 0
+  },
+  {
+   "id": "PAR-05",
+   "name": "Clínica Bem Estar",
+   "category": "Saúde",
+   "status": "Ativo",
+   "benefits": 1,
+   "redemptions": 0
+  },
+  {
+   "id": "PAR-06",
+   "name": "EducaPro",
+   "category": "Educação",
+   "status": "Ativo",
+   "benefits": 1,
+   "redemptions": 0
+  },
+  {
+   "id": "PAR-07",
+   "name": "Restaurante Exemplo",
+   "category": "Gastronomia",
+   "status": "Ativo",
+   "benefits": 1,
+   "redemptions": 0
+  },
+  {
+   "id": "PAR-08",
+   "name": "Serviços G+",
+   "category": "Serviços",
+   "status": "Ativo",
+   "benefits": 1,
+   "redemptions": 0
+  },
+  {
+   "id": "PAR-09",
+   "name": "Padaria Exemplo",
+   "category": "Gastronomia",
+   "status": "Ativo",
+   "benefits": 1,
+   "redemptions": 0
+  },
+  {
+   "id": "PAR-10",
+   "name": "Spa Exemplo",
+   "category": "Bem-estar e academia",
+   "status": "Ativo",
+   "benefits": 2,
+   "redemptions": 9
+  },
+  {
+   "id": "PAR-11",
+   "name": "Livraria Exemplo",
+   "category": "Educação",
+   "status": "Ativo",
+   "benefits": 3,
+   "redemptions": 18
+  },
+  {
+   "id": "PAR-12",
+   "name": "Ótica Exemplo",
+   "category": "Saúde",
+   "status": "Ativo",
+   "benefits": 1,
+   "redemptions": 27
+  },
+  {
+   "id": "PAR-13",
+   "name": "Pet Exemplo",
+   "category": "Serviços",
+   "status": "Pendente",
+   "benefits": 2,
+   "redemptions": 36
+  },
+  {
+   "id": "PAR-14",
+   "name": "Cinema Exemplo",
+   "category": "Lazer",
+   "status": "Ativo",
+   "benefits": 3,
+   "redemptions": 5
+  },
+  {
+   "id": "PAR-15",
+   "name": "Hotel Exemplo",
+   "category": "Turismo",
+   "status": "Ativo",
+   "benefits": 1,
+   "redemptions": 14
+  },
+  {
+   "id": "PAR-16",
+   "name": "Papelaria Exemplo",
+   "category": "Serviços",
+   "status": "Ativo",
+   "benefits": 2,
+   "redemptions": 23
+  },
+  {
+   "id": "PAR-17",
+   "name": "Restaurante Exemplo 2",
+   "category": "Gastronomia",
+   "status": "Ativo",
+   "benefits": 3,
+   "redemptions": 32
+  },
+  {
+   "id": "PAR-18",
+   "name": "Academia Exemplo 2",
+   "category": "Bem-estar e academia",
+   "status": "Pendente",
+   "benefits": 1,
+   "redemptions": 1
+  }
+ ],
+ "privacyRequests": [],
+ "consents": {
+  "shareBriefing": true,
+  "transactional": true,
+  "marketing": false
+ },
+ "notifications": [
+  {
+   "id": "NT-01",
+   "title": "Nova oportunidade recebida",
+   "detail": "Projeto de interiores — apartamento",
+   "date": "Hoje, 10:42",
+   "read": false
+  },
+  {
+   "id": "NT-02",
+   "title": "Pontuação confirmada",
+   "detail": "Você recebeu pontos da Bontempo.",
+   "date": "Ontem, 17:12",
+   "read": false
+  },
+  {
+   "id": "NT-03",
+   "title": "Encontro G+ anunciado",
+   "detail": "Tendências 2027 · inscrições abertas",
+   "date": "15 dez, 2026",
+   "read": true
+  }
+ ],
+ "audit": [
+  {
+   "id": "AUD-001",
+   "date": "16 dez, 10:42",
+   "actor": "Equipe G+",
+   "action": "Aprovou perfil profissional",
+   "area": "Cadastros"
+  },
+  {
+   "id": "AUD-002",
+   "date": "16 dez, 09:18",
+   "actor": "Equipe G+",
+   "action": "Atualizou campanha",
+   "area": "Campanhas"
+  },
+  {
+   "id": "AUD-003",
+   "date": "15 dez, 16:30",
+   "actor": "Equipe G+",
+   "action": "Alterou vínculo multi-loja",
+   "area": "Acessos"
+  },
+  {
+   "id": "AUD-004",
+   "date": "14 dez, 09:00",
+   "actor": "Equipe G+",
+   "action": "Aprovou loja",
+   "area": "Cadastros"
+  },
+  {
+   "id": "AUD-005",
+   "date": "14 dez, 10:11",
+   "actor": "Equipe G+",
+   "action": "Criou campanha",
+   "area": "Campanhas"
+  },
+  {
+   "id": "AUD-006",
+   "date": "14 dez, 11:22",
+   "actor": "Equipe G+",
+   "action": "Pausou cupom",
+   "area": "Cupons"
+  },
+  {
+   "id": "AUD-007",
+   "date": "13 dez, 12:33",
+   "actor": "Equipe G+",
+   "action": "Revisou conteúdo",
+   "area": "Conteúdo"
+  },
+  {
+   "id": "AUD-008",
+   "date": "13 dez, 13:44",
+   "actor": "Equipe G+",
+   "action": "Exportou relatório",
+   "area": "Relatórios"
+  },
+  {
+   "id": "AUD-009",
+   "date": "13 dez, 14:55",
+   "actor": "Equipe G+",
+   "action": "Publicou banner",
+   "area": "Acessos"
+  },
+  {
+   "id": "AUD-010",
+   "date": "12 dez, 15:06",
+   "actor": "Equipe G+",
+   "action": "Aprovou parceiro",
+   "area": "Eventos"
+  },
+  {
+   "id": "AUD-011",
+   "date": "12 dez, 16:17",
+   "actor": "Equipe G+",
+   "action": "Alterou permissão",
+   "area": "Pontuação"
+  },
+  {
+   "id": "AUD-012",
+   "date": "12 dez, 17:28",
+   "actor": "Equipe G+",
+   "action": "Editou evento",
+   "area": "Privacidade"
+  },
+  {
+   "id": "AUD-013",
+   "date": "11 dez, 09:39",
+   "actor": "Equipe G+",
+   "action": "Estornou pontos",
+   "area": "Cadastros"
+  },
+  {
+   "id": "AUD-014",
+   "date": "11 dez, 10:50",
+   "actor": "Equipe G+",
+   "action": "Concluiu pedido LGPD",
+   "area": "Campanhas"
+  },
+  {
+   "id": "AUD-015",
+   "date": "11 dez, 11:01",
+   "actor": "Equipe G+",
+   "action": "Atualizou regulamento",
+   "area": "Cupons"
+  },
+  {
+   "id": "AUD-016",
+   "date": "10 dez, 12:12",
+   "actor": "Equipe G+",
+   "action": "Criou usuário",
+   "area": "Conteúdo"
+  },
+  {
+   "id": "AUD-017",
+   "date": "10 dez, 13:23",
+   "actor": "Equipe G+",
+   "action": "Bloqueou usuário",
+   "area": "Relatórios"
+  },
+  {
+   "id": "AUD-018",
+   "date": "10 dez, 14:34",
+   "actor": "Equipe G+",
+   "action": "Moderou avaliação",
+   "area": "Acessos"
+  }
+ ],
+ "governance": {
+  "rateioMethod": "pending",
+  "budget": "",
+  "includeOca": null,
+  "includeLasso": null,
+  "awardCap": "",
+  "annualTripAlternative": "A definir",
+  "legalReview": "Pendente",
+  "rulesStatus": "Proposta para validação"
+ },
+ "crmCampaigns": [],
+ "favorites": [
+  "marina-cavalcante",
+  "breton"
+ ],
+ "selectedConversation": 0,
+ "conversationsSeed": 2,
+ "conversations": [
+  {
+   "id": "CONV-01",
+   "clientName": "Mariana Costa",
+   "clientInitials": "MC",
+   "proName": "Marina Cavalcante",
+   "proImg": "assets/img/stitch/photo-01.webp",
+   "project": "Apartamento no Umarizal",
+   "time": "Hoje, 11:08",
+   "unread": true,
+   "messages": [
+    {
+     "id": "MSG-01",
+     "text": "Olá, Mariana! Vi seu briefing e gostaria de entender um pouco melhor o estilo que você imagina para o apartamento.",
+     "date": "Hoje, 10:50",
+     "fromClient": false
+    },
+    {
+     "id": "MSG-02",
+     "text": "Oi, Marina! Quero algo contemporâneo, mas que tenha bastante personalidade e seja funcional.",
+     "date": "Hoje, 11:02",
+     "fromClient": true
+    },
+    {
+     "id": "MSG-03",
+     "text": "Perfeito. Vou organizar algumas referências e preparar uma proposta inicial para conversarmos.",
+     "date": "Hoje, 11:08",
+     "fromClient": false
+    }
+   ]
+  },
+  {
+   "id": "CONV-02",
+   "clientName": "Rafael Almeida",
+   "clientInitials": "RA",
+   "proName": "Lucas Ferreira",
+   "proImg": "assets/img/stitch/photo-10.webp",
+   "project": "Reforma de cozinha e área gourmet",
+   "time": "Ontem",
+   "unread": true,
+   "messages": [
+    {
+     "id": "MSG-04",
+     "text": "Olá, Rafael! Recebi os detalhes da reforma de cozinha. Você já tem previsão de início da obra?",
+     "date": "Ontem, 15:20",
+     "fromClient": false
+    },
+    {
+     "id": "MSG-05",
+     "text": "Pensamos em começar em janeiro para integrar a bancada com a área gourmet.",
+     "date": "Ontem, 16:05",
+     "fromClient": true
+    }
+   ]
+  },
+  {
+   "id": "CONV-03",
+   "clientName": "Camila Rocha",
+   "clientInitials": "CR",
+   "proName": "Ana Beatriz Lima",
+   "proImg": "assets/img/stitch/photo-11.webp",
+   "project": "Consultoria de iluminação",
+   "time": "15 dez",
+   "unread": false,
+   "messages": [
+    {
+     "id": "MSG-06",
+     "text": "Enviei o estudo preliminar de pontos de iluminação e cenas para a sala de estar.",
+     "date": "15 dez, 14:10",
+     "fromClient": false
+    },
+    {
+     "id": "MSG-07",
+     "text": "Ficou ótimo! Vamos validar os modelos de luminárias na próxima conversa.",
+     "date": "15 dez, 17:40",
+     "fromClient": true
+    }
+   ]
+  }
+ ],
+ "messages": [
+  {
+   "id": "MSG-01",
+   "from": "Marina Cavalcante",
+   "to": "Mariana Costa",
+   "text": "Olá! Recebi seu briefing e gostaria de entender melhor as referências do projeto.",
+   "date": "Hoje, 10:50",
+   "mine": false
+  },
+  {
+   "id": "MSG-02",
+   "from": "Mariana Costa",
+   "to": "Marina Cavalcante",
+   "text": "Claro! Vou enviar algumas imagens de referência ainda hoje.",
+   "date": "Hoje, 11:08",
+   "mine": true
+  }
+ ],
+ "activeCoupon": null,
+ "projectDraft": {},
+ "projectStep": 1,
+ "toastTimer": null,
+ "moreListsSeed": 1
+}

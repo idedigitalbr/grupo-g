@@ -1,0 +1,59 @@
+import type { Prisma } from '@/generated/prisma/client';
+import { scopeAllows } from '@/lib/apikeys';
+import { COLLECTIONS, isCollection, type Action, type Rule } from '@/lib/collections';
+import type { Actor } from '@/lib/actor';
+
+type RecordOwnership = { ownerId: string | null; storeSlug: string | null };
+
+function ruleFor(rules: Rule[], actor: Actor): Rule | null {
+  return rules.find((r) => r.roles.includes(actor.role)) ?? null;
+}
+
+function matches(rule: Rule, actor: Actor, rec: RecordOwnership | null): boolean {
+  if (rule.scope === 'any') return true;
+  if (!rec) return true; // criação: o registro nasce do próprio ator
+  const isOwn = rec.ownerId === actor.id;
+  const isStore = !!actor.storeSlug && rec.storeSlug === actor.storeSlug;
+  if (rule.scope === 'own') return isOwn;
+  if (rule.scope === 'store') return isStore;
+  return isOwn || isStore;
+}
+
+/**
+ * Única função de autorização da plataforma: pode(ator, ação, coleção, registro).
+ * `actor === null` é visitante sem login (só lê coleções públicas).
+ */
+export function can(actor: Actor | null, action: Action, collection: string, record: RecordOwnership | null = null): boolean {
+  if (!isCollection(collection)) return false;
+  const def = COLLECTIONS[collection];
+  if (actor && !scopeAllows(actor.scopes, collection, action)) return false;
+  if (action === 'read' && def.read === 'public') return true;
+  if (!actor) return false;
+  if (actor.role === 'ADMIN') return true;
+  const rules = action === 'read' ? (def.read === 'public' ? [] : def.read) : def[action];
+  const rule = ruleFor(rules, actor);
+  return !!rule && matches(rule, actor, record);
+}
+
+/** Filtro de listagem: só devolve o que o ator pode ler. `null` = sem acesso à coleção. */
+export function readFilter(actor: Actor | null, collection: string): Prisma.RecordWhereInput | null {
+  if (!isCollection(collection)) return null;
+  const def = COLLECTIONS[collection];
+  if (actor && !scopeAllows(actor.scopes, collection, 'read')) return null;
+  if (def.read === 'public') return {};
+  if (!actor) return null;
+  if (actor.role === 'ADMIN') return {};
+  const rule = ruleFor(def.read, actor);
+  if (!rule) return null;
+  const own: Prisma.RecordWhereInput = { ownerId: actor.id };
+  const store: Prisma.RecordWhereInput | null = actor.storeSlug ? { storeSlug: actor.storeSlug } : null;
+  if (rule.scope === 'any') return {};
+  if (rule.scope === 'own') return own;
+  if (rule.scope === 'store') return store;
+  return store ? { OR: [own, store] } : own;
+}
+
+/** Coleções que o ator consegue ler (usado por /me, CLI e MCP). */
+export function readableCollections(actor: Actor | null): string[] {
+  return Object.keys(COLLECTIONS).filter((c) => readFilter(actor, c) !== null);
+}

@@ -16,11 +16,15 @@
     "db:stop": "tsx scripts/db.ts stop",
     "db:status": "tsx scripts/db.ts status",
     "db:migrate": "prisma migrate deploy",
-    "db:generate": "prisma generate"
+    "db:generate": "prisma generate",
+    "seed": "tsx scripts/seed.ts",
+    "db:reset": "tsx scripts/db.ts reset && prisma migrate deploy && tsx scripts/seed.ts",
+    "setup": "tsx scripts/db.ts start && prisma migrate deploy && tsx scripts/seed.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
+    "better-auth": "^1.7.31",
     "embedded-postgres": "^17.12.0-beta.19",
     "next": "^16.5.3",
     "pg": "^8.23.1",

@@ -94,11 +94,24 @@ export async function dbStop(): Promise<void> {
   if (r.code !== 0 && !/not running|não está em execução/i.test(r.out)) throw new Error(`pg_ctl stop falhou: ${r.out}`);
 }
 
+/** Apaga e recria o banco de desenvolvimento (vazio). Use `npm run db:reset` para recarregar tudo. */
+export async function dbReset(): Promise<void> {
+  const cfg = dbConfig();
+  await dbStart();
+  const admin = new Client({ host: cfg.host, port: cfg.port, user: cfg.user, password: cfg.password, database: 'postgres' });
+  await admin.connect();
+  const name = `"${cfg.database.replace(/"/g, '')}"`;
+  await admin.query(`drop database if exists ${name} with (force)`);
+  await admin.query(`create database ${name}`);
+  await admin.end();
+}
+
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   const cmd = process.argv[2] ?? 'status';
   const fn = async () => {
     if (cmd === 'start' || cmd === 'ensure') { await dbStart(); console.log('Banco local no ar.'); }
+    else if (cmd === 'reset') { await dbReset(); console.log('Banco recriado (vazio).'); }
     else if (cmd === 'stop') { await dbStop(); console.log('Banco local parado.'); }
     else console.log(JSON.stringify(await dbStatus(), null, 2));
   };
