@@ -125,6 +125,22 @@ describe('escopos de chave', () => {
   });
 });
 
+describe('notificações pessoais', () => {
+  it('cada pessoa cria as próprias e só ela as vê', async () => {
+    for (const a of [cliente, arquiteto, lojista, parceiro, colaborador]) {
+      const n = await createRecord(a, 'notifications', { title: 'Projeto criado', read: false });
+      expect(n._meta.ownerId).toBe(a.id);
+      expect(await status(getRecord(outroCliente, 'notifications', n.id))).toBe(404);
+      expect(await status(updateRecord(outroCliente, 'notifications', n.id, { read: true }))).toBe(404);
+      expect(await status(deleteRecord(outroCliente, 'notifications', n.id))).toBe(404);
+    }
+    expect((await listRecords(outroCliente, 'notifications', { limit: 100 })).total).toBe(0);
+  });
+  it('visitante não cria notificação', () => {
+    expect(can(null, 'create', 'notifications')).toBe(false);
+  });
+});
+
 describe('auditoria', () => {
   it('toda escrita deixa rastro com quem e por qual meio', async () => {
     const r = await createRecord(cliente, 'projects', { name: 'Para auditar' });

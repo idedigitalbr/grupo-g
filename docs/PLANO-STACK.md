@@ -78,13 +78,13 @@ Legenda: `[ ]` a fazer · `[x]` feito · `[c]` depende do cliente (não começar
 
 ## Fase 9: front lê e grava no banco (site continua funcionando sem API)
 
-- [ ] 9.1 Camada `src/api/` (cliente HTTP tipado, `VITE_API_URL`, sessão) com fallback para o modo demonstração. (25 min)
-- [ ] 9.2 Tela de entrar e cadastrar com login real quando a API está ligada (visual igual, sem mudar o que está aprovado). (30 min)
-- [ ] 9.3 `demoStore` hidratado pelo banco e `commit()` gravando as mudanças por coleção (envio em lote, com fila se a API cair). Todos os painéis passam a operar no banco sem reescrever as telas. (30 min)
-- [ ] 9.4 Painéis do cliente e do arquiteto conferidos no navegador, lendo e gravando no banco. (30 min)
-- [ ] 9.5 Painéis do lojista e do parceiro conferidos. (30 min)
-- [ ] 9.6 Painéis do colaborador e da administração (usuários, auditoria, backups) conferidos. (30 min)
-- [ ] 9.7 Páginas públicas (lojas, arquitetos, catálogo, cupons, eventos, dicas) lendo do banco com "Ver mais" de 18. (30 min)
+- [x] 9.1 Camada `src/api/` (cliente HTTP tipado, `VITE_API_URL`, sessão) com fallback para o modo demonstração. (25 min)
+- [x] 9.2 Tela de entrar e cadastrar com login real quando a API está ligada (visual igual, sem mudar o que está aprovado). (30 min)
+- [x] 9.3 `demoStore` hidratado pelo banco e `commit()` gravando as mudanças por coleção (envio em lote, com fila se a API cair). Todos os painéis passam a operar no banco sem reescrever as telas. (30 min)
+- [x] 9.4 Painéis do cliente e do arquiteto conferidos no navegador, lendo e gravando no banco. (30 min)
+- [x] 9.5 Painéis do lojista e do parceiro conferidos. (30 min)
+- [x] 9.6 Painéis do colaborador e da administração (usuários, auditoria, backups) conferidos. (30 min)
+- [x] 9.7 Páginas públicas (lojas, arquitetos, catálogo, cupons, eventos, dicas) lendo do banco com "Ver mais" de 18. (30 min)
 
 ## Fase 10: fechamento da primeira entrega
 

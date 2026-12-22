@@ -358,4 +358,5 @@ pm run db:start), Prisma, Compose e Dockerfile (Compose ainda não testado: sem 
 - [✅] 9.3 `demoStore` hidratado pelo banco (GET /api/v1/sync) e `commit()` enviando só o que mudou em lote (POST /api/v1/sync), com fila guardada no navegador se a API cair
 - [✅] 9.4 a 9.6 Os 6 perfis entram, abrem todas as telas dos painéis sem erro e cada painel só abre para o perfil certo (administração abre todos)
 - [✅] 9.7 Lojas, arquitetos, catálogo, cupons, eventos e dicas públicos lidos do banco (visitante sem login), "Ver mais" de 18 mantido
-- [ ] Pendente: avisos criados pelos painéis (notificações) ainda ficam só no navegador (API só deixa a administração criar); ordem dos registros novos volta para o fim da lista ao recarregar; edição de loja/perfil (`storeOverrides`) ainda é local
+- [✅] Resolvido na integração (22/12): cada pessoa grava as próprias notificações no banco; registros criados depois da carga inicial voltam primeiro ao recarregar (`recentFirst` em `src/api/sync.ts`).
+- [ ] Pendente: edição de loja e de perfil (`storeOverrides`) ainda é local; `stores` e `professionals` do banco são só leitura no site.

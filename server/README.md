@@ -22,3 +22,7 @@ Comandos úteis:
 Na VPS (ou em um PC com Docker): `cp .env.example .env`, troque as senhas e a `BETTER_AUTH_SECRET`, depois `docker compose up -d --build`. O arquivo ainda não foi testado, por falta de Docker no PC de desenvolvimento.
 
 Plano completo e estado do trabalho: `docs/PLANO-STACK.md` (raiz do projeto). O site (Vite + GitHub Pages) continua na raiz e não depende desta pasta.
+
+## Site e API em domínios diferentes (VPS)
+
+O login usa cookie de sessão. Em produção, publique o site e a API no mesmo site (por exemplo app.exemplo.com.br e api.exemplo.com.br, ou o mesmo domínio com o Caddy repartindo /api). Ajuste BETTER_AUTH_URL (endereço público da API) e CORS_ORIGINS (endereço do site) no .env. Em domínios totalmente diferentes o navegador não envia o cookie; nesse caso use a chave de acesso.

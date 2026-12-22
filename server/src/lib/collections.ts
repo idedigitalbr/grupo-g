@@ -87,7 +87,7 @@ export const COLLECTIONS: Record<string, CollectionDef> = {
   /* de todo usuário logado, só os próprios */
   conversations: { label: 'Conversas', read: own(C, A, L), ...crudOwn(C, A, L) },
   messages: { label: 'Mensagens', read: own(C, A, L), ...crudOwn(C, A, L) },
-  notifications: { label: 'Notificações', read: own(...SIGNED), create: adminOnly, update: own(...SIGNED), delete: own(...SIGNED) },
+  notifications: { label: 'Notificações', read: own(...SIGNED), ...crudOwn(...SIGNED) },
   supportRequests: { label: 'Solicitações de suporte', read: own(...SIGNED), ...crudOwn(...SIGNED) },
   privacyRequests: { label: 'Pedidos de privacidade (LGPD)', read: own(...SIGNED), ...crudOwn(...SIGNED) },
   corrections: { label: 'Correções de cadastro', read: own(...SIGNED), ...crudOwn(...SIGNED) },

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { applySnapshot, canon, chunk, diffToOps } from './sync';
+import { applySnapshot, canon, chunk, diffToOps, recentFirst } from './sync';
 
 const meta = { ownerId: 'u1', storeSlug: null, createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z' };
 const base = () => ({ projects: [{ id: 'PRJ-1', name: 'Antigo' }], leads: [{ id: 'L-1' }], stores: [{ id: 'bontempo' }], heroSlide: 2, notes: ['texto'] });
@@ -38,6 +38,24 @@ describe('applySnapshot', () => {
   it('não sincroniza lista sem id ou com id repetido', () => {
     const { baseline } = applySnapshot(base(), { projects: [{ name: 'sem id' }], leads: [{ id: 'a' }, { id: 'a' }] });
     expect(baseline.size).toBe(0);
+  });
+});
+
+describe('recentFirst', () => {
+  const at = (id: string, iso: string) => ({ id, _meta: { createdAt: iso } });
+  it('registros criados depois da carga inicial vêm primeiro, do mais novo para o mais antigo', () => {
+    const items = [at('a', '2026-12-22T10:00:00Z'), at('b', '2026-12-22T10:00:01Z'), at('novo1', '2026-12-22T11:00:00Z'), at('novo2', '2026-12-22T12:00:00Z')];
+    expect(recentFirst(items).map((i) => i.id)).toEqual(['novo2', 'novo1', 'a', 'b']);
+  });
+  it('sem datas ou só com a carga inicial mantém a ordem do servidor', () => {
+    expect(recentFirst([{ id: 'x' }, { id: 'y' }]).map((i) => i.id)).toEqual(['x', 'y']);
+    expect(recentFirst([at('a', '2026-12-22T10:00:00Z'), at('b', '2026-12-22T10:00:05Z')]).map((i) => i.id)).toEqual(['a', 'b']);
+  });
+  it('applySnapshot aplica a regra e tira o _meta', () => {
+    const base = { projects: [{ id: 'old' }] };
+    const { data } = applySnapshot(base, { projects: [at('p1', '2026-12-22T10:00:00Z'), at('p2', '2026-12-22T15:00:00Z')] });
+    expect(data.projects.map((p: { id: string }) => p.id)).toEqual(['p2', 'p1']);
+    expect(data.projects[0]._meta).toBeUndefined();
   });
 });
 

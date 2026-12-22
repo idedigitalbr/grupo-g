@@ -48,6 +48,18 @@ export function stripMeta<T extends Record<string, unknown>>(item: T): Omit<T, '
 const isSyncable = (items: unknown): items is Array<Record<string, unknown> & { id: string }> =>
   Array.isArray(items) && items.every(hasId) && new Set(items.map((item) => item.id)).size === items.length;
 
+/** Registros criados pelas pessoas depois da carga inicial voltam primeiro e do mais novo para o mais antigo, como as telas os mostram ao criar. */
+const RECENT_AFTER_MS = 60_000;
+export function recentFirst<T extends Record<string, unknown>>(items: T[]): T[] {
+  const created = (item: T) => Date.parse(String((item._meta as { createdAt?: string } | undefined)?.createdAt ?? '')) || 0;
+  const times = items.map(created).filter(Boolean);
+  if (!times.length) return items;
+  const first = Math.min(...times);
+  const isRecent = (item: T) => created(item) - first > RECENT_AFTER_MS;
+  const recent = items.filter(isRecent).sort((a, b) => created(b) - created(a));
+  return [...recent, ...items.filter((item) => !isRecent(item))];
+}
+
 /**
  * Junta o que a API devolveu ao estado do site. Só substitui coleções que o site já tem como lista
  * de registros com `id`; o resto (textos, números, abas) continua como estava.
@@ -60,7 +72,7 @@ export function applySnapshot(base: any, collections: Record<string, unknown>): 
     if (mirror && Array.isArray(raw)) data[mirror] = raw.filter((item): item is Record<string, unknown> => !!item && typeof item === 'object').map(stripMeta);
     if (LOCAL_ONLY_COLLECTIONS.has(name)) continue;
     if (!Array.isArray(base?.[name]) || !Array.isArray(raw)) continue;
-    const items = raw.filter((item): item is Record<string, unknown> => !!item && typeof item === 'object').map(stripMeta);
+    const items = recentFirst(raw.filter((item): item is Record<string, unknown> => !!item && typeof item === 'object')).map(stripMeta);
     if (!isSyncable(items)) continue;
     data[name] = items;
     baseline.set(name, new Map(items.map((item) => [item.id, canon(item)])));
