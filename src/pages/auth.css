@@ -349,3 +349,72 @@ html[data-theme='dark'] .auth-full .auth-form-wrap {
     height: 30px;
   }
 }
+
+/* Entrar e cadastrar de verdade (quando a API está ligada): mesmo visual, campos ativos */
+.auth-live {
+  margin-top: 22px;
+}
+
+.auth-live fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.auth-live fieldset > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-live fieldset:disabled {
+  opacity: .7;
+}
+
+.auth-live-error {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(185, 28, 28, .35);
+  background: rgba(185, 28, 28, .08);
+  color: #9b1c1c;
+  font-size: 13px;
+  text-align: left;
+}
+
+html[data-theme='dark'] .auth-live-error {
+  color: #fca5a5;
+  background: rgba(248, 113, 113, .1);
+}
+
+.auth-live-note,
+.auth-offline {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #746c61;
+  text-align: center;
+}
+
+.auth-offline {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(229, 184, 66, .4);
+  background: rgba(229, 184, 66, .08);
+}
+
+.auth-live-done {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-live-hello {
+  margin: 0;
+  text-align: center;
+  color: var(--auth-ink, #1d1424);
+}

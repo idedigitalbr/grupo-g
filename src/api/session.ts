@@ -1,0 +1,94 @@
+import { create } from 'zustand';
+import { apiFetch, ApiError, ApiUnavailableError } from './client';
+import { isApiConfigured } from './config';
+import type { ApiMe } from './types';
+
+/**
+ * Sessão do site.
+ *  - `demo`: sem API configurada (modo demonstração, como o GitHub Pages).
+ *  - `checking`: a API está configurada e estamos perguntando quem é a pessoa.
+ *  - `anonymous` / `authenticated`: API ligada, com ou sem login.
+ *  - `offline`: a API está configurada, mas não respondeu. O site cai para a demonstração.
+ */
+export type SessionStatus = 'demo' | 'checking' | 'anonymous' | 'authenticated' | 'offline';
+
+interface SessionState {
+  status: SessionStatus;
+  user: ApiMe | null;
+  /** Descobre o modo e quem está logado. Seguro chamar várias vezes. */
+  init: (force?: boolean) => Promise<void>;
+  login: (email: string, password: string) => Promise<ApiMe>;
+  register: (name: string, email: string, password: string) => Promise<ApiMe>;
+  logout: () => Promise<void>;
+}
+
+const initialStatus = (): SessionStatus => (isApiConfigured() ? 'checking' : 'demo');
+
+let inflight: Promise<void> | null = null;
+
+async function fetchMe(): Promise<ApiMe> {
+  return apiFetch<ApiMe>('/api/v1/me');
+}
+
+export const useSession = create<SessionState>()((set, get) => ({
+  status: initialStatus(),
+  user: null,
+
+  init: (force = false) => {
+    if (!isApiConfigured()) {
+      set({ status: 'demo', user: null });
+      return Promise.resolve();
+    }
+    const { status } = get();
+    if (!force && (status === 'authenticated' || status === 'anonymous')) return Promise.resolve();
+    if (inflight) return inflight;
+    set({ status: 'checking' });
+    inflight = (async () => {
+      try {
+        set({ status: 'authenticated', user: await fetchMe() });
+      } catch (error) {
+        if (error instanceof ApiError && (error.status === 401 || error.status === 403)) set({ status: 'anonymous', user: null });
+        else set({ status: 'offline', user: null });
+      } finally {
+        inflight = null;
+      }
+    })();
+    return inflight;
+  },
+
+  login: async (email, password) => {
+    try {
+      await apiFetch('/api/auth/sign-in/email', { method: 'POST', body: { email: email.trim(), password } });
+      const user = await fetchMe();
+      set({ status: 'authenticated', user });
+      return user;
+    } catch (error) {
+      if (error instanceof ApiUnavailableError) set({ status: 'offline', user: null });
+      throw error;
+    }
+  },
+
+  register: async (name, email, password) => {
+    try {
+      await apiFetch('/api/auth/sign-up/email', { method: 'POST', body: { name: name.trim(), email: email.trim(), password } });
+      const user = await fetchMe();
+      set({ status: 'authenticated', user });
+      return user;
+    } catch (error) {
+      if (error instanceof ApiUnavailableError) set({ status: 'offline', user: null });
+      throw error;
+    }
+  },
+
+  logout: async () => {
+    try {
+      await apiFetch('/api/auth/sign-out', { method: 'POST', body: {} });
+    } catch {
+      /* sem API ou já deslogado: o resultado para a pessoa é o mesmo */
+    }
+    set({ status: isApiConfigured() ? 'anonymous' : 'demo', user: null });
+  },
+}));
+
+/** A API está ligada e respondendo? Se não, tudo continua nos dados de demonstração. */
+export const isLiveMode = (status: SessionStatus): boolean => status === 'anonymous' || status === 'authenticated';
