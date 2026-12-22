@@ -58,9 +58,9 @@ Legenda: `[ ]` a fazer · `[x]` feito · `[c]` depende do cliente (não começar
 
 ## Fase 6: backup e restauração
 
-- [ ] 6.1 `backup`: usa `pg_dump` quando existe, senão instantâneo lógico JSON compactado; manifesto com versão do esquema, contagens e checksum; pasta `server/backups/` fora do Git. (30 min)
-- [ ] 6.2 `restore`: valida o manifesto, faz cópia de segurança antes, restaura em transação e confere as contagens. Teste automático "backup, apagar, restaurar, comparar". (30 min)
-- [ ] 6.3 Rotina diária oculta (Agendador de Tarefas do Windows e `cron` na VPS) com retenção (7 diários, 4 semanais); API de administração `/api/v1/admin/backups` (listar, criar, restaurar). (25 min)
+- [x] 6.1 `backup`: usa `pg_dump` quando existe, senão instantâneo lógico JSON compactado; manifesto com versão do esquema, contagens e checksum; pasta `server/backups/` fora do Git. (30 min)
+- [x] 6.2 `restore`: valida o manifesto, faz cópia de segurança antes, restaura em transação e confere as contagens. Teste automático "backup, apagar, restaurar, comparar". (30 min)
+- [x] 6.3 Rotina diária oculta (Agendador de Tarefas do Windows e `cron` na VPS) com retenção (7 diários, 4 semanais); API de administração `/api/v1/admin/backups` (listar, criar, restaurar). (25 min)
 
 ## Fase 7: CLI `gplus`
 

@@ -173,3 +173,18 @@ Material interno (só no PC, em `docs/`): `REGRAS-E-PREMISSAS.md`, `PENDENCIAS-P
 - **Auditoria Impeccable (22/12, segunda rodada):** 122 achados caíram para 42. O ouro do claro agora é `#836216` (4,5:1). Exceções do ticket e do EM BREVE ficam em `.impeccable/config.json`. Escaneamento por URL continua listando os kickers aprovados e essas exceções. Texto com `text-wrap: pretty`/`balance` em `theme.css`.
 - **Impeccable à risca (22/12):** o usuário mandou seguir a skill ao pé da letra. 0 achados em 61 telas (computador) e 25 (celular). Cinza secundário é o token `--ink-muted-2` em `theme.css`. Não reintroduzir kickers acima de títulos, gradiente no texto, listras decorativas nem brilho dourado. Ver DESIGN.md.
 - **Estado enviado (22/12):** tudo do dia está na `main` do GitHub (último commit de código `0537ccb`), com CI e Deploy verdes. O site publicado já mostra o perfil do arquiteto novo, a aba Sobre e os tickets lisos.
+
+## Stack backend em server/ (22/12/2026, só local)
+
+- **O que é:** app Next.js 16 + Prisma 7 + PostgreSQL 17 + Better Auth, em server/ (projeto independente, package.json próprio). O site Vite da raiz e o GitHub Pages não dependem dele e não mudaram. Nada disso foi enviado ao GitHub (regra desta execução, até o usuário mandar).
+- **Plano e estado:** docs/PLANO-STACK.md (checklist por pedaços de 30 min). Decisões: dados em "coleções" JSON por tipo (Record) até o cliente fechar as regras; tabelas tipadas só para login, chaves, auditoria e backups; uma única função de autorização (server/src/lib/policy.ts, matriz em collections.ts).
+- **Como rodar (PC, sem Docker):** cd server, 
+pm install, copiar .env.example para .env, 
+pm run setup (sobe o PostgreSQL embutido na porta 5433, migra e semeia), 
+pm run dev (porta 3100, docs em /docs). 
+pm run db:reset recria tudo. Testes: 
+pm test (banco descartável gplus_test).
+- **Contas de demonstração (só locais):** cliente, rquiteto, lojista (loja bontempo), parceiro, colaborador e dmin, todas @gplus.local; a senha está em server/src/lib/seed.ts (DEMO_PASSWORD). Nunca usar em produção; o seed é bloqueado com NODE_ENV=production.
+- **Acesso por API, CLI e IA:** chave gplus_... por pessoa (criada pela sessão do site em POST /api/v1/keys), enviada em Authorization: Bearer. A chave herda o perfil do dono e pode ter escopos (projects:read, *:read). Contrato em /api/v1/openapi.json.
+- **Backup:** server/src/lib/backup.ts; restaurar exige a frase de confirmação e faz cópia de segurança antes. Pasta server/backups/ fica fora do Git.
+- **Limites conhecidos:** conversas e mensagens têm um dono só (chat de verdade é a fase 11.4); o limite de requisições é em memória (uma réplica); o Compose/Dockerfile não foram testados por falta de Docker neste PC.

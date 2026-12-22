@@ -20,7 +20,7 @@ Atualizado em 22/12/2026, conferido no código. Usar este arquivo para ir marcan
 | Publicação do site | ✅ CI e Deploy verdes |
 | Técnico | ✅ shadcn/ui, React Hook Form + Zod e auditoria de acessibilidade (inclui `/orcamento` e `/validar-cupom`) fechados em 19/12 |
 | Código antigo | ✅ limpeza de 19/12: arquivos, cópias e CSS do protótipo sem uso removidos (ver CHANGELOG) |
-| Produção (backend, login, banco etc.) | [ ] não começou |
+| Stack com banco, API, CLI e IA (local, `server/`) | ✔️ em andamento desde 22/12: ver o bloco "Stack backend" no fim deste arquivo e `docs/PLANO-STACK.md` |
 | Cliente | ⏳ 15 itens aguardando resposta |
 
 ---
@@ -334,3 +334,19 @@ Passagem para outra conta: ver `HANDOFF.md`.
 - [x] Auditoria Impeccable 2 (22/12): 122 achados no início (14 telas no computador), 42 no fim. Contraste do ouro no modo claro, textos de 11px, aviso de cupom, viúvas, títulos balanceados, cartão dentro de cartão e bordas grossas corrigidos. Sobram só kickers aprovados (20) e os numerais dourados, listras e brilho do ticket/home (22), registrados como exceção
 - [x] Impeccable à risca (22/12): rótulos pequenos acima dos títulos removidos em todas as telas, ticket e EM BREVE lisos, sem brilhos, cinza de texto com contraste, fontes mínimas de 11px, sem cartão dentro de cartão. Varredura final: 0 achados em 61 telas no computador e 0 em 25 no celular
 - [x] Enviado ao GitHub em 22/12 (commit `0537ccb`): perfil do arquiteto, aba Sobre, tickets, painéis e a Impeccable à risca. CI e Deploy verdes
+
+## Stack backend (22/12/2026, só local, nada enviado ao GitHub)
+
+Plano completo e estado de cada pedaço: [docs/PLANO-STACK.md](docs/PLANO-STACK.md). O site (Vite + GitHub Pages) não mudou; a nova pasta server/ é um app Next.js com API, login, banco PostgreSQL e backup.
+
+- [✅] Fase 1: projeto server/, PostgreSQL local sem Docker (
+pm run db:start), Prisma, Compose e Dockerfile (Compose ainda não testado: sem Docker neste PC)
+- [✅] Fase 2: seed dos dados de demonstração como coleções e 6 contas de demonstração (uma por perfil)
+- [✅] Fase 3: login (Better Auth), chaves de acesso gplus_... por pessoa, limites e erros padronizados
+- [✅] Fase 4: permissões por perfil (can() única), testes de isolamento e auditoria
+- [✅] Fase 5: API REST com "Ver mais" de 18, envio em lote, OpenAPI 3.1 e /docs
+- [✅] Fase 6: backup (JSON ou pg_dump) com manifesto e checksum, restauração com confirmação e cópia de segurança, retenção, API de administração
+- [ ] Fases 7 e 8: CLI gplus, servidor MCP e guia para ChatGPT, Codex e Claude
+- [ ] Fase 9: site lendo e gravando no banco (painéis e páginas públicas)
+- [ ] Fase 10: testes de navegador por perfil, revisão de segurança e documentação final
+- [ ] Depois, a pedido: VPS, e-mail, upload de imagens, chat em tempo real, Google/2FA, WhatsApp, pagamentos
