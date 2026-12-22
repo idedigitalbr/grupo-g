@@ -120,7 +120,7 @@ html[data-theme='dark'] .gdv {
 .gdv-p-bullets { display: grid; gap: 8px; }
 .gdv-p-bullets li { display: flex; gap: 8px; align-items: center; font-weight: 600; }
 .gdv-p-bullets svg { width: 16px; height: 16px; color: var(--gdv-accent); }
-.gdv-p-price { padding: 12px 16px; border: 1px dashed var(--gdv-line); border-radius: 12px; background: var(--gdv-soft); font-size: 13px; color: var(--gdv-muted); }
+.gdv-p-price { padding: 14px 16px; line-height: 1.5; border: 1px dashed var(--gdv-line); border-radius: 12px; background: var(--gdv-soft); font-size: 13px; color: var(--gdv-muted); }
 .gdv-p-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
 .gdv-p-tabs { position: sticky; top: 0; z-index: 2; display: flex; width: 100%; gap: 0; padding: 0; overflow-x: auto; border: 1px solid var(--gdv-line); border-radius: 16px; background: var(--gdv-card); scrollbar-width: none; }
@@ -241,3 +241,5 @@ html[data-theme='dark'] .gdv {
   .gdv-g-grid[data-count='3'] button:not(:first-child), .gdv-g-grid[data-count='4'] button:last-child { grid-column: span 2; }
   .gdv-g-grid[data-count='3'] button:not(:first-child) { grid-row: span 1; }
 }
+
+html body .gdv-p-info .gdv-p-price { padding: 14px 16px; }

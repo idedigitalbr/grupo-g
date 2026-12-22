@@ -332,3 +332,4 @@ Passagem para outra conta: ver `HANDOFF.md`.
 - [x] Perfil do arquiteto: redes sociais no Sobre o profissional, Especialidades à esquerda sem vazio, nota demonstrativa removida (22/12)
 - [x] Foto do Sofá modular linho trocada para a `photo-13.webp`, que mostra um sofá de verdade (22/12)
 - [x] Auditoria Impeccable 2 (22/12): 122 achados no início (14 telas no computador), 42 no fim. Contraste do ouro no modo claro, textos de 11px, aviso de cupom, viúvas, títulos balanceados, cartão dentro de cartão e bordas grossas corrigidos. Sobram só kickers aprovados (20) e os numerais dourados, listras e brilho do ticket/home (22), registrados como exceção
+- [x] Impeccable à risca (22/12): rótulos pequenos acima dos títulos removidos em todas as telas, ticket e EM BREVE lisos, sem brilhos, cinza de texto com contraste, fontes mínimas de 11px, sem cartão dentro de cartão. Varredura final: 0 achados em 61 telas no computador e 0 em 25 no celular

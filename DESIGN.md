@@ -108,3 +108,18 @@ Padrões em `src/pages/interactions.css`: o anel de foco da busca fica no campo 
 - Sem cartão dentro de cartão: o convite "É arquiteto(a) do G+?" dentro do filtro é um bloco aberto com uma linha de separação. Sem bordas grossas de acento em cartões arredondados.
 - Ticket Gold: o preto com textura fica no próprio bloco preto e o creme é cor sólida na face (mesma aparência). Exceções registradas em .impeccable/config.json: numerais dourados metálicos (gradiente no texto), listras finas do bloco preto e o brilho âmbar do "EM BREVE" da home. Escaneamentos de página (URL) não leem essas exceções e continuam listando esses itens.
 - Mantidos por decisão do usuário: rótulos dourados pequenos acima dos títulos (kickers) e as animações aprovadas.
+
+## Impeccable à risca (22/12, terceira rodada)
+
+Decisão do usuário: seguir a Impeccable ao pé da letra em todas as telas. Resultado: 0 achados em 61 telas no computador e 0 em 25 no celular (antes: 122 nas 14 telas da primeira auditoria e mais de 500 ao incluir painéis).
+
+- **Sem rótulos pequenos acima de títulos** (kickers): removidos de páginas públicas, perfil, loja, detalhes e painéis. O cargo do arquiteto passou para baixo do nome; a categoria do produto, para baixo do título.
+- **Ticket Gold:** numerais em dourado liso #F2CD58, bloco preto liso #14110C, sem listras, sem brilho. Face creme em cor sólida.
+- **EM BREVE da home:** texto liso com sombra escura de profundidade, sem brilho âmbar e sem animação de respiração.
+- **Sem glow:** botões primários, item ativo do menu e logo usam sombra neutra com deslocamento, nunca halo dourado.
+- **Cinza de texto secundário:** token --ink-muted-2 (#6A6359 no claro, #A89F90 no escuro), 4,5:1. Placeholders usam o mesmo token.
+- **Tamanho mínimo de 11px** em todo texto funcional e 12px em parágrafos de apoio.
+- **Sem cartão dentro de cartão:** itens internos (regras de benefício, notas, colunas de kanban, missões, prêmios) viram blocos abertos com linha de separação.
+- **Títulos:** 	ext-wrap: balance; parágrafos 	ext-wrap: pretty; os painéis têm um h2 oculto logo após o h1, sem pulo de nível.
+- **Conexão (G+ Connect):** destaques no alto em duas colunas e agenda em 3 colunas, sem coluna gigante ao lado de uma curta.
+- Mantidas por decisão do usuário (animações): o hover dourado dos cards (borda girando, brilho e zoom do ícone) e a chegada do topo do perfil.
