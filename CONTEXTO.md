@@ -20,6 +20,7 @@ Ler nesta ordem: este arquivo, `CHECKLIST.md`, `DESIGN.md`, `ARCHITECTURE.md`.
 - Repositório local: `D:\.GITHUB\grupo-g` (Windows).
 - Remoto: https://github.com/idedigitalbr/grupo-g (branch `main`, repositório **público**).
 - Site: https://idedigitalbr.github.io/grupo-g/ (publica sozinho a cada push na `main`, se os testes passarem).
+- **Animações aprovadas pelo usuário (22/12):** hover dourado dos cards, zoom do ícone e a chegada do topo do perfil. Não alterar sem pedido.
 - **Combinado em 22/12:** trabalhar só em localhost, sem enviar nada ao GitHub até o cliente pedir (os commits ficam locais).
 - **Aba Sobre (22/12):** `StoreAbout.tsx` é um componente único da loja e do perfil do arquiteto (`owner="profissional"`). Tem 3 cards (Missão, Visão e Valores) numa grade por container query, o carrossel de avaliações fica só ali (não vai para a Vitrine) e não há botão verde de orçamento (o pedido é o "Solicitar orçamento" da sidebar).
 - **Skill de design padrão:** Impeccable (detalhes na seção "Impeccable" do DESIGN.md). Hoje só o detector (impeccable detect) está em uso; as skills não foram instaladas por exigirem download.
