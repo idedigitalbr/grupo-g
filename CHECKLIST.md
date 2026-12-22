@@ -346,7 +346,7 @@ pm run db:start), Prisma, Compose e Dockerfile (Compose ainda não testado: sem 
 - [✅] Fase 4: permissões por perfil (can() única), testes de isolamento e auditoria
 - [✅] Fase 5: API REST com "Ver mais" de 18, envio em lote, OpenAPI 3.1 e /docs
 - [✅] Fase 6: backup (JSON ou pg_dump) com manifesto e checksum, restauração com confirmação e cópia de segurança, retenção, API de administração
-- [ ] Fases 7 e 8: CLI gplus, servidor MCP e guia para ChatGPT, Codex e Claude
+- [✅] Fases 7 e 8: CLI `gplus` (inclui `users set`), servidor MCP e guia para ChatGPT, Codex e Claude (`docs/IA-E-API.md`, `/llms.txt`)
 - [✅] Fase 9: site lendo e gravando no banco (painéis e páginas públicas)
 - [ ] Fase 10: testes de navegador por perfil, revisão de segurança e documentação final
 - [ ] Depois, a pedido: VPS, e-mail, upload de imagens, chat em tempo real, Google/2FA, WhatsApp, pagamentos
