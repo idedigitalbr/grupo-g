@@ -46,7 +46,7 @@ describe('OpenAPI', () => {
     for (const file of routeFiles(base)) {
       const rel = file.slice(base.length + 1).replace(/[\\/]route\.ts$/, '').replace(/\\/g, '/');
       if (rel === 'openapi.json') continue;
-      const p = `/api/v1/${rel}`.replace('[collection]', '{collection}').replace('[id]', '{id}');
+      const p = `/api/v1/${rel}`.replace('[collection]', '{collection}').replace('[id]', '{id}').replace('[action]', '{action}');
       expect(documented, `rota sem documentação: ${p}`).toContain(p);
     }
   });

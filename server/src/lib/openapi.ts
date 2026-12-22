@@ -53,7 +53,7 @@ export function buildOpenApi(baseUrl = process.env.BETTER_AUTH_URL ?? 'http://lo
     },
     servers: [{ url: baseUrl }],
     security: [{ bearerAuth: [] }],
-    tags: [{ name: 'Conta' }, { name: 'Dados' }, { name: 'Chaves' }, { name: 'Site' }],
+    tags: [{ name: 'Conta' }, { name: 'Dados' }, { name: 'Chaves' }, { name: 'Site' }, { name: 'Administração' }],
     paths: {
       '/api/v1/me': {
         get: { tags: ['Conta'], operationId: 'whoAmI', summary: 'Quem sou eu e o que meu perfil pode fazer', responses: { '200': ok(ref('Me')), '401': errorResponses['401'] } },
@@ -84,6 +84,41 @@ export function buildOpenApi(baseUrl = process.env.BETTER_AUTH_URL ?? 'http://lo
         patch: { tags: ['Dados'], operationId: 'updateRecord', summary: 'Alterar só os campos enviados', requestBody: bodyRecord, responses: { '200': ok(ref('Record')), ...errorResponses } },
         put: { tags: ['Dados'], operationId: 'replaceRecord', summary: 'Substituir o registro inteiro', requestBody: bodyRecord, responses: { '200': ok(ref('Record')), ...errorResponses } },
         delete: { tags: ['Dados'], operationId: 'deleteRecord', summary: 'Apagar registro', responses: { '200': ok({ type: 'object', properties: { deleted: { type: 'boolean' }, id: { type: 'string' } } }), ...errorResponses } },
+      },
+      '/api/v1/{collection}/{id}/{action}': {
+        parameters: [
+          { name: 'collection', in: 'path', required: true, schema: { type: 'string', enum: ['stores', 'professionals', 'notifications'] }, description: '`stores` + `catalog`, `professionals` + `portfolio` ou `notifications` + `read`.' },
+          idParam,
+          { name: 'action', in: 'path', required: true, schema: { type: 'string', enum: ['catalog', 'portfolio', 'read'] } },
+        ],
+        get: { tags: ['Dados'], operationId: 'domainRead', summary: 'Vitrine da loja (catalog) ou portfólio do profissional (portfolio)', security: [{ bearerAuth: [] }, {}], parameters: [{ name: 'limit', in: 'query', schema: { type: 'integer' } }, { name: 'after', in: 'query', schema: { type: 'integer' } }], responses: { '200': ok({ type: 'object', additionalProperties: true }), '404': errorResponses['404'] } },
+        post: { tags: ['Dados'], operationId: 'markNotificationRead', summary: 'Marcar notificação própria como lida (`notifications/{id}/read`)', responses: { '200': ok(ref('Record')), ...errorResponses } },
+      },
+      '/api/v1/admin/audit': {
+        get: {
+          tags: ['Administração'], operationId: 'adminAudit', summary: 'Trilha de auditoria (só administração)',
+          parameters: [
+            { name: 'limit', in: 'query', schema: { type: 'integer' } },
+            { name: 'after', in: 'query', description: '`nextCursor` da página anterior.', schema: { type: 'string' } },
+            { name: 'action', in: 'query', schema: { type: 'string' } },
+            { name: 'via', in: 'query', schema: { type: 'string', enum: ['site', 'api', 'cli', 'mcp', 'sistema'] } },
+            { name: 'collection', in: 'query', schema: { type: 'string' } },
+            { name: 'actorId', in: 'query', schema: { type: 'string' } },
+          ],
+          responses: { '200': ok({ type: 'object', properties: { items: { type: 'array', items: { type: 'object' } }, total: { type: 'integer' }, nextCursor: { type: ['string', 'null'] }, pageSize: { type: 'integer' } } }), '401': errorResponses['401'], '403': errorResponses['403'] },
+        },
+      },
+      '/api/v1/admin/users': {
+        get: {
+          tags: ['Administração'], operationId: 'adminUsers', summary: 'Contas cadastradas, sem senha (só administração)',
+          parameters: [
+            { name: 'limit', in: 'query', schema: { type: 'integer' } },
+            { name: 'after', in: 'query', schema: { type: 'string' } },
+            { name: 'role', in: 'query', schema: { type: 'string', enum: [...ROLES] } },
+            { name: 'status', in: 'query', schema: { type: 'string' } },
+          ],
+          responses: { '200': ok({ type: 'object', properties: { items: { type: 'array', items: { type: 'object' } }, total: { type: 'integer' }, nextCursor: { type: ['string', 'null'] }, pageSize: { type: 'integer' } } }), '401': errorResponses['401'], '403': errorResponses['403'] },
+        },
       },
       '/api/v1/dashboard': {
         get: { tags: ['Conta'], operationId: 'dashboard', summary: 'Resumo do painel do meu perfil', responses: { '200': ok({ type: 'object', properties: { role: { type: 'string' }, counts: { type: 'object', additionalProperties: { type: 'integer' } }, unreadNotifications: { type: 'integer' } } }), '401': errorResponses['401'] } },
