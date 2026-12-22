@@ -60,6 +60,12 @@ function scheduleRetry() {
   retryTimer = setTimeout(() => { void flush(); }, Math.min(60_000, 2_000 * 2 ** retryStep));
 }
 
+/**
+ * Avisos que o painel cria só para mostrar na tela (ex.: "Projeto criado"): a API ainda não deixa a pessoa
+ * gravar notificações próprias. Ficam só no navegador, sem erro e sem recarregar os dados.
+ */
+const isSoftRefusal = (result: SyncResult) => result.collection === 'notifications' && result.status === 403;
+
 /** Envia a fila. Sai quando ela esvazia, quando a API cai (tenta de novo sozinha) ou quando a API recusa. */
 export function flush(): Promise<void> {
   if (flushing) return flushing;
@@ -75,7 +81,7 @@ export function flush(): Promise<void> {
           const key = opKey(op);
           if (queue.get(key) === op) queue.delete(key); // se mudou de novo durante o envio, a versão nova continua na fila
           const result = response.results?.[index];
-          if (result && !result.ok) { refused += 1; lastRefusal = result.message ?? lastRefusal; }
+          if (result && !result.ok && !isSoftRefusal(result)) { refused += 1; lastRefusal = result.message ?? lastRefusal; }
         });
         saveQueue();
         retryStep = 0;

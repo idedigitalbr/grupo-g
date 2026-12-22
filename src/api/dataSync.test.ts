@@ -18,7 +18,7 @@ beforeEach(() => {
   handler = (url, method, body) => {
     if (!url.endsWith('/api/v1/sync')) return json({});
     if (method === 'POST') return json({ results: body.ops.map((op: any) => ({ collection: op.collection, id: op.id, ok: true, status: 200 })), failed: 0 });
-    return json({ collections: { projects: [{ id: 'PRJ-A', name: 'Do banco', _meta: meta }] } });
+    return json({ collections: { projects: [{ id: 'PRJ-A', name: 'Do banco', _meta: meta }], notifications: [] } });
   };
   vi.stubEnv('VITE_API_URL', 'http://localhost:3105');
   vi.stubGlobal('fetch', vi.fn(async (input: URL, init?: RequestInit) => {
@@ -78,6 +78,37 @@ describe('sincronização com o banco', () => {
     await flush();
     expect(useSyncStatus.getState()).toMatchObject({ state: 'idle', pending: 0 });
     expect(localStorage.getItem('gplus-sync-queue-v1:u1')).toBeNull();
+  });
+
+  it('aviso local recusado com 403 não gera erro nem recarrega os dados', async () => {
+    startDataSync();
+    await hydrate({ fresh: true });
+    calls.length = 0;
+    handler = (_url, method, body) => (method === 'POST'
+      ? json({ results: body.ops.map((op: any) => ({ collection: op.collection, id: op.id, ok: false, status: 403, code: 'sem_permissao', message: 'x' })), failed: 1 })
+      : json({ collections: {} }));
+    const store = useDemoStore.getState();
+    store.data.notifications.unshift({ id: 'NT-1', title: 'Projeto criado', detail: '', date: 'Agora', read: false });
+    store.commit();
+    await flush();
+    expect(calls.map((call) => call.method)).toEqual(['POST']);
+    expect(useSyncStatus.getState()).toMatchObject({ state: 'idle', error: null });
+    expect(useDemoStore.getState().data.notifications[0].id).toBe('NT-1');
+  });
+
+  it('recusa de verdade (ex.: dado de outra pessoa) avisa e recarrega do banco', async () => {
+    startDataSync();
+    await hydrate({ fresh: true });
+    calls.length = 0;
+    handler = (_url, method, body) => (method === 'POST'
+      ? json({ results: body.ops.map((op: any) => ({ collection: op.collection, id: op.id, ok: false, status: 403, code: 'sem_permissao', message: 'Seu perfil não pode fazer isto.' })), failed: 1 })
+      : json({ collections: { projects: [{ id: 'PRJ-A', name: 'Do banco', _meta: meta }] } }));
+    const store = useDemoStore.getState();
+    store.data.projects[0].name = 'Mudança proibida';
+    store.commit();
+    await flush();
+    expect(calls.map((call) => call.method)).toEqual(['POST', 'GET']);
+    expect(useDemoStore.getState().data.projects[0].name).toBe('Do banco');
   });
 
   it('visitante sem login não envia nada', async () => {
