@@ -1,6 +1,8 @@
-/* Conteúdo completo da página de um serviço (modal grande da loja). Texto de demonstração: cada família de serviço
+﻿/* Conteúdo completo da página de um serviço (modal grande da loja). Texto de demonstração: cada família de serviço
    (projeto, consultoria, obra, reforma) tem o próprio passo a passo, o que está incluso, perguntas e referências,
    e os serviços mais pedidos ganham texto e prazo próprios. Sem preço: o valor sai sempre do orçamento da loja. */
+
+import { MORE_SERVICE_OVERRIDES, type ServiceOverride } from './serviceOverrides';
 
 export type ServiceFamily = 'projeto' | 'consultoria' | 'obra' | 'reforma';
 
@@ -207,7 +209,8 @@ const photoFor = (title: string, offset: number) => {
 };
 
 /* Texto e prazo próprios dos serviços mais pedidos; os demais usam o texto da família. */
-const OVERRIDES: Record<string, { lead: string; prazo: string; entregaveis: string; extras?: string[] }> = {
+const OVERRIDES: Record<string, ServiceOverride> = {
+  ...MORE_SERVICE_OVERRIDES,
   'Projeto Arquitetônico': {
     lead: 'Do terreno ou do imóvel existente ao projeto completo: estudo de implantação, plantas, cortes, fachadas e memorial, pensados para o seu jeito de viver e para caber no seu orçamento de referência.',
     prazo: '6 a 12 semanas', entregaveis: 'Pranchas e memorial',

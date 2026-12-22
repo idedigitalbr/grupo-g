@@ -1,5 +1,11 @@
 ﻿# Changelog
 
+## Rota do serviço no arquiteto e texto próprio dos serviços (22/12/2026)
+
+- Serviço do perfil do arquiteto com rota própria: `/profissionais/:nome/produtos/:servico` (link que pode ser copiado; ao fechar volta para a lista).
+- 26 serviços ganharam texto, prazo e entregáveis próprios (`src/content/serviceOverrides.ts`). Novo teste garante a cobertura.
+- Animações conferidas com movimento ligado.
+
 ## Auditoria de design e ajustes no perfil do arquiteto (22/12/2026)
 
 - Rodado o detector da Impeccable em 11 telas: 189 achados caíram para 78.

@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import PublicLayout from './PublicLayout';
 import { photoUrl, tips } from './TipsPage';
 import { assetUrl, useDemoData, type PortfolioRecord, type ProfessionalRecord, type StoreRecord } from './useDemoData';
@@ -139,7 +139,8 @@ function CtaBanner({ id }: { id: string }) {
 /* ---------- Página ---------- */
 
 export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
-  const { id = '', tab = 'vitrine' } = useParams();
+  const { id = '', tab = 'vitrine', item: itemParam } = useParams();
+  const navigate = useNavigate();
   const data = useDemoData(ready);
   const professional = data?.professionals.find((item) => item.id === id);
   const routeTab = tab === 'portfolio' ? 'projetos' : tab;
@@ -199,6 +200,11 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
     image: `assets/img/stitch/photo-${SERVICE_PHOTOS[index % SERVICE_PHOTOS.length]}.webp`,
   }));
   const serviceTypeOf = (item: ServiceItem) => item.category;
+  /* Rota própria do serviço: /profissionais/:nome/produtos/:servico abre a página completa do serviço (link que pode ser copiado) */
+  const routeService = itemParam ? services.find((item) => item.id === itemParam) : undefined;
+  const routeDetail: CardDetail | null = routeService
+    ? { image: assetUrl(routeService.image), eyebrow: routeService.category, title: routeService.title, text: routeService.description, kind: 'service' }
+    : null;
 
   /* Cupons */
   const ownCoupons = data.coupons.filter((item) => item.store === professional.id && item.status === 'Ativo');
@@ -349,7 +355,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
                           type="button"
                           className="gpa-svc-card"
                           aria-haspopup="dialog"
-                          onClick={() => setDetail({ image: assetUrl(item.image), eyebrow: item.category, title: item.title, text: item.description, kind: 'service' })}
+                          onClick={() => navigate(`/profissionais/${professional.id}/produtos/${item.id}`)}
                         >
                           <span className="gpa-svc-icon">{SERVICE_ICON[item.category] ?? <LayersIcon />}</span>
                           <span className="gpa-svc-copy">
@@ -447,7 +453,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
 
         <CtaBanner id={professional.id} />
       </main>
-      <StoreCardModal detail={detail} storeId={professional.id} selection={data.quoteSelection} onClose={() => setDetail(null)} contact={contact} owner="profissional" />
+      <StoreCardModal detail={detail ?? routeDetail} storeId={professional.id} selection={data.quoteSelection} onClose={() => { setDetail(null); if (itemParam) navigate(`/profissionais/${professional.id}/produtos`); }} contact={contact} owner="profissional" />
     </PublicLayout>
   );
 }
