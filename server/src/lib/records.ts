@@ -93,9 +93,14 @@ function ownership(actor: Actor, collection: string, key: string, data: Record<s
   return { ownerId: actor.id, storeSlug };
 }
 
+async function assertOwnerExists(ownerId: string | null | undefined): Promise<void> {
+  if (ownerId && !(await db.user.findUnique({ where: { id: ownerId }, select: { id: true } }))) throw badRequest('`_meta.ownerId` não é um usuário existente.');
+}
+
 export async function createRecord(actor: Actor, collection: string, body: unknown) {
   assertCollection(collection);
   const { key: given, data, meta } = parseBody(body);
+  if (actor.role === 'ADMIN') await assertOwnerExists(meta.ownerId);
   const key = given ?? newKey(collection);
   const own = ownership(actor, collection, key, data, meta);
   if (!can(actor, 'create', collection, { ownerId: own.ownerId, storeSlug: own.storeSlug })) throw forbidden();
@@ -115,6 +120,7 @@ export async function updateRecord(actor: Actor, collection: string, key: string
   if (!current || !can(actor, 'read', collection, current)) throw notFound();
   if (!can(actor, 'update', collection, current)) throw forbidden();
   const { data, meta } = parseBody(body);
+  if (actor.role === 'ADMIN') await assertOwnerExists(meta.ownerId);
   const base = (current.data && typeof current.data === 'object' && !Array.isArray(current.data) ? current.data : {}) as Record<string, unknown>;
   const next = mode === 'merge' ? { ...base, ...data } : data;
   const storeField = COLLECTIONS[collection].storeField;

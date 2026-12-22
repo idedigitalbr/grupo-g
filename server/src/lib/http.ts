@@ -1,5 +1,5 @@
 import { AuthError, resolveActor, type Actor } from '@/lib/actor';
-import { corsHeaders } from '@/lib/cors';
+import { allowedOrigins, corsHeaders } from '@/lib/cors';
 import { ApiError } from '@/lib/errors';
 import { rateLimit } from '@/lib/ratelimit';
 
@@ -25,6 +25,12 @@ export function route<P = Record<string, never>>(handler: Handler<P>, options: {
   return async (req: Request, ctx?: Ctx<P>): Promise<Response> => {
     try {
       const actor = await resolveActor(req);
+      /* Proteção contra CSRF: pedido que muda dados com sessão de cookie só vale vindo de uma origem autorizada. */
+      const origin = req.headers.get('origin');
+      const mutating = !['GET', 'HEAD', 'OPTIONS'].includes(req.method);
+      if (actor && !actor.keyId && mutating && origin && !allowedOrigins().includes(origin)) {
+        return json({ error: { code: 'origem_nao_autorizada', message: 'Origem não autorizada para esta sessão.' } }, { status: 403 }, req);
+      }
       const who = actor ? `u:${actor.keyId ?? actor.id}` : `ip:${clientIp(req)}`;
       const rl = rateLimit(who, actor ? LIMIT_PER_MINUTE.actor : LIMIT_PER_MINUTE.anonymous);
       if (!rl.ok) {
