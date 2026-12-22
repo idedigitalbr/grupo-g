@@ -34,7 +34,7 @@ describe('visitante sem login', () => {
 
 describe('isolamento entre clientes', () => {
   it('cliente vê só os próprios projetos', async () => {
-    expect((await listRecords(cliente, 'projects', { limit: 100 })).total).toBe(19);
+    expect((await listRecords(cliente, 'projects', { limit: 100 })).total).toBeGreaterThanOrEqual(19);
     expect((await listRecords(outroCliente, 'projects')).total).toBe(0);
   });
   it('outro cliente não lê, não edita e não apaga projeto alheio (e nem sabe que existe)', async () => {

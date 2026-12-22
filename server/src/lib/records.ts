@@ -46,7 +46,11 @@ export async function listRecords(actor: Actor | null, collection: string, opts:
   if (!filter) throw actor ? forbidden() : new ApiError(401, 'nao_autenticado', 'Entre com sua conta ou envie uma chave de acesso.');
   const limit = Math.min(Math.max(opts.limit ?? PAGE_SIZE, 1), MAX_PAGE_SIZE);
   const and: Prisma.RecordWhereInput[] = [filter, { collection, deletedAt: null }];
-  if (opts.q) and.push({ data: { string_contains: opts.q, mode: 'insensitive' } as never });
+  if (opts.q) {
+    const like = `%${opts.q.slice(0, 100).replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
+    const hits = await db.$queryRaw<{ id: string }[]>`select id from record where collection = ${collection} and "deletedAt" is null and data::text ilike ${like}`;
+    and.push({ id: { in: hits.map((h) => h.id) } });
+  }
   for (const [field, value] of Object.entries(opts.where ?? {})) {
     if (/^[\w]+$/.test(field)) and.push({ data: { path: [field], equals: value } });
   }
