@@ -4,7 +4,12 @@
   "private": true,
   "type": "module",
   "description": "API, login, banco e CLI do Grupo G+",
+  "bin": {
+    "gplus": "cli/bin/gplus.mjs"
+  },
   "scripts": {
+    "gplus": "node cli/bin/gplus.mjs",
+    "gplus:mcp": "node cli/bin/gplus.mjs mcp",
     "postinstall": "prisma generate",
     "dev": "next dev -p 3100",
     "build": "next build",
