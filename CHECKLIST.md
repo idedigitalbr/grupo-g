@@ -1,4 +1,4 @@
-﻿# GRUPO G+ | CHECKLIST DO PROJETO
+# GRUPO G+ | CHECKLIST DO PROJETO
 
 Atualizado em 22/12/2026, conferido no código. Usar este arquivo para ir marcando o avanço. Para continuar o trabalho, ler antes o [CONTEXTO.md](CONTEXTO.md).
 
@@ -313,7 +313,7 @@ Passagem para outra conta: ver `HANDOFF.md`.
 - [x] Auditoria com a Impeccable (22/12): `impeccable detect` em 11 telas (perfil do arquiteto e abas, loja, diretórios). 189 achados no início, 78 depois das correções. Restam: kickers acima de título (19, mantidos por decisão do padrão), contraste em tickets de cupom e rótulos (16), gradiente dourado no texto dos tickets (10), textos de 10px ou menos em poucos pontos
 - [x] Aba Vitrine do arquiteto: "Especialidades" com maiúscula, no padrão de título de seção (38/42/600, rótulo dourado e linha dourada), tiles com texto de 11px
 - [x] Cards de especialidade e de serviço do arquiteto com o mesmo hover dos cards do diretório (borda dourada girando, brilho, zoom no ícone); respeita "reduzir movimento"
-- [x] "Conheça mais": tirado o "Ver mais" do alto, mais espaço depois de "Ver todos os projetos", botão "Saber mais sobre nós" embaixo do vídeo (leva à aba Sobre)
+- [x] "Conheça mais": tirado o "Ver mais" do alto, mais espaço depois de "Ver todos os projetos", botão "Sobre nós" embaixo do vídeo (leva à aba Sobre; texto trocado em 22/12)
 - [x] Texto mínimo de 11px nos chips de arquiteto, tags de loja, nota de filtro e tag do ticket de cupom
 - [x] Skills da Impeccable instaladas só neste projeto (22/12, com o 'sim' do usuário), sem hooks: `.claude/skills/impeccable` e `.claude/agents`. Auditoria rodada com o detector em 14 telas, desktop e celular; textos abaixo de 11px zerados no perfil do arquiteto
 - [x] Decisões (via coordenador, 22/12): manter os rótulos dourados acima dos títulos e não mexer na aparência aprovada dos tickets de cupom
@@ -328,3 +328,6 @@ Passagem para outra conta: ver `HANDOFF.md`.
 - [ ] **Nada disto foi enviado ao GitHub.** Combinado em 22/12: trabalhar só em localhost; o push só quando o cliente mandar
 - [x] Decidido em 22/12 pelo usuário: as faixas "Vamos conversar sobre o seu projeto?" (arquiteto) e "Precisa de ajuda para o seu projeto?" (loja) **ficam**. Não mexer nelas
 - [⏳] Os 15 itens do cliente da seção 4 continuam aguardando resposta
+- [x] Cards Missão, Visão e Valores minimalistas e centralizados, com fotos do tema (22/12)
+- [x] Perfil do arquiteto: redes sociais no Sobre o profissional, Especialidades à esquerda sem vazio, nota demonstrativa removida (22/12)
+- [x] Foto do Sofá modular linho trocada para a `photo-13.webp`, que mostra um sofá de verdade (22/12)

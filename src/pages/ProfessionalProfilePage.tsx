@@ -11,6 +11,7 @@ import ProfessionalCard from '../components/ProfessionalCard';
 import { StoreTour } from './StoreVitrine';
 import StoreServices, { ServiceChips, type ServiceItem } from './StoreServices';
 import StoreAbout from './StoreAbout';
+import { rowSpans } from '../lib/rowSpans';
 import StoreCardModal, { type CardDetail } from './StoreCardModal';
 import './store-profile.css';
 import './professional-profile.css';
@@ -31,6 +32,31 @@ const SofaIcon = () => <Ico><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3" /
 const HardHatIcon = () => <Ico><path d="M4 16a8 8 0 0 1 16 0" /><path d="M2 16h20v3H2z" /><path d="M9 9V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3" /></Ico>;
 const BulbIcon = () => <Ico><path d="M9 18h6" /><path d="M10 21h4" /><path d="M12 3a6 6 0 0 0-3.8 10.6c.7.6 1.1 1.5 1.1 2.4h5.4c0-.9.4-1.8 1.1-2.4A6 6 0 0 0 12 3Z" /></Ico>;
 const LayersIcon = () => <Ico><path d="m12 3 9 5-9 5-9-5z" /><path d="m3 13 9 5 9-5" /><path d="m3 17 9 5 9-5" /></Ico>;
+
+/* Redes e contato do profissional (dados de exemplo: levam à página inicial de cada rede) */
+const SOCIALS = [
+  { key: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/', icon: <Ico><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" /></Ico> },
+  { key: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/', icon: <Ico><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 11v5M8 8v.01M12 16v-5M12 13c0-1.7 1.3-2 2.5-2S17 11.8 17 13.5V16" /></Ico> },
+  { key: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/', icon: <Ico><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H6.5v3H9v9h3v-9h2.5l.5-3H12V6.5c0-.3.2-.5.5-.5H15z" /></Ico> },
+  { key: 'whatsapp', label: 'WhatsApp', href: 'https://www.whatsapp.com/', icon: <Ico><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z" /><path d="M9.2 9c.4 2.6 2.4 4.6 5 5.2l1-1.3-1.9-1-.8.6a3.4 3.4 0 0 1-1.7-1.7l.6-.8-1-1.9z" /></Ico> },
+  { key: 'site', label: 'Site', href: 'https://www.google.com/', icon: <Ico><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></Ico> },
+] as const;
+
+function ProfessionalSocials({ name }: { name: string }) {
+  return (
+    <ul className="gpa-socials" aria-label={`Redes e contato de ${name} (exemplo)`}>
+      {SOCIALS.map((social) => (
+        <li key={social.key}>
+          <Button asChild variant="bare" className="gpa-social">
+            <a href={social.href} target="_blank" rel="noopener noreferrer" aria-label={`${social.label} de ${name} (exemplo)`} title={social.label}>
+              {social.icon}
+            </a>
+          </Button>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 /* ---------- Dados da página ---------- */
 
@@ -219,7 +245,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
     instagram: 'A confirmar',
     img: professional.img,
     city: professional.place,
-    status: 'Perfil demonstrativo',
+    status: 'Ativo no G+',
     description: professional.description,
     score: professional.score,
   };
@@ -257,15 +283,15 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
                   <span className="gpa-kicker">APRESENTAÇÃO</span>
                   <h2 className="gpa-h2" id="gpa-about-title">Sobre o profissional</h2>
                   <p className="gpa-about-text">{professional.description}</p>
-                  <p className="gpa-about-note">Perfil demonstrativo · informações sujeitas à validação do G+.</p>
+                  <ProfessionalSocials name={professional.name} />
                 </div>
                 <span className="gpa-about-divider" aria-hidden="true" />
                 <div className="gpa-services">
                   <span className="gpa-kicker">SERVIÇOS</span>
                   <h3 className="gpa-services-title">Especialidades</h3>
                   <ul className="gpa-services-grid">
-                    {SERVICE_ROWS.map((tile) => (
-                      <li className="gpa-service-tile" key={tile.label}>
+                    {SERVICE_ROWS.map((tile, index) => (
+                      <li className="gpa-service-tile" key={tile.label} style={{ gridColumn: `span ${rowSpans(SERVICE_ROWS.length)[index]}` }}>
                         <span className="gpa-service-icon">{tile.icon}</span>
                         <span>{tile.label}</span>
                       </li>
@@ -308,7 +334,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
                 </header>
                 <StoreTour text={{ first: 'Tour pelo', second: 'nosso escritório', dialog: 'Tour pelo escritório', label: `Tour em vídeo pelo escritório de ${professional.name}` }} />
                 <div className="gpa-projects-more">
-                  <a className="gpa-pill-outline" href={`${home}/sobre`}>Saber mais sobre nós <ArrowRightIcon /></a>
+                  <a className="gpa-pill-outline" href={`${home}/sobre`}>Sobre nós <ArrowRightIcon /></a>
                 </div>
               </section>
             </div>

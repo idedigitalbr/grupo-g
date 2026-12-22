@@ -1,4 +1,4 @@
-﻿/* Perfil do profissional (arquiteto) — vitrine editorial escura no visual
+/* Perfil do profissional (arquiteto) — vitrine editorial escura no visual
    do print de referência: hero cinematográfico,abas, apresentação, projetos e CTA. */
 
 @font-face {
@@ -313,17 +313,50 @@
 
 .gpa-about-text {
   max-width: 500px;
-  margin-top: 13px;
+  margin-top: 14px;
   color: #DDD7CD;
-  font-size: 13.5px;
-  line-height: 1.55;
+  font-size: 16.5px;
+  line-height: 1.7;
 }
 
-.gpa-about-note {
-  margin-top: 8px;
-  color: #857D70;
-  font-size: 12px;
-  line-height: 1.45;
+/* Redes e contato: ícones em botões redondos de 44px, logo abaixo da apresentação (preenchem a altura da coluna) */
+.gpa-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gpa-social {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(229, 184, 66, .4);
+  border-radius: 9999px;
+  background: #17130F;
+  color: var(--gpa-gold);
+  transition: background-color .2s ease, color .2s ease, transform .2s ease, border-color .2s ease;
+}
+
+.gpa-social svg {
+  width: 20px;
+  height: 20px;
+}
+
+.gpa-social:hover,
+.gpa-social:focus-visible {
+  background: var(--gpa-gold);
+  border-color: var(--gpa-gold);
+  color: #0E0D0B;
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gpa-social { transition: none; }
+  .gpa-social:hover, .gpa-social:focus-visible { transform: none; }
 }
 
 .gpa-about-divider {
@@ -338,7 +371,7 @@
 }
 
 .gpa-services {
-  text-align: center;
+  text-align: left;
 }
 
 /* Título no padrão de seção do projeto: 38px / 42px / 600, rótulo dourado e linha dourada curta */
@@ -357,14 +390,14 @@
   display: block;
   width: 58px;
   height: 4px;
-  margin: 12px auto 0;
+  margin: 12px 0 0;
   border-radius: 3px;
   background: var(--gpa-gold);
 }
 
 .gpa-services-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 10px 12px;
   margin-top: 20px;
 }

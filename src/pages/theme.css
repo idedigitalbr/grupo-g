@@ -149,6 +149,19 @@ html[data-theme='light'] .gpa-service-tile {
   color: #141210;
 }
 
+html[data-theme='light'] .gpa-social {
+  background: #FFFFFF;
+  border-color: rgba(138, 100, 20, 0.45);
+  color: #8A6414;
+}
+
+html[data-theme='light'] .gpa-social:hover,
+html[data-theme='light'] .gpa-social:focus-visible {
+  background: #8A6414;
+  border-color: #8A6414;
+  color: #FFFFFF;
+}
+
 html[data-theme='light'] .gpa-project-card,
 html[data-theme='light'] .gpa-gallery-item,
 html[data-theme='light'] .gpa-tips-feature {

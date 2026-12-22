@@ -123,7 +123,7 @@ const SERVICE_CATEGORIES: string[] = ['Serviço', 'Reformas'];
 /* Itens demonstrativos para a aba Produtos & Serviços abrir com a lista cheia (18 + "Ver mais") */
 const DEMO_CATALOG = [
   { title: 'Mesa de Jantar Lâmina Natural', category: 'Mobiliário', photo: '05', description: 'Tampo em lâmina de madeira e base escultural.' },
-  { title: 'Sofá Modular Linho', category: 'Mobiliário', photo: '04', description: 'Módulos combináveis com tecido de toque natural.' },
+  { title: 'Sofá Modular Linho', category: 'Mobiliário', photo: '13', description: 'Módulos combináveis com tecido de toque natural.' },
   { title: 'Poltrona Leitura Couro', category: 'Mobiliário', photo: '03', description: 'Estrutura em madeira maciça e couro curtido.' },
   { title: 'Aparador Ripado', category: 'Mobiliário', photo: '18', description: 'Peça em madeira com portas ripadas e puxador embutido.' },
   { title: 'Cozinha Planejada Gourmet', category: 'Planejados', photo: '07', description: 'Ilha central, torre quente e ferragens com amortecimento.' },

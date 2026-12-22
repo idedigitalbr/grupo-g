@@ -1,4 +1,4 @@
-﻿# Contexto de trabalho: Grupo G+ (GMAIS PLUS)
+# Contexto de trabalho: Grupo G+ (GMAIS PLUS)
 
 Documento de passagem para outra pessoa ou outra conta do Claude continuar o trabalho do mesmo jeito. Snapshot de 18/12/2026, atualizado no fim do dia 19/12/2026 (ver a seção 7.1, que resume todas as decisões de 19/12).
 
@@ -22,7 +22,7 @@ Ler nesta ordem: este arquivo, `CHECKLIST.md`, `DESIGN.md`, `ARCHITECTURE.md`.
 - Site: https://idedigitalbr.github.io/grupo-g/ (publica sozinho a cada push na `main`, se os testes passarem).
 - **Animações aprovadas pelo usuário (22/12):** hover dourado dos cards, zoom do ícone e a chegada do topo do perfil. Não alterar sem pedido.
 - **Envio ao GitHub (22/12):** o usuário pediu o commit e o deploy; os 12 commits do dia foram enviados para a `main` depois de lint, typecheck, 112 testes unitários e 30 do Playwright passarem. Antes disso o trabalho do dia ficou só em localhost.
-- **Aba Sobre (22/12):** `StoreAbout.tsx` é um componente único da loja e do perfil do arquiteto (`owner="profissional"`). Tem 3 cards (Missão, Visão e Valores) numa grade por container query, o carrossel de avaliações fica só ali (não vai para a Vitrine) e não há botão verde de orçamento (o pedido é o "Solicitar orçamento" da sidebar).
+- **Aba Sobre (22/12):** `StoreAbout.tsx` é um componente único da loja e do perfil do arquiteto (`owner="profissional"`). Tem 3 cards minimalistas e centralizados (ícone de vidro em cima, título só "Missão", "Visão" ou "Valores", texto leve de 13px, sem frase dourada no rodapé, foto do tema no topo: equipe projetando, casa ao entardecer, reunião de equipe) numa grade por container query, o carrossel de avaliações fica só ali (não vai para a Vitrine) e não há botão verde de orçamento (o pedido é o "Solicitar orçamento" da sidebar).
 - **Skill de design padrão:** Impeccable (detalhes na seção "Impeccable" do DESIGN.md). As skills foram instaladas no projeto em 22/12 (`.claude/skills/impeccable`, sem hooks). Comandos: `/impeccable audit|critique|polish|layout|typeset|animate`; o detector roda com `.claude/skills/impeccable/scripts/impeccable.cmd detect <url>`.
 - Servidor local: http://localhost:3001/grupo-g/ (`npm run dev -- --port 3001`, rodando oculto; padrão do vite é 5173).
 
@@ -169,3 +169,4 @@ Material interno (só no PC, em `docs/`): `REGRAS-E-PREMISSAS.md`, `PENDENCIAS-P
 - 19/12 (ajuste): barra de abas do produto ocupa a largura toda e vira abas de verdade (mostra só a seção clicada, padrão Descrição, indicador dourado). Toda página de detalhe tem galeria de 5 fotos com ampliação (Galeria do serviço, do produto e da dica). As fotos 04 (logotipo) e 16 (moedas) de public/assets/img/stitch não são fotos de ambiente e ficam fora do sorteio.
 
 - **Topo do perfil do arquiteto:** a faixa (.gpa-top) é sempre escura, nos dois temas, com a foto de capa (cover) escurecida ao fundo; o card do arquiteto no topo tem fundo escuro em degradê (opaco à esquerda, mais transparente à direita), e o filtro escuro da foto também vai de bem escuro (esquerda) a quase transparente (direita); nome em fonte menor; o card usa efeito Liquid Glass (blur do fundo, brilho e borda translúcida dourada, esquerda bem mais escura) (19/12).
+- **Perfil do arquiteto (22/12):** Sobre o profissional tem texto maior e ícones de redes (Instagram, LinkedIn, Facebook, WhatsApp e site, dados de exemplo) logo abaixo; Especialidades alinhadas à esquerda, com a última linha de cards sempre preenchida (`src/lib/rowSpans.ts`); sem a nota sobre perfil demonstrativo. O botão do tour é 'Sobre nós'. A foto do Sofá modular linho e da dica do sofá é a `photo-13.webp` (sofá bege visível).

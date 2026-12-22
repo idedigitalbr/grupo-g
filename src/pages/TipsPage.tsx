@@ -13,7 +13,7 @@ export const tips = [
   { id: 'proporcao', title: 'Proporções e circulação na sala de jantar', photo: '05', text: 'Considere dimensões reais do espaço, circulação e necessidades das pessoas. Faça um estudo de layout antes de escolher o mobiliário.' },
   { id: 'iluminacao', title: 'Camadas de luz para cada ambiente', photo: '01', text: 'Combine luz geral, de tarefa e de destaque. Defina a temperatura de cor conforme o uso do espaço e preveja circuitos independentes.' },
   { id: 'paisagismo', title: 'Plantas certas para varandas ensolaradas', photo: '02', text: 'Observe a incidência de sol e vento. Escolha espécies resistentes, vasos com drenagem e um plano simples de rega e manutenção.' },
-  { id: 'sofa', title: 'Como escolher o sofá pelo tamanho da sala', photo: '04', text: 'Meça a parede e a circulação antes de comprar. Deixe passagem livre e prefira tecidos fáceis de limpar para uso diário.' },
+  { id: 'sofa', title: 'Como escolher o sofá pelo tamanho da sala', photo: '13', text: 'Meça a parede e a circulação antes de comprar. Deixe passagem livre e prefira tecidos fáceis de limpar para uso diário.' },
   { id: 'closet', title: 'Planejando um closet funcional', photo: '12', text: 'Liste o que será guardado, separe alturas para cabides e gavetas e preveja iluminação interna e ventilação.' },
   { id: 'marmore', title: 'Mármore ou quartzo na bancada?', photo: '15', text: 'Compare porosidade, manutenção e resistência a manchas. Peça amostras e confirme a indicação de uso com o fornecedor.' },
   { id: 'banheiro', title: 'Reforma de banheiro sem dor de cabeça', photo: '08', text: 'Defina o layout, confira pontos de água e esgoto e escolha louças e metais antes de iniciar a obra.' },
