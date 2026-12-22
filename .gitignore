@@ -1,4 +1,4 @@
-node_modules/
+﻿node_modules/
 dist/
 coverage/
 playwright-report/
@@ -8,5 +8,7 @@ test-results/
 !.env.example
 *.log
 
-docs/
+docs/*
+!docs/PLANO-STACK.md
+!docs/IA-E-API.md
 *.tsbuildinfo
