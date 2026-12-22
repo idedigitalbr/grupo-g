@@ -239,12 +239,17 @@ export class GplusClient {
     try {
       res = await this.fetchImpl(`${this.baseUrl}/api/auth/sign-in/email`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'User-Agent': USER_AGENT },
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'User-Agent': USER_AGENT, Origin: this.baseUrl },
         body: JSON.stringify({ email, password }),
         signal: AbortSignal.timeout(this.timeoutMs),
       });
     } catch (e) {
       throw new GplusApiError(0, 'sem_conexao', `Não consegui falar com o servidor em ${this.baseUrl} (${e instanceof Error ? e.message : String(e)}). Ele está ligado?`);
+    }
+    /* O login do site só aceita pedidos de uma origem conhecida (o próprio endereço do servidor, BETTER_AUTH_URL). */
+    if (res.status === 403) {
+      const code = ((await res.json().catch(() => null)) as { code?: string } | null)?.code ?? '';
+      if (/ORIGIN/i.test(code)) throw new GplusApiError(403, 'origem_recusada', `O servidor não aceitou o endereço ${this.baseUrl} para entrar com senha. Use o mesmo endereço configurado no servidor (BETTER_AUTH_URL), por exemplo: gplus login --url http://localhost:3100 ...`);
     }
     if (res.status === 401 || res.status === 403 || res.status === 400) throw new GplusApiError(401, 'login_recusado', 'E-mail ou senha incorretos.');
     if (!res.ok) throw new GplusApiError(res.status, `http_${res.status}`, `Não foi possível entrar (${res.status}).`);

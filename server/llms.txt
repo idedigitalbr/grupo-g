@@ -1,0 +1,36 @@
+# Grupo G+
+
+> Plataforma de arquitetos, lojas de arquitetura e clientes. Esta API deixa pessoas e IAs lerem e operarem os dados da plataforma, cada uma com o perfil e a chave de acesso que recebeu. O servidor recusa tudo o que o perfil não pode fazer.
+
+Perfis: CLIENTE, ARQUITETO, LOJISTA, PARCEIRO, COLABORADOR e ADMIN. Cada chave herda o perfil do dono e pode ter escopos menores (por exemplo `projects:read`). Nunca invente dados: use só o que a pessoa informou ou o que a plataforma devolve.
+
+## Como falar com a API
+
+- Base: `/api/v1` (o endereço do servidor é o mesmo deste arquivo).
+- Autenticação: cabeçalho `Authorization: Bearer gplus_...`. Visitantes (sem chave) só leem as vitrines públicas (lojas, arquitetos, produtos, cupons, eventos, dicas).
+- Listas: `GET /api/v1/{coleção}?limit&after&q&campo=valor` devolve `{ items, total, nextCursor, pageSize }`, 18 por vez. Para "Ver mais", repita com `after` igual ao `nextCursor`.
+- Um registro: `GET`, `PATCH` (muda só os campos enviados), `PUT` (troca tudo) e `DELETE` em `/api/v1/{coleção}/{id}`. Criar: `POST /api/v1/{coleção}` (resposta 201).
+- Lote: `POST /api/v1/sync` com `{ "ops": [{ "op": "upsert|delete", "collection", "id", "data" }] }` (até 500).
+- Erros: `{ "error": { "code", "message" } }`. `401 nao_autenticado`, `403 sem_permissao`, `404 nao_encontrado`, `409 ja_existe`, `429 limite_excedido`.
+- Meio de acesso (auditoria): cabeçalho opcional `X-Gplus-Via: cli` ou `mcp`.
+
+## Documentação
+
+- [Esquema OpenAPI 3.1](/api/v1/openapi.json): todas as rotas e a matriz de permissões por coleção (`x-collections`).
+- [Página de documentação](/docs): a mesma matriz em formato legível.
+- Quem sou eu: `GET /api/v1/me` mostra o perfil e o que ele pode fazer em cada coleção. Comece por aqui.
+- Coleções disponíveis: `GET /api/v1/collections`.
+
+## Ferramentas
+
+- CLI `gplus` (terminal e agentes de código): `gplus whoami`, `gplus list <coleção> --json`, `gplus create`, `gplus update`, `gplus delete`, `gplus export`, `gplus import`.
+- Servidor MCP: `gplus mcp` (ferramentas `gplus_whoami`, `gplus_list_collections`, `gplus_list`, `gplus_get`, `gplus_create`, `gplus_update`, `gplus_delete`).
+- ChatGPT (Actions): `gplus actions` gera o esquema e as instruções do GPT.
+- Guia completo: `docs/IA-E-API.md` no repositório.
+
+## Regras para IAs
+
+- Comece por `/api/v1/me` e respeite o perfil. Não tente contornar um `403`: explique à pessoa que o perfil dela não permite.
+- Peça confirmação antes de criar, alterar ou apagar. Apagar só quando a pessoa pedir claramente.
+- Não peça nem repita chaves de acesso, senhas ou dados pessoais de terceiros.
+- Dados de demonstração (contas `@gplus.local`, textos de exemplo) não são dados de clientes reais.

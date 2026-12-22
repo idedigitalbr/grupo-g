@@ -96,6 +96,11 @@ describe('cliente HTTP', () => {
     await expect(client({ key: null }).signIn('a@b.c', 'errada')).rejects.toMatchObject({ code: 'login_recusado' });
   });
 
+  it('o login manda a origem do servidor e explica quando ela é recusada', async () => {
+    const wrong = new GplusClient({ baseUrl: mock.url.replace('127.0.0.1', 'localhost'), fetchImpl: (u, i) => fetch(String(u).replace('localhost', '127.0.0.1'), i) });
+    await expect(wrong.signIn('a@b.c', 'senha-certa')).rejects.toMatchObject({ code: 'origem_recusada' });
+  });
+
   it('o lote /sync devolve o resultado por operação', async () => {
     const out = await client().sync([{ op: 'upsert', collection: 'things', id: 'S-1', data: { title: 'a' } }, { op: 'upsert', collection: 'nada', id: 'S-2' }]);
     expect(out.failed).toBe(1);

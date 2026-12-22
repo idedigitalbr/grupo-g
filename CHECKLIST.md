@@ -360,3 +360,14 @@ pm run db:start), Prisma, Compose e Dockerfile (Compose ainda não testado: sem 
 - [✅] 9.7 Lojas, arquitetos, catálogo, cupons, eventos e dicas públicos lidos do banco (visitante sem login), "Ver mais" de 18 mantido
 - [✅] Resolvido na integração (22/12): cada pessoa grava as próprias notificações no banco; registros criados depois da carga inicial voltam primeiro ao recarregar (`recentFirst` em `src/api/sync.ts`).
 - [ ] Pendente: edição de loja e de perfil (`storeOverrides`) ainda é local; `stores` e `professionals` do banco são só leitura no site.
+
+## Fases 7 e 8: CLI gplus, servidor MCP e acesso por IA (22/12/2026, só local, branch fase-78-cli-ia)
+
+Guia: [docs/IA-E-API.md](docs/IA-E-API.md). Código em server/cli/.
+
+- [✅] CLI `gplus`: login (token ou e-mail e senha), logout, whoami, config, collections, list ("Ver mais" de 18), get, create, update, delete, export, import (inclui lote com --upsert), dashboard, keys, users, audit, backup, restore, seed, mcp, actions
+- [✅] Servidor MCP por stdio, sem dependência nova: 7 ferramentas (whoami, coleções, listar, ler, criar, alterar, apagar com confirm), cada pessoa na sua chave, auditoria com meio "mcp"
+- [✅] Pacote ChatGPT (Actions): `gplus actions` gera openapi.json (genérico ou do servidor), instruções do GPT e passo a passo
+- [✅] `server/AGENTS.md`, `server/llms.txt` e docs/IA-E-API.md (ChatGPT, Codex, Claude, scripts, regras de segurança das chaves)
+- [✅] Testes: servidor simulado, integração real com os 6 perfis (isolamento, escopos, revogação, auditoria cli e mcp, export e import, backup e restauração) e protocolo MCP
+- [ ] Falta (depende de decisão ou da VPS): testar o pacote ChatGPT de verdade (exige endereço público com https), publicar a CLI como pacote npm, editar perfil de uma conta pela CLI (a API ainda não tem PATCH em /admin/users)

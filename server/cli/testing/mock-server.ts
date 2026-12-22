@@ -50,6 +50,10 @@ export async function startMock(seed: Record<string, Rec[]> = {}): Promise<Mock>
     const error = (status: number, code: string, message: string) => send(status, { error: { code, message } });
 
     if (url.pathname === '/api/auth/sign-in/email' && req.method === 'POST') {
+      /* como o Better Auth de verdade: sem Origin, ou com Origin que não é o do servidor, recusa */
+      const origin = req.headers.origin;
+      if (!origin) return send(403, { message: 'Missing or null Origin', code: 'MISSING_OR_NULL_ORIGIN' });
+      if (origin !== `http://127.0.0.1:${(server.address() as AddressInfo).port}`) return send(403, { message: 'Invalid origin', code: 'INVALID_ORIGIN' });
       const { password } = (body ?? {}) as { password?: string };
       return password === 'senha-certa' ? send(200, { ok: true }, { 'Set-Cookie': ['better-auth.session_token=abc123; Path=/; HttpOnly', 'outro=1; Path=/'] }) : error(401, 'INVALID', 'Invalid email or password');
     }
