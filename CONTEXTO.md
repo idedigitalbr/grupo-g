@@ -1,4 +1,4 @@
-# Contexto de trabalho: Grupo G+ (GMAIS PLUS)
+﻿# Contexto de trabalho: Grupo G+ (GMAIS PLUS)
 
 Documento de passagem para outra pessoa ou outra conta do Claude continuar o trabalho do mesmo jeito. Snapshot de 18/12/2026, atualizado no fim do dia 19/12/2026 (ver a seção 7.1, que resume todas as decisões de 19/12).
 
@@ -22,6 +22,7 @@ Ler nesta ordem: este arquivo, `CHECKLIST.md`, `DESIGN.md`, `ARCHITECTURE.md`.
 - Site: https://idedigitalbr.github.io/grupo-g/ (publica sozinho a cada push na `main`, se os testes passarem).
 - **Combinado em 22/12:** trabalhar só em localhost, sem enviar nada ao GitHub até o cliente pedir (os commits ficam locais).
 - **Aba Sobre (22/12):** `StoreAbout.tsx` é um componente único da loja e do perfil do arquiteto (`owner="profissional"`). Tem 3 cards (Missão, Visão e Valores) numa grade por container query, o carrossel de avaliações fica só ali (não vai para a Vitrine) e não há botão verde de orçamento (o pedido é o "Solicitar orçamento" da sidebar).
+- **Skill de design padrão:** Impeccable (detalhes na seção "Impeccable" do DESIGN.md). Hoje só o detector (impeccable detect) está em uso; as skills não foram instaladas por exigirem download.
 - Servidor local: http://localhost:3001/grupo-g/ (`npm run dev -- --port 3001`, rodando oculto; padrão do vite é 5173).
 
 ## 2. Regras permanentes de trabalho

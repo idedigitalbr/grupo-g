@@ -1,5 +1,12 @@
 ﻿# Changelog
 
+## Auditoria de design e ajustes no perfil do arquiteto (22/12/2026)
+
+- Rodado o detector da Impeccable em 11 telas: 189 achados caíram para 78.
+- Vitrine do arquiteto: "Especialidades" com maiúscula e no padrão de título de seção; tiles maiores, com texto de 11px.
+- Cards de especialidade e de serviço do arquiteto passam a ter o mesmo hover dos cards do diretório (borda dourada girando, brilho e zoom no ícone).
+- "Conheça mais": removido o "Ver mais" do alto, mais espaço depois dos projetos e novo botão "Saber mais sobre nós" embaixo do vídeo; botões em pílula maiores (40px).
+- Texto de no mínimo 11px nos chips do diretório de arquitetos, tags das lojas, nota do filtro e tag do ticket de cupom.
 ## Texto por produto, rota do serviço e Liquid Glass (22/12/2026)
 
 - Os 37 produtos do catálogo de demonstração têm texto próprio na ficha (introdução, características, especificações e uma pergunta específica) em `src/content/productOverrides.ts`. Produtos novos cadastrados pelo lojista continuam usando o texto por família.

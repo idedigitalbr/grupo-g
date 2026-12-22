@@ -1,4 +1,4 @@
-# GRUPO G+ | CHECKLIST DO PROJETO
+﻿# GRUPO G+ | CHECKLIST DO PROJETO
 
 Atualizado em 22/12/2026, conferido no código. Usar este arquivo para ir marcando o avanço. Para continuar o trabalho, ler antes o [CONTEXTO.md](CONTEXTO.md).
 
@@ -310,6 +310,12 @@ Passagem para outra conta: ver `HANDOFF.md`.
 - [x] Carrossel de avaliações fica só na aba Sobre (decidido em 22/12: não vai para a Vitrine)
 - [x] Botão verde "Pedir orçamento" removido da aba Sobre (loja e perfil do arquiteto, componente único `StoreAbout.tsx`); o CSS `.gps-btn-whatsapp` e `.gsa-reviews-cta` saiu junto. O pedido fica no "Solicitar orçamento" da sidebar
 - [x] Aba Sobre com 3 cards: Missão, Visão e Valores (22/12), em grade por largura do bloco: 3 colunas (arquiteto), 2 + Valores em faixa inteira (loja com sidebar) e 1 no celular. Conferido em claro, escuro e celular. Valores com texto ilustrativo, sem preço
-- [ ] **Nada disto foi enviado ao GitHub.** Combinado em 22/12: trabalhar só em localhost; o push só quando o cliente mandar
+- [x] Auditoria com a Impeccable (22/12): `impeccable detect` em 11 telas (perfil do arquiteto e abas, loja, diretórios). 189 achados no início, 78 depois das correções. Restam: kickers acima de título (19, mantidos por decisão do padrão), contraste em tickets de cupom e rótulos (16), gradiente dourado no texto dos tickets (10), textos de 10px ou menos em poucos pontos
+- [x] Aba Vitrine do arquiteto: "Especialidades" com maiúscula, no padrão de título de seção (38/42/600, rótulo dourado e linha dourada), tiles com texto de 11px
+- [x] Cards de especialidade e de serviço do arquiteto com o mesmo hover dos cards do diretório (borda dourada girando, brilho, zoom no ícone); respeita "reduzir movimento"
+- [x] "Conheça mais": tirado o "Ver mais" do alto, mais espaço depois de "Ver todos os projetos", botão "Saber mais sobre nós" embaixo do vídeo (leva à aba Sobre)
+- [x] Texto mínimo de 11px nos chips de arquiteto, tags de loja, nota de filtro e tag do ticket de cupom
+- [ ] Instalar as skills da Impeccable (/audit, /critique, /polish...) no projeto: precisa de download e da autorização do cliente
+- [ ] Corrigir o restante da auditoria: contraste dos tickets de cupom, gradiente no texto dos tickets, kickers (decidir se mantém), tiny-text de 10px nos diretórios- [ ] **Nada disto foi enviado ao GitHub.** Combinado em 22/12: trabalhar só em localhost; o push só quando o cliente mandar
 - [⏳] Dúvida aberta: tirar ou não as faixas "Vamos conversar sobre o seu projeto?" (arquiteto) e "Precisa de ajuda para o seu projeto?" (loja)
 - [⏳] Os 15 itens do cliente da seção 4 continuam aguardando resposta

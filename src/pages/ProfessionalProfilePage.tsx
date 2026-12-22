@@ -256,7 +256,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
                 <span className="gpa-about-divider" aria-hidden="true" />
                 <div className="gpa-services">
                   <span className="gpa-kicker">SERVIÇOS</span>
-                  <h3 className="gpa-services-title">especialidades</h3>
+                  <h3 className="gpa-services-title">Especialidades</h3>
                   <ul className="gpa-services-grid">
                     {SERVICE_ROWS.map((tile) => (
                       <li className="gpa-service-tile" key={tile.label}>
@@ -299,9 +299,11 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
                 <header className="gpa-section-head">
                   <span className="gpa-kicker">CONHEÇA MAIS</span>
                   <h2 className="gpa-h2" id="gpa-tour-title">Veja o nosso escritório</h2>
-                  <a className="gps-link-all" href={`${home}/sobre`}><span>Ver mais</span><ArrowRightIcon /></a>
                 </header>
                 <StoreTour text={{ first: 'Tour pelo', second: 'nosso escritório', dialog: 'Tour pelo escritório', label: `Tour em vídeo pelo escritório de ${professional.name}` }} />
+                <div className="gpa-projects-more">
+                  <a className="gpa-pill-outline" href={`${home}/sobre`}>Saber mais sobre nós <ArrowRightIcon /></a>
+                </div>
               </section>
             </div>
           </>

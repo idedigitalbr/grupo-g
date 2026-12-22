@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Efeito padrão de hover dos cards do G+ em todo o marketplace:
  * borda degradê dourada girando, brilho (glow) dourado e leve elevação.
  * Para um card novo, adicione a classe dele nas duas listas :is() abaixo
@@ -16,7 +16,7 @@ html body :is(
   .gpd-cat-card, .gpd-card,
   .photo-card, .benefit-card, .event-card, .template-card, .value-card, .portfolio-card,
   .gps-catalog-card, .gps-service-card, .gps-tip-card,
-  .gps-review-card, .gps-feature-card, .gps-purpose-card, .gps-verified-card, .gsa-review, .gsa-purpose-card, .gsa-record, .gsa-story
+  .gps-review-card, .gps-feature-card, .gps-purpose-card, .gps-verified-card, .gsa-review, .gsa-purpose-card, .gsa-record, .gsa-story, .gpa-service-tile, .gpa-svc-card
 ) {
   position: relative;
   isolation: isolate;
@@ -27,7 +27,7 @@ html body :is(
   .gpd-cat-card, .gpd-card,
   .photo-card, .benefit-card, .event-card, .template-card, .value-card, .portfolio-card,
   .gps-catalog-card, .gps-service-card, .gps-tip-card,
-  .gps-review-card, .gps-feature-card, .gps-purpose-card, .gps-verified-card, .gsa-review, .gsa-purpose-card, .gsa-record, .gsa-story
+  .gps-review-card, .gps-feature-card, .gps-purpose-card, .gps-verified-card, .gsa-review, .gsa-purpose-card, .gsa-record, .gsa-story, .gpa-service-tile, .gpa-svc-card
 )::before {
   content: '';
   position: absolute;
@@ -61,7 +61,7 @@ html body :is(
   .gpd-cat-card, .gpd-card,
   .photo-card, .benefit-card, .event-card, .template-card, .value-card, .portfolio-card,
   .gps-catalog-card, .gps-service-card, .gps-tip-card,
-  .gps-review-card, .gps-feature-card, .gps-purpose-card, .gps-verified-card, .gsa-review, .gsa-purpose-card, .gsa-record, .gsa-story
+  .gps-review-card, .gps-feature-card, .gps-purpose-card, .gps-verified-card, .gsa-review, .gsa-purpose-card, .gsa-record, .gsa-story, .gpa-service-tile, .gpa-svc-card
 ):is(:hover, :focus-within)::before {
   opacity: 1;
   animation-play-state: running;
@@ -121,7 +121,7 @@ html body :is(.gpd-card, .photo-card):hover :is(.gpd-card-media, .pg-product-pho
   .gps-review-card, .gps-feature-card, .gps-purpose-card, .gps-verified-card, .gsa-review, .gsa-purpose-card, .gsa-record, .gsa-story, .gps-record-card,
   .gps-about-card, .gps-map-box, .gps-contact-item,
   .gpv-category, .gpv-product, .gpv-material, .gpv-help, .gpv-tour, .gpv-services,
-  .gpa-project-card, .gpa-project-row, .gpa-gallery-item, .gpa-service-tile, .gpa-service-row,
+  .gpa-project-card, .gpa-project-row, .gpa-gallery-item, .gpa-service-tile, .gpa-svc-card, .gpa-service-row,
   .gpa-tips-feature, .pg-article
 ) {
   --gp-grow: 1.028;
@@ -150,7 +150,7 @@ html body :is(.gpd-card, .photo-card):hover :is(.gpd-card-media, .pg-product-pho
   .gps-review-card, .gps-feature-card, .gps-purpose-card, .gps-verified-card, .gsa-review, .gsa-purpose-card, .gsa-record, .gsa-story, .gps-record-card,
   .gps-about-card, .gps-map-box, .gps-contact-item,
   .gpv-category, .gpv-product, .gpv-material, .gpv-help, .gpv-tour, .gpv-services,
-  .gpa-project-card, .gpa-project-row, .gpa-gallery-item, .gpa-service-tile, .gpa-service-row,
+  .gpa-project-card, .gpa-project-row, .gpa-gallery-item, .gpa-service-tile, .gpa-svc-card, .gpa-service-row,
   .gpa-tips-feature, .pg-article
 ):is(:hover, :focus-visible, :has(:focus-visible)) {
   scale: var(--gp-grow);
@@ -158,4 +158,30 @@ html body :is(.gpd-card, .photo-card):hover :is(.gpd-card-media, .pg-product-pho
   will-change: scale;
   outline-color: #E5B842;
   box-shadow: 0 22px 44px -18px rgba(14, 13, 11, .38), 0 0 30px -8px rgba(229, 184, 66, .55);
+}
+
+
+/* Ícones dos cards de especialidade e serviço do arquiteto: mesma animação dos cards de categoria do diretório */
+.gpa-service-icon,
+.gpa-svc-icon {
+  transition: transform .35s cubic-bezier(.2, .85, .25, 1), color .35s ease, filter .35s ease;
+}
+
+.gpa-service-tile:is(:hover, :focus-within) .gpa-service-icon,
+.gpa-svc-card:is(:hover, :focus-visible) .gpa-svc-icon {
+  color: #FFE08A;
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 8px rgba(229, 184, 66, .65));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gpa-service-icon,
+  .gpa-svc-icon {
+    transition: none;
+  }
+
+  .gpa-service-tile:is(:hover, :focus-within) .gpa-service-icon,
+  .gpa-svc-card:is(:hover, :focus-visible) .gpa-svc-icon {
+    transform: none;
+  }
 }

@@ -1,4 +1,4 @@
-# Grupo G+ — Premium Gold (Design System consolidado)
+﻿# Grupo G+ — Premium Gold (Design System consolidado)
 
 Referência principal: `grupo_g_design_system.md`, incluído no ZIP do Google Stitch (o arquivo não se chamava literalmente DESIGN.md). Este documento registra os padrões adotados na V3. Os tokens ficam em `src/styles/premium.css`, sobre `src/styles/styles.css` e o Tailwind compilado, todos carregados por `src/global-styles.css`. O tema claro/escuro fica em `src/pages/theme.css` e o shadcn/ui em `src/shadcn.css`.
 
@@ -88,6 +88,13 @@ Efeito de vidro líquido estilo Apple, marca registrada do Grupo G+. Onde couber
 - **FPS:** blur baixo (6px; 4px no celular, já automático), nunca acima de 12px; no máximo alguns elementos com blur por tela; em lista longa usar `--flat`; não usar `will-change` fixo (só durante animação); evitar vidro dentro de elemento que rola.
 - **Já aplicado:** topo do perfil do arquiteto, busca do hero dos diretórios (lojas e arquitetos), setas do slider da vitrine da loja, badge de categoria sobre foto (versão sem blur).
 
+## Impeccable (skill de design padrão, definida em 22/12)
+
+- A **Impeccable** (https://impeccable.style) é a skill de design padrão para o front-end do Grupo G+: analisar, criticar e corrigir telas passam por ela. O comando fica em `~/.impeccable/bin/<versão>/impeccable.exe` (v0.1.51 nesta máquina; o aviso de atualização indica a 4.13.16).
+- **Hoje só o detector está em uso:** `impeccable detect <url>` (com o dev server em http://localhost:3001) lista problemas de tipografia, contraste e layout. Os comandos de skill (`/audit`, `/critique`, `/polish`, `/layout`, `/typeset`, `/animate`...) ainda **não estão instalados** no projeto; instalar baixa arquivos da internet, então fica para quando o cliente autorizar.
+- **Piso de texto:** 11px para qualquer texto funcional (chips, tags, rótulos); corpo de texto 14px ou mais. Rótulos dourados (kickers) acima de títulos continuam, por decisão do padrão de título de seção deste projeto, mesmo a Impeccable apontando como "kicker acima de título".
+- **Cards de perfil de arquiteto** (especialidades e serviços) usam o mesmo hover dos cards do diretório: borda dourada girando, brilho, crescimento leve e ícone que dá zoom (`card-glow.css`).
+- **Botão em pílula** (`.gpa-pill-outline`): 40px de altura, texto de 13px, usado em "Ver todos os projetos" e "Saber mais sobre nós".
 ## Interações
 
 Padrões em `src/pages/interactions.css`: o anel de foco da busca fica no campo inteiro; opção selecionada é dourado cheio com texto escuro e selo; botões de ação dos cards aparecem no hover ou foco por teclado (em toque ficam sempre visíveis). Card novo com botão de ação: incluir a classe nas listas desse arquivo.

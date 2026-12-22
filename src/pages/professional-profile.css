@@ -1,4 +1,4 @@
-/* Perfil do profissional (arquiteto) — vitrine editorial escura no visual
+﻿/* Perfil do profissional (arquiteto) — vitrine editorial escura no visual
    do print de referência: hero cinematográfico,abas, apresentação, projetos e CTA. */
 
 @font-face {
@@ -80,10 +80,10 @@
 .gpa-kicker {
   display: inline-block;
   font-family: var(--gpa-sans);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1.2;
-  letter-spacing: .22em;
+  letter-spacing: .3em;
   text-transform: uppercase;
   color: var(--gpa-gold);
 }
@@ -177,13 +177,13 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  height: 28px;
-  padding: 0 15px;
+  height: 40px;
+  padding: 0 22px;
   border: 1px solid rgba(229, 184, 66, .38);
   border-radius: 999px;
   background: transparent;
   color: var(--gpa-gold);
-  font-size: 10.5px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: .01em;
   line-height: 1;
@@ -192,8 +192,8 @@
 }
 
 .gpa-pill-outline svg {
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
   flex: none;
 }
 
@@ -337,26 +337,36 @@
   min-width: 0;
 }
 
-.gpa-services .gpa-kicker {
-  font-size: 8px;
-  line-height: 1;
-  letter-spacing: .22em;
+.gpa-services {
+  text-align: center;
 }
 
+/* Título no padrão de seção do projeto: 38px / 42px / 600, rótulo dourado e linha dourada curta */
 .gpa-services-title {
-  margin-top: 4px;
+  margin-top: 8px;
   font-family: var(--gpa-display);
-  font-size: 21px;
+  font-size: 38px;
   font-weight: 600;
-  line-height: 1;
+  line-height: 42px;
+  letter-spacing: -.005em;
   color: #fff;
+}
+
+.gpa-services-title::after {
+  content: '';
+  display: block;
+  width: 58px;
+  height: 4px;
+  margin: 12px auto 0;
+  border-radius: 3px;
+  background: var(--gpa-gold);
 }
 
 .gpa-services-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 9px 12px;
-  margin-top: 12px;
+  gap: 10px 12px;
+  margin-top: 20px;
 }
 
 .gpa-service-tile {
@@ -364,16 +374,16 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  height: 55px;
-  padding: 6px 4px;
+  gap: 6px;
+  min-height: 78px;
+  padding: 10px 6px;
   border: 1px solid #29231B;
-  border-radius: 9px;
+  border-radius: 12px;
   background: #17130F;
   color: #F0ECE4;
-  font-size: 8.5px;
+  font-size: 11px;
   font-weight: 600;
-  line-height: 1.12;
+  line-height: 1.2;
   text-align: center;
 }
 
@@ -383,14 +393,14 @@
 }
 
 .gpa-service-icon svg {
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
 }
 
 /* ---------- Projetos em destaque ---------- */
 
 .gpa-projects {
-  padding: 18px 0 16px;
+  padding: 18px 0 48px;
   border-bottom: 1px solid #1C1915;
 }
 
@@ -510,8 +520,18 @@
 }
 
 .gpa-projects-more {
-  margin-top: 14px;
+  margin-top: 24px;
   text-align: center;
+}
+
+/* Conheça mais / Veja o nosso escritório: respiro depois dos projetos e botão embaixo do vídeo */
+.gpa-tour {
+  padding-top: 52px;
+  padding-bottom: 12px;
+}
+
+.gpa-tour .gpa-section-head {
+  margin-bottom: 8px;
 }
 
 /* ---------- Conteúdo das demais abas ---------- */
@@ -1177,7 +1197,7 @@ html body .gpd-pro-hero .gpd-card-body > * {
   border: 1px solid #2A241C; border-radius: 14px; background: #120F0C; color: #F4EFE6;
   transition: border-color .2s ease, transform .2s ease;
 }
-.gpa-svc-card:hover, .gpa-svc-card:focus-visible { border-color: rgba(229, 184, 66, .55); transform: translateY(-2px); }
+
 .gpa-svc-icon { display: grid; place-items: center; color: var(--gpa-gold, #E5B842); position: relative; }
 .gpa-svc-icon svg { width: 34px; height: 34px; }
 .gpa-svc-icon::after { content: ''; position: absolute; right: 0; top: 22%; bottom: 22%; width: 1px; background: var(--gpa-gold, #E5B842); opacity: .7; }

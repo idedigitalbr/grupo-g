@@ -1,4 +1,4 @@
-/* Cupom em formato de ticket ("Ticket Gold"), igual nos dois temas:
+﻿/* Cupom em formato de ticket ("Ticket Gold"), igual nos dois temas:
    bloco preto texturizado com borda esquerda serrilhada + painel creme, entalhes semicirculares
    no topo e na base da emenda. O recorte é feito com mask; o fio dourado vem de uma camada
    externa de 1px com o mesmo recorte, um pouco maior. O creme muda conforme o fundo do tema. */
@@ -186,7 +186,7 @@ html[data-theme='dark'] .gt-ticket:hover {
   gap: 14px;
   width: 100%;
   color: #8a640e;
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.24em;
   text-transform: uppercase;
@@ -317,7 +317,7 @@ a.gt-copy { text-decoration: none; }
   .gt-stub.is-mark .gt-big { font-size: clamp(36px, 42cqw, 72px); }
   .gt-stub.is-percent.has-long-small .gt-small { font-size: clamp(9px, 10cqw, 15px); letter-spacing: 0.1em; margin-top: 2px; }
   .gt-body { gap: 6px; padding: 12px 14px 12px 18px; justify-content: center; }
-  .gt-tag { gap: 8px; font-size: 9px; letter-spacing: 0.16em; }
+  .gt-tag { gap: 8px; font-size: 11px; letter-spacing: 0.12em; }
   .gt-tag span { padding-bottom: 3px; }
   .gt-tag i { margin-bottom: 3px; }
   .gt-title {
