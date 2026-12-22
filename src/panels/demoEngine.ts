@@ -15,8 +15,12 @@ const commit = () => useDemoStore.getState().commit();
 
 const override = (store: any) => ({ ...store, ...(data().storeOverrides?.[store.id] || {}) });
 
+/* Com a API ligada, lojas e arquitetos vêm do banco (dbStores/dbProfessionals); senão, dos arquivos de exemplo. */
+const baseStoreList = (): any[] => data().dbStores ?? (stores as any[]);
+const baseProfessionalList = (): any[] => data().dbProfessionals ?? (professionals as any[]);
+
 export function allStores(): StoreRecord[] {
-  return [...(stores as any[]), ...(data().customStores || [])].map(override);
+  return [...baseStoreList(), ...(data().customStores || [])].map(override);
 }
 
 export function storeById(id: string): StoreRecord {
@@ -83,14 +87,14 @@ export function validateBenefitCode(code: string, partnerName?: string) {
 
 export const demoEngine: Engine = {
   get state() { return data(); },
-  professionals: professionals as unknown as Engine['professionals'],
+  get professionals() { return baseProfessionalList() as Engine['professionals']; },
   roleInfo: roleInfo as unknown as Engine['roleInfo'],
   currentStoreName: () => storeById(data().activeStoreId).name,
   storeName: (id) => storeById(id).name,
   productName: (id) => publishedProducts().find((item) => item.id === id)?.name || id,
   get stores() { return allStores(); },
   images,
-  baseStores: stores as unknown as Engine['baseStores'],
+  get baseStores() { return baseStoreList() as Engine['baseStores']; },
   defaultGovernance: initialState.governance as Engine['defaultGovernance'],
   icon,
   toast,

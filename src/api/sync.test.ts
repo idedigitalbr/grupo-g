@@ -27,6 +27,14 @@ describe('applySnapshot', () => {
     expect([...baseline.keys()]).toEqual(['projects']);
   });
 
+  it('lojas e arquitetos do banco entram como cópia só de leitura (dbStores e dbProfessionals)', () => {
+    const { data, baseline } = applySnapshot(base(), { stores: [{ id: 'bontempo', name: 'Do banco', _meta: meta }], professionals: [{ id: 'marina', _meta: meta }] });
+    expect(data.dbStores).toEqual([{ id: 'bontempo', name: 'Do banco' }]);
+    expect(data.dbProfessionals).toEqual([{ id: 'marina' }]);
+    expect(data.stores).toEqual([{ id: 'bontempo' }]);
+    expect(baseline.size).toBe(0); // nunca volta como gravação
+  });
+
   it('não sincroniza lista sem id ou com id repetido', () => {
     const { baseline } = applySnapshot(base(), { projects: [{ name: 'sem id' }], leads: [{ id: 'a' }, { id: 'a' }] });
     expect(baseline.size).toBe(0);

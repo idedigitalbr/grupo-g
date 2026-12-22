@@ -188,3 +188,11 @@ pm test (banco descartável gplus_test).
 - **Acesso por API, CLI e IA:** chave gplus_... por pessoa (criada pela sessão do site em POST /api/v1/keys), enviada em Authorization: Bearer. A chave herda o perfil do dono e pode ter escopos (projects:read, *:read). Contrato em /api/v1/openapi.json.
 - **Backup:** server/src/lib/backup.ts; restaurar exige a frase de confirmação e faz cópia de segurança antes. Pasta server/backups/ fica fora do Git.
 - **Limites conhecidos:** conversas e mensagens têm um dono só (chat de verdade é a fase 11.4); o limite de requisições é em memória (uma réplica); o Compose/Dockerfile não foram testados por falta de Docker neste PC.
+
+## Fase 9: front ligado à API (branch fase-9-front, só local)
+
+- **Modo:** sem `VITE_API_URL` o site é a demonstração de sempre (GitHub Pages). Com `VITE_API_URL=http://localhost:3105` (por exemplo) entra login real e tudo lê e grava no banco. Se a API estiver configurada mas fora do ar, o site cai sozinho para a demonstração e avisa na tela de entrar.
+- **Arquivos:** `src/api/` (config, client, session, sync, dataSync, PanelGate). `demoStore` ganhou ganchos (`setDemoHooks`, `hydrate`, `resetLocal`); `main.tsx` chama `startDataSync()`; `App.tsx` envolve cada painel com `PanelGate`.
+- **Fluxo de dados:** ao entrar, baixa tudo o que o perfil pode ler e troca as listas do `demoStore`; a cada `commit()` compara com o que o banco já tem e envia só a diferença. Se a API cair, a fila fica em `localStorage` (`gplus-sync-queue-v1:<usuário>`) e é reenviada sozinha. Recusa de verdade (403 etc.) avisa e recarrega do banco. Ao sair, o navegador volta aos dados de exemplo.
+- **Testar no PC (sem mexer na 3001):** `cd server`, copiar `.env.example` para `.env` (banco 5437, servidor 3105, `CORS_ORIGINS` com a origem do front), `npm run setup`, `npx next dev -p 3105`; na raiz `$env:VITE_API_URL='http://localhost:3105'; npx vite --port 3104`. A origem do front precisa estar em `CORS_ORIGINS` (proteção CSRF por cookie).
+- **Limites conhecidos:** notificações criadas pelo painel não são gravadas (permissão da API); `stores` e `professionals` do banco são só leitura no site; o cookie funciona entre portas do `localhost`, em produção front e API precisam ser do mesmo site (ou ajustar SameSite).

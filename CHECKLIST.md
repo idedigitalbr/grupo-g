@@ -350,3 +350,12 @@ pm run db:start), Prisma, Compose e Dockerfile (Compose ainda não testado: sem 
 - [ ] Fase 9: site lendo e gravando no banco (painéis e páginas públicas)
 - [ ] Fase 10: testes de navegador por perfil, revisão de segurança e documentação final
 - [ ] Depois, a pedido: VPS, e-mail, upload de imagens, chat em tempo real, Google/2FA, WhatsApp, pagamentos
+
+## Fase 9: site lendo e gravando no banco (branch fase-9-front, só local)
+
+- [✅] 9.1 Camada `src/api/` (cliente HTTP, `VITE_API_URL`, sessão por cookie) com volta automática para a demonstração se não houver API ou se ela cair
+- [✅] 9.2 Entrar e Cadastrar com login real quando a API está ligada (cadastro cria Cliente; sem API continua a escolha de perfil de demonstração)
+- [✅] 9.3 `demoStore` hidratado pelo banco (GET /api/v1/sync) e `commit()` enviando só o que mudou em lote (POST /api/v1/sync), com fila guardada no navegador se a API cair
+- [✅] 9.4 a 9.6 Os 6 perfis entram, abrem todas as telas dos painéis sem erro e cada painel só abre para o perfil certo (administração abre todos)
+- [✅] 9.7 Lojas, arquitetos, catálogo, cupons, eventos e dicas públicos lidos do banco (visitante sem login), "Ver mais" de 18 mantido
+- [ ] Pendente: avisos criados pelos painéis (notificações) ainda ficam só no navegador (API só deixa a administração criar); ordem dos registros novos volta para o fim da lista ao recarregar; edição de loja/perfil (`storeOverrides`) ainda é local

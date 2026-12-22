@@ -20,6 +20,9 @@ export type Baseline = Map<string, Map<string, string>>;
  */
 export const LOCAL_ONLY_COLLECTIONS = new Set(['_state', 'stores', 'professionals']);
 
+/** Vitrine pública: a API alimenta estas cópias só para leitura (as telas leem dbStores e dbProfessionals). */
+export const READ_ONLY_MIRRORS: Record<string, string> = { stores: 'dbStores', professionals: 'dbProfessionals' };
+
 /** Texto estável (chaves em ordem) para comparar registros sem depender da ordem que o banco devolve. */
 export function canon(value: unknown): string {
   if (Array.isArray(value)) return `[${value.map(canon).join(',')}]`;
@@ -53,6 +56,8 @@ export function applySnapshot(base: any, collections: Record<string, unknown>): 
   const data = { ...base };
   const baseline: Baseline = new Map();
   for (const [name, raw] of Object.entries(collections)) {
+    const mirror = READ_ONLY_MIRRORS[name];
+    if (mirror && Array.isArray(raw)) data[mirror] = raw.filter((item): item is Record<string, unknown> => !!item && typeof item === 'object').map(stripMeta);
     if (LOCAL_ONLY_COLLECTIONS.has(name)) continue;
     if (!Array.isArray(base?.[name]) || !Array.isArray(raw)) continue;
     const items = raw.filter((item): item is Record<string, unknown> => !!item && typeof item === 'object').map(stripMeta);
