@@ -51,10 +51,10 @@ Legenda: `[ ]` a fazer · `[x]` feito · `[c]` depende do cliente (não começar
 
 ## Fase 5: API REST
 
-- [ ] 5.1 CRUD genérico por coleção em `/api/v1/{coleção}` com validação (Zod), busca, filtros, ordenação e paginação "Ver mais" (18 por vez). (30 min)
-- [ ] 5.2 Rotas de domínio: `/me`, `/stores/{slug}`, `/professionals/{slug}`, resumo do painel por perfil, marcar notificação como lida, envio em lote para sincronizar o front. (30 min)
-- [ ] 5.3 Especificação OpenAPI 3.1 gerada do mesmo código, em `/api/v1/openapi.json`, com página de documentação em `/docs`. (30 min)
-- [ ] 5.4 CORS para o front local (Vite) e testes de contrato (a resposta bate com a especificação). (20 min)
+- [x] 5.1 CRUD genérico por coleção em `/api/v1/{coleção}` com validação (Zod), busca, filtros, ordenação e paginação "Ver mais" (18 por vez). (30 min)
+- [x] 5.2 Rotas de domínio: `/me`, `/stores/{slug}`, `/professionals/{slug}`, resumo do painel por perfil, marcar notificação como lida, envio em lote para sincronizar o front. (30 min)
+- [x] 5.3 Especificação OpenAPI 3.1 gerada do mesmo código, em `/api/v1/openapi.json`, com página de documentação em `/docs`. (30 min)
+- [x] 5.4 CORS para o front local (Vite) e testes de contrato (a resposta bate com a especificação). (20 min)
 
 ## Fase 6: backup e restauração
 

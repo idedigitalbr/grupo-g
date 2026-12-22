@@ -129,6 +129,27 @@ export async function updateRecord(actor: Actor, collection: string, key: string
   return toApi(saved);
 }
 
+/** Cria ou substitui o registro `key` (usado pelo envio em lote do site). */
+export async function upsertRecord(actor: Actor, collection: string, key: string, data: unknown) {
+  assertCollection(collection);
+  const body = { ...(data && typeof data === 'object' && !Array.isArray(data) ? (data as Record<string, unknown>) : {}), id: key };
+  const existing = await db.record.findUnique({ where: { collection_key: { collection, key } } });
+  if (existing && !existing.deletedAt) return updateRecord(actor, collection, key, body, 'replace');
+  return createRecord(actor, collection, body);
+}
+
+/** Tudo o que o ator pode ler, por coleção (até `perCollection` registros cada): hidratação do site. */
+export async function snapshot(actor: Actor | null, perCollection = 1000) {
+  const out: Record<string, ApiRecord[]> = {};
+  for (const name of Object.keys(COLLECTIONS)) {
+    const filter = readFilter(actor, name);
+    if (!filter) continue;
+    const rows = await db.record.findMany({ where: { AND: [filter, { collection: name, deletedAt: null }] }, orderBy: { seq: 'asc' }, take: perCollection });
+    out[name] = rows.map(toApi);
+  }
+  return out;
+}
+
 export async function deleteRecord(actor: Actor, collection: string, key: string): Promise<void> {
   assertCollection(collection);
   const current = await find(collection, key);
