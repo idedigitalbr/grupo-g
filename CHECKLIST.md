@@ -348,7 +348,7 @@ pm run db:start), Prisma, Compose e Dockerfile (Compose ainda não testado: sem 
 - [✅] Fase 6: backup (JSON ou pg_dump) com manifesto e checksum, restauração com confirmação e cópia de segurança, retenção, API de administração
 - [✅] Fases 7 e 8: CLI `gplus` (inclui `users set`), servidor MCP e guia para ChatGPT, Codex e Claude (`docs/IA-E-API.md`, `/llms.txt`)
 - [✅] Fase 9: site lendo e gravando no banco (painéis e páginas públicas)
-- [ ] Fase 10: testes de navegador por perfil, revisão de segurança e documentação final
+- [✅] Fase 10: testes de navegador por perfil com a API (`npm run test:e2e:api`, 11 testes), revisão de segurança e documentação final (ver `docs/PLANO-STACK.md`)
 - [ ] Depois, a pedido: VPS, e-mail, upload de imagens, chat em tempo real, Google/2FA, WhatsApp, pagamentos
 
 ## Fase 9: site lendo e gravando no banco (branch fase-9-front, só local)

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { restoreBackup } from '@/lib/backup';
+import { isBackupId, restoreBackup } from '@/lib/backup';
 import { audit } from '@/lib/audit';
 import { ApiError, badRequest } from '@/lib/errors';
 import { preflight, readJson, route } from '@/lib/http';
@@ -19,6 +19,7 @@ const schema = z.object({
  */
 export const POST = route<{ id: string }>(async ({ req, actor, params }) => {
   const me = requireBackupAdmin(actor, 'update');
+  if (!isBackupId(params.id)) throw badRequest('Id de backup inválido.'); // a API nunca aceita caminho de arquivo
   const body = schema.safeParse(await readJson(req));
   if (!body.success) throw badRequest('Corpo inválido.', body.error.issues);
   try {

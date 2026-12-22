@@ -3,6 +3,16 @@ import { prismaAdapter } from 'better-auth/adapters/prisma';
 import { db } from '@/lib/db';
 import { allowedOrigins } from '@/lib/cors';
 
+/** Em produção, recusa subir com a chave de exemplo ou uma chave curta (a de exemplo está no repositório público). */
+export function checkSecret(secret: string | undefined): string | undefined {
+  if (process.env.NODE_ENV === 'production' && process.env.NEXT_PHASE !== 'phase-production-build') {
+    if (!secret || secret.length < 32 || secret.startsWith('troque-esta-chave')) {
+      throw new Error('BETTER_AUTH_SECRET ausente, curta ou igual à de exemplo. Gere uma chave aleatória de 32+ caracteres (openssl rand -base64 32).');
+    }
+  }
+  return secret;
+}
+
 /**
  * Login da plataforma (Better Auth, guardado no nosso PostgreSQL).
  * Quem se cadastra pelo site entra sempre como CLIENTE: papéis de arquiteto, lojista,
@@ -10,7 +20,7 @@ import { allowedOrigins } from '@/lib/cors';
  */
 export const auth = betterAuth({
   database: prismaAdapter(db, { provider: 'postgresql' }),
-  secret: process.env.BETTER_AUTH_SECRET,
+  secret: checkSecret(process.env.BETTER_AUTH_SECRET),
   baseURL: process.env.BETTER_AUTH_URL ?? 'http://localhost:3100',
   trustedOrigins: allowedOrigins(),
   emailAndPassword: { enabled: true, minPasswordLength: 8, maxPasswordLength: 128, autoSignIn: true },

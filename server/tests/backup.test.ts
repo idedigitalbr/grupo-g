@@ -153,7 +153,6 @@ describe('restauração (backup, apagar, restaurar, comparar)', () => {
   });
 
   it('a cópia de segurança desfaz uma restauração', async () => {
-    const safetyBefore = await db.backupRun.count({ where: { note: { startsWith: 'Cópia automática antes' } } });
     const original = await digest();
     const m = await createBackup({ kind: 'json' });
     await db.record.deleteMany({ where: { collection: 'banners' } });

@@ -41,6 +41,20 @@ Os exemplos ficam em `src/data/demo/` (JSON). O estado é guardado pelo Zustand 
 
 Push na `main` dispara `ci.yml` e `deploy-pages.yml` (lint, typecheck, testes unitários, testes de navegador e build). Se um passo falhar, o site não é atualizado.
 
+## Backend (server/, só local por enquanto)
+
+Projeto à parte dentro do repositório (server/package.json próprio): Next.js 16 (rotas de API), Prisma 7, PostgreSQL 17 e Better Auth. O site da raiz não depende dele: sem VITE_API_URL roda a demonstração de sempre (é o que o GitHub Pages publica); com VITE_API_URL entra com login real e lê e grava no banco.
+
+| Pasta | Conteúdo |
+|---|---|
+| server/src/lib/ | núcleo: collections.ts (coleções e permissões por perfil), policy.ts (can e eadFilter), ecords.ts (CRUD), ctor.ts (cookie ou chave), pikeys.ts, udit.ts, ackup.ts, openapi.ts |
+| server/src/app/api/ | /api/auth (login), /api/v1/... (REST + OpenAPI em /api/v1/openapi.json), /api/saude; /docs e /llms.txt |
+| server/cli/ | CLI gplus e servidor MCP (só falam HTTP com a API) |
+| server/prisma/ | esquema e migrações |
+| src/api/ (raiz) | cliente HTTP do site, sessão, sincronização do demoStore com o banco, PanelGate |
+
+Os dados são "coleções" JSON por tipo (projetos, propostas, cupons, produtos etc.) até o cliente fechar as regras de negócio; login, chaves de acesso, auditoria e backups são tabelas próprias. O site continua trabalhando sobre o demoStore: ao entrar, ele é hidratado pelo banco e cada commit() envia só o que mudou (/api/v1/sync). Detalhes e estado: docs/PLANO-STACK.md, docs/IA-E-API.md e server/README.md.
+
 ## Dados e segurança
 
-Os registros são demonstrativos e ficam no navegador atual. Não há autenticação, autorização no servidor, sincronização, envio de mensagens ou backend. Não armazenar credenciais ou dados reais de clientes neste protótipo.
+Sem API, os registros são demonstrativos e ficam no navegador (sem autenticação ou envio). Com a API local ligada há login, permissões no servidor, auditoria e backup (veja a revisão de segurança no docs/PLANO-STACK.md). Nunca armazenar credenciais ou dados reais de clientes sem antes cumprir os itens que aguardam o cliente (LGPD, regras de negócio) e subir em servidor configurado.

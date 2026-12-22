@@ -206,3 +206,14 @@ pm test (banco descartável gplus_test).
 - **Testes:** cli/*.test.ts. cli/testing/mock-server.ts simula a API; cli/testing/inprocess-fetch.ts liga o cliente direto nas rotas reais (sem subir o Next) para o teste de integração com banco.
 - **Decisões:** a chave não cria outra chave (criar chave exige e-mail e senha, como na API); `delete` pede confirmação e o MCP exige `confirm: true`; `restore` envia a frase "RESTAURAR <id>" só depois do --yes; admin usa cursor de texto (id), as coleções usam cursor numérico.
 - **package.json do servidor:** só ganhou `bin` e os scripts `gplus` e `gplus:mcp`. Nenhuma dependência nova.
+
+## Fase 10: fechamento da stack (22/12/2026, só local)
+
+- **Estado:** fases 1 a 10 do docs/PLANO-STACK.md prontas e commitadas na main local. Nada foi enviado ao GitHub (aguardando o usuário mandar). O GitHub Pages continua publicando o site em modo demonstração, sem mudança.
+- **Testes:** site 
+pm test (160) e 
+pm run test:e2e (30, modo demonstração); servidor cd server && npm test (146, banco descartável gplus_test); 
+pm run test:e2e:api na raiz (11 testes de navegador com a API e o banco gplus_e2e, sobe servidor 3107 e site 3108 sozinho; não entra no CI).
+- **Extras feitos na integração:** /llms.txt servido (server/public/llms.txt), PATCH /api/v1/admin/users/{id} (papel, status, vínculos; auditado; suspender derruba sessões) e gplus users set, proteção CSRF por origem, cabeçalhos de segurança, recusa de BETTER_AUTH_SECRET fraca em produção.
+- **Revisão de segurança e riscos aceitos:** seção "Revisão de segurança" no fim do docs/PLANO-STACK.md.
+- **Próximos passos (fase 11, a pedido):** VPS (Compose testado de verdade, Caddy, HTTPS), e-mail, upload de imagens, chat em tempo real, recuperar senha, Google e 2FA da administração, CI do server/ no GitHub. Dependem do cliente: regras de pontos e ranking, planos, LGPD, fotos e dados reais das 24 lojas, CRM antigo.

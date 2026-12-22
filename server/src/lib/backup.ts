@@ -68,6 +68,7 @@ export function backupDir(dir?: string): string {
 }
 
 const ID_RE = /^[A-Za-z0-9]{8,40}$/;
+export const isBackupId = (value: string): boolean => ID_RE.test(value);
 
 /** A frase que quem restaura precisa enviar, exatamente assim. Inclui o id para não restaurar o backup errado. */
 export function restoreConfirmation(id: string): string {

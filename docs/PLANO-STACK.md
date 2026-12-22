@@ -88,9 +88,9 @@ Legenda: `[ ]` a fazer · `[x]` feito · `[c]` depende do cliente (não começar
 
 ## Fase 10: fechamento da primeira entrega
 
-- [~] 10.1 Conferido no navegador real (lojista: login, painel com dados do banco, registrar contato gravado no PostgreSQL com loja e dono certos, persistiu após recarregar). Faltam testes Playwright automatizados com a API ligada, um por perfil, e a conferência do modo demonstração (GitHub Pages) intacto. (30 min)
-- [ ] 10.2 Revisão de segurança (segredos, CORS, limites, SQL, permissões) e correções. (30 min)
-- [ ] 10.3 README e `docs/` atualizados; `CHECKLIST.md` e `CONTEXTO.md` atualizados. (20 min)
+- [x] 10.1 Testes de navegador por perfil com a API e o banco de verdade (`npm run test:e2e:api`, 11 testes: os 6 perfis entram, abrem o próprio painel e são devolvidos ao tentar o de outro; visitante barrado; senha errada; lojista grava contato com a loja certa e o cliente não o vê; cliente e arquiteto isolados; administração lê auditoria). O modo demonstração (GitHub Pages) segue verde nos 30 testes de `npm run test:e2e`. (30 min)
+- [x] 10.2 Revisão de segurança (segredos, CORS, limites, SQL, permissões) e correções. (30 min)
+- [x] 10.3 README e `docs/` atualizados; `CHECKLIST.md` e `CONTEXTO.md` atualizados. (20 min)
 
 ## Fase 11: produção e extras (depois, a pedido)
 
@@ -113,3 +113,22 @@ Legenda: `[ ]` a fazer · `[x]` feito · `[c]` depende do cliente (não começar
 ## Tamanho
 
 Fases 1 a 10: 40 pedaços de até 30 minutos (cerca de 18 horas se fosse ritmo humano); em ritmo de IA a estimativa é de 5 a 7 horas de execução contínua. A Fase 11 vem depois e a 12 só com decisão do usuário.
+
+## Revisão de segurança (10.2, 22/12/2026)
+
+Feito e testado:
+- Permissões numa função só (can/eadFilter), com testes de isolamento entre clientes, entre lojas e entre perfis; registro alheio responde 404 (não revela que existe).
+- Chaves gplus_...: só o hash é guardado, valor mostrado uma vez, revogação, validade, escopos, e uma chave não cria outra chave. Conta suspensa perde sessões e chaves.
+- Sessão por cookie: proteção contra CSRF (origem não autorizada recebe 403 em qualquer escrita) e CORS só para as origens de CORS_ORIGINS.
+- Limite de requisições por chave ou IP; cabeçalhos de segurança (nosniff, DENY, Referrer-Policy, Permissions-Policy); erros padronizados sem detalhe interno.
+- Em produção o servidor se recusa a subir com BETTER_AUTH_SECRET curta ou igual à de exemplo, e o seed de demonstração é bloqueado (só com SEED_DEMO=1).
+- Backup: restaurar exige a frase de confirmação com o id, cópia de segurança antes, transação única; a API só aceita o id (nunca caminho de arquivo); pasta fora do Git.
+- Texto de busca usa SQL parametrizado; filtros só aceitam nomes de campo simples.
+
+Riscos conhecidos e aceitos por enquanto:
+- 
+pm audit aponta 3 avisos altos em effect (ReDoS), usado só pela ferramenta de linha de comando do Prisma (migrações), sem entrada de usuário. O mysql2 que vem junto do Better Auth foi fixado na versão corrigida (3.27.0) por overrides. Reavaliar ao atualizar o Prisma.
+- O limite de requisições fica em memória (uma réplica) e confia no cabeçalho X-Forwarded-For: na VPS o servidor deve ficar atrás do Caddy e nunca exposto direto.
+- Cadastro público cria só CLIENTE; qualquer pessoa pode criar conta (sem confirmação de e-mail ainda: fase 11.2/11.6). Recuperar senha, 2FA da administração e login com Google também ficam para a fase 11.
+- Conversas e mensagens têm um dono só (chat de verdade na fase 11.4).
+- Compose e Dockerfile nunca foram executados (sem Docker neste PC).

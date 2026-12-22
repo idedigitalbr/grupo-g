@@ -4,7 +4,8 @@
 #
 #   cp .env.example .env   # e troque as senhas
 #   docker compose up -d --build
-#   docker compose exec web npm run setup
+#   (o contêiner já roda as migrações ao subir; o seed de demonstração é opcional e só com SEED_DEMO=1:
+#    docker compose exec -e SEED_DEMO=1 web npm run seed)
 services:
   db:
     image: postgres:17
