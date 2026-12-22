@@ -88,7 +88,7 @@ Legenda: `[ ]` a fazer · `[x]` feito · `[c]` depende do cliente (não começar
 
 ## Fase 10: fechamento da primeira entrega
 
-- [ ] 10.1 Testes e2e do Playwright com a API ligada (um por perfil) e o modo demonstração intacto. (30 min)
+- [~] 10.1 Conferido no navegador real (lojista: login, painel com dados do banco, registrar contato gravado no PostgreSQL com loja e dono certos, persistiu após recarregar). Faltam testes Playwright automatizados com a API ligada, um por perfil, e a conferência do modo demonstração (GitHub Pages) intacto. (30 min)
 - [ ] 10.2 Revisão de segurança (segredos, CORS, limites, SQL, permissões) e correções. (30 min)
 - [ ] 10.3 README e `docs/` atualizados; `CHECKLIST.md` e `CONTEXTO.md` atualizados. (20 min)
 
