@@ -16,7 +16,7 @@ export function Icon({ engine, name, className = 'w-4 h-4' }: { engine: Engine; 
 export function PageHeading({ title, subtitle, action }: { title: string; subtitle: string; action?: ReactNode }) {
   return (
     <div className="page-heading">
-      <div><div className="section-kicker">G+ ECOSSISTEMA</div><h1 className="page-title">{title}</h1><p className="page-subtitle">{subtitle}</p></div>
+      <div><h1 className="page-title">{title}</h1><p className="page-subtitle">{subtitle}</p></div>
       {action && <div className="page-heading-action">{action}</div>}
     </div>
   );

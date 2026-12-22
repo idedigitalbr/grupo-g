@@ -27,7 +27,7 @@ export default function CatalogPage({ ready }: { ready: boolean }) {
   const pager = useLoadMore(visible, `${query}|${category}|${storeId}`);
 
   return <PublicLayout><main className="public-page"><div className="container-wide">
-    <div className="pg-heading"><div className="section-kicker">G+ MARKETPLACE</div><h1 className="display-title">Encontre a solução ideal.</h1><p className="section-copy">Explore produtos, serviços e referências. Solicite condições diretamente às lojas.</p></div>
+    <div className="pg-heading"><h1 className="display-title">Encontre a solução ideal.</h1><p className="section-copy">Explore produtos, serviços e referências. Solicite condições diretamente às lojas.</p></div>
     {!data ? <p role="status">Carregando catálogo demonstrativo…</p> : <div className="pg-catalog-layout">
       <aside className="filter-box filter-box-split"><h2>Filtrar resultados</h2>
         <div className="filter-box-scroll">

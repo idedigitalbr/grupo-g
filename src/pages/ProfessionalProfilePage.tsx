@@ -186,7 +186,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
               <p role="status">Carregando perfil.</p>
             ) : (
               <>
-                <span className="gpa-kicker">PERFIL</span>
+                
                 <h1 className="gpa-h2">Perfil não encontrado</h1>
                 <p className="gpa-tab-copy">Volte ao diretório para conhecer outros arquitetos e escritórios.</p>
                 <a className="gpa-pill-outline" href="#/profissionais">Voltar ao diretório <ArrowRightIcon /></a>
@@ -280,14 +280,14 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
             <section className="gpa-about" aria-labelledby="gpa-about-title">
               <div className="gpa-container gpa-about-grid">
                 <div className="gpa-about-copy">
-                  <span className="gpa-kicker">APRESENTAÇÃO</span>
+                  
                   <h2 className="gpa-h2" id="gpa-about-title">Sobre o profissional</h2>
                   <p className="gpa-about-text">{professional.description}</p>
                   <ProfessionalSocials name={professional.name} />
                 </div>
                 <span className="gpa-about-divider" aria-hidden="true" />
                 <div className="gpa-services">
-                  <span className="gpa-kicker">SERVIÇOS</span>
+                  
                   <h3 className="gpa-services-title">Especialidades</h3>
                   <ul className="gpa-services-grid">
                     {SERVICE_ROWS.map((tile, index) => (
@@ -304,7 +304,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
             <section className="gpa-projects" aria-labelledby="gpa-projects-title">
               <div className="gpa-container">
                 <header className="gpa-section-head">
-                  <span className="gpa-kicker">PROJETOS EM DESTAQUE</span>
+                  
                   <h2 className="gpa-h2" id="gpa-projects-title">Conheça alguns projetos</h2>
                 </header>
                 <div className="gpa-projects-grid">
@@ -329,7 +329,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
             <div className="gps-page gpa-shop gpa-shop-tour">
               <section className="gps-container gpa-tour" aria-labelledby="gpa-tour-title">
                 <header className="gpa-section-head">
-                  <span className="gpa-kicker">CONHEÇA MAIS</span>
+                  
                   <h2 className="gpa-h2" id="gpa-tour-title">Veja o nosso escritório</h2>
                 </header>
                 <StoreTour text={{ first: 'Tour pelo', second: 'nosso escritório', dialog: 'Tour pelo escritório', label: `Tour em vídeo pelo escritório de ${professional.name}` }} />
@@ -369,7 +369,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
               {activeTab === 'produtos' && (
                 <section className="gpa-svc" aria-labelledby="gpa-svc-title">
                   <header className="gpa-svc-head">
-                    <span className="gpa-kicker">SERVIÇOS</span>
+                    
                     <h2 className="gpa-h2" id="gpa-svc-title">Serviços</h2>
                     <p>Soluções completas em arquitetura e interiores, com foco em bem-estar, funcionalidade e personalidade.</p>
                   </header>
@@ -396,7 +396,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
                   {services.length > servicesLimit.limit && <LoadMoreButton onClick={servicesLimit.more} />}
 
                   <section className="gpa-how" aria-labelledby="gpa-how-title">
-                    <span className="gpa-kicker">COMO FUNCIONA</span>
+                    
                     <h2 className="gpa-h2" id="gpa-how-title">Como funciona</h2>
                     <ol className="gpa-how-steps">
                       {HOW_STEPS.map((step, index) => (

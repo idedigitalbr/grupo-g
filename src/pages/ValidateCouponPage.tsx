@@ -23,7 +23,7 @@ export default function ValidateCouponPage({ ready }: { ready: boolean }) {
       <main className="public-page">
         <div className="container-narrow">
           <div className="breadcrumb"><a href="#/">Início</a> / Validar cupom</div>
-          <span className="section-kicker">CLUBE DE PARCEIROS G+</span>
+          
           <h1 className="display-title">Validar benefício.</h1>
           <p className="section-copy">Área demonstrativa para o atendente conferir um código ativo sem precisar acessar o painel administrativo.</p>
           {!engine ? <p role="status">Carregando…</p> : (

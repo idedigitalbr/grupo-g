@@ -36,7 +36,7 @@ export default function TipsPage() {
   const pager = useLoadMore(tips);
   return <PublicLayout><main className="public-page"><div className="container-wide">
     {!id ? <>
-      <div className="pg-heading"><div className="section-kicker">G+ MARKETPLACE</div><h1 className="display-title">Inspiração e conhecimento.</h1><p className="section-copy">Conteúdo editorial para apoiar suas decisões.</p></div>
+      <div className="pg-heading"><h1 className="display-title">Inspiração e conhecimento.</h1><p className="section-copy">Conteúdo editorial para apoiar suas decisões.</p></div>
       <h2 className="sr-only">Artigos de inspiração e conhecimento</h2>
       <PromoGrid placement="dicas" className="grid-cards-3">{pager.shown.map((item) => <article className="photo-card" key={item.id}>
         <a href={`#/dicas/${item.id}`} className="pg-product-photo"><img loading="lazy" src={photoUrl(item.photo)} alt="Referência visual de arquitetura" /></a>

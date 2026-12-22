@@ -317,14 +317,12 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
 
   const hero = isStore
     ? {
-      kicker: 'SHOWROOMS E SOLUÇÕES',
       icon: <SparkleIcon />,
       title: <>Encontre <em>lojas e showrooms</em><br className="gpd-br" /> para sua obra</>,
       subtitle: 'Descubra um portfólio completo de parceiros em arquitetura, interiores, decoração e construção, em um só lugar.',
       image: 'assets/img/stitch/photo-19.webp',
     }
     : {
-      kicker: 'DIRETÓRIO DE ARQUITETOS',
       icon: <DiamondIcon />,
       title: <>Encontre <em>Arquitetos</em> para<br className="gpd-br" /> tirar seu projeto do <em>papel</em></>,
       subtitle: 'Explore profissionais e escritórios de arquitetura por especialidade, região e formato de atendimento para planejar sua construção ou reforma.',
@@ -412,7 +410,7 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
         <section className="gpd-hero">
           <img className="gpd-hero-bg" src={assetUrl(hero.image)} alt="" aria-hidden="true" />
           <div className="gpd-hero-inner">
-            <span className="gpd-kicker">{hero.icon}{hero.kicker}</span>
+            
             <h1 className="gpd-title">{hero.title}</h1>
             <p className="gpd-subtitle">{hero.subtitle}</p>
 

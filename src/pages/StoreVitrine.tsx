@@ -223,7 +223,7 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
       <section aria-labelledby="gps-categorias">
         <div className="gpv-head">
           <div>
-            <p className="gpv-kicker">{pro ? 'Especialidades' : 'Categorias'}</p>
+            
             <h2 id="gps-categorias">{pro ? 'Explore o que fazemos' : 'Explore nossas soluções'}</h2>
           </div>
         </div>
@@ -243,7 +243,7 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
       <section aria-labelledby="gpv-estrutura">
         <div className="gpv-head">
           <div>
-            <p className="gpv-kicker">Conheça mais</p>
+            
             <h2 id="gpv-estrutura">{pro ? 'Veja o nosso escritório' : 'Veja a nossa estrutura'}</h2>
           </div>
           <a className="gps-link-all" href={`${base}/sobre`}>
@@ -267,7 +267,7 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
       <section aria-labelledby="gpv-selecao">
         <div className="gpv-head">
           <div>
-            <p className="gpv-kicker">{pro ? 'Projetos em destaque' : 'Produtos em destaque'}</p>
+            
             <h2 id="gpv-selecao">{pro ? 'Conheça alguns projetos' : 'Seleção especial'}</h2>
           </div>
           <a className="gps-link-all" href={productsHref}>
@@ -314,7 +314,7 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
       <section className="gpv-card gpv-services" aria-labelledby="gpv-servicos">
         <img src={photo('plantas')} alt="Planta de projeto enrolada com uma caneta" />
         <div>
-          <p className="gpv-kicker">{pro ? 'Serviços do escritório' : 'Serviços da loja'}</p>
+          
           <h2 id="gpv-servicos">{pro ? 'Do projeto à obra.' : 'Do material ao projeto.'}</h2>
           <p>{pro ? 'Briefing, projeto e acompanhamento para que tudo saia como planejado.' : 'Consultoria, especificação e acompanhamento para que tudo saia como planejado.'}</p>
         </div>

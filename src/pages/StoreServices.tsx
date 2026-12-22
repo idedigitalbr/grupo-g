@@ -176,7 +176,7 @@ export default function StoreServices({ storeId, items: catalog, type, onOpen, g
             {showSteps && index === Math.min(1, chunks.length - 1) && (
               <section className="gpv-card gsv-how" ref={how} data-reveal={reveal} aria-labelledby="gsv-como">
                 <div className="gsv-steps-head">
-                  <p className="gpv-kicker">Passo a passo</p>
+                  
                   <h2 id="gsv-como">Como funciona</h2>
                 </div>
                 <ol>

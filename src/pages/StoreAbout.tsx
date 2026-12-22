@@ -141,7 +141,7 @@ function StoreReviews({ storeId }: { storeId: string }) {
   return (
     <section className="gsa-reviews" aria-labelledby="gps-avaliacoes-heading">
       <header className="gps-sec-head">
-        <p className="gpv-kicker">Avaliações no Google</p>
+        
         <h2 id="gps-avaliacoes-heading">O que nossos clientes dizem no Google.</h2>
       </header>
 

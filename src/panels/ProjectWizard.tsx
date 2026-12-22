@@ -132,7 +132,7 @@ export default function ProjectWizard({ engine }: { engine: Engine }) {
       <PageHeading title="Criar Meu Projeto G+" subtitle="Conte o que você está planejando. Você poderá revisar antes de enviar." action={<Button asChild variant="outline"><a href="#/cliente/projetos">Voltar aos projetos</a></Button>} />
       <div className="wizard-layout">
         <aside className="wizard-aside">
-          <span className="section-kicker">MEU PROJETO G+</span>
+          
           <h2>Uma boa ideia merece boas conexões.</h2>
           <p>Organize seu briefing para que os profissionais entendam sua necessidade.</p>
           <div className="wizard-steps">

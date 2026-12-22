@@ -209,7 +209,7 @@ function Points({ engine }: ScreenProps) {
       <PageHeading title="Lançamento de pontuação" subtitle="Registre compras e pontuações conforme a regra vigente do programa." action={action(engine, 'point-correction', 'Solicitar correção / estorno', 'rotate-ccw', 'outline')} />
       <div className="grid xl:grid-cols-[.8fr_1fr] gap-5">
         <ProfileForm engine={engine} type="launch-points" submitLabel="Registrar pontuação" onSave={launch}
-          header={<div><span className="section-kicker">NOVA PONTUAÇÃO</span><h2 className="display text-2xl mt-2 text-gplus-plum">Registrar compra</h2><p className="panel-subtitle">A confirmação gera comprovante para a loja, o profissional e a administração.</p></div>}
+          header={<div><h2 className="display text-2xl mt-2 text-gplus-plum">Registrar compra</h2><p className="panel-subtitle">A confirmação gera comprovante para a loja, o profissional e a administração.</p></div>}
           footer={<label className="consent-row"><Checkbox required /> Confirmo que os dados do lançamento foram conferidos.</label>}
           fields={[
             { name: 'professional', label: 'Profissional', value: 'Marina Cavalcante', options: engine.professionals.map((item) => item.name) },

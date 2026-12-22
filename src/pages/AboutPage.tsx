@@ -6,7 +6,7 @@ export default function AboutPage() {
       <main className="public-page">
         <div className="container-narrow">
           <div className="breadcrumb"><a href="#/">Início</a> / Sobre o G+</div>
-          <span className="section-kicker">GRUPO G+</span>
+          
           <h1 className="display-title">Sobre o G+</h1>
           <p className="static-copy">
             O G+ é um ecossistema de relacionamentos, negócios e benefícios conectado ao universo de

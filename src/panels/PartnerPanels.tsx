@@ -63,7 +63,7 @@ function Redemptions({ engine }: ScreenProps) {
       <PageHeading title="Validação de cupons" subtitle="Consulte códigos temporários apresentados pelos participantes." action={<Button type="button" variant="outline" data-action="open-public-validator">Abrir validador público <Icon engine={engine} name="external-link" /></Button>} />
       <div className="grid xl:grid-cols-[.8fr_1fr] gap-5">
         <form className="panel space-y-4" onSubmit={submit} noValidate>
-          <span className="section-kicker">VALIDAÇÃO NO BALCÃO</span><h2 className="display text-2xl text-gplus-plum">Conferir código</h2>
+          <h2 className="display text-2xl text-gplus-plum">Conferir código</h2>
           <div><Label htmlFor="partner-name">Estabelecimento</Label><Controller control={control} name="partner" render={({ field }) => <GSelect id="partner-name" value={field.value} onChange={field.onChange} options={engine.state.partners.map((item) => ({ value: item.name, label: item.name }))} />} /></div>
           <div><Label htmlFor="partner-code">Código do benefício *</Label><Input id="partner-code" placeholder="Ex.: GP-7K4P2" {...register('code')} />{errors.code && <p className="form-help" role="alert">{errors.code.message}</p>}</div>
           <Button type="submit">Validar agora <Icon engine={engine} name="scan-line" /></Button>

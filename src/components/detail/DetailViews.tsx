@@ -48,7 +48,7 @@ export function galleryFor(seed: string, first?: string, count = 5): string[] {
   return photos;
 }
 
-function Gallery({ title, photos, kicker = 'Fotos', sub = 'h3' }: { title: string; photos: string[]; kicker?: string; sub?: ElementType }) {
+function Gallery({ title, photos, sub = 'h3' }: { title: string; photos: string[]; sub?: ElementType }) {
   const H = sub;
   const [open, setOpen] = useState<number | null>(null);
   useEffect(() => {
@@ -63,7 +63,7 @@ function Gallery({ title, photos, kicker = 'Fotos', sub = 'h3' }: { title: strin
   }, [open, photos.length]);
   return (
     <section className="gdv-gallery" aria-label={title}>
-      <p className="gdv-kicker">{kicker}</p>
+      
       <H className="gdv-h">{title}</H>
       <div className="gdv-g-grid" data-count={photos.length}>
         {photos.map((photo, at) => (
@@ -109,7 +109,7 @@ export function ServiceView({ title, eyebrow, text, image, level = 2, storeId, o
       <dl className="gdv-s-facts">{c.facts.map((fact) => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}</dl>
 
       <section className="gdv-block">
-        <p className="gdv-kicker">Passo a passo</p><H className="gdv-h">Como o serviço acontece</H>
+        <H className="gdv-h">Como o serviço acontece</H>
         <ol className="gdv-s-timeline">
           {c.steps.map((step, index) => (
             <li key={step.title}><span className="gdv-s-num">{index + 1}</span><div><strong>{step.title}</strong><p>{step.text}</p></div></li>
@@ -119,7 +119,7 @@ export function ServiceView({ title, eyebrow, text, image, level = 2, storeId, o
 
       <section className="gdv-block gdv-s-scope">
         <div>
-          <p className="gdv-kicker">Escopo</p><H className="gdv-h">O que está incluso</H>
+          <H className="gdv-h">O que está incluso</H>
           <ul className="gdv-s-check">{c.included.map((item) => <li key={item}><Check aria-hidden="true" />{item}</li>)}</ul>
         </div>
         <aside>
@@ -129,15 +129,15 @@ export function ServiceView({ title, eyebrow, text, image, level = 2, storeId, o
         </aside>
       </section>
 
-      <Gallery sub={H} title="Galeria do serviço" photos={galleryFor(title, image)} kicker="Veja o trabalho" />
+      <Gallery sub={H} title="Galeria do serviço" photos={galleryFor(title, image)} />
 
       <section className="gdv-block">
-        <p className="gdv-kicker">Perfil</p><H className="gdv-h">Para quem é este serviço</H>
+        <H className="gdv-h">Para quem é este serviço</H>
         <div className="gdv-s-audience">{c.audience.map((item) => <article key={item.title}><strong>{item.title}</strong><p>{item.text}</p></article>)}</div>
       </section>
 
       <section className="gdv-block">
-        <p className="gdv-kicker">Inspiração</p><H className="gdv-h">Trabalhos de referência</H>
+        <H className="gdv-h">Trabalhos de referência</H>
         <div className="gdv-s-refs">
           {c.references.map((ref) => (
             <figure key={ref.title}><img src={`${import.meta.env.BASE_URL}${ref.image}`} alt="" loading="lazy" /><figcaption><strong>{ref.title}</strong><span>{ref.meta}</span></figcaption></figure>
@@ -146,7 +146,7 @@ export function ServiceView({ title, eyebrow, text, image, level = 2, storeId, o
         <p className="gdv-note">Imagens ilustrativas de demonstração.</p>
       </section>
 
-      <section className="gdv-block"><p className="gdv-kicker">Dúvidas</p><H className="gdv-h">Perguntas frequentes</H><Faq items={c.faq} /></section>
+      <section className="gdv-block"><H className="gdv-h">Perguntas frequentes</H><Faq items={c.faq} /></section>
 
       <section className="gdv-s-cta"><div><H>Vamos conversar sobre o seu projeto?</H><p>{c.closing}</p></div><Quote storeId={storeId} onAction={onAction} contact={contact} /></section>
     </div>
@@ -208,7 +208,7 @@ export function ProductView({ title, eyebrow, text, image, level = 2, storeId, o
         <table className="gdv-p-specs"><tbody>{c.specs.map((row) => <tr key={row.label}><th scope="row">{row.label}</th><td>{row.value}</td></tr>)}</tbody></table>
       </section>
 
-      <section className="gdv-p-sec" id={uid('galeria')} role="tabpanel" aria-labelledby={uid('tab-galeria')} hidden={tab !== 'galeria'}><Gallery sub={H} title="Galeria do produto" photos={galleryFor(title, photos[0])} kicker="Fotos" /></section>
+      <section className="gdv-p-sec" id={uid('galeria')} role="tabpanel" aria-labelledby={uid('tab-galeria')} hidden={tab !== 'galeria'}><Gallery sub={H} title="Galeria do produto" photos={galleryFor(title, photos[0])} /></section>
 
       <section className="gdv-p-sec" id={uid('materiais')} role="tabpanel" aria-labelledby={uid('tab-materiais')} hidden={tab !== 'materiais'}>
         <H className="gdv-h">Materiais e acabamentos</H>
@@ -243,7 +243,7 @@ export function TipView({ id, title, text, image, level = 2, related = [], onAct
   return (
     <article className="gdv gdv-tip">
       <header className="gdv-t-head">
-        <p className="gdv-kicker">Guia G+ · Dicas e conteúdos</p>
+        
         <Title level={level} className="gdv-t-title">{title}</Title>
         <p className="gdv-t-by"><strong>{a.author}</strong> · {a.role}<span aria-hidden="true"> · </span><span>{a.date}</span><span aria-hidden="true"> · </span><span className="gdv-t-time"><Clock aria-hidden="true" />{a.readMin} min de leitura</span></p>
       </header>
@@ -278,7 +278,7 @@ export function TipView({ id, title, text, image, level = 2, related = [], onAct
         </div>
       </div>
 
-      <Gallery sub={H} title="Galeria da dica" photos={galleryFor(id, image)} kicker="Imagens do artigo" />
+      <Gallery sub={H} title="Galeria da dica" photos={galleryFor(id, image)} />
 
       {related.length > 0 && (
         <section className="gdv-t-related">

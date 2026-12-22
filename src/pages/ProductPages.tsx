@@ -14,7 +14,7 @@ export function ProductCard({ product, data }: { product: ProductRecord; data: D
 }
 
 function PageHead({ title, copy }: { title: string; copy: string }) {
-  return <div className="pg-heading"><div className="section-kicker">G+ MARKETPLACE</div><h1 className="display-title">{title}</h1><p className="section-copy">{copy}</p></div>;
+  return <div className="pg-heading"><h1 className="display-title">{title}</h1><p className="section-copy">{copy}</p></div>;
 }
 
 export function ProductDetailPage({ ready }: { ready: boolean }) {

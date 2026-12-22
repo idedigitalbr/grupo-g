@@ -19,7 +19,7 @@ export default function PublicInfoPage({ type }: { type: keyof typeof pages }) {
   const page = pages[type];
   return <PublicLayout><main className="public-page"><div className="container-narrow">
     <div className="breadcrumb"><a href="#/">Início</a> / {page.title}</div>
-    <span className="section-kicker">GRUPO G+</span>
+    
     <h1 className="display-title">{page.title}</h1>
     <p className="static-copy">{page.copy}</p>
     {type === 'marca' && <div className="ide-promo"><span className="logo-mark">IDE</span><div><strong>IDE Digital</strong><p>Estratégia, produto, design e tecnologia para transformar ideias em experiências digitais.</p></div></div>}

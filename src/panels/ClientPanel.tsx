@@ -45,7 +45,7 @@ function Home({ engine }: { engine: Engine }) {
           </Panel>
         </div>
         <div className="space-y-5">
-          <div className="feature-mini"><span className="section-kicker text-yellow-300">MEU PROJETO G+</span><h3>Conte sua ideia.<br />Encontre quem realiza.</h3><p>Organize seu briefing e envie uma solicitação para profissionais selecionados.</p><a href="#/cliente/projetos/novo">Começar agora <Icon engine={engine} name="arrow-up-right" /></a></div>
+          <div className="feature-mini"><h3>Conte sua ideia.<br />Encontre quem realiza.</h3><p>Organize seu briefing e envie uma solicitação para profissionais selecionados.</p><a href="#/cliente/projetos/novo">Começar agora <Icon engine={engine} name="arrow-up-right" /></a></div>
           <Panel title="Atalhos rápidos">
             <div className="quick-links">
               <QuickLink engine={engine} href="/cliente/solicitacoes" icon="send" label="Minhas solicitações" />

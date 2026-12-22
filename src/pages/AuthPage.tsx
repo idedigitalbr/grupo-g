@@ -26,7 +26,7 @@ export default function AuthPage({ register }: { register: boolean; ready?: bool
     <div className="auth-visual">
       <img src={`${base}assets/img/stitch/photo-00.webp`} alt="Ambiente de arquitetura" />
       <div>
-        <span className="section-kicker text-yellow-300">G+ ECOSSISTEMA</span>
+        
         <p className="auth-visual-title">Conexões que transformam espaços e oportunidades.</p>
       </div>
     </div>
@@ -39,7 +39,7 @@ export default function AuthPage({ register }: { register: boolean; ready?: bool
         </span>
         <span className="auth-brand-text" aria-hidden="true"><small>Plataforma</small><strong>GMAIS PLUS</strong></span>
       </a>
-      <span className="section-kicker">BEM-VINDO AO G+</span>
+      
       <h1 className="display-title auth-title">{register ? 'Crie sua conta.' : 'Que bom ter você de volta.'}</h1>
       <p>{register ? 'Escolha como deseja participar do ecossistema.' : 'Acesse seu espaço para continuar de onde parou.'}</p>
 

@@ -95,11 +95,8 @@ html[data-theme='dark'] .gt-ticket:hover {
 
 .gt-stub {
   container-type: inline-size;
-  /* o bloco preto carrega a própria textura (brilho dourado e listras finas sobre o preto); o creme do painel é a cor sólida da face */
-  background:
-    radial-gradient(120% 90% at 30% 0%, rgba(229, 184, 66, 0.16), transparent 55%),
-    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 3px),
-    #14110c;
+  /* bloco preto liso; o creme do painel é a cor sólida da face */
+  background: #14110c;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -131,12 +128,8 @@ html[data-theme='dark'] .gt-ticket:hover {
   font-variant-numeric: lining-nums;
   font-feature-settings: 'lnum' 1;
   -webkit-text-stroke: 0.025em transparent;
-  background: linear-gradient(180deg, #fff3bd 0%, #f2cd58 24%, #c48f12 48%, #f7da7e 66%, #a47310 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 2px 1.5px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 8px rgba(229, 184, 66, 0.25));
+  color: #f2cd58;
+  filter: drop-shadow(0 2px 1.5px rgba(0, 0, 0, 0.55));
 }
 
 .gt-big {

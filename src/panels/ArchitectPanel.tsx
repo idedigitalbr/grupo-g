@@ -42,7 +42,7 @@ function Home({ engine }: ScreenProps) {
         </div>
         <div className="space-y-5">
           <div className="star-summary">
-            <div className="flex justify-between items-start"><div><span className="section-kicker text-yellow-300">JOGO G+</span><h3>3 estrelas</h3><p>Nível de demonstração; regras oficiais pendentes.</p></div><div className="star-big">★★★</div></div>
+            <div className="flex justify-between items-start"><div><h3>3 estrelas</h3><p>Nível de demonstração; regras oficiais pendentes.</p></div><div className="star-big">★★★</div></div>
             <div className="mt-5"><div className="flex justify-between text-xs mb-2"><span>Missões do próximo nível</span><strong>4 de 6 lojas</strong></div><Progress value={4} max={6} color="yellow" /></div>
             <a href="#/profissional/jogo">Acompanhar missões <Icon engine={engine} name="arrow-up-right" /></a>
           </div>
@@ -122,7 +122,7 @@ function Portfolio({ engine }: ScreenProps) {
       <section className="portfolio-hero">
         <img className="portfolio-avatar" src={assetUrl(professional.img)} alt={`Retrato de ${professional.name}`} />
         <div className="portfolio-hero-copy">
-          <span className="section-kicker">PERFIL PROFISSIONAL</span>
+          
           <h2>{professional.name}</h2>
           <p className="portfolio-role">{professional.role} · {professional.place}</p>
           <p className="portfolio-bio">Projetos de arquitetura e interiores com foco em funcionalidade, identidade e escolhas atemporais. Atendimento residencial, comercial e consultoria.</p>
@@ -202,7 +202,7 @@ function Game({ engine }: ScreenProps) {
   return (
     <>
       <PageHeading title="Jogo G+" subtitle="Três trilhas independentes: pontuação anual, ranking bimestral e evolução por estrelas." />
-      <div className="game-hero"><div><span className="section-kicker text-yellow-300">SUA JORNADA 2027</span><h2>Reconhecimento que se constrói ao longo do ano.</h2><p>Consulte missões, evolução e vantagens vinculadas à sua participação.</p></div><div className="game-stars">★★★<small>3 estrelas · demonstração</small></div></div>
+      <div className="game-hero"><div><h2>Reconhecimento que se constrói ao longo do ano.</h2><p>Consulte missões, evolução e vantagens vinculadas à sua participação.</p></div><div className="game-stars">★★★<small>3 estrelas · demonstração</small></div></div>
       <div className="grid xl:grid-cols-3 gap-4 mt-5">
         {tracks.map(([icon, title, value, text, note, path, link]) => (
           <article className="track-card card-glow" key={title}><span><Icon engine={engine} name={icon} /></span><h3>{title}</h3><strong>{value}</strong><p>{text}</p><div className="track-note">{note}</div><a href={`#/profissional/${path}`}>{link} <Icon engine={engine} name="arrow-up-right" /></a></article>
@@ -251,7 +251,7 @@ function Ranking() {
   return (
     <>
       <PageHeading title="Ranking G+" subtitle="Acompanhe a classificação bimestral e os critérios de reconhecimento." />
-      <div className="ranking-hero"><div><span className="section-kicker text-yellow-300">BIMESTRE DEMONSTRATIVO</span><h2>Participação que gera reconhecimento.</h2><p>Top 10 · encontro bimestral proposto · top 3 com vantagem adicional sujeita à aprovação.</p></div><div className="ranking-medals"><span>🥇</span><span>🥈</span><span>🥉</span></div></div>
+      <div className="ranking-hero"><div><h2>Participação que gera reconhecimento.</h2><p>Top 10 · encontro bimestral proposto · top 3 com vantagem adicional sujeita à aprovação.</p></div><div className="ranking-medals"><span>🥇</span><span>🥈</span><span>🥉</span></div></div>
       <div className="grid xl:grid-cols-[1fr_.65fr] gap-5 mt-5">
         <div className="panel"><Table headers={['Posição', 'Profissional', 'Pontos demonstrativos', 'Nível']} rows={RANKING.map(([name, points, level], index) => [String(index + 1).padStart(2, '0'), <strong>{name}</strong>, points, level])} /></div>
         <div className="space-y-5">
@@ -294,7 +294,7 @@ function Coupon({ engine }: ScreenProps) {
           <div className="coupon-pass-foot"><span>Ativado em {time(coupon.createdAt)}</span><strong>Expira em {time(coupon.expiresAt)}</strong></div>
         </div>
         <div className="panel">
-          <span className="section-kicker">INSTRUÇÕES</span><h2 className="display text-2xl text-gplus-plum mt-2">Como utilizar</h2>
+          <h2 className="display text-2xl text-gplus-plum mt-2">Como utilizar</h2>
           <div className="timeline mt-5">
             <div className="timeline-item done"><strong>1. Ative o benefício</strong><small>O código é gerado para sua conta.</small></div>
             <div className="timeline-item active"><strong>2. Apresente no balcão</strong><small>Mostre o código ao atendente dentro do prazo.</small></div>
@@ -414,7 +414,7 @@ function Surveys({ engine }: ScreenProps) {
       <PageHeading title="Pesquisas G+" subtitle="Compartilhe sua percepção e ajude a fortalecer a rede." />
       <div className="grid xl:grid-cols-[1fr_.7fr] gap-5">
         <form key={sent} className="panel space-y-4" onSubmit={send}>
-          <div><span className="section-kicker">PESQUISA DE RELACIONAMENTO</span><h2 className="display text-2xl mt-2 text-gplus-plum">Como está sua experiência com o G+?</h2><p className="panel-subtitle">Pesquisa demonstrativa com escala de 0 a 10 e perguntas abertas.</p></div>
+          <div><h2 className="display text-2xl mt-2 text-gplus-plum">Como está sua experiência com o G+?</h2><p className="panel-subtitle">Pesquisa demonstrativa com escala de 0 a 10 e perguntas abertas.</p></div>
           <span className="field-label">De 0 a 10, o quanto você recomendaria o G+?</span>
           <RadioGroup name="score" defaultValue="9" aria-label="Nota de 0 a 10" className="nps-scale">{Array.from({ length: 11 }, (_, i) => <RadioGroupItem key={i} value={String(i)} aria-label={`Nota ${i}`}>{i}</RadioGroupItem>)}</RadioGroup>
           {question('positive', 'O que mais agrega valor para você?', 'Conte o que funciona bem.')}

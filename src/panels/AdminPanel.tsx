@@ -73,7 +73,7 @@ function Home({ engine }: ScreenProps) {
             </div>
           </Panel>
           <div className="admin-shortcuts">
-            <span className="section-kicker">ATALHOS</span>
+            
             <div className="grid grid-cols-2 gap-2">
               {[['banners', 'images', 'Banners'], ['jogo', 'trophy', 'Jogo G+'], ['crm', 'send', 'CRM'], ['governanca', 'scale', 'Rateio']].map(([path, icon, label]) => <a key={path} href={`#/admin/${path}`}><Icon engine={engine} name={icon} />{label}</a>)}
             </div>
@@ -343,7 +343,7 @@ function Communication({ engine }: ScreenProps) {
     <>
       <PageHeading title="CRM e comunicação omnichannel" subtitle="Segmente a base e prepare comunicações com identidade consistente em todos os canais." action={primary(engine, 'crm-send', 'Preparar comunicação', 'send')} />
       <div className="omni-banner">
-        <div><span className="section-kicker text-yellow-300">CENTRAL G+</span><h2>Uma só voz em todos os canais.</h2><p>Portal, app, Instagram, WhatsApp e e-mail usam o mesmo conteúdo-base, regras e informações da campanha.</p></div>
+        <div><h2>Uma só voz em todos os canais.</h2><p>Portal, app, Instagram, WhatsApp e e-mail usam o mesmo conteúdo-base, regras e informações da campanha.</p></div>
         <div className="omni-channels">{[['monitor', 'Portal'], ['instagram', 'Instagram'], ['message-circle', 'WhatsApp'], ['mail', 'E-mail']].map(([icon, label]) => <span key={label}><Icon engine={engine} name={icon} /> {label}</span>)}</div>
       </div>
       <div className="grid md:grid-cols-3 gap-4 mt-5">
@@ -469,7 +469,7 @@ function Governance({ engine }: ScreenProps) {
       <Alert engine={engine} icon="scale" title="Decisão não definida nas fontes." text="O documento do cliente apresenta duas alternativas de rateio: valor igual por loja ou proporcional à pontuação gerada no ano. O critério final precisa ser aprovado pela direção antes de qualquer cobrança." />
       <div className="grid xl:grid-cols-[.95fr_1.05fr] gap-5 mt-5">
         <form className="panel space-y-4" data-form="governance">
-          <div><span className="section-kicker">MODELO DE CUSTEIO</span><h2 className="display text-2xl text-gplus-plum mt-2">Simular rateio</h2><p className="panel-subtitle">Valores e pontos abaixo são apenas exemplos para testar a interface.</p></div>
+          <div><h2 className="display text-2xl text-gplus-plum mt-2">Simular rateio</h2><p className="panel-subtitle">Valores e pontos abaixo são apenas exemplos para testar a interface.</p></div>
           <RadioGroup name="rateioMethod" defaultValue={options.some(([value]) => value === rules.rateioMethod) ? rules.rateioMethod : undefined} aria-label="Modelo de custeio" className="space-y-4">{options.map(([value, title, text]) => <label className="radio-card" key={value}><RadioGroupItem value={value} /><span><strong>{title}</strong><small>{text}</small></span></label>)}</RadioGroup>
           <div><Label htmlFor="budget">Orçamento total a ratear (R$)</Label><Input id="budget" name="budget" type="number" placeholder="Ex.: 24000" defaultValue={rules.budget ?? ''} /></div>
           <div><Label htmlFor="awardCap">Teto da peça autoral / prêmio de 5 estrelas</Label><Input id="awardCap" name="awardCap" placeholder="A definir pela direção" defaultValue={rules.awardCap ?? ''} /></div>
@@ -647,7 +647,7 @@ export function EvolutionPanel({ ready }: { ready: boolean }) {
   return (
     <DashboardShell engine={engine} role="admin" path="/admin/roadmap">
       <PageHeading title={title} subtitle={copy} action={<Button asChild variant="outline"><a href="#/admin/roadmap">Voltar ao roadmap</a></Button>} />
-      <div className="postlaunch-hero"><div><span className="section-kicker text-yellow-300">EVOLUÇÃO PÓS-LANÇAMENTO</span><h2>{title}</h2><p>{detail}</p><Pill text="Fora do MVP inicial" kind="info" /></div><span className="postlaunch-icon"><Icon engine={engine} name={icon} className="w-12 h-12" /></span></div>
+      <div className="postlaunch-hero"><div><h2>{title}</h2><p>{detail}</p><Pill text="Fora do MVP inicial" kind="info" /></div><span className="postlaunch-icon"><Icon engine={engine} name={icon} className="w-12 h-12" /></span></div>
       <div className="grid xl:grid-cols-2 gap-5 mt-5">
         <div className="panel"><h2 className="panel-title">Estrutura prevista</h2><Checks items={[['Experiência e interface dedicadas', 'Planejada', 'info'], ['Regras e permissões', 'A especificar', 'warning'], ['Integrações e dados', 'A especificar', 'warning'], ['Custos, limites e operação', 'A estimar', 'warning'], ['Homologação e aceite', 'Fase futura', 'neutral']]} /></div>
         <div className="panel"><h2 className="panel-title">Prévia de experiência</h2><div className="postlaunch-preview"><span><Icon engine={engine} name={icon} className="w-8 h-8" /></span><strong>{title}</strong><p>{detail}</p><Action name="postlaunch-preview" id={slug} className="pill-btn pill-outline">Testar interação demonstrativa</Action></div></div>
