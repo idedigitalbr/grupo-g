@@ -263,16 +263,22 @@ export class GplusClient {
     return this.request('GET', '/api/v1/admin/audit', { query: { ...options } });
   }
 
-  adminBackups(): Promise<{ items: Record<string, unknown>[] }> {
+  /** Chave de administração precisa do escopo backups:<ação> (ou *:*). */
+  adminBackups(): Promise<{ items: Record<string, unknown>[]; pgDump?: boolean }> {
     return this.request('GET', '/api/v1/admin/backups');
   }
 
-  adminCreateBackup(input: { note?: string } = {}): Promise<Record<string, unknown>> {
+  adminBackup(id: string): Promise<Record<string, unknown>> {
+    return this.request('GET', `/api/v1/admin/backups/${pathSegment(id, 'Id do backup')}`);
+  }
+
+  adminCreateBackup(input: { note?: string; kind?: 'json' | 'pg_dump' | 'auto' } = {}): Promise<Record<string, unknown>> {
     return this.request('POST', '/api/v1/admin/backups', { body: input });
   }
 
-  adminRestoreBackup(id: string): Promise<Record<string, unknown>> {
-    return this.request('POST', `/api/v1/admin/backups/${pathSegment(id, 'Id do backup')}/restore`, { body: { confirm: true } });
+  /** O servidor só restaura com a frase exata `RESTAURAR <id>`; com `dryRun` só confere e mostra o que mudaria. */
+  adminRestoreBackup(id: string, options: { dryRun?: boolean } = {}): Promise<Record<string, unknown>> {
+    return this.request('POST', `/api/v1/admin/backups/${pathSegment(id, 'Id do backup')}/restore`, { body: options.dryRun ? { dryRun: true } : { confirm: `RESTAURAR ${id}` } });
   }
 
   /** Esquema OpenAPI publicado pelo servidor (fase 5). Não precisa de chave. */

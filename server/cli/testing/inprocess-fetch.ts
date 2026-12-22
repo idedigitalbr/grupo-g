@@ -4,6 +4,9 @@
  */
 import * as auth from '@/app/api/auth/[...all]/route';
 import * as adminAudit from '@/app/api/v1/admin/audit/route';
+import * as adminBackups from '@/app/api/v1/admin/backups/route';
+import * as adminBackup from '@/app/api/v1/admin/backups/[id]/route';
+import * as adminRestore from '@/app/api/v1/admin/backups/[id]/restore/route';
 import * as adminUsers from '@/app/api/v1/admin/users/route';
 import * as collectionsRoute from '@/app/api/v1/collections/route';
 import * as dashboard from '@/app/api/v1/dashboard/route';
@@ -27,6 +30,7 @@ const FIXED: Record<string, Module> = {
   '/api/v1/keys': keys as unknown as Module,
   '/api/v1/admin/audit': adminAudit as unknown as Module,
   '/api/v1/admin/users': adminUsers as unknown as Module,
+  '/api/v1/admin/backups': adminBackups as unknown as Module,
 };
 
 export const inProcessFetch: typeof fetch = async (input, init) => {
@@ -40,7 +44,10 @@ export const inProcessFetch: typeof fetch = async (input, init) => {
     mod = auth as unknown as Module;
     params = { all: parts.slice(2).join('/') };
   } else if (!mod && parts[0] === 'api' && parts[1] === 'v1') {
-    if (parts[2] === 'keys' && parts.length === 4) {
+    if (parts[2] === 'admin' && parts[3] === 'backups' && parts.length >= 5) {
+      mod = (parts[5] === 'restore' ? adminRestore : adminBackup) as unknown as Module;
+      params = { id: decodeURIComponent(parts[4]) };
+    } else if (parts[2] === 'keys' && parts.length === 4) {
       mod = keyById as unknown as Module;
       params = { id: decodeURIComponent(parts[3]) };
     } else if (parts.length === 3) {

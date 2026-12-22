@@ -15,6 +15,7 @@ import { inProcessFetch } from './testing/inprocess-fetch';
 
 const URL_BASE = 'http://localhost:3100';
 const tmp = tempDir('gplus-int-');
+process.env.BACKUP_DIR = join(tmp.dir, 'backups');
 const people: Record<string, Persona> = {};
 const keyIn = (file: string): string => (JSON.parse(readFileSync(file, 'utf8')) as { key: string }).key;
 
@@ -149,13 +150,33 @@ describe('administração pela CLI', () => {
     expect(table.out.toLowerCase()).toContain('mcp');
   });
 
-  it('backup e restore avisam quando o servidor ainda não tem as rotas da fase 6', async () => {
-    const res = await gplus(people.admin, 'backup', 'list');
-    expect([0, 1]).toContain(res.code);
-    if (res.code === 1) expect(res.err).toContain('ainda não tem');
+  it('backup: criar, listar, conferir, testar e restaurar (volta ao estado do backup)', async () => {
+    const admin = people.admin;
+    const made = (await gplus(admin, 'backup', 'create', '--note', 'teste da CLI', '--kind', 'json', '--json')).json<{ id: string }>();
+    expect(made.id).toBeTruthy();
+    expect((await gplus(admin, 'backup', 'list')).out).toContain(made.id);
+    expect((await gplus(admin, 'backup', 'show', made.id)).out).toContain('Integridade: ok');
+
+    await gplus(people.arquiteto, 'create', 'proposals', '--set', 'id=DEPOIS-DO-BACKUP', '--set', 'title=Some na restauracao');
+    const dry = await gplus(admin, 'restore', made.id, '--dry-run');
+    expect(dry.code).toBe(0);
+    expect((await gplus(people.arquiteto, 'get', 'proposals', 'DEPOIS-DO-BACKUP')).code).toBe(0);
+
+    expect((await gplus(admin, 'restore', made.id)).code).toBe(2); // sem --yes e sem terminal
+    const done = await gplus(admin, 'restore', made.id, '--yes');
+    expect(done.err).toBe('');
+    expect(done.code).toBe(0);
+    expect((await gplus(people.arquiteto, 'get', 'proposals', 'DEPOIS-DO-BACKUP')).code).toBe(1);
+  });
+
+  it('backup é só da administração', async () => {
+    for (const who of ['lojista', 'arquiteto', 'cliente']) {
+      const res = await gplus(people[who], 'backup', 'list');
+      expect(res.code, who).toBe(1);
+      expect(res.err).toContain('sem_permissao');
+    }
   });
 });
-
 describe('chaves: escopos, validade e revogação', () => {
   it('chave com escopo só de leitura não escreve, e chave não cria chave', async () => {
     const env = { ...people.cliente.env, GPLUS_CONFIG: join(tmp.dir, 'leitura.json') };

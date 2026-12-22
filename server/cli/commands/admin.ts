@@ -67,36 +67,48 @@ export const audit: Command = {
 export const backup: Command = {
   name: 'backup',
   summary: 'Cópias de segurança do banco (só administração): criar e listar',
-  usage: ['gplus backup create [--note "antes de importar"]', 'gplus backup list'],
-  options: { note: { type: 'string' } },
+  usage: ['gplus backup create [--note "antes de importar"] [--kind json|pg_dump|auto]', 'gplus backup list', 'gplus backup show <id>   (confere o tamanho e o checksum do arquivo)'],
+  options: { note: { type: 'string' }, kind: { type: 'string' } },
   async run(ctx) {
     const action = ctx.positionals[0] ?? 'list';
     const client = ctx.client();
     if (action === 'create') {
-      const made = await adminCall(() => client.adminCreateBackup({ note: ctx.str('note') }), 'o backup pela API');
+      const kind = ctx.str('kind');
+      if (kind && !['json', 'pg_dump', 'auto'].includes(kind)) throw new UsageError('--kind precisa ser json, pg_dump ou auto.');
+      const made = await adminCall(() => client.adminCreateBackup({ note: ctx.str('note'), kind: kind as 'json' | 'pg_dump' | 'auto' | undefined }), 'o backup pela API');
       return void ctx.print(`Backup criado: ${String(made.id ?? '')}\n`, made);
     }
     if (action === 'list') {
-      const { items } = await adminCall(() => client.adminBackups(), 'o backup pela API');
+      const { items, pgDump } = await adminCall(() => client.adminBackups(), 'o backup pela API');
       return void ctx.print(
-        items.length ? table(['id', 'criado em', 'tipo', 'tamanho', 'nota'], items.map((b) => [cell(b.id, 28), when(String(b.createdAt ?? '')), cell(b.kind), cell(b.sizeBytes ?? b.size), cell(b.note)])) : '(nenhum backup)\n',
-        { items },
+        `${items.length ? table(['id', 'criado em', 'tipo', 'origem', 'tamanho (bytes)', 'nota'], items.map((b) => [cell(b.id, 28), when(String(b.createdAt ?? '')), cell(b.kind), cell(b.origin), cell(b.sizeBytes), cell(b.note)])) : '(nenhum backup)\n'}${pgDump === undefined ? '' : `\npg_dump neste servidor: ${pgDump ? 'sim' : 'não (usa o formato JSON)'}\n`}`,
+        { items, pgDump },
       );
     }
-    throw new UsageError(`Ação desconhecida: "${action}".`, 'Use: create ou list');
+    if (action === 'show') {
+      const id = need(ctx, 1, 'o id do backup', 'gplus backup show <id>');
+      const info = await adminCall(() => client.adminBackup(id), 'o backup pela API');
+      const integrity = (info.integrity ?? {}) as { ok?: boolean; reason?: string };
+      return void ctx.print(`Backup ${id}: ${String(info.kind ?? '')} de ${when(String(info.createdAt ?? ''))}\nIntegridade: ${integrity.ok ? 'ok' : `PROBLEMA (${integrity.reason ?? 'desconhecido'})`}\n`, info);
+    }
+    throw new UsageError(`Ação desconhecida: "${action}".`, 'Use: create, list ou show');
   },
 };
 
 export const restore: Command = {
   name: 'restore',
   summary: 'Restaura o banco a partir de um backup (substitui os dados atuais)',
-  usage: ['gplus restore <id-do-backup> [--yes]'],
-  options: { yes: { type: 'boolean', short: 'y' } },
+  usage: ['gplus restore <id-do-backup> --dry-run   (só confere e mostra o que mudaria)', 'gplus restore <id-do-backup> [--yes]'],
+  options: { yes: { type: 'boolean', short: 'y' }, 'dry-run': { type: 'boolean' } },
   async run(ctx) {
     const id = need(ctx, 0, 'o id do backup (veja: gplus backup list)', 'gplus restore <id-do-backup>');
+    if (ctx.flag('dry-run')) {
+      const preview = await adminCall(() => ctx.client().adminRestoreBackup(id, { dryRun: true }), 'a restauração pela API');
+      return void ctx.print(`Teste da restauração de ${id} (nada foi alterado):\n${JSON.stringify(preview, null, 2)}\n`, preview);
+    }
     if (!(await confirm(ctx, `Restaurar o backup ${id}? Os dados atuais serão substituídos (o servidor guarda uma cópia antes).`))) return void ctx.print('Cancelado.\n', { cancelled: true });
     const done = await adminCall(() => ctx.client().adminRestoreBackup(id), 'a restauração pela API');
-    ctx.print(`Backup ${id} restaurado.\n`, done);
+    ctx.print(`Backup ${id} restaurado.\n${JSON.stringify(done, null, 2)}\n`, done);
   },
 };
 
