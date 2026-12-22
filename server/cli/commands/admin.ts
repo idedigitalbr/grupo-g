@@ -29,63 +29,34 @@ async function adminCall<T>(run: () => Promise<T>, what: string): Promise<T> {
 
 export const users: Command = {
   name: 'users',
-  summary: 'Contas da plataforma (só administração): listar e mudar perfil ou situação',
-  usage: [
-    'gplus users list [--role LOJISTA] [-q texto] [--limit 18] [--after N]',
-    'gplus users set <id> [--role ARQUITETO] [--status ativo|bloqueado] [--store slug] [--professional slug]',
-  ],
-  options: {
-    role: { type: 'string' },
-    q: { type: 'string', short: 'q' },
-    limit: { type: 'string' },
-    after: { type: 'string' },
-    status: { type: 'string' },
-    store: { type: 'string' },
-    professional: { type: 'string' },
-  },
+  summary: 'Contas da plataforma (só administração): listar por perfil e situação',
+  usage: ['gplus users [list] [--role LOJISTA] [--status ativo] [--limit 18] [--after <cursor>]'],
+  options: { role: { type: 'string' }, status: { type: 'string' }, limit: { type: 'string' }, after: { type: 'string' } },
   async run(ctx) {
     const action = ctx.positionals[0] ?? 'list';
-    const client = ctx.client();
-    if (action === 'list') {
-      const role = ctx.str('role')?.toUpperCase();
-      if (role && !(ROLES as readonly string[]).includes(role)) throw new UsageError(`Perfil inválido: ${role}.`, `Perfis: ${ROLES.join(', ')}`);
-      const page = await adminCall(() => client.adminUsers({ role, q: ctx.str('q'), limit: ctx.num('limit'), after: ctx.num('after') }), 'a lista de contas');
-      const more = page.nextCursor !== null && page.nextCursor !== undefined ? `Ver mais: gplus users list --after ${page.nextCursor}\n` : '';
-      return void ctx.print(
-        `${page.items.length ? table(['id', 'nome', 'e-mail', 'perfil', 'situação', 'loja'], page.items.map((u) => [cell(u.id, 26), cell(u.name), cell(u.email, 32), cell(u.role), cell(u.status), cell(u.storeSlug)])) : '(nenhuma conta)\n'}\n${page.items.length} de ${page.total}\n${more}`,
-        page,
-      );
-    }
-    if (action === 'set') {
-      const id = need(ctx, 1, 'o id da conta', 'gplus users set <id> --role ...');
-      const fields: Record<string, unknown> = {};
-      const role = ctx.str('role')?.toUpperCase();
-      if (role) {
-        if (!(ROLES as readonly string[]).includes(role)) throw new UsageError(`Perfil inválido: ${role}.`, `Perfis: ${ROLES.join(', ')}`);
-        fields.role = role;
-      }
-      if (ctx.str('status')) fields.status = ctx.str('status');
-      if (ctx.str('store') !== undefined) fields.storeSlug = ctx.str('store') || null;
-      if (ctx.str('professional') !== undefined) fields.professionalSlug = ctx.str('professional') || null;
-      if (!Object.keys(fields).length) throw new UsageError('Nada para mudar.', 'Use --role, --status, --store ou --professional.');
-      const user = await adminCall(() => client.adminUpdateUser(id, fields), 'a edição de contas');
-      return void ctx.print(`Conta ${id} atualizada: ${Object.entries(fields).map(([k, v]) => `${k}=${v}`).join(', ')}\n`, user);
-    }
-    throw new UsageError(`Ação desconhecida: "${action}".`, 'Use: list ou set');
+    if (action !== 'list') throw new UsageError(`Ação desconhecida: "${action}".`, 'Por enquanto só existe: list (mudar perfil de uma conta ainda é feito pelo servidor).');
+    const role = ctx.str('role')?.toUpperCase();
+    if (role && !(ROLES as readonly string[]).includes(role)) throw new UsageError(`Perfil inválido: ${role}.`, `Perfis: ${ROLES.join(', ')}`);
+    const page = await adminCall(() => ctx.client().adminUsers({ role, status: ctx.str('status'), limit: ctx.num('limit'), after: ctx.str('after') }), 'a lista de contas');
+    const more = page.nextCursor ? `Ver mais: gplus users list --after ${page.nextCursor}\n` : '';
+    ctx.print(
+      `${page.items.length ? table(['id', 'nome', 'e-mail', 'perfil', 'situação', 'loja'], page.items.map((u) => [cell(u.id, 26), cell(u.name), cell(u.email, 32), cell(u.role), cell(u.status), cell(u.storeSlug)])) : '(nenhuma conta)\n'}\n${page.items.length} de ${page.total}\n${more}`,
+      page,
+    );
   },
 };
 
 export const audit: Command = {
   name: 'audit',
   summary: 'Auditoria: quem mudou o quê, e por qual meio (site, api, cli, mcp)',
-  usage: ['gplus audit [--collection projects] [--via mcp] [--action update] [--actor <id>] [--limit 18] [--after N]'],
+  usage: ['gplus audit [--collection projects] [--via mcp] [--action update] [--actor <id>] [--limit 18] [--after <cursor>]'],
   options: { collection: { type: 'string' }, via: { type: 'string' }, action: { type: 'string' }, actor: { type: 'string' }, limit: { type: 'string' }, after: { type: 'string' } },
   async run(ctx) {
     const page = await adminCall(
-      () => ctx.client().adminAudit({ collection: ctx.str('collection'), via: ctx.str('via'), action: ctx.str('action'), actorId: ctx.str('actor'), limit: ctx.num('limit'), after: ctx.num('after') }),
+      () => ctx.client().adminAudit({ collection: ctx.str('collection'), via: ctx.str('via'), action: ctx.str('action'), actorId: ctx.str('actor'), limit: ctx.num('limit'), after: ctx.str('after') }),
       'a consulta de auditoria',
     );
-    const more = page.nextCursor !== null && page.nextCursor !== undefined ? `Ver mais: gplus audit --after ${page.nextCursor}\n` : '';
+    const more = page.nextCursor ?`Ver mais: gplus audit --after ${page.nextCursor}\n` : '';
     ctx.print(
       `${page.items.length ? table(['quando', 'quem', 'meio', 'ação', 'o quê'], page.items.map((a) => [when(String(a.at ?? '')), cell(a.actorRole, 12), cell(a.via, 6), cell(a.action, 14), cell(a.summary, 60)])) : '(nada registrado)\n'}\n${page.items.length} de ${page.total}\n${more}`,
       page,

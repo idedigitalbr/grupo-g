@@ -44,6 +44,10 @@ export type KeyInfo = {
 
 export type CreatedKey = Omit<KeyInfo, 'lastUsedAt' | 'revokedAt'> & { key: string };
 
+/** Listas de administração: o cursor 
+extCursor é o id do último item (texto), não um número. */
+export type AdminPage = { items: Record<string, unknown>[]; total: number; nextCursor: string | null; pageSize: number };
+
 export type ListOptions = { limit?: number; after?: number; q?: string; where?: Record<string, string> };
 
 /** Erro devolvido pela API (ou falha de rede, com `status` 0). */
@@ -235,7 +239,7 @@ export class GplusClient {
     try {
       res = await this.fetchImpl(`${this.baseUrl}/api/auth/sign-in/email`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'User-Agent': USER_AGENT, Origin: this.baseUrl },
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'User-Agent': USER_AGENT },
         body: JSON.stringify({ email, password }),
         signal: AbortSignal.timeout(this.timeoutMs),
       });
@@ -251,15 +255,11 @@ export class GplusClient {
 
   /* ------------------------------ administração (fases 5 e 6 do servidor) ------------------------------ */
 
-  adminUsers(options: { limit?: number; after?: number; q?: string; role?: string } = {}): Promise<{ items: Record<string, unknown>[]; total: number; nextCursor: number | null; pageSize: number }> {
-    return this.request('GET', '/api/v1/admin/users', { query: { limit: options.limit, after: options.after, q: options.q, role: options.role } });
+  adminUsers(options: { limit?: number; after?: string; role?: string; status?: string } = {}): Promise<AdminPage> {
+    return this.request('GET', '/api/v1/admin/users', { query: { ...options } });
   }
 
-  adminUpdateUser(id: string, fields: Record<string, unknown>): Promise<Record<string, unknown>> {
-    return this.request('PATCH', `/api/v1/admin/users/${pathSegment(id, 'Id do usuário')}`, { body: fields });
-  }
-
-  adminAudit(options: { limit?: number; after?: number; collection?: string; via?: string; action?: string; actorId?: string } = {}): Promise<{ items: Record<string, unknown>[]; total: number; nextCursor: number | null; pageSize: number }> {
+  adminAudit(options: { limit?: number; after?: string; collection?: string; via?: string; action?: string; actorId?: string } = {}): Promise<AdminPage> {
     return this.request('GET', '/api/v1/admin/audit', { query: { ...options } });
   }
 
