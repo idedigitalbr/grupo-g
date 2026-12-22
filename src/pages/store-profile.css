@@ -1,4 +1,4 @@
-/* Página da loja (Vitrine e abas) — fiel ao layout Stitch de referência,
+﻿/* Página da loja (Vitrine e abas) — fiel ao layout Stitch de referência,
    escopada sob .gps-page para preservar cabeçalho, rodapé e modais do G+. */
 
 @font-face {
@@ -771,7 +771,7 @@ html[data-theme='dark'] .gps-reviews-kicker {
   align-items: center;
   justify-content: center;
   gap: 4px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--gps-on-dark-muted);
 }

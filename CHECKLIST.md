@@ -315,7 +315,7 @@ Passagem para outra conta: ver `HANDOFF.md`.
 - [x] Cards de especialidade e de serviço do arquiteto com o mesmo hover dos cards do diretório (borda dourada girando, brilho, zoom no ícone); respeita "reduzir movimento"
 - [x] "Conheça mais": tirado o "Ver mais" do alto, mais espaço depois de "Ver todos os projetos", botão "Saber mais sobre nós" embaixo do vídeo (leva à aba Sobre)
 - [x] Texto mínimo de 11px nos chips de arquiteto, tags de loja, nota de filtro e tag do ticket de cupom
-- [ ] Instalar as skills da Impeccable (/audit, /critique, /polish...) no projeto: baixa arquivos da internet; aguardando o 'sim' direto do usuário (só um recado de terceiros dizia que ele autorizou)
+- [x] Skills da Impeccable instaladas só neste projeto (22/12, com o 'sim' do usuário), sem hooks: `.claude/skills/impeccable` e `.claude/agents`. Auditoria rodada com o detector em 14 telas, desktop e celular; textos abaixo de 11px zerados no perfil do arquiteto
 - [x] Decisões (via coordenador, 22/12): manter os rótulos dourados acima dos títulos e não mexer na aparência aprovada dos tickets de cupom
 - [x] 2ª rodada da auditoria (22/12): texto de no mínimo 11px também nas etiquetas de categoria, 'em breve', filtro de nota, convite aos arquitetos, nota do perfil e rótulos do canhoto do ticket. Os 'contraste baixo' dos tickets são falso positivo do detector (fundo em degradê) e o ouro dos rótulos no claro (#A47B1B) ficou como aprovado
 - [ ] Contraste do ouro dos rótulos no modo claro (3,2:1; precisaria escurecer para #7F5C0C): muda a cor aprovada, só com ok do usuário- [x] Rota própria do serviço também no perfil do arquiteto: `/profissionais/:nome/produtos/:servico` (22/12, testado: abrir pelo card, link direto, fechar volta para a lista)

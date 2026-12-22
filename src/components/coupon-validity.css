@@ -1,4 +1,4 @@
-.coupon-validity {
+﻿.coupon-validity {
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
@@ -39,7 +39,7 @@
 
 .coupon-validity-note {
   font-style: normal;
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.05em;

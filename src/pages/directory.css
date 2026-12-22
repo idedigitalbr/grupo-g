@@ -760,7 +760,7 @@
 .gpd-filter-note {
   margin-top: 14px;
   font-family: var(--font-ui);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.6;
   color: #8A8174;
 }
@@ -802,7 +802,7 @@
 .gpd-promo p {
   margin: 0 0 16px;
   font-family: var(--font-ui);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.65;
   color: #C4BCB0;
 }
