@@ -2,7 +2,7 @@
 
 Criado em 22/12/2026. Base: a proposta aprovada "Grupo G+: stack Next.js + PostgreSQL (local primeiro, VPS depois)" (sem Supabase).
 
-**Regras desta execução:** só localhost; nada vai ao GitHub até o usuário mandar; comandos ocultos; o site atual (Vite + GitHub Pages) continua funcionando sem mudar; nenhum dado de cliente inventado (o banco nasce dos dados de demonstração que já existem); cada pedaço termina com lint, typecheck e testes verdes e um commit local (ponto de restauração).
+**Regras desta execução:** só localhost; o envio ao GitHub foi liberado pelo usuário em 22/12 (push direto na main, com lint, typecheck e testes verdes e CI/Deploy conferidos); comandos ocultos; o site atual (Vite + GitHub Pages) continua funcionando sem mudar; nenhum dado de cliente inventado (o banco nasce dos dados de demonstração que já existem); cada pedaço termina com lint, typecheck e testes verdes e um commit local (ponto de restauração).
 
 Legenda: `[ ]` a fazer · `[x]` feito · `[c]` depende do cliente (não começar).
 
@@ -92,13 +92,12 @@ Legenda: `[ ]` a fazer · `[x]` feito · `[c]` depende do cliente (não começar
 - [x] 10.2 Revisão de segurança (segredos, CORS, limites, SQL, permissões) e correções. (30 min)
 - [x] 10.3 README e `docs/` atualizados; `CHECKLIST.md` e `CONTEXTO.md` atualizados. (20 min)
 
-## Fase 11: produção e extras (depois, a pedido)
+## Fase 11: extras (depois, a pedido; subir na VPS foi cancelado pelo usuário em 22/12)
 
-- [ ] 11.1 Dockerfile e Compose de produção, Caddy com HTTPS, script de subida e documento "Subir na VPS". (30 min)
 - [ ] 11.2 Worker com fila (pg-boss), e-mails com Mailpit no PC e SMTP na VPS. (30 min)
 - [ ] 11.3 Upload de imagens (pasta e S3) com `sharp`. (30 min)
 - [ ] 11.4 Chat em tempo real (SSE + Postgres). (30 min)
-- [ ] 11.5 CI para o `server/` no GitHub Actions (só quando o usuário liberar o envio). (20 min)
+- [x] 11.5 CI para o `server/` no GitHub Actions (`.github/workflows/server-ci.yml`). (20 min)
 - [ ] 11.6 Login com Google, 2FA da administração, recuperar senha. (30 min)
 
 ## Fase 12: Next hospedando o site (opcional, só quando o usuário decidir)

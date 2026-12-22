@@ -176,7 +176,7 @@ Material interno (só no PC, em `docs/`): `REGRAS-E-PREMISSAS.md`, `PENDENCIAS-P
 
 ## Stack backend em server/ (22/12/2026, só local)
 
-- **O que é:** app Next.js 16 + Prisma 7 + PostgreSQL 17 + Better Auth, em server/ (projeto independente, package.json próprio). O site Vite da raiz e o GitHub Pages não dependem dele e não mudaram. Nada disso foi enviado ao GitHub (regra desta execução, até o usuário mandar).
+- **O que é:** app Next.js 16 + Prisma 7 + PostgreSQL 17 + Better Auth, em server/ (projeto independente, package.json próprio). O site Vite da raiz e o GitHub Pages não dependem dele e não mudaram. Enviado ao GitHub em 22/12 por pedido do usuário (main, CI e Deploy verdes; o Pages publica só o modo demonstração).
 - **Plano e estado:** docs/PLANO-STACK.md (checklist por pedaços de 30 min). Decisões: dados em "coleções" JSON por tipo (Record) até o cliente fechar as regras; tabelas tipadas só para login, chaves, auditoria e backups; uma única função de autorização (server/src/lib/policy.ts, matriz em collections.ts).
 - **Como rodar (PC, sem Docker):** cd server, 
 pm install, copiar .env.example para .env, 
@@ -209,11 +209,12 @@ pm test (banco descartável gplus_test).
 
 ## Fase 10: fechamento da stack (22/12/2026, só local)
 
-- **Estado:** fases 1 a 10 do docs/PLANO-STACK.md prontas e commitadas na main local. Nada foi enviado ao GitHub (aguardando o usuário mandar). O GitHub Pages continua publicando o site em modo demonstração, sem mudança.
+- **Estado:** fases 1 a 10 do docs/PLANO-STACK.md prontas e commitadas na main local. Tudo foi enviado ao GitHub em 22/12 (CI e Deploy verdes). O GitHub Pages continua publicando o site em modo demonstração, sem mudança.
 - **Testes:** site 
 pm test (160) e 
 pm run test:e2e (30, modo demonstração); servidor cd server && npm test (146, banco descartável gplus_test); 
 pm run test:e2e:api na raiz (11 testes de navegador com a API e o banco gplus_e2e, sobe servidor 3107 e site 3108 sozinho; não entra no CI).
 - **Extras feitos na integração:** /llms.txt servido (server/public/llms.txt), PATCH /api/v1/admin/users/{id} (papel, status, vínculos; auditado; suspender derruba sessões) e gplus users set, proteção CSRF por origem, cabeçalhos de segurança, recusa de BETTER_AUTH_SECRET fraca em produção.
 - **Revisão de segurança e riscos aceitos:** seção "Revisão de segurança" no fim do docs/PLANO-STACK.md.
-- **Próximos passos (fase 11, a pedido):** VPS (Compose testado de verdade, Caddy, HTTPS), e-mail, upload de imagens, chat em tempo real, recuperar senha, Google e 2FA da administração, CI do server/ no GitHub. Dependem do cliente: regras de pontos e ranking, planos, LGPD, fotos e dados reais das 24 lojas, CRM antigo.
+- **Próximos passos (fase 11, a pedido):** e-mail, upload de imagens, chat em tempo real, recuperar senha, Google e 2FA da administração, CI do server/ no GitHub. Dependem do cliente: regras de pontos e ranking, planos, LGPD, fotos e dados reais das 24 lojas, CRM antigo.
+- **CI do servidor (22/12):** .github/workflows/server-ci.yml roda lint, typecheck, testes (PostgreSQL embutido) e build de server/ quando algo em server/ muda. Não publica nada.
