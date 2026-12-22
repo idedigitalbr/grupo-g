@@ -1,6 +1,6 @@
 # GRUPO G+ | CHECKLIST DO PROJETO
 
-Atualizado em 19/12/2026, conferido no código. Usar este arquivo para ir marcando o avanço. Para continuar o trabalho, ler antes o [CONTEXTO.md](CONTEXTO.md).
+Atualizado em 22/12/2026, conferido no código. Usar este arquivo para ir marcando o avanço. Para continuar o trabalho, ler antes o [CONTEXTO.md](CONTEXTO.md).
 
 > **Site em dia:** a publicação voltou a passar (CI e Deploy verdes no commit `cc70714`, 19/12 às 12:57). O que está na `main` já aparece nos links abaixo.
 
@@ -287,10 +287,22 @@ Pedido do cliente: no perfil do arquiteto (`src/pages/ProfessionalProfilePage.ts
 - [x] Usar `StoreVitrine`, `StoreProducts`/produtos, `StoreServices`, cupons (ticket novo), dicas e a aba Sobre nova dentro de `ProfessionalProfilePage.tsx`, sem sidebar
 - [x] Não trazer a sidebar da loja (o perfil já é one page, sem sidebar)
 - [x] `tsc`, lint e 106 testes passando
-- [ ] Conferir no navegador claro/escuro, mobile e o modal de detalhe
+- [x] Conferir no navegador claro/escuro, mobile e as 6 abas (22/12, local na porta 3001: sem erros no console, sem rolagem lateral no celular, fundo creme #F7E7CC no claro e header escuro)
 - [x] Atualizar `CHANGELOG.md` e push no main
-- [ ] Validar no GitHub Pages
+- [x] Validar no GitHub Pages (CI e Deploy verdes no commit `769c723`, 19/12 às 20:52)
 
 Também já feitos antes desta pausa: cupons antigos substituídos pelo ticket novo (`c0ce946`) e aba Sobre da loja recriada igual à referência (`1cfe735`).
 
 Passagem para outra conta: ver `HANDOFF.md`.
+
+## Conferência de 22/12/2026
+
+- [x] `main` sincronizada com o GitHub (último commit `769c723`), sem trabalho pendente em outras conversas
+- [x] Lint, typecheck e 106 testes passando
+- [x] Perfil do arquiteto (banner + layout da loja) conferido no navegador
+- [x] Servidor local rodando oculto em http://localhost:3001/grupo-g/ (`npm run dev -- --port 3001`)
+- [ ] Testes de navegador (Playwright) não rodados nesta conferência; rodam no CI
+- [ ] Texto próprio por produto (hoje por família) e rota própria para serviço
+- [ ] Liquid Glass nos próximos lugares de destaque (modais, mega menu, barras fixas)
+- [⏳] Dúvida aberta: tirar ou não as faixas "Vamos conversar sobre o seu projeto?" (arquiteto) e "Precisa de ajuda para o seu projeto?" (loja)
+- [⏳] Os 15 itens do cliente da seção 4 continuam aguardando resposta

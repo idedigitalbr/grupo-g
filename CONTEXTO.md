@@ -17,10 +17,10 @@ Ler nesta ordem: este arquivo, `CHECKLIST.md`, `DESIGN.md`, `ARCHITECTURE.md`.
 - Não é marketplace transacional: o cliente monta o "Meu Projeto G+", escolhe quem recebe o briefing e a negociação acontece fora da plataforma. Há pontos, estrelas, ranking, Clube de Parceiros, eventos e CRM para lojistas.
 - Tudo é demonstração: sem backend, sem login real, dados no navegador.
 - Stack: React 19, TypeScript, Vite, React Router (`HashRouter`), Zustand, shadcn/ui, React Hook Form, Zod, Vitest, Playwright.
-- Repositório local: `D:\.GITHUB\sistemas\grupo-g` (Windows).
+- Repositório local: `D:\.GITHUB\grupo-g` (Windows).
 - Remoto: https://github.com/idedigitalbr/grupo-g (branch `main`, repositório **público**).
 - Site: https://idedigitalbr.github.io/grupo-g/ (publica sozinho a cada push na `main`, se os testes passarem).
-- Servidor local: http://localhost:5173/grupo-g/ (`npm run dev`, rodando oculto).
+- Servidor local: http://localhost:3001/grupo-g/ (`npm run dev -- --port 3001`, rodando oculto; padrão do vite é 5173).
 
 ## 2. Regras permanentes de trabalho
 
@@ -146,7 +146,7 @@ Detalhes em `DESIGN.md`.
 ```bash
 git pull --rebase
 npm ci
-npm run dev        # http://localhost:5173/grupo-g/
+npm run dev -- --port 3001   # http://localhost:3001/grupo-g/
 npm run lint
 npm run typecheck
 npm test
