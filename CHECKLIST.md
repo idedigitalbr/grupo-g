@@ -322,5 +322,5 @@ Passagem para outra conta: ver `HANDOFF.md`.
 - [x] Texto próprio de todos os serviços do catálogo (26 novos em `src/content/serviceOverrides.ts`: 7 da loja e 19 do arquiteto) e das 20 dicas (já tinham texto próprio); teste garante a cobertura
 - [x] Animações conferidas com movimento ligado (Playwright com `reducedMotion: no-preference`): glow e zoom nos cards de especialidade e serviço, glow no card do diretório, chegada do topo do perfil (`gpa-arrive`). Obs.: o navegador do painel está com 'reduzir movimento', por isso não mostra as animações
 - [ ] **Nada disto foi enviado ao GitHub.** Combinado em 22/12: trabalhar só em localhost; o push só quando o cliente mandar
-- [⏳] Dúvida aberta: tirar ou não as faixas "Vamos conversar sobre o seu projeto?" (arquiteto) e "Precisa de ajuda para o seu projeto?" (loja)
+- [x] Decidido em 22/12 pelo usuário: as faixas "Vamos conversar sobre o seu projeto?" (arquiteto) e "Precisa de ajuda para o seu projeto?" (loja) **ficam**. Não mexer nelas
 - [⏳] Os 15 itens do cliente da seção 4 continuam aguardando resposta
