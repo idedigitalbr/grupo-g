@@ -2,7 +2,7 @@
 
 Atualizado em 22/12/2026, conferido no código. Usar este arquivo para ir marcando o avanço. Para continuar o trabalho, ler antes o [CONTEXTO.md](CONTEXTO.md).
 
-> **Site em dia:** a publicação voltou a passar (CI e Deploy verdes no commit `cc70714`, 19/12 às 12:57). O que está na `main` já aparece nos links abaixo.
+> **Site em dia:** as mudanças de 22/12 (Especialidades, Sobre com Missão/Visão/Valores, cards do arquiteto, foto do sofá) foram enviadas à `main` em 22/12 e publicam sozinhas pelo CI e Deploy. Conferir com `gh run list`.
 
 - **Site online:** https://idedigitalbr.github.io/grupo-g/
 - **Local:** `npm run dev` e abrir http://localhost:5173/grupo-g/

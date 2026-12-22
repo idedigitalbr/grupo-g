@@ -21,7 +21,7 @@ Ler nesta ordem: este arquivo, `CHECKLIST.md`, `DESIGN.md`, `ARCHITECTURE.md`.
 - Remoto: https://github.com/idedigitalbr/grupo-g (branch `main`, repositório **público**).
 - Site: https://idedigitalbr.github.io/grupo-g/ (publica sozinho a cada push na `main`, se os testes passarem).
 - **Animações aprovadas pelo usuário (22/12):** hover dourado dos cards, zoom do ícone e a chegada do topo do perfil. Não alterar sem pedido.
-- **Combinado em 22/12:** trabalhar só em localhost, sem enviar nada ao GitHub até o cliente pedir (os commits ficam locais).
+- **Envio ao GitHub (22/12):** o usuário pediu o commit e o deploy; os 12 commits do dia foram enviados para a `main` depois de lint, typecheck, 112 testes unitários e 30 do Playwright passarem. Antes disso o trabalho do dia ficou só em localhost.
 - **Aba Sobre (22/12):** `StoreAbout.tsx` é um componente único da loja e do perfil do arquiteto (`owner="profissional"`). Tem 3 cards (Missão, Visão e Valores) numa grade por container query, o carrossel de avaliações fica só ali (não vai para a Vitrine) e não há botão verde de orçamento (o pedido é o "Solicitar orçamento" da sidebar).
 - **Skill de design padrão:** Impeccable (detalhes na seção "Impeccable" do DESIGN.md). As skills foram instaladas no projeto em 22/12 (`.claude/skills/impeccable`, sem hooks). Comandos: `/impeccable audit|critique|polish|layout|typeset|animate`; o detector roda com `.claude/skills/impeccable/scripts/impeccable.cmd detect <url>`.
 - Servidor local: http://localhost:3001/grupo-g/ (`npm run dev -- --port 3001`, rodando oculto; padrão do vite é 5173).
