@@ -1,6 +1,6 @@
 /** Origens do front autorizadas a chamar a API (variável CORS_ORIGINS, separadas por vírgula). */
 export function allowedOrigins(): string[] {
-  const list = (process.env.CORS_ORIGINS ?? 'http://localhost:3001,http://localhost:5173,http://localhost:3000')
+  const list = (process.env.CORS_ORIGINS ?? 'http://localhost:3001,http://localhost:3002,http://localhost:5173,http://localhost:3000')
     .split(',')
     .map((s) => s.trim())
     .filter(Boolean);
