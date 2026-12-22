@@ -1,0 +1,50 @@
+# Grupo G+: ambiente completo em containers (VPS ou PC com Docker Desktop).
+# Neste PC o desenvolvimento usa o PostgreSQL embutido (npm run db:start); este arquivo
+# ainda não foi testado aqui por falta de Docker.
+#
+#   cp .env.example .env   # e troque as senhas
+#   docker compose up -d --build
+#   docker compose exec web npm run setup
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: gplus
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-gplus_local}
+      POSTGRES_DB: gplus
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gplus -d gplus"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    # sem "ports": o banco não fica exposto fora do Compose
+
+  mailpit:
+    image: axllent/mailpit
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8025:8025"
+
+  web:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://gplus:${POSTGRES_PASSWORD:-gplus_local}@db:5432/gplus
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?defina BETTER_AUTH_SECRET no .env}
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:3100}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3001}
+      BACKUP_DIR: /backups
+    volumes:
+      - backups:/backups
+    ports:
+      - "3100:3100"
+
+volumes:
+  dbdata:
+  backups:

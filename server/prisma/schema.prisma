@@ -1,0 +1,158 @@
+// Esquema do banco do Grupo G+.
+// Tabelas tipadas: login (Better Auth), chaves de acesso, auditoria e backups.
+// Os demais dados (projetos, propostas, cupons, produtos...) ficam em `Record`, por coleção,
+// até o cliente fechar as regras de negócio; cada coleção pode virar tabela própria depois.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  CLIENTE
+  ARQUITETO
+  LOJISTA
+  PARCEIRO
+  COLABORADOR
+  ADMIN
+}
+
+model User {
+  id               String    @id
+  name             String
+  email            String    @unique
+  emailVerified    Boolean   @default(false)
+  image            String?
+  role             Role      @default(CLIENTE)
+  status           String    @default("ativo")
+  storeSlug        String? // lojista: loja a que pertence
+  professionalSlug String? // arquiteto: perfil público
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  sessions         Session[]
+  accounts         Account[]
+  apiKeys          ApiKey[]
+  records          Record[]
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+/// Chave de acesso (token) para API, CLI e ferramentas de IA. Só o hash é guardado.
+model ApiKey {
+  id         String    @id @default(cuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name       String
+  prefix     String // primeiros caracteres, só para identificar na lista
+  hash       String    @unique
+  scopes     String[] // vazio = tudo o que o perfil pode; senão, lista como "projects:read"
+  expiresAt  DateTime?
+  lastUsedAt DateTime?
+  revokedAt  DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([userId])
+  @@map("api_key")
+}
+
+/// Registro de qualquer coleção (projects, proposals, coupons, products...).
+model Record {
+  id         String    @id @default(cuid())
+  collection String
+  key        String // id de negócio, ex.: "PRJ-0248" ou o slug da loja
+  ownerId    String? // dono (cliente, arquiteto, parceiro...) quando a coleção é privada
+  owner      User?     @relation(fields: [ownerId], references: [id], onDelete: SetNull)
+  storeSlug  String? // loja a que o registro pertence
+  data       Json
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  deletedAt  DateTime?
+
+  @@unique([collection, key])
+  @@index([collection, deletedAt])
+  @@index([ownerId])
+  @@index([storeSlug])
+  @@map("record")
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  at         DateTime @default(now())
+  actorId    String?
+  actorRole  String
+  via        String // site, api, cli, mcp, sistema
+  action     String // create, update, delete, login, backup, restore...
+  collection String?
+  recordKey  String?
+  summary    String
+  meta       Json?
+
+  @@index([at])
+  @@index([actorId])
+  @@map("audit_log")
+}
+
+model BackupRun {
+  id            String   @id @default(cuid())
+  createdAt     DateTime @default(now())
+  kind          String // json | pg_dump
+  file          String
+  sizeBytes     Int
+  checksum      String
+  schemaVersion String
+  counts        Json
+  note          String?
+
+  @@map("backup_run")
+}

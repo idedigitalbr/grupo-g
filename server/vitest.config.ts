@@ -9,5 +9,7 @@ export default defineConfig({
     testTimeout: 30_000,
     hookTimeout: 120_000,
     fileParallelism: false,
+    globalSetup: ['./tests/global-setup.ts'],
+    setupFiles: ['./tests/setup-env.ts'],
   },
 });
