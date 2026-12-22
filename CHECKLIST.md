@@ -321,6 +321,8 @@ Passagem para outra conta: ver `HANDOFF.md`.
 - [ ] Contraste do ouro dos rótulos no modo claro (3,2:1; precisaria escurecer para #7F5C0C): muda a cor aprovada, só com ok do usuário- [x] Rota própria do serviço também no perfil do arquiteto: `/profissionais/:nome/produtos/:servico` (22/12, testado: abrir pelo card, link direto, fechar volta para a lista)
 - [x] Texto próprio de todos os serviços do catálogo (26 novos em `src/content/serviceOverrides.ts`: 7 da loja e 19 do arquiteto) e das 20 dicas (já tinham texto próprio); teste garante a cobertura
 - [x] Animações conferidas com movimento ligado (Playwright com `reducedMotion: no-preference`): glow e zoom nos cards de especialidade e serviço, glow no card do diretório, chegada do topo do perfil (`gpa-arrive`). Obs.: o navegador do painel está com 'reduzir movimento', por isso não mostra as animações
+- [x] Foto errada trocada (22/12): `photo-04.webp` era um logo verde escrito 'LEEROY JENKINS' (paródia de marca) usado no card 'Sofá modular linho', na dica 'Como escolher o sofá' e em outros cards; agora é a mesma foto de ambiente do projeto (cópia da `photo-05.webp`). Conferido na loja, no catálogo e nas dicas. Reversível pelo git
+- [ ] Trocar as fotos repetidas por fotos reais de cada produto (hoje várias peças compartilham as mesmas imagens ilustrativas; aguarda as fotos do cliente)
 - [ ] **Nada disto foi enviado ao GitHub.** Combinado em 22/12: trabalhar só em localhost; o push só quando o cliente mandar
 - [x] Decidido em 22/12 pelo usuário: as faixas "Vamos conversar sobre o seu projeto?" (arquiteto) e "Precisa de ajuda para o seu projeto?" (loja) **ficam**. Não mexer nelas
 - [⏳] Os 15 itens do cliente da seção 4 continuam aguardando resposta
