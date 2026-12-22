@@ -1,4 +1,4 @@
-﻿.coupon-validity {
+.coupon-validity {
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
@@ -48,7 +48,7 @@
   background: currentColor;
 }
 
-.coupon-validity-note { color: #fff; background: #d9822b; }
+.coupon-validity-note { color: #fff; background: #a96522; }
 
 .coupon-validity.is-soon {
   background: rgba(217, 130, 43, 0.14);

@@ -1,4 +1,4 @@
-﻿# Grupo G+ — Premium Gold (Design System consolidado)
+# Grupo G+ — Premium Gold (Design System consolidado)
 
 Referência principal: `grupo_g_design_system.md`, incluído no ZIP do Google Stitch (o arquivo não se chamava literalmente DESIGN.md). Este documento registra os padrões adotados na V3. Os tokens ficam em `src/styles/premium.css`, sobre `src/styles/styles.css` e o Tailwind compilado, todos carregados por `src/global-styles.css`. O tema claro/escuro fica em `src/pages/theme.css` e o shadcn/ui em `src/shadcn.css`.
 
@@ -36,7 +36,7 @@ Dourado é acento, não fundo dominante. Estados de sucesso, aviso e erro utiliz
 Todo título de seção da loja (e, adaptado ao escuro, do arquiteto) segue o mesmo molde, medido no inspetor pelo cliente em "Seleção especial":
 
 - **`h2`, Cormorant Garamond, 38px / line-height 42px / peso 600**, cor `#141210` no modo claro (claro `#F4F0E8` no escuro), centralizado. No desktop é sempre 38px/42px; só em tela pequena encolhe (token `--gps-sec-size: clamp(28px, 5vw, 38px)` e `--gps-sec-lh: 1.105`, definidos em `.gps-page`, `store-profile.css`). Nada de tamanho próprio por seção.
-- **Rótulo** acima: `.gpv-kicker`, 12px, peso 700, caixa alta, espaçamento 0,3em, dourado (`#A47B1B` no claro, `#E5B842` no escuro).
+- **Rótulo** acima: `.gpv-kicker`, 12px, peso 700, caixa alta, espaçamento 0,3em, dourado (`#836216` no claro, `#E5B842` no escuro). O ouro do claro foi escurecido de `#A47B1B` (3,2:1) para `#836216` (4,5:1 sobre o creme `#F7E7CC`) em 22/12.
 - **Linha dourada curta** embaixo do título: 58×4px, `#E5B842`, centralizada (`h2::after`).
 - **Como usar:** `<header className="gps-sec-head"><p className="gpv-kicker">Rótulo</p><h2>Título</h2></header>`. O `.gpv-head` (Vitrine) é a mesma coisa, com o link "Ver mais" centralizado logo abaixo.
 - **Já no padrão:** Vitrine (Explore nossas soluções, Veja a nossa estrutura, Seleção especial, Do material ao projeto.), aba Serviços (só "Como funciona", painel escuro no meio da lista; a aba não tem banner nem título de lista), avaliações da aba Sobre (`StoreAbout.tsx`, classes `gsa-`) e, no arquiteto, `.gpa-h2` (38px/42px/600 + linha dourada nas seções centralizadas).
@@ -99,3 +99,12 @@ Efeito de vidro líquido estilo Apple, marca registrada do Grupo G+. Onde couber
 ## Interações
 
 Padrões em `src/pages/interactions.css`: o anel de foco da busca fica no campo inteiro; opção selecionada é dourado cheio com texto escuro e selo; botões de ação dos cards aparecem no hover ou foco por teclado (em toque ficam sempre visíveis). Card novo com botão de ação: incluir a classe nas listas desse arquivo.
+
+## Auditoria Impeccable (22/12)
+
+- Texto funcional nunca abaixo de 11px: rótulos de arquiteto e do diretório, e o logo da loja na aba Sobre (sub-rótulo 11px, logo maior).
+- Aviso "vence em breve" do cupom: texto branco sobre #A96522 (4,6:1), antes #D9822B (2,9:1).
+- Texto corrido com 	ext-wrap: pretty e títulos com 	ext-wrap: balance (sem palavra sozinha na última linha).
+- Sem cartão dentro de cartão: o convite "É arquiteto(a) do G+?" dentro do filtro é um bloco aberto com uma linha de separação. Sem bordas grossas de acento em cartões arredondados.
+- Ticket Gold: o preto com textura fica no próprio bloco preto e o creme é cor sólida na face (mesma aparência). Exceções registradas em .impeccable/config.json: numerais dourados metálicos (gradiente no texto), listras finas do bloco preto e o brilho âmbar do "EM BREVE" da home. Escaneamentos de página (URL) não leem essas exceções e continuam listando esses itens.
+- Mantidos por decisão do usuário: rótulos dourados pequenos acima dos títulos (kickers) e as animações aprovadas.

@@ -87,13 +87,13 @@
 }
 
 /* logo da loja em cartão branco, no canto */
-.gsa-brand {
+.gps-page .gsa-brand {
   position: absolute;
   top: 18px;
   left: 18px;
   z-index: 2;
-  width: 84px;
-  height: 64px;
+  width: 124px;
+  height: 88px;
   padding: 6px 8px;
   gap: 3px;
   border-radius: 14px;
@@ -102,7 +102,7 @@
 
 .gsa-brand .gps-store-badge-mono { font-size: 24px; }
 .gsa-brand .gps-store-badge-bar { width: 30px; }
-.gsa-brand .gps-store-badge-sub { font-size: 8px; }
+.gsa-brand .gps-store-badge-sub { font-size: 11px; letter-spacing: 0.08em; }
 
 .gsa-head {
   position: absolute;
@@ -162,7 +162,7 @@
 
 .gsa-lead strong {
   font-weight: 700;
-  color: #A47B1B;
+  color: #836216;
 }
 
 html[data-theme='dark'] .gsa-lead strong {
@@ -301,7 +301,7 @@ html[data-theme='dark'] .gsa-metric dt {
   border-radius: 20px;
   overflow: hidden;
   background: #0E0D0B;
-  box-shadow: 0 14px 34px rgba(30, 20, 4, 0.34);
+  box-shadow: 0 8px 18px rgba(30, 20, 4, 0.3);
   text-align: center;
 }
 
@@ -687,11 +687,11 @@ html[data-theme='dark'] .gps-page .gsa-arrow {
     display: none;
   }
 
-  .gsa-brand {
+  .gps-page .gsa-brand {
     top: 14px;
     left: 14px;
-    width: 72px;
-    height: 54px;
+    width: 112px;
+    height: 80px;
   }
 
   .gsa-brand .gps-store-badge-mono { font-size: 20px; }

@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/components/coupon-ticket.css"
+        ],
+        "createdAt": "2026-12-22T20:28:03.250Z",
+        "reason": "Agent: numerais dourados metalicos do Ticket Gold, assinatura visual do cupom descrita no DESIGN.md; contraste verificado (ouro claro sobre bloco preto)"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "src/components/coupon-ticket.css"
+        ],
+        "createdAt": "2026-12-22T20:28:42.655Z",
+        "reason": "Agent: textura de listras finas do bloco preto do Ticket Gold (4% de branco), parte da identidade do cupom no DESIGN.md"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "src/pages/home-hero.css"
+        ],
+        "createdAt": "2026-12-22T20:28:42.759Z",
+        "reason": "Agent: brilho ambar respirando no EM BREVE da home, animacao da home aprovada e conferida com o print de referencia"
+      }
+    ]
+  }
+}

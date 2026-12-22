@@ -331,3 +331,4 @@ Passagem para outra conta: ver `HANDOFF.md`.
 - [x] Cards Missão, Visão e Valores minimalistas e centralizados, com fotos do tema (22/12)
 - [x] Perfil do arquiteto: redes sociais no Sobre o profissional, Especialidades à esquerda sem vazio, nota demonstrativa removida (22/12)
 - [x] Foto do Sofá modular linho trocada para a `photo-13.webp`, que mostra um sofá de verdade (22/12)
+- [x] Auditoria Impeccable 2 (22/12): 122 achados no início (14 telas no computador), 42 no fim. Contraste do ouro no modo claro, textos de 11px, aviso de cupom, viúvas, títulos balanceados, cartão dentro de cartão e bordas grossas corrigidos. Sobram só kickers aprovados (20) e os numerais dourados, listras e brilho do ticket/home (22), registrados como exceção

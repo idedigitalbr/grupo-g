@@ -1,4 +1,4 @@
-﻿/* Página da loja (Vitrine e abas) — fiel ao layout Stitch de referência,
+/* Página da loja (Vitrine e abas) — fiel ao layout Stitch de referência,
    escopada sob .gps-page para preservar cabeçalho, rodapé e modais do G+. */
 
 @font-face {
@@ -322,7 +322,7 @@
 
 .gps-store-name {
   font-family: var(--gps-display);
-  font-size: 21px;
+  font-size: 22px;
   font-weight: 600;
   line-height: 1.18;
   letter-spacing: -0.15px;
@@ -543,7 +543,7 @@
   line-height: 1.3;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: #A47B1B;
+  color: #836216;
   margin-bottom: 4px;
 }
 

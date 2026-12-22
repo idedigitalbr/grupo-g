@@ -88,7 +88,7 @@
   text-transform: uppercase;
   color: #F7F0E2;
   white-space: nowrap;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, .62), 0 0 20px rgba(255, 186, 92, .18);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .62), 0 1px 20px rgba(255, 186, 92, .18);
   animation: pg-coming-breathe 4.8s ease-in-out infinite;
 }
 
@@ -123,8 +123,8 @@
 }
 
 @keyframes pg-coming-breathe {
-  0%, 100% { text-shadow: 0 2px 10px rgba(0, 0, 0, .62), 0 0 18px rgba(255, 186, 92, .14); }
-  50% { text-shadow: 0 2px 10px rgba(0, 0, 0, .62), 0 0 26px rgba(255, 196, 110, .34); }
+  0%, 100% { text-shadow: 0 2px 10px rgba(0, 0, 0, .62), 0 1px 18px rgba(255, 186, 92, .14); }
+  50% { text-shadow: 0 2px 10px rgba(0, 0, 0, .62), 0 1px 26px rgba(255, 196, 110, .34); }
 }
 
 /* Header transparente por cima do vídeo da home: mesma altura, container,

@@ -1,4 +1,4 @@
-﻿/* Diretório G+ — visual dos prints de referência: hero editorial escuro,
+/* Diretório G+ — visual dos prints de referência: hero editorial escuro,
    busca em destaque, categorias em cards e filtros em painel obsidiana. */
 
 .gpd-page {
@@ -46,9 +46,9 @@
   align-items: center;
   gap: 8px;
   font-family: var(--font-ui);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: .22em;
+  letter-spacing: .2em;
   text-transform: uppercase;
   color: #E5B842;
 }
@@ -70,7 +70,7 @@
 }
 
 .gpd-title em {
-  font-style: italic;
+  font-style: normal;
   font-weight: 500;
   color: #E5B842;
 }
@@ -360,7 +360,7 @@
   position: relative;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: #F4EFE6;
+  background: #1B1611;
 }
 
 .gpd-card-media img {
@@ -1093,8 +1093,14 @@ html.gp-header-hidden .gpd-filter-panel {
   margin-top: 4px;
 }
 
+/* dentro do cartão de filtros o convite vira bloco aberto (só uma linha de separação), para não ter cartão dentro de cartão */
 .gpd-filter-scroll .gpd-promo {
   margin-top: 18px;
+  padding: 18px 0 0;
+  border: 0;
+  border-top: 1px solid #2C2720;
+  border-radius: 0;
+  background: transparent;
 }
 
 .gpd-filter-foot {

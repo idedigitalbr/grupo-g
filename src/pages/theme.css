@@ -645,3 +645,19 @@ html[data-theme='dark'] .chart-bar {
     gap: 8px;
   }
 }
+
+/* Texto corrido sem palavra sozinha na última linha (viúva) */
+p,
+li,
+dd,
+blockquote {
+  text-wrap: pretty;
+}
+
+/* Títulos de 2 linhas sem última linha curtinha */
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
