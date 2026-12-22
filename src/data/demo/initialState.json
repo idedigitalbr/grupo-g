@@ -213,7 +213,7 @@
  "opportunities": [
   {
    "id": "OP-0821",
-   "title": "Projeto de interiores — apartamento",
+   "title": "Projeto de interiores: apartamento",
    "client": "Mariana Costa",
    "location": "Umarizal, Belém",
    "budget": "R$ 35 mil – R$ 50 mil",
@@ -243,7 +243,7 @@
   },
   {
    "id": "OP-0800",
-   "title": "Projeto de interiores — cobertura",
+   "title": "Projeto de interiores: cobertura",
    "client": "Helena Prado",
    "location": "Batista Campos, Belém",
    "budget": "R$ 20 mil – R$ 30 mil",
@@ -2405,7 +2405,7 @@
  "events": [
   {
    "id": "EVT-011",
-   "name": "Encontro G+ — Tendências 2027",
+   "name": "Encontro G+: Tendências 2027",
    "date": "22 jan, 2027",
    "time": "19h",
    "place": "Belém · local a confirmar",
@@ -2416,7 +2416,7 @@
   },
   {
    "id": "EVT-012",
-   "name": "Visita técnica — Materiais e acabamentos",
+   "name": "Visita técnica: Materiais e acabamentos",
    "date": "18 fev, 2027",
    "time": "16h",
    "place": "Loja anfitriã a confirmar",
@@ -2427,7 +2427,7 @@
   },
   {
    "id": "EVT-013",
-   "name": "Encontro bimestral — Top 10",
+   "name": "Encontro bimestral: Top 10",
    "date": "Março/2027",
    "time": "A definir",
    "place": "A confirmar",
@@ -2438,7 +2438,7 @@
   },
   {
    "id": "EVT-20",
-   "name": "Talk — Iluminação residencial",
+   "name": "Talk: Iluminação residencial",
    "date": "12 mar, 2027",
    "time": "16h",
    "place": "Belém · local a confirmar",
@@ -2449,7 +2449,7 @@
   },
   {
    "id": "EVT-21",
-   "name": "Workshop — Pedras naturais",
+   "name": "Workshop: Pedras naturais",
    "date": "26 mar, 2027",
    "time": "19h",
    "place": "Belém · local a confirmar",
@@ -2471,7 +2471,7 @@
   },
   {
    "id": "EVT-23",
-   "name": "Visita — Showroom de planejados",
+   "name": "Visita: Showroom de planejados",
    "date": "23 abr, 2027",
    "time": "19h",
    "place": "Belém · local a confirmar",
@@ -2482,7 +2482,7 @@
   },
   {
    "id": "EVT-24",
-   "name": "Palestra — Paisagismo tropical",
+   "name": "Palestra: Paisagismo tropical",
    "date": "07 mai, 2027",
    "time": "16h",
    "place": "Belém · local a confirmar",
@@ -2493,7 +2493,7 @@
   },
   {
    "id": "EVT-25",
-   "name": "Encontro — Revestimentos 2027",
+   "name": "Encontro: Revestimentos 2027",
    "date": "21 mai, 2027",
    "time": "19h",
    "place": "Belém · local a confirmar",
@@ -2515,7 +2515,7 @@
   },
   {
    "id": "EVT-27",
-   "name": "Tour — Obras em andamento",
+   "name": "Tour: Obras em andamento",
    "date": "18 jun, 2027",
    "time": "19h",
    "place": "Belém · local a confirmar",
@@ -2526,7 +2526,7 @@
   },
   {
    "id": "EVT-28",
-   "name": "Workshop — Fotografia de interiores",
+   "name": "Workshop: Fotografia de interiores",
    "date": "02 jul, 2027",
    "time": "16h",
    "place": "Belém · local a confirmar",
@@ -2537,7 +2537,7 @@
   },
   {
    "id": "EVT-29",
-   "name": "Talk — Automação residencial",
+   "name": "Talk: Automação residencial",
    "date": "16 jul, 2027",
    "time": "19h",
    "place": "Belém · local a confirmar",
@@ -2548,7 +2548,7 @@
   },
   {
    "id": "EVT-30",
-   "name": "Encontro — Sustentabilidade na obra",
+   "name": "Encontro: Sustentabilidade na obra",
    "date": "30 jul, 2027",
    "time": "16h",
    "place": "Belém · local a confirmar",
@@ -2570,7 +2570,7 @@
   },
   {
    "id": "EVT-32",
-   "name": "Mesa redonda — Retrofit",
+   "name": "Mesa redonda: Retrofit",
    "date": "27 ago, 2027",
    "time": "16h",
    "place": "Belém · local a confirmar",
@@ -2581,7 +2581,7 @@
   },
   {
    "id": "EVT-33",
-   "name": "Visita — Fábrica de móveis",
+   "name": "Visita: Fábrica de móveis",
    "date": "10 set, 2027",
    "time": "19h",
    "place": "Belém · local a confirmar",
@@ -2625,7 +2625,7 @@
   },
   {
    "id": "CNT-002",
-   "title": "Encontro G+ — Tendências 2027",
+   "title": "Encontro G+: Tendências 2027",
    "kind": "Evento",
    "summary": "Agenda demonstrativa do ecossistema.",
    "image": "assets/img/stitch/photo-20.webp",
@@ -2715,7 +2715,7 @@
   },
   {
    "id": "CNT-012",
-   "title": "Portfólio em revisão — Caio",
+   "title": "Portfólio em revisão: Caio",
    "kind": "Editorial",
    "summary": "Conteúdo demonstrativo em fluxo de moderação.",
    "image": "assets/img/stitch/photo-17.webp",
@@ -2724,7 +2724,7 @@
   },
   {
    "id": "CNT-013",
-   "title": "Portfólio em revisão — Ana",
+   "title": "Portfólio em revisão: Ana",
    "kind": "Evento",
    "summary": "Conteúdo demonstrativo em fluxo de moderação.",
    "image": "assets/img/stitch/photo-18.webp",

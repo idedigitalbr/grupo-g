@@ -50,7 +50,7 @@ html[data-theme='dark'] .ui-radio[data-state='checked'] { background: #e5b842; b
 .ui-radio-mark { display: none; }
 
 /* Escala de 0 a 10 da pesquisa. */
-.nps-scale .ui-radio { width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 9px; background: transparent; box-shadow: none; font-size: 10px; color: var(--plum); }
+.nps-scale .ui-radio { width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 9px; background: transparent; box-shadow: none; font-size: 11px; color: var(--plum); }
 .nps-scale .ui-radio[data-state='checked'] { background: var(--plum); border-color: var(--plum); color: #fff; box-shadow: none; }
 html[data-theme='dark'] .nps-scale .ui-radio { background: #171512; border-color: #2C2720; color: #F4F0E8; }
 html[data-theme='dark'] .nps-scale .ui-radio[data-state='checked'] { background: #E5B842; border-color: #E5B842; color: #0E0D0B; }

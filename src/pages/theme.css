@@ -666,3 +666,16 @@ h4 {
 .static-copy {
   max-width: 72ch;
 }
+
+/* Cinza de texto secundário: 4,5:1 no claro; no escuro volta a um cinza mais claro */
+:root {
+  --ink-muted-2: #746c61;
+}
+
+html[data-theme='dark'] {
+  --ink-muted-2: #a89f90;
+}
+
+.value-card p {
+  font-size: 12px;
+}

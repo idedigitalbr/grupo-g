@@ -97,7 +97,7 @@
   .gph-header .gph-brand { gap: 6px; }
   .gph-header .gph-brand-badge { width: 28px; height: 28px; }
   .gph-header .gph-brand img { height: 17px; }
-  .gph-header .gph-brand-text strong { font-size: 9.5px; line-height: 11px; letter-spacing: .03em; }
+  .gph-header .gph-brand-text strong { font-size: 11px; line-height: 11px; letter-spacing: .03em; }
   .gph-header .gph-brand-text small { font-size: 4.5px; letter-spacing: .5em; }
 }
 
@@ -303,7 +303,7 @@
   background: #E5B842;
   color: #0E0D0B;
   font-family: var(--font-ui);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;
