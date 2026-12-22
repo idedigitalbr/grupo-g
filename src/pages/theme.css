@@ -669,7 +669,7 @@ h4 {
 
 /* Cinza de texto secundário: 4,5:1 no claro; no escuro volta a um cinza mais claro */
 :root {
-  --ink-muted-2: #746c61;
+  --ink-muted-2: #6a6359;
 }
 
 html[data-theme='dark'] {
@@ -677,5 +677,23 @@ html[data-theme='dark'] {
 }
 
 .value-card p {
+  font-size: 12px;
+}
+
+/* Texto de apoio legível: placeholders com contraste e parágrafos de 12px */
+html body input::placeholder,
+html body textarea::placeholder {
+  color: var(--ink-muted-2);
+  opacity: 1;
+}
+
+html body .sidebar-user small,
+html body .sidebar-context small,
+html body .opportunity-row small,
+html body .opportunity-card small,
+html body .ide-promo p,
+html body .omni-strip p,
+html body .value-card p,
+html body .value-light p {
   font-size: 12px;
 }

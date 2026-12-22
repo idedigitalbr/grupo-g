@@ -53,7 +53,7 @@ svg.pg-icon.w-3{width:12px;height:12px}
 .pg-brand-mark{width:38px;height:42px;object-fit:contain}
 .pg-brand-word{display:grid;line-height:1.05;font-family:var(--font-ui);color:var(--on-surface)}
 .pg-brand-word.is-dark{color:#fff}
-.pg-brand-word small{font-size:8px;letter-spacing:.16em;opacity:.72}
+.pg-brand-word small{font-size:11px;letter-spacing:.12em;opacity:1}
 .pg-brand-word strong{font-size:24px;font-weight:700;letter-spacing:-.05em}
 .mobile-menu-btn{background:var(--secondary-muted);color:var(--primary)}
 .public-footer{background:var(--secondary);color:white}
@@ -399,7 +399,7 @@ svg.pg-icon.w-3{width:12px;height:12px}
 .pg-crm-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0}
 .pg-crm-toolbar .segmented button{padding:9px 18px;border-radius:999px}
 .pg-kanban{display:grid;grid-template-columns:repeat(5,minmax(205px,1fr));gap:14px;overflow-x:auto;padding-bottom:16px}
-.pg-kanban-col{padding:12px 0 0;background:transparent;border:0;border-top:2px solid var(--outline-hairline);border-radius:0;min-height:240px}
+.pg-kanban-col{padding:12px 12px 0;background:transparent;border:0;border-top:2px solid var(--outline-hairline);border-radius:0;min-height:240px}
 .pg-kanban-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;color:var(--on-surface);margin-bottom:12px}
 .pg-kanban-head span{background:#fff;border:1px solid var(--outline-hairline);border-radius:999px;padding:3px 9px;font-size:11px;color:var(--on-surface-muted)}
 .pg-kanban-card{padding:15px!important;margin-bottom:10px;border-radius:14px}
@@ -551,7 +551,7 @@ svg.pg-icon.w-3{width:12px;height:12px}
   .pg-catalog-layout .filter-box.filter-box-split{max-height:none;overflow:visible}
   .filter-box-split .filter-box-scroll{overflow:visible}
 }
-.template-card{background:transparent;border:0;border-top:1px solid var(--outline-hairline);border-radius:0;padding:14px 0 0}
+.template-card{background:transparent;border:0;border-top:1px solid var(--outline-hairline);border-radius:0;padding:14px 0 0!important}
 .feature-banner em{font-style:normal}
 .track-card>span{width:auto;height:auto;border-radius:0;background:transparent;padding:0}
 .validation-callout>span{width:auto!important;height:auto!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
