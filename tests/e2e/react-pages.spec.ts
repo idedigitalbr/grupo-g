@@ -619,10 +619,13 @@ test('página da loja segue o layout da vitrine do print em desktop e celular', 
   await expect(page.getByRole('heading', { name: 'Nossa História e Trajetória', level: 2 })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'O que nossos clientes dizem no Google.', level: 2 })).toBeVisible();
   await expect(page.locator('.gsa-review')).toHaveCount(6);
+  await expect(page.locator('.gsa-purpose-card')).toHaveCount(3);
+  await expect(page.getByRole('heading', { name: 'Nossos Valores' })).toBeVisible();
   const reviews = page.getByRole('group', { name: 'Avaliações de clientes' });
   await page.getByRole('button', { name: 'Próximas avaliações' }).click();
   await expect.poll(() => reviews.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
-  await expect(page.getByRole('button', { name: 'Pedir orçamento' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Pedir orçamento' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Solicitar orçamento' }).first()).toBeVisible();
 
   // Celular sem estouro lateral
   await page.setViewportSize({ width: 390, height: 844 });

@@ -1,4 +1,4 @@
-/* Aba "Sobre" da loja (StoreAbout.tsx). Usa os tokens --gps-* de store-profile.css.
+﻿/* Aba "Sobre" da loja (StoreAbout.tsx). Usa os tokens --gps-* de store-profile.css.
    Título de seção: padrão oficial .gps-sec-head (store-vitrine.css). Vidro: classes .lg-glass (liquid-glass.css). */
 
 .gps-page .gsa {
@@ -255,7 +255,13 @@ html[data-theme='dark'] .gsa-metric dt {
   color: var(--gps-on-surface-muted);
 }
 
-/* ---------- 2. Missão e Visão ---------- */
+/* ---------- 2. Missão, Visão e Valores ---------- */
+
+/* Grade por largura do próprio bloco (a loja tem sidebar, o perfil do arquiteto não):
+   3 colunas quando cabe, 2 colunas com Valores em faixa inteira, ou 1 coluna no celular. */
+.gsa-purpose-wrap {
+  container: gsa-purpose / inline-size;
+}
 
 .gsa-purpose {
   display: grid;
@@ -263,9 +269,23 @@ html[data-theme='dark'] .gsa-metric dt {
   gap: 16px;
 }
 
-@media (min-width: 720px) {
+@container gsa-purpose (min-width: 600px) {
   .gsa-purpose {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gsa-values {
+    grid-column: 1 / -1;
+  }
+}
+
+@container gsa-purpose (min-width: 880px) {
+  .gsa-purpose {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gsa-values {
+    grid-column: auto;
   }
 }
 
@@ -274,9 +294,9 @@ html[data-theme='dark'] .gsa-metric dt {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 16px;
-  min-height: 210px;
-  padding: 22px var(--gp-card-pad, 22px) 18px;
+  gap: 20px;
+  min-height: 236px;
+  padding: 24px var(--gp-card-pad, 24px) 20px;
   border: 1px solid rgba(229, 184, 66, 0.28);
   border-radius: 20px;
   overflow: hidden;
@@ -328,8 +348,8 @@ html[data-theme='dark'] .gsa-metric dt {
   display: grid;
   place-items: center;
   flex: none;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 9999px;
   color: #E5B842;
   --lg-bg: rgba(229, 184, 66, 0.12);
@@ -339,7 +359,7 @@ html[data-theme='dark'] .gsa-metric dt {
 .gps-page .gsa-purpose-head h3 {
   margin: 0;
   font-family: var(--gps-display);
-  font-size: 27px;
+  font-size: clamp(24px, 2.6vw, 28px);
   font-weight: 600;
   line-height: 1.1;
   color: #FFFFFF;
@@ -348,17 +368,35 @@ html[data-theme='dark'] .gsa-metric dt {
 .gps-page .gsa-purpose-card p {
   margin: 0;
   font-size: 14px;
-  line-height: 1.55;
-  color: #D9D1C4;
+  line-height: 1.6;
+  color: #E3DCCF;
 }
 
 .gps-page .gsa-purpose-card .gsa-purpose-foot {
   padding-top: 14px;
   border-top: 1px solid rgba(229, 184, 66, 0.4);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
+  line-height: 1.4;
   color: #F2CB5C;
   max-width: 420px;
+}
+
+/* Em 3 colunas o cartão fica estreito: a foto vira fundo e o escuro cobre mais, para o texto continuar legível */
+@container gsa-purpose (min-width: 880px) {
+  .gsa-purpose-img {
+    width: 100%;
+    opacity: 0.95;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .gsa-purpose-card::after {
+    background:
+      linear-gradient(180deg, rgba(14, 13, 11, 0.93) 0%, rgba(14, 13, 11, 0.8) 52%, rgba(14, 13, 11, 0.5) 100%),
+      linear-gradient(90deg, rgba(14, 13, 11, 0.35) 0%, rgba(14, 13, 11, 0) 70%);
+  }
+
 }
 
 @media (max-width: 719px) {
@@ -370,8 +408,11 @@ html[data-theme='dark'] .gsa-metric dt {
   .gsa-purpose-card::after {
     background: linear-gradient(90deg, rgba(14, 13, 11, 0.93) 0%, rgba(14, 13, 11, 0.8) 100%);
   }
-}
 
+  .gps-page .gsa-purpose-card {
+    min-height: 0;
+  }
+}
 /* ---------- 3. Ficha cadastral ---------- */
 
 .gps-page .gsa-record {
@@ -688,12 +729,6 @@ html[data-theme='dark'] .gps-page .gsa-arrow {
 .gsa-dot.is-active {
   width: 24px;
   background: #E5B842;
-}
-
-.gsa-reviews-cta {
-  display: flex;
-  justify-content: center;
-  margin-top: 18px;
 }
 
 @media (prefers-reduced-motion: reduce) {

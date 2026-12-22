@@ -1,4 +1,4 @@
-/*
+﻿/*
   Liquid Glass — efeito oficial da identidade visual do Grupo G+ (estilo Apple).
   Receita extraída do card do banner do perfil do arquiteto.
 
@@ -166,4 +166,14 @@ html body .ghp-close.lg-glass {
 html body .ghp-close.lg-glass:hover {
   --lg-edge: var(--ghp-gold);
   color: var(--ghp-gold-deep);
+}
+
+
+/* Menu flutuante da conta: vidro quase opaco, texto sempre nítido nos dois temas */
+html body .ghp-menu.lg-glass {
+  --lg-blur: 8px;
+  --lg-edge: rgba(229, 184, 66, 0.35);
+  background: color-mix(in srgb, var(--ghp-surface) 90%, transparent);
+  border-color: var(--lg-edge);
+  box-shadow: var(--ghp-shadow), inset 0 1px 0 var(--lg-shine);
 }

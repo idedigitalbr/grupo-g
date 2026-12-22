@@ -21,6 +21,7 @@ Ler nesta ordem: este arquivo, `CHECKLIST.md`, `DESIGN.md`, `ARCHITECTURE.md`.
 - Remoto: https://github.com/idedigitalbr/grupo-g (branch `main`, repositório **público**).
 - Site: https://idedigitalbr.github.io/grupo-g/ (publica sozinho a cada push na `main`, se os testes passarem).
 - **Combinado em 22/12:** trabalhar só em localhost, sem enviar nada ao GitHub até o cliente pedir (os commits ficam locais).
+- **Aba Sobre (22/12):** `StoreAbout.tsx` é um componente único da loja e do perfil do arquiteto (`owner="profissional"`). Tem 3 cards (Missão, Visão e Valores) numa grade por container query, o carrossel de avaliações fica só ali (não vai para a Vitrine) e não há botão verde de orçamento (o pedido é o "Solicitar orçamento" da sidebar).
 - Servidor local: http://localhost:3001/grupo-g/ (`npm run dev -- --port 3001`, rodando oculto; padrão do vite é 5173).
 
 ## 2. Regras permanentes de trabalho

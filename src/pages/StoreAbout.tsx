@@ -4,7 +4,7 @@ import { Button } from '../components/ui/button';
 import { reviewsLabel, storeRatingOf } from '../lib/storeRating';
 import './store-about.css';
 
-/* Aba "Sobre" da loja: história, números, missão e visão, ficha cadastral e avaliações do Google.
+/* Aba "Sobre" da loja: história, números, missão, visão e valores, ficha cadastral e avaliações do Google.
    Estilos em store-about.css (prefixo gsa-). Título de seção segue o padrão oficial .gps-sec-head. */
 
 /* ---------- Ícones de linha ---------- */
@@ -31,7 +31,8 @@ function Ico({ children, size = 20 }: { children: ReactNode; size?: number }) {
 const PinIcon = ({ size }: { size?: number }) => <Ico size={size}><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></Ico>;
 const ToolsIcon = () => <Ico size={22}><path d="m14.7 6.3 3 3-8.4 8.4-3-3 8.4-8.4Z" /><path d="m5 19 2.5-.6-1.9-1.9L5 19Z" /><path d="M14 5.5a3.2 3.2 0 0 1 4.5 0l.3.3 1.4-1.4" /><path d="m17 11 2.5 2.5" /></Ico>;
 const ShieldIcon = () => <Ico size={22}><path d="M12 3 5 6v6c0 4.5 3 8.3 7 9.5 4-1.2 7-5 7-9.5V6l-7-3Z" /><path d="m9.5 12 2 2 3.5-4" /></Ico>;
-const LayersIcon = () => <Ico size={26}><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 12.5 9 5 9-5" /><path d="m3 17 9 5 9-5" /></Ico>;
+const HeartIcon = () => <Ico size={22}><path d="M12 20.5s-8-4.6-8-10.4A4.6 4.6 0 0 1 12 7.4a4.6 4.6 0 0 1 8 2.7c0 5.8-8 10.4-8 10.4Z" /></Ico>;
+const LayersIcon =() => <Ico size={26}><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 12.5 9 5 9-5" /><path d="m3 17 9 5 9-5" /></Ico>;
 const InstagramIcon = () => <Ico size={26}><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" /></Ico>;
 const CityIcon = () => <Ico size={26}><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></Ico>;
 const ActivityIcon = () => <Ico size={26}><path d="M3 12h4l2.5-7 4 14 2.5-7H21" /></Ico>;
@@ -218,15 +219,6 @@ function StoreReviews({ storeId }: { storeId: string }) {
           <ChevronRightIcon />
         </Button>
       </div>
-
-      <div className="gsa-reviews-cta">
-        <Button variant="bare" type="button" className="gps-btn-whatsapp" data-action="request-store-contact" data-id={storeId}>
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 6.46 17.5 2 12.04 2ZM17.45 15.79C17.22 16.44 16.12 17.02 15.58 17.1C15.1 17.17 14.48 17.2 13.81 16.99C13.4 16.86 12.87 16.68 12.2 16.39C9.37 15.17 7.52 12.31 7.38 12.12C7.24 11.93 6.23 10.59 6.23 9.21C6.23 7.83 6.95 7.15 7.21 6.87C7.47 6.59 7.77 6.52 7.96 6.52C8.15 6.52 8.34 6.52 8.5 6.53C8.67 6.54 8.9 6.46 9.13 7.01C9.37 7.58 9.93 8.96 10 9.1C10.07 9.24 10.12 9.41 10.02 9.6C9.92 9.79 9.87 9.91 9.73 10.07C9.59 10.23 9.43 10.43 9.31 10.55C9.17 10.69 9.02 10.84 9.19 11.13C9.36 11.42 9.94 12.37 10.8 13.14C11.91 14.13 12.84 14.44 13.13 14.58C13.42 14.72 13.59 14.7 13.76 14.51C13.93 14.32 14.49 13.66 14.68 13.37C14.87 13.08 15.06 13.13 15.32 13.23C15.58 13.33 16.98 14.01 17.27 14.15C17.56 14.29 17.75 14.36 17.82 14.48C17.89 14.6 17.89 15.14 17.45 15.79Z" />
-          </svg>
-          <span>Pedir orçamento</span>
-        </Button>
-      </div>
     </section>
   );
 }
@@ -305,6 +297,7 @@ export default function StoreAbout({ store, badge, segment, owner = 'loja' }: St
         </div>
       </article>
 
+      <div className="gsa-purpose-wrap">
       <div className="gsa-purpose">
         <article className="gsa-purpose-card gsa-mission">
           <img className="gsa-purpose-img" src={assetUrl('assets/img/stitch/photo-07.webp')} alt="" aria-hidden="true" loading="lazy" />
@@ -337,6 +330,23 @@ export default function StoreAbout({ store, badge, segment, owner = 'loja' }: St
           </div>
           <p className="gsa-purpose-foot">Qualidade e compromisso com prazos</p>
         </article>
+
+        <article className="gsa-purpose-card gsa-values">
+          <img className="gsa-purpose-img" src={assetUrl('assets/img/stitch/photo-18.webp')} alt="" aria-hidden="true" loading="lazy" />
+          <div className="gsa-purpose-body">
+            <div className="gsa-purpose-head">
+              <span className="gsa-purpose-icon lg-glass lg-glass--flat"><HeartIcon /></span>
+              <h3>Nossos Valores</h3>
+            </div>
+            <p>
+              {pro
+                ? 'Escuta atenta, clareza nas decisões e responsabilidade técnica: cada etapa do projeto é explicada, registrada e combinada com você.'
+                : 'Transparência com o cliente, respeito aos prazos combinados e curadoria técnica em cada material indicado, sempre com atendimento próximo.'}
+            </p>
+          </div>
+          <p className="gsa-purpose-foot">{pro ? 'Clareza, escuta e responsabilidade' : 'Transparência e cuidado com o cliente'}</p>
+        </article>
+      </div>
       </div>
 
       <section className="gsa-record" aria-labelledby="gsa-record-heading">

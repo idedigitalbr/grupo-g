@@ -168,35 +168,6 @@
   flex: none;
 }
 
-.gps-btn-whatsapp {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 38px;
-  padding: 8px 22px;
-  border: 0;
-  border-radius: 9999px;
-  background: var(--gps-success);
-  color: #141210;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 18px;
-  box-shadow: 0 4px 12px rgba(31, 157, 85, 0.2);
-  transition: filter 150ms ease-out, transform 150ms ease-out;
-}
-
-.gps-btn-whatsapp:hover {
-  filter: brightness(0.95);
-  transform: translateY(-1px);
-}
-
-.gps-btn-whatsapp svg {
-  width: 16px;
-  height: 16px;
-  flex: none;
-}
-
 /* ---------- Hero Carousel ---------- */
 
 .gps-hero {

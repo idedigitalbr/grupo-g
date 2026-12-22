@@ -164,7 +164,7 @@ export default function HeaderUserMenu() {
       onClick={() => setOpen(!open)}
     >{profile ? <span className="ghp-avatar-sm" aria-hidden="true">{profile.initials}</span> : <UserIcon />}</Button>
 
-    {open && <div id="gph-user-menu" className="ghp-menu" role="menu" aria-label="Menu da conta">
+    {open && <div id="gph-user-menu" className="ghp-menu lg-glass" role="menu" aria-label="Menu da conta">
       {profile ? <>
         <div className="ghp-identity">
           <span className="ghp-avatar" aria-hidden="true">{profile.initials}</span>

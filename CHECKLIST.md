@@ -276,7 +276,7 @@ Detalhes em `docs/PENDENCIAS-PARA-VALIDACAO.md`.
 - As rotas /produto/:id e /dicas/:id usam os mesmos componentes (src/components/detail/DetailViews.tsx); o texto de exemplo fica em src/content/ (serviceContent, productContent, tipContent). Sem preço.
 - Feito em 22/12: texto próprio dos 37 produtos e rota própria do serviço (`/lojas/:loja/servicos/:servico`). Produto novo do lojista continua com o texto por família.
 - [✅] Liquid Glass virou padrão da identidade visual (19/12): classe reutilizável `.lg-glass` (`src/liquid-glass.css`), regras de FPS no `DESIGN.md`. Aplicado em: topo do arquiteto, busca do hero dos diretórios, setas do slider da loja e badge de categoria sobre foto (sem blur)
-- [✔️] Liquid Glass: modais (botão de fechar) e painéis flutuantes do header feitos em 22/12; falta mega menu, barras fixas e cards sobre imagem na home, sempre com FPS alto
+- [✔️] Liquid Glass: modais (botão de fechar), painel lateral e menu da conta feitos em 22/12; falta só o mega menu (ainda não existe), sempre com FPS alto. Header segue opaco por decisão do layout aprovado
 - [✅] Topo do perfil do arquiteto: faixa sempre escura (nos dois temas) com a foto do projeto (cadeiras) escurecida ao fundo; o card tem fundo escuro em degradê (esquerda para direita), filtro da foto mais claro à direita, nome menor e efeito Liquid Glass no card
 
 ## Layout da loja no perfil do arquiteto (19/12, feito)
@@ -301,11 +301,15 @@ Passagem para outra conta: ver `HANDOFF.md`.
 - [x] Lint, typecheck e 106 testes passando
 - [x] Perfil do arquiteto (banner + layout da loja) conferido no navegador
 - [x] Servidor local rodando oculto em http://localhost:3001/grupo-g/ (`npm run dev -- --port 3001`)
-- [ ] Testes de navegador (Playwright) não rodados nesta conferência; rodam no CI
+- [x] Testes de navegador (Playwright) rodados local em 22/12: 30 de 30 passando (`npx playwright test --trace off`, sobe build e preview na 4173)
 - [x] Texto próprio dos 37 produtos do catálogo (`src/content/productOverrides.ts`, 22/12); produto novo do lojista continua com o texto por família
 - [x] Rota própria do serviço: `/lojas/:loja/servicos/:servico` (22/12, testado no navegador: abrir pelo card, link direto e fechar)
 - [x] Liquid Glass no botão de fechar dos cards da loja e no painel lateral do header (cotação, favoritos e conta), claro e escuro (22/12)
-- [ ] Liquid Glass: ainda falta nos cards sobre imagem da home e nas barras fixas; o mega menu ainda não existe no código (quando for criado, nasce com `.lg-glass`)
+- [x] Liquid Glass também no menu flutuante da conta (22/12)
+- [ ] Liquid Glass: o header fica **opaco** de propósito (teste aprovado exige `rgb(14, 13, 11)`; foi testado com vidro e desfeito); a home é só vídeo + EM BREVE, sem cards; o mega menu ainda não existe no código (quando for criado, nasce com `.lg-glass`)
+- [x] Carrossel de avaliações fica só na aba Sobre (decidido em 22/12: não vai para a Vitrine)
+- [x] Botão verde "Pedir orçamento" removido da aba Sobre (loja e perfil do arquiteto, componente único `StoreAbout.tsx`); o CSS `.gps-btn-whatsapp` e `.gsa-reviews-cta` saiu junto. O pedido fica no "Solicitar orçamento" da sidebar
+- [x] Aba Sobre com 3 cards: Missão, Visão e Valores (22/12), em grade por largura do bloco: 3 colunas (arquiteto), 2 + Valores em faixa inteira (loja com sidebar) e 1 no celular. Conferido em claro, escuro e celular. Valores com texto ilustrativo, sem preço
 - [ ] **Nada disto foi enviado ao GitHub.** Combinado em 22/12: trabalhar só em localhost; o push só quando o cliente mandar
 - [⏳] Dúvida aberta: tirar ou não as faixas "Vamos conversar sobre o seu projeto?" (arquiteto) e "Precisa de ajuda para o seu projeto?" (loja)
 - [⏳] Os 15 itens do cliente da seção 4 continuam aguardando resposta
