@@ -2,6 +2,7 @@ import { ApiError } from '@/lib/errors';
 import { preflight, route } from '@/lib/http';
 import { COLLECTIONS } from '@/lib/collections';
 import { can, readableCollections } from '@/lib/policy';
+import { onboardingState } from '@/lib/onboarding';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,6 +17,7 @@ export const GET = route(async ({ actor }) => {
     professionalSlug: actor.professionalSlug,
     via: actor.via,
     scopes: actor.scopes,
+    onboarding: onboardingState(actor),
     collections: Object.fromEntries(
       readableCollections(actor).map((c) => [c, { label: COLLECTIONS[c].label, create: can(actor, 'create', c), update: can(actor, 'update', c), delete: can(actor, 'delete', c) }]),
     ),

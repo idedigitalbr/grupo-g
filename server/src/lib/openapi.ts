@@ -58,6 +58,20 @@ export function buildOpenApi(baseUrl = process.env.BETTER_AUTH_URL ?? 'http://lo
       '/api/v1/me': {
         get: { tags: ['Conta'], operationId: 'whoAmI', summary: 'Quem sou eu e o que meu perfil pode fazer', responses: { '200': ok(ref('Me')), '401': errorResponses['401'] } },
       },
+      '/api/v1/me/account-type': {
+        post: {
+          tags: ['Conta'], operationId: 'chooseAccountType', summary: 'Escolher ser ARQUITETO ou LOJISTA logo depois do cadastro (só quem ainda é cliente e não tem loja nem perfil)',
+          requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', required: ['type'], properties: { type: { type: 'string', enum: ['ARQUITETO', 'LOJISTA'] } } } } } },
+          responses: { '200': ok({ type: 'object', properties: { role: { type: 'string' }, onboarding: { type: 'object' } } }), '401': errorResponses['401'], '403': errorResponses['403'] },
+        },
+      },
+      '/api/v1/onboarding': {
+        post: {
+          tags: ['Conta'], operationId: 'completeOnboarding', summary: 'Cadastro obrigatório do primeiro acesso: cria a loja (lojista) ou o perfil (arquiteto) da própria conta',
+          requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', additionalProperties: true } } } },
+          responses: { '201': ok({ type: 'object', properties: { type: { type: 'string' }, slug: { type: 'string' }, onboarding: { type: 'object' } } }), '400': errorResponses['403'], '401': errorResponses['401'], '403': errorResponses['403'], '409': errorResponses['403'] },
+        },
+      },
       '/api/v1/collections': {
         get: { tags: ['Dados'], operationId: 'listCollections', summary: 'Coleções que posso ler, com permissões de escrita', security: [{ bearerAuth: [] }, {}], responses: { '200': ok({ type: 'object', properties: { items: { type: 'array', items: { type: 'object' } } } }) } },
       },
@@ -170,7 +184,7 @@ export function buildOpenApi(baseUrl = process.env.BETTER_AUTH_URL ?? 'http://lo
         },
         RecordInput: { type: 'object', additionalProperties: true, description: 'Campos livres do registro. `id` é opcional na criação. A administração pode enviar `_meta: { ownerId, storeSlug }`.', properties: { id: { type: 'string' } } },
         RecordList: { type: 'object', required: ['items', 'total', 'nextCursor', 'pageSize'], properties: { items: { type: 'array', items: ref('Record') }, total: { type: 'integer' }, nextCursor: { type: ['integer', 'null'] }, pageSize: { type: 'integer' } } },
-        Me: { type: 'object', properties: { id: { type: 'string' }, name: { type: 'string' }, email: { type: 'string' }, role: { type: 'string', enum: [...ROLES] }, storeSlug: { type: ['string', 'null'] }, professionalSlug: { type: ['string', 'null'] }, via: { type: 'string' }, scopes: { type: 'array', items: { type: 'string' } }, collections: { type: 'object' } } },
+        Me: { type: 'object', properties: { id: { type: 'string' }, name: { type: 'string' }, email: { type: 'string' }, role: { type: 'string', enum: [...ROLES] }, storeSlug: { type: ['string', 'null'] }, professionalSlug: { type: ['string', 'null'] }, via: { type: 'string' }, scopes: { type: 'array', items: { type: 'string' } }, onboarding: { type: 'object', properties: { required: { type: 'boolean' }, type: { type: ['string', 'null'] } } }, collections: { type: 'object' } } },
         SyncRequest: { type: 'object', required: ['ops'], properties: { ops: { type: 'array', maxItems: 500, items: { type: 'object', required: ['op', 'collection', 'id'], properties: { op: { type: 'string', enum: ['upsert', 'delete'] }, collection: { type: 'string' }, id: { type: 'string' }, data: { type: 'object', additionalProperties: true } } } } } },
         SyncResponse: { type: 'object', properties: { results: { type: 'array', items: { type: 'object', properties: { collection: { type: 'string' }, id: { type: 'string' }, ok: { type: 'boolean' }, status: { type: 'integer' }, code: { type: 'string' }, message: { type: 'string' } } } }, failed: { type: 'integer' } } },
         KeyCreate: { type: 'object', required: ['name'], properties: { name: { type: 'string', maxLength: 80 }, scopes: { type: 'array', items: { type: 'string', examples: ['projects:read', 'products:write', '*:read'] } }, expiresInDays: { type: 'integer', minimum: 1, maximum: 730 } } },

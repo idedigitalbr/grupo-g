@@ -3,7 +3,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { DraftingCompass, Handshake, ShieldCheck, Store, User, Users, type LucideIcon } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { z } from 'zod';
 import { ApiError, ApiUnavailableError, isLiveMode, panelRouteFor, useSession, type ApiRole } from '../api';
 import { showProfileShortcuts, toLoginEmail } from '../api/loginIdentifier';
@@ -16,6 +16,16 @@ const base = import.meta.env.BASE_URL;
 const ROLE_LABEL: Record<ApiRole, string> = {
   CLIENTE: 'Cliente', ARQUITETO: 'Arquiteto', LOJISTA: 'Lojista', PARCEIRO: 'Parceiro', COLABORADOR: 'Colaborador', ADMIN: 'Administração',
 };
+
+type SignupType = 'CLIENTE' | 'ARQUITETO' | 'LOJISTA';
+
+/* Tipos de conta que a pessoa cria sozinha. Parceiro, colaborador e administração são liberados pela equipe G+. */
+const SIGNUP_TYPES: { type: SignupType; label: string; hint: string; Icon: LucideIcon }[] = [
+  { type: 'CLIENTE', label: 'Cliente', hint: 'Quero montar meu projeto', Icon: User },
+  { type: 'ARQUITETO', label: 'Arquiteto', hint: 'Tenho um perfil profissional', Icon: DraftingCompass },
+  { type: 'LOJISTA', label: 'Lojista', hint: 'Tenho uma loja', Icon: Store },
+];
+const SIGNUP_FROM_QUERY: Record<string, SignupType> = { cliente: 'CLIENTE', arquiteto: 'ARQUITETO', profissional: 'ARQUITETO', lojista: 'LOJISTA', loja: 'LOJISTA' };
 
 /* Atalhos do modo teste: cada perfil preenche o usuário com o próprio nome. A senha nunca vem do código. */
 const SHORTCUT_PROFILES: { user: string; label: string; Icon: LucideIcon }[] = [
@@ -43,6 +53,8 @@ function LiveAuth({ register }: { register: boolean }) {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [picked, setPicked] = useState('');
+  const [params] = useSearchParams();
+  const [accountType, setAccountType] = useState<SignupType | ''>(() => SIGNUP_FROM_QUERY[(params.get('tipo') ?? '').toLowerCase()] ?? '');
   const formRef = useRef<HTMLFormElement>(null);
 
   /* Atalho de perfil: escreve o nome do perfil no campo de usuário e leva o foco para a senha. */
@@ -67,11 +79,14 @@ function LiveAuth({ register }: { register: boolean }) {
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const data = Object.fromEntries(new FormData(event.currentTarget)) as Record<string, string>;
-    /* No login, "lojista" vira "lojista@gplus.local"; no cadastro o e-mail é sempre completo. */
-    if (!register) data.email = toLoginEmail(data.email ?? '');
+    /* Sem "@", o usuário simples vira "usuario@gplus.local", no login e no cadastro. */
+    data.email = toLoginEmail(data.email ?? '');
+    if (register && !accountType) { setError('Escolha o tipo de conta que você quer criar.'); return; }
     const parsed = (register ? registerSchema : loginSchema).safeParse(data);
     if (!parsed.success) { setError(parsed.error.issues[0]?.message ?? 'Confira os campos.'); return; }
-    await enter(register ? () => signUp(data.name, data.email, data.password) : () => login(data.email, data.password));
+    /* O servidor só aceita Arquiteto ou Lojista aqui; Cliente é o padrão da conta. */
+    const chosen = accountType === 'ARQUITETO' || accountType === 'LOJISTA' ? accountType : undefined;
+    await enter(register ? () => signUp(data.name, data.email, data.password, chosen) : () => login(data.email, data.password));
   };
 
   const enter = async (action: () => Promise<{ role: ApiRole }>) => {
@@ -102,14 +117,32 @@ function LiveAuth({ register }: { register: boolean }) {
           ><Icon aria-hidden="true" size={20} strokeWidth={1.75} /><span>{label}</span></button>)}
         </div>
       </div>}
-      {register && <div><Label htmlFor="auth-name">Nome completo</Label><Input id="auth-name" name="name" autoComplete="name" placeholder="Seu nome" /></div>}
-      {register
-        ? <div><Label htmlFor="auth-email">E-mail</Label><Input id="auth-email" name="email" type="email" autoComplete="email" placeholder="voce@email.com" /></div>
-        : <div><Label htmlFor="auth-email">Usuário ou e-mail</Label><Input id="auth-email" name="email" type="text" autoComplete="username" autoCapitalize="none" spellCheck={false} placeholder="Seu usuário ou voce@email.com" /></div>}
-      <div><Label htmlFor="auth-password">Senha</Label><Input id="auth-password" name="password" type="password" autoComplete={register ? 'new-password' : 'current-password'} placeholder={register ? 'Mínimo de 8 caracteres' : 'Sua senha'} /></div>
-      {error && <p className="auth-live-error" role="alert">{error}</p>}
-      <Button className="w-full" type="submit">{busy ? 'Aguarde…' : register ? 'Criar conta' : 'Entrar'} ↗</Button>
-      {register && <p className="auth-live-note">O cadastro cria uma conta de Cliente. Perfis de arquiteto, lojista, parceiro e colaborador são liberados pela equipe G+.</p>}
+      {register && <div className="auth-shortcuts" role="group" aria-label="Tipo de conta">
+        <small>Que tipo de conta você quer criar?</small>
+        <div className="auth-shortcuts-row">
+          {SIGNUP_TYPES.map(({ type, label, Icon }) => <button
+            key={type}
+            type="button"
+            className="auth-shortcut"
+            aria-pressed={accountType === type}
+            onClick={() => { setAccountType(type); setError(''); }}
+          ><Icon aria-hidden="true" size={20} strokeWidth={1.75} /><span>{label}</span></button>)}
+        </div>
+        {accountType && <p className="auth-type-hint" role="status">{SIGNUP_TYPES.find((item) => item.type === accountType)?.hint}.</p>}
+      </div>}
+      {(!register || accountType) && <div className={register ? 'auth-reveal' : undefined}>
+        {register && <div><Label htmlFor="auth-name">Nome completo</Label><Input id="auth-name" name="name" autoComplete="name" placeholder="Seu nome" /></div>}
+        {register
+          ? <div><Label htmlFor="auth-email">E-mail ou usuário</Label><Input id="auth-email" name="email" type="text" autoComplete="email" autoCapitalize="none" spellCheck={false} placeholder="voce@email.com ou um usuário" /></div>
+          : <div><Label htmlFor="auth-email">Usuário ou e-mail</Label><Input id="auth-email" name="email" type="text" autoComplete="username" autoCapitalize="none" spellCheck={false} placeholder="Seu usuário ou voce@email.com" /></div>}
+        <div><Label htmlFor="auth-password">Senha</Label><Input id="auth-password" name="password" type="password" autoComplete={register ? 'new-password' : 'current-password'} placeholder={register ? 'Mínimo de 8 caracteres' : 'Sua senha'} /></div>
+        {error && <p className="auth-live-error" role="alert">{error}</p>}
+        <Button className="w-full" type="submit">{busy ? 'Aguarde…' : register ? 'Criar conta' : 'Entrar'} ↗</Button>
+      </div>}
+      {register && !accountType && error && <p className="auth-live-error" role="alert">{error}</p>}
+      {register && <p className="auth-live-note">{accountType === 'ARQUITETO' || accountType === 'LOJISTA'
+        ? 'Depois de criar a conta, você preenche os dados do seu perfil em um passo a passo. O painel abre quando o cadastro estiver completo.'
+        : 'Parceiros e colaboradores recebem o acesso da equipe G+, por convite.'}</p>}
     </fieldset>
   </form>;
 }
@@ -154,7 +187,7 @@ export default function AuthPage({ register }: { register: boolean; ready?: bool
       </a>
       
       <h1 className="display-title auth-title">{register ? 'Crie sua conta.' : 'Que bom ter você de volta.'}</h1>
-      <p>{register ? (live ? 'Preencha os dados para participar do ecossistema.' : 'Escolha como deseja participar do ecossistema.') : 'Acesse seu espaço para continuar de onde parou.'}</p>
+      <p>{register ? (live ? 'Escolha o tipo de conta e preencha os dados para participar do ecossistema.' : 'Escolha como deseja participar do ecossistema.') : 'Acesse seu espaço para continuar de onde parou.'}</p>
 
       {live ? <LiveAuth register={register} /> : <div
         className={`auth-fields${open ? ' is-open' : ''}`}

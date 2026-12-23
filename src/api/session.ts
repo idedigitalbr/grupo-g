@@ -18,7 +18,12 @@ interface SessionState {
   /** Descobre o modo e quem está logado. Seguro chamar várias vezes. */
   init: (force?: boolean) => Promise<void>;
   login: (email: string, password: string) => Promise<ApiMe>;
-  register: (name: string, email: string, password: string) => Promise<ApiMe>;
+  /** `type` só vale ARQUITETO ou LOJISTA; sem ele a conta é de Cliente. */
+  register: (name: string, email: string, password: string, type?: 'ARQUITETO' | 'LOJISTA') => Promise<ApiMe>;
+  /** Envia o cadastro obrigatório (loja ou perfil). Depois, `refreshUser` libera o painel. */
+  completeOnboarding: (data: Record<string, unknown>) => Promise<{ type: string; slug: string }>;
+  /** Pergunta de novo quem sou eu (usado ao concluir o cadastro). */
+  refreshUser: () => Promise<ApiMe>;
   logout: () => Promise<void>;
 }
 
@@ -71,9 +76,18 @@ export const useSession = create<SessionState>()((set, get) => ({
     }
   },
 
-  register: async (name, email, password) => {
+  register: async (name, email, password, type) => {
     try {
       await apiFetch('/api/auth/sign-up/email', { method: 'POST', body: { name: name.trim(), email: email.trim(), password } });
+      /* A conta nasce Cliente; o servidor só deixa virar Arquiteto ou Lojista (nunca outro perfil). */
+      if (type) {
+        const choose = () => apiFetch('/api/v1/me/account-type', { method: 'POST', body: { type } });
+        try { await choose(); } catch (error) {
+          if (error instanceof ApiError && error.status !== 429 && error.status < 500) throw error;
+          await new Promise((resolve) => setTimeout(resolve, 1200));
+          await choose(); // uma segunda tentativa, para não deixar a conta criada como Cliente por um tropeço de rede
+        }
+      }
       const user = await fetchMe();
       set({ status: 'authenticated', user });
       return user;
@@ -81,6 +95,14 @@ export const useSession = create<SessionState>()((set, get) => ({
       if (error instanceof ApiUnavailableError) set({ status: 'offline', user: null });
       throw error;
     }
+  },
+
+  completeOnboarding: async (data) => apiFetch<{ type: string; slug: string }>('/api/v1/onboarding', { method: 'POST', body: data, timeoutMs: 30_000 }),
+
+  refreshUser: async () => {
+    const user = await fetchMe();
+    set({ user });
+    return user;
   },
 
   logout: async () => {

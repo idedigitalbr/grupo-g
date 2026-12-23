@@ -460,6 +460,36 @@ html[data-theme='dark'] .auth-live-error {
   .auth-shortcut:hover { transform: none; }
 }
 
+/* Cadastro: o formulário aparece depois de escolher o tipo de conta */
+.auth-live fieldset > .auth-reveal {
+  gap: 14px;
+  animation: auth-reveal .4s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.auth-live .auth-reveal > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-type-hint {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  color: #836216;
+}
+
+html[data-theme='dark'] .auth-type-hint { color: #e5b842; }
+
+@keyframes auth-reveal {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-live fieldset > .auth-reveal { animation: none; }
+}
+
 .auth-offline {
   margin-top: 14px;
   padding: 10px 12px;

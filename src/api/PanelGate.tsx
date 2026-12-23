@@ -1,12 +1,17 @@
-import { useEffect, type ReactNode } from 'react';
+import { Suspense, lazy, useEffect, type ReactNode } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useSession } from './session';
 import { panelRouteFor, type ApiRole } from './types';
+import '../panels/onboarding.css';
+
+/* O passo a passo só é baixado por quem precisa dele. */
+const OnboardingModal = lazy(() => import('../panels/OnboardingModal'));
 
 /**
  * Painel só para quem tem o perfil certo, quando a API está ligada.
  * Em modo demonstração (sem API, ou API fora do ar) o painel abre direto, como sempre abriu.
  * A administração pode abrir qualquer painel.
+ * Arquiteto sem perfil e lojista sem loja só veem o passo a passo do cadastro: o painel não abre antes de concluir.
  */
 export default function PanelGate({ role, children }: { role: ApiRole; children: ReactNode }) {
   const status = useSession((state) => state.status);
@@ -18,5 +23,10 @@ export default function PanelGate({ role, children }: { role: ApiRole; children:
   if (status === 'checking') return null;
   if (status === 'anonymous' || !user) return <Navigate to="/entrar" replace />;
   if (user.role !== role && user.role !== 'ADMIN') return <Navigate to={panelRouteFor(user.role)} replace />;
+  if (user.role !== 'ADMIN' && user.onboarding?.required && user.onboarding.type) {
+    return <div className="onb-page" data-testid="onboarding-gate">
+      <Suspense fallback={null}><OnboardingModal type={user.onboarding.type} /></Suspense>
+    </div>;
+  }
   return <>{children}</>;
 }

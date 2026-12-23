@@ -11,6 +11,8 @@ export interface ApiMe {
   professionalSlug: string | null;
   via: 'site' | 'api' | 'cli' | 'mcp' | 'sistema';
   scopes: string[];
+  /** Cadastro obrigatório do primeiro acesso (arquiteto sem perfil, lojista sem loja). */
+  onboarding?: { required: boolean; type: 'ARQUITETO' | 'LOJISTA' | null };
   collections: Record<string, { label: string; create: boolean; update: boolean; delete: boolean }>;
 }
 

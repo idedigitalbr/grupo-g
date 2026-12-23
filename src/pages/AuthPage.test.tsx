@@ -1,4 +1,4 @@
-﻿import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useSession } from '../api';
@@ -91,19 +91,77 @@ describe('AuthPage', () => {
     await waitFor(() => expect(screen.getByLabelText('Usuário ou e-mail')).toBeEnabled());
     expect(screen.queryByRole('button', { name: 'Lojista' })).not.toBeInTheDocument();
   });
-  it('cadastro exige senha de 8 caracteres e não oferece escolher perfil', async () => {
+  it('cadastro mostra primeiro o tipo de conta e só depois o formulário', async () => {
     vi.stubEnv('VITE_API_URL', 'http://localhost:3105');
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(json({ error: { code: 'nao_autenticado', message: 'x' } }, 401)));
     useSession.setState({ status: 'checking', user: null });
     renderPage(true);
-    await waitFor(() => expect(screen.getByLabelText('Nome completo')).toBeEnabled());
+    await waitFor(() => expect(screen.getByRole('group', { name: 'Tipo de conta' })).toBeEnabled());
+    expect(screen.getAllByRole('button', { name: /^(Cliente|Arquiteto|Lojista)$/ })).toHaveLength(3);
+    expect(screen.queryByRole('button', { name: /^(Parceiro|Colaborador|Admin)$/ })).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Nome completo')).not.toBeInTheDocument();
     expect(screen.queryByLabelText('Quero participar como')).not.toBeInTheDocument();
 
+    fireEvent.click(screen.getByRole('button', { name: 'Arquiteto' }));
+    expect(screen.getByRole('button', { name: 'Arquiteto' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByLabelText('Nome completo')).toBeInTheDocument();
+  });
+
+  it('cadastro exige senha de 8 caracteres', async () => {
+    vi.stubEnv('VITE_API_URL', 'http://localhost:3105');
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(json({ error: { code: 'nao_autenticado', message: 'x' } }, 401)));
+    useSession.setState({ status: 'checking', user: null });
+    renderPage(true);
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Cliente' })).toBeEnabled());
+    fireEvent.click(screen.getByRole('button', { name: 'Cliente' }));
+
     fireEvent.change(screen.getByLabelText('Nome completo'), { target: { value: 'Mariana Costa' } });
-    fireEvent.change(screen.getByLabelText('E-mail'), { target: { value: 'nova@gplus.local' } });
+    fireEvent.change(screen.getByLabelText('E-mail ou usuário'), { target: { value: 'nova@gplus.local' } });
     fireEvent.change(screen.getByLabelText('Senha'), { target: { value: 'curta' } });
     fireEvent.click(screen.getByRole('button', { name: /Criar conta/ }));
     expect(await screen.findByRole('alert')).toHaveTextContent('pelo menos 8 caracteres');
+  });
+
+  it('arquiteto cria a conta e o tipo é enviado ao servidor; usuário simples vira @gplus.local', async () => {
+    vi.stubEnv('VITE_API_URL', 'http://localhost:3105');
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(json({ error: { code: 'nao_autenticado', message: 'x' } }, 401)) // quem sou eu
+      .mockResolvedValueOnce(json({ user: {} })) // sign-up
+      .mockResolvedValueOnce(json({ role: 'ARQUITETO' })) // account-type
+      .mockResolvedValueOnce(json({ ...ME, role: 'ARQUITETO', onboarding: { required: true, type: 'ARQUITETO' } })); // quem sou eu
+    vi.stubGlobal('fetch', fetchMock);
+    useSession.setState({ status: 'checking', user: null });
+    renderPage(true);
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Arquiteto' })).toBeEnabled());
+    fireEvent.click(screen.getByRole('button', { name: 'Arquiteto' }));
+    fireEvent.change(screen.getByLabelText('Nome completo'), { target: { value: 'Clara Nogueira' } });
+    fireEvent.change(screen.getByLabelText('E-mail ou usuário'), { target: { value: ' Clara ' } });
+    fireEvent.change(screen.getByLabelText('Senha'), { target: { value: 'senha-segura-1' } });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Criar conta/ })); });
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(4));
+    const signUp = JSON.parse(String(fetchMock.mock.calls[1]?.[1]?.body ?? '{}')) as { email?: string };
+    expect(signUp.email).toBe('clara@gplus.local');
+    expect(String(fetchMock.mock.calls[2]?.[0])).toContain('/api/v1/me/account-type');
+    expect(JSON.parse(String(fetchMock.mock.calls[2]?.[1]?.body ?? '{}'))).toEqual({ type: 'ARQUITETO' });
+  });
+
+  it('cliente não chama a escolha de tipo (a conta já nasce Cliente)', async () => {
+    vi.stubEnv('VITE_API_URL', 'http://localhost:3105');
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(json({ error: { code: 'nao_autenticado', message: 'x' } }, 401))
+      .mockResolvedValueOnce(json({ user: {} }))
+      .mockResolvedValueOnce(json(ME));
+    vi.stubGlobal('fetch', fetchMock);
+    useSession.setState({ status: 'checking', user: null });
+    renderPage(true);
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Cliente' })).toBeEnabled());
+    fireEvent.click(screen.getByRole('button', { name: 'Cliente' }));
+    fireEvent.change(screen.getByLabelText('Nome completo'), { target: { value: 'Mariana Costa' } });
+    fireEvent.change(screen.getByLabelText('E-mail ou usuário'), { target: { value: 'mariana@email.com' } });
+    fireEvent.change(screen.getByLabelText('Senha'), { target: { value: 'senha-segura-1' } });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Criar conta/ })); });
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(3));
+    expect(fetchMock.mock.calls.some((call) => String(call[0]).includes('account-type'))).toBe(false);
   });
 
   it('quem já está logado vê o atalho para o painel', async () => {
