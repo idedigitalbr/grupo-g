@@ -275,9 +275,13 @@ function storeBadge(name: string): { initials: string; sub: string } {
    Instagram, horário). Sem a API (demonstração), continuam os exemplos de sempre. */
 function unitsForStore(store: StoreRecord, live: boolean): StoreUnit[] {
   if (live) {
-    const address = [store.address, store.city].map((part) => part?.trim()).filter(Boolean).join(', ');
+    const street = store.address?.trim() ?? '';
+    const city = store.city?.trim() ?? '';
+    const cityName = city.split('·')[0].trim().toLowerCase();
+    /* não repete a cidade quando o endereço já traz */
+    const address = [street, street && cityName && street.toLowerCase().includes(cityName) ? '' : city].filter(Boolean).join(', ');
     if (!address) return [];
-    return [{ id: 'sede', tag: store.name, title: store.city?.trim() || 'Loja', rating: '', shortRate: '', address, status: store.hours?.trim() ?? '', pin: { cx: 123, cy: 68 } }];
+    return [{ id: 'sede', tag: store.name, title: street ? city || 'Loja' : 'Região de atendimento', rating: '', shortRate: '', address, status: store.hours?.trim() ?? '', pin: { cx: 123, cy: 68 } }];
   }
   return [
     {
