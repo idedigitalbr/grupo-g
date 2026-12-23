@@ -415,3 +415,7 @@ ginx.conf, .env.example, deploy.sh (cria o .env com segredos aleatórios, sobe t
 ### Deploy automático na VPS (23/12/2026)
 - [✅] `.github/workflows/deploy-vps.yml`: publica a `main` na VPS depois do CI verde (site e servidor), um deploy por vez, com dump do banco antes e checagem de saúde no fim. Chave dedicada (Secret `DEPLOY_SSH_KEY`).
 - [ ] Falta: backup copiado para fora da VPS, trocar a senha SSH do usuário `dev`, notificação quando um deploy falhar.
+
+### Parceiro e colaborador: cadastro próprio (23/12/2026)
+- [✅] Tipos Parceiro e Colaborador no cadastro, passo a passo obrigatório (4 e 2 passos), cadastro "Em análise" e aprovação pela equipe G+ em `/painel/admin/aprovacoes`. Servidor trava quem espera aprovação; cada um edita só o próprio cadastro; autocadastro nunca vira admin. Migration `20261223200000` com backfill das contas existentes. Perfis de demonstração (`parceiro@`, `colaborador@`) completos e aprovados. Testes: servidor (`partner-employee.test.ts`), site (`PartnerOnboarding.test.tsx`) e navegador com API real (`partner-employee.spec.ts`). Detalhes em CONTEXTO.md.
+- [ ] Falta (cliente): regra real de elegibilidade do colaborador por empresa, categorias finais do Clube, e-mail de aviso na aprovação (hoje só notificação no painel).

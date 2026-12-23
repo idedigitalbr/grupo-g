@@ -49,7 +49,9 @@ Projeto à parte dentro do repositório (server/package.json próprio): Next.js 
 
 | Pasta | Conteúdo |
 |---|---|
-| server/src/lib/ | núcleo: collections.ts (coleções e permissões por perfil), policy.ts (can e eadFilter), ecords.ts (CRUD), ctor.ts (cookie ou chave), pikeys.ts, udit.ts, ackup.ts, openapi.ts |
+| server/src/lib/ | núcleo: collections.ts (coleções e permissões por perfil), policy.ts (can e 
+eadFilter), 
+ecords.ts (CRUD), ctor.ts (cookie ou chave), pikeys.ts, udit.ts, ackup.ts, openapi.ts |
 | server/src/app/api/ | /api/auth (login), /api/v1/... (REST + OpenAPI em /api/v1/openapi.json), /api/saude; /docs e /llms.txt |
 | server/cli/ | CLI gplus e servidor MCP (só falam HTTP com a API) |
 | server/prisma/ | esquema e migrações |
@@ -60,3 +62,5 @@ Os dados são "coleções" JSON por tipo (projetos, propostas, cupons, produtos 
 ## Dados e segurança
 
 Sem API, os registros são demonstrativos e ficam no navegador (sem autenticação ou envio). Com a API local ligada há login, permissões no servidor, auditoria e backup (veja a revisão de segurança no docs/PLANO-STACK.md). Nunca armazenar credenciais ou dados reais de clientes sem antes cumprir os itens que aguardam o cliente (LGPD, regras de negócio) e subir em servidor configurado.
+
+Parceiro e colaborador: cadastro próprio, "Em análise" até a equipe G+ aprovar (`server/src/lib/approval.ts`, coleções `partners` e `employees`). Ver CONTEXTO.md.
