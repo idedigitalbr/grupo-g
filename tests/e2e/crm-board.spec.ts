@@ -32,15 +32,17 @@ test('o + da etapa abre o novo contato já nessa etapa', async ({ page }) => {
   await expect(column.getByText('Cliente do plus')).toBeVisible();
 });
 
-test('com o mouse parado entre dois cards aparece "Adicionar novo" e o card entra naquela posição', async ({ page }) => {
+test('com o mouse parado cerca de 1 s entre dois cards cresce o espaço com o esqueleto e aparece "Adicionar novo" e o card entra naquela posição', async ({ page }) => {
   await page.goto('./painel/lojista/leads');
   const column = page.getByRole('region', { name: 'Etapa Novo contato' });
   const gap = column.locator('.kb-gap').first();
   const box = await gap.boundingBox();
   await page.mouse.move((box?.x ?? 0) + (box?.width ?? 0) / 2, (box?.y ?? 0) + 6);
-  await page.waitForTimeout(1000);
+  await page.waitForTimeout(300);
   await expect(gap).not.toHaveClass(/is-open/);
-  await expect(gap).toHaveClass(/is-open/, { timeout: 4000 });
+  await expect(gap).toHaveClass(/is-open/, { timeout: 2500 });
+  await expect(gap.locator('.kb-sk').first()).toBeVisible();
+  await expect.poll(() => gap.evaluate((el) => el.getBoundingClientRect().height)).toBeGreaterThan(90);
   await gap.getByRole('button', { name: 'Adicionar novo' }).click();
   await page.getByLabel('Nome do contato').fill('Entre dois cards');
   await page.getByLabel('Interesse').fill('Piso');
@@ -51,7 +53,10 @@ test('com o mouse parado entre dois cards aparece "Adicionar novo" e o card entr
 
 test('renomear, criar e arrastar para etapas fica salvo', async ({ page }) => {
   await page.goto('./painel/lojista/leads');
-  await page.getByRole('region', { name: 'Etapa Em atendimento' }).getByRole('button', { name: /Clique duas vezes/ }).dblclick();
+  const title = page.getByRole('region', { name: 'Etapa Em atendimento' }).locator('.kb-col-title');
+  await title.hover();
+  await expect(page.getByRole('button', { name: 'Renomear etapa Em atendimento' })).toHaveCSS('opacity', /0\.9/);
+  await title.getByRole('button', { name: /Clique duas vezes/ }).dblclick();
   await page.getByLabel('Nome da etapa').fill('Atendimento VIP');
   await page.keyboard.press('Enter');
   await expect(page.getByRole('region', { name: 'Etapa Atendimento VIP' })).toBeVisible();
@@ -59,13 +64,15 @@ test('renomear, criar e arrastar para etapas fica salvo', async ({ page }) => {
   const between = page.locator('.kb-colgap').nth(1);
   const box = await between.boundingBox();
   await page.mouse.move((box?.x ?? 0) + (box?.width ?? 0) / 2, (box?.y ?? 0) + 120);
-  await expect(between).toHaveClass(/is-open/, { timeout: 5000 });
+  await expect(between).toHaveClass(/is-open/, { timeout: 3000 });
   await between.getByRole('button', { name: 'Criar nova etapa aqui' }).click();
   await page.getByLabel('Nome da etapa').fill('Visita técnica');
   await page.keyboard.press('Enter');
   const created = page.getByRole('region', { name: 'Etapa Visita técnica' });
   await expect(created).toBeVisible();
 
+  await page.mouse.move(5, 5);
+  await page.waitForTimeout(700);
   const card = page.locator('.kb-card').first();
   const from = await card.boundingBox();
   const to = await created.boundingBox();

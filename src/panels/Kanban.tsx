@@ -1,16 +1,16 @@
 import './kanban.css';
-import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { DndContext, DragOverlay, KeyboardSensor, MouseSensor, TouchSensor, pointerWithin, rectIntersection, useDraggable, useDroppable, useSensor, useSensors, type CollisionDetection, type DragEndEvent, type DragStartEvent } from '@dnd-kit/core';
 import { DropdownMenu } from 'radix-ui';
-import { Calendar, ChevronLeft, Ellipsis, Pencil, Plus, Trash2 } from 'lucide-react';
+import { Calendar, Ellipsis, PanelLeftClose, PanelLeftOpen, Pencil, Plus, Trash2 } from 'lucide-react';
 import { MAX_STAGE_NAME, TONE_CYCLE, addStage, encodeAddTarget, isCustom, loadBoard, removeStage, renameStage, saveBoard, stageName, stagesOf, toggleFold, type BoardConfig, type KanbanTone } from './kanbanConfig';
 
 /**
  * Quadro kanban reutilizável (CRM do arquiteto, funil do admin e leads da loja).
  * - Arrasta com o mouse, com o dedo (segurar um instante) ou pelo teclado (Espaço, setas e Espaço).
  * - As colunas crescem para baixo com os cards (a página rola, não a coluna); a barra de rolagem lateral fica fixa no rodapé da tela.
- * - Etapas: renomear (clique duplo ou lápis), recolher, criar (mouse parado entre duas colunas ou botão no fim) e apagar as criadas.
- * - Novo card: botão "+" no topo da etapa ou mouse parado ~3 s entre dois cards.
+ * - Etapas: renomear (clique duplo ou lápis), recolher, criar (mouse parado ~1 s entre duas colunas ou botão no fim) e apagar as criadas.
+ * - Novo card: botão "+" no topo da etapa ou mouse parado ~1 s entre dois cards.
  * Quem usa decide o que acontece ao soltar em `onMove`; devolver um texto recusa a troca e mostra o motivo.
  */
 export type { KanbanTone } from './kanbanConfig';
@@ -19,8 +19,8 @@ export type KanbanItem = { id: string };
 /** O que o card mostra: pessoa, tipo de projeto, valor e data. `label` nomeia o card para leitores de tela. */
 export type KanbanCardInfo = { name: string; subtitle: string; value: string; date: string; label: string };
 
-/** Tempo com o mouse parado até aparecer o "adicionar" entre cards ou entre colunas. */
-export const HOVER_ADD_DELAY = 3000;
+/** Tempo com o mouse parado até começar a abrir o "adicionar" entre cards ou entre colunas. */
+export const HOVER_ADD_DELAY = 1000;
 
 export type KanbanBoardState = {
   id: string;
@@ -139,7 +139,7 @@ function Card<T extends KanbanItem>({ item, info, board, current, onOpen, onMove
   );
 }
 
-/** Espera o mouse (não o dedo) ficar parado `HOVER_ADD_DELAY` e então abre o espaço; sair do lugar fecha. */
+/** Espera o mouse (não o dedo) ficar `HOVER_ADD_DELAY` por cima e então abre o espaço (que cresce com animação); sair fecha. */
 function useHoverReveal(disabled: boolean) {
   const [open, setOpen] = useState(false);
   const timer = useRef<number | undefined>(undefined);
@@ -156,27 +156,37 @@ function useHoverReveal(disabled: boolean) {
   };
 }
 
-/** Faixa entre dois cards: com o mouse parado ~3 s ela abre espaço e mostra "+ Adicionar novo" naquela posição. */
+/** Faixa entre dois cards: com o mouse parado ~1 s ela cresce, empurra os vizinhos e mostra o esqueleto do card novo. */
 function InsertGap({ action, stage, afterId, disabled }: { action: string; stage: string; afterId: string; disabled: boolean }) {
   const { open, bind } = useHoverReveal(disabled);
   return (
     <div className={`kb-gap${open ? ' is-open' : ''}`} {...bind} data-kb-gap="">
-      <button type="button" className="kb-gap-btn" tabIndex={open ? 0 : -1} aria-hidden={open ? undefined : true} data-action={action} data-id={encodeAddTarget({ stage, after: afterId })}><Plus size={14} aria-hidden="true" />Adicionar novo</button>
+      <button type="button" className="kb-ghost-card" tabIndex={open ? 0 : -1} aria-hidden={open ? undefined : true} data-action={action} data-id={encodeAddTarget({ stage, after: afterId })}>
+        <span className="kb-sk-avatar kb-sk" aria-hidden="true" />
+        <span className="kb-sk-lines" aria-hidden="true"><i className="kb-sk" /><i className="kb-sk" /></span>
+        <span className="kb-sk-price kb-sk" aria-hidden="true" />
+        <span className="kb-ghost-label"><Plus size={14} aria-hidden="true" />Adicionar novo</span>
+      </button>
     </div>
   );
 }
 
-/** Faixa entre duas colunas: com o mouse parado ~3 s mostra o botão que cria uma etapa nova ali. */
+/** Faixa entre duas colunas: com o mouse parado ~1 s ela se alarga, empurra as colunas e mostra o esqueleto da etapa nova. */
 function ColumnGap({ onCreate, disabled }: { onCreate: () => void; disabled: boolean }) {
   const { open, close, bind } = useHoverReveal(disabled);
   const ref = useRef<HTMLDivElement>(null);
   const track = (event: { clientY: number }) => {
     const box = ref.current;
-    if (box && !open) box.style.setProperty('--y', `${Math.max(28, event.clientY - box.getBoundingClientRect().top)}px`);
+    if (box && !open) box.style.setProperty('--y', `${Math.max(0, event.clientY - box.getBoundingClientRect().top)}px`);
   };
   return (
     <div ref={ref} className={`kb-colgap${open ? ' is-open' : ''}`} {...bind} onPointerMove={track} onPointerEnter={(event) => { track(event); bind.onPointerEnter(event); }} data-kb-colgap="">
-      <button type="button" className="kb-colgap-btn" tabIndex={open ? 0 : -1} aria-hidden={open ? undefined : true} aria-label="Criar nova etapa aqui" title="Criar nova etapa aqui" onClick={() => { close(); onCreate(); }}><Plus size={16} aria-hidden="true" /></button>
+      <button type="button" className="kb-ghost-col" tabIndex={open ? 0 : -1} aria-hidden={open ? undefined : true} aria-label="Criar nova etapa aqui" onClick={() => { close(); onCreate(); }}>
+        <span className="kb-sk-head" aria-hidden="true"><i className="kb-sk kb-sk-dot" /><i className="kb-sk kb-sk-title" /><i className="kb-sk kb-sk-count" /></span>
+        <span className="kb-sk-card kb-sk" aria-hidden="true" />
+        <span className="kb-sk-card kb-sk" aria-hidden="true" />
+        <span className="kb-ghost-label"><Plus size={14} aria-hidden="true" />Nova etapa</span>
+      </button>
     </div>
   );
 }
@@ -215,24 +225,24 @@ function Column({ stage, name, tone, count, note, empty, folded, custom, editing
   if (folded) {
     return (
       <section ref={setNodeRef} className={`kb-col tone-${tone} is-folded${isOver ? ' is-over' : ''}`} aria-label={`Etapa ${name}`}>
-        <button type="button" className="kb-unfold" onClick={onToggle} aria-label={`Expandir etapa ${name}`}><i className="kb-dot" /><strong>{name}</strong><span>{count}</span></button>
+        <button type="button" className="kb-unfold" onClick={onToggle} aria-label={`Expandir etapa ${name}`}><PanelLeftOpen size={19} strokeWidth={1.5} aria-hidden="true" /><i className="kb-dot" /><strong>{name}</strong><span>{count}</span></button>
       </section>
     );
   }
   return (
     <section ref={setNodeRef} className={`kb-col tone-${tone}${isOver ? ' is-over' : ''}`} aria-label={`Etapa ${name}`}>
       <header className="kb-col-head">
-        <button type="button" className="kb-fold" onClick={onToggle} aria-label={`Recolher etapa ${name}`} title="Recolher etapa"><ChevronLeft size={16} aria-hidden="true" /></button>
+        <button type="button" className="kb-fold" onClick={onToggle} aria-label={`Recolher etapa ${name}`} data-tip="Recolher etapa"><PanelLeftClose size={19} strokeWidth={1.5} aria-hidden="true" /></button>
         <div className="kb-col-title">
           <i className="kb-dot" aria-hidden="true" />
           <StageName name={name} editing={editing} onStart={() => onEdit(true)} onDone={(value) => { onEdit(false); if (value !== null) onRename(value); }} />
           <span className="kb-count">{count}</span>
         </div>
-        {addAction && <button type="button" className="kb-plus" data-action={addAction} data-id={encodeAddTarget({ stage })} aria-label={`Adicionar novo em ${name}`} title={`Adicionar novo em ${name}`}><Plus size={17} aria-hidden="true" /></button>}
+        {addAction && <button type="button" className="kb-plus" data-action={addAction} data-id={encodeAddTarget({ stage })} aria-label={`Adicionar novo em ${name}`} data-tip="Adicionar novo"><Plus size={17} aria-hidden="true" /></button>}
         {note ? <small className="kb-col-note">{note}</small> : <span className="kb-col-note" />}
         <div className="kb-tools">
-          {!editing && <button type="button" className="kb-tool" onClick={() => onEdit(true)} aria-label={`Renomear etapa ${name}`} title="Renomear etapa"><Pencil size={13} aria-hidden="true" /></button>}
-          {!editing && custom && count === 0 && <button type="button" className="kb-tool" onClick={onRemove} aria-label={`Excluir etapa ${name}`} title="Excluir etapa"><Trash2 size={13} aria-hidden="true" /></button>}
+          {!editing && <button type="button" className="kb-tool kb-rename-btn" onClick={() => onEdit(true)} aria-label={`Renomear etapa ${name}`} data-tip="Renomear"><Pencil size={13} aria-hidden="true" /></button>}
+          {!editing && custom && count === 0 && <button type="button" className="kb-tool" onClick={onRemove} aria-label={`Excluir etapa ${name}`} data-tip="Excluir etapa"><Trash2 size={13} aria-hidden="true" /></button>}
         </div>
       </header>
       <div className="kb-col-body">
@@ -308,8 +318,9 @@ export default function KanbanBoard<T extends KanbanItem>({ board, items, stageO
           {board.stages.map((stage, index) => {
             const column = items.filter((item) => stageOf(item) === stage);
             return (
-              <div className={`kb-slot${board.isFolded(stage) ? ' is-folded' : ''}`} key={stage} data-stage={stage}>
-                {index > 0 && <ColumnGap onCreate={() => create(board.stages[index - 1])} disabled={dragging} />}
+              <Fragment key={stage}>
+              {index > 0 && <ColumnGap onCreate={() => create(board.stages[index - 1])} disabled={dragging} />}
+              <div className={`kb-slot${board.isFolded(stage) ? ' is-folded' : ''}`} data-stage={stage}>
                 <Column
                   stage={stage} name={board.label(stage)} tone={board.tone(stage)} count={column.length} note={stageNote?.(stage, column)} empty={emptyText}
                   folded={board.isFolded(stage)} custom={board.isCustom(stage)} editing={editing === stage} addAction={addAction}
@@ -323,6 +334,7 @@ export default function KanbanBoard<T extends KanbanItem>({ board, items, stageO
                   ))}
                 </Column>
               </div>
+              </Fragment>
             );
           })}
           <button type="button" className="kb-newcol" onClick={() => create(board.stages[board.stages.length - 1] ?? null)} aria-label="Criar nova etapa no fim do quadro" title="Criar nova etapa"><Plus size={18} aria-hidden="true" /></button>
