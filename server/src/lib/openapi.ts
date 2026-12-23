@@ -145,6 +145,12 @@ export function buildOpenApi(baseUrl = process.env.BETTER_AUTH_URL ?? 'http://lo
       '/api/v1/dashboard': {
         get: { tags: ['Conta'], operationId: 'dashboard', summary: 'Resumo do painel do meu perfil', responses: { '200': ok({ type: 'object', properties: { role: { type: 'string' }, counts: { type: 'object', additionalProperties: { type: 'integer' } }, unreadNotifications: { type: 'integer' } } }), '401': errorResponses['401'] } },
       },
+      '/api/v1/files': {
+        post: { tags: ['Site'], operationId: 'uploadImage', summary: 'Enviar uma imagem (PNG, JPG ou WebP, até 1,5 MB) no corpo; devolve o endereço público', requestBody: { required: true, content: { 'image/png': { schema: { type: 'string', format: 'binary' } }, 'image/jpeg': { schema: { type: 'string', format: 'binary' } }, 'image/webp': { schema: { type: 'string', format: 'binary' } } } }, responses: { '201': ok({ type: 'object', properties: { id: { type: 'string' }, url: { type: 'string' }, mime: { type: 'string' }, size: { type: 'integer' } } }, 'Enviada'), '400': errorResponses['403'], '401': errorResponses['401'], '413': errorResponses['403'], '415': errorResponses['403'], '429': errorResponses['403'] } },
+      },
+      '/api/v1/files/{id}': {
+        get: { tags: ['Site'], operationId: 'getImage', summary: 'Baixar uma imagem enviada (público, cache longo)', security: [{}], parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }], responses: { '200': { description: 'A imagem', content: { 'image/*': { schema: { type: 'string', format: 'binary' } } } }, '404': errorResponses['403'] } },
+      },
       '/api/v1/sync': {
         get: { tags: ['Site'], operationId: 'snapshot', summary: 'Tudo o que posso ver, por coleção (hidratação do site)', security: [{ bearerAuth: [] }, {}], responses: { '200': ok({ type: 'object', properties: { collections: { type: 'object', additionalProperties: { type: 'array', items: ref('Record') } } } }) } },
         post: { tags: ['Site'], operationId: 'syncBatch', summary: 'Enviar várias alterações de uma vez (até 500)', requestBody: { required: true, content: { 'application/json': { schema: ref('SyncRequest') } } }, responses: { '200': ok(ref('SyncResponse')), '400': errorResponses['403'], '401': errorResponses['401'] } },

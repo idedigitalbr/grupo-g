@@ -157,3 +157,16 @@ model BackupRun {
 
   @@map("backup_run")
 }
+
+/// Imagens enviadas pelas pessoas (logo, fotos de loja e perfil). Ficam no banco para entrar nos backups.
+model Upload {
+  id        String   @id
+  ownerId   String?
+  mime      String
+  size      Int
+  data      Bytes
+  createdAt DateTime @default(now())
+
+  @@index([ownerId])
+  @@map("upload")
+}

@@ -113,6 +113,24 @@ export async function apiFetch<T = unknown>(path: string, options: ApiRequest = 
   return payload as T;
 }
 
+/** Envia uma imagem (já reduzida) para a API e devolve o endereço público dela. Lança ApiError ou ApiUnavailableError. */
+export async function apiUploadImage(image: Blob): Promise<{ id: string; url: string }> {
+  const base = getApiUrl();
+  if (!base) throw new ApiUnavailableError('Sem API configurada: modo demonstração.');
+  let response: Response;
+  try {
+    response = await fetch(`${base}/api/v1/files`, { method: 'POST', credentials: 'include', headers: { Accept: 'application/json', 'Content-Type': image.type || 'application/octet-stream' }, body: image, signal: AbortSignal.timeout(30_000) });
+  } catch {
+    throw new ApiUnavailableError();
+  }
+  if (UNAVAILABLE_STATUS.has(response.status)) throw new ApiUnavailableError();
+  const payload: unknown = await response.text().then((text) => JSON.parse(text) as unknown).catch(() => null);
+  if (!response.ok) throw parseError(response.status, payload);
+  const body = (payload ?? {}) as { id?: unknown; url?: unknown };
+  if (typeof body.url !== 'string' || typeof body.id !== 'string') throw new ApiUnavailableError('Resposta inesperada da API.');
+  return { id: body.id, url: body.url };
+}
+
 /** A API está de pé e com o banco respondendo? Nunca lança. */
 export async function apiHealth(): Promise<boolean> {
   try {

@@ -53,7 +53,7 @@ describe('backup com manifesto e checksum', () => {
     const m = await createBackup({ kind: 'json', note: 'teste' });
     expect(m.kind).toBe('json');
     expect(m.sha256).toMatch(/^[0-9a-f]{64}$/);
-    expect(m.schemaVersion).toMatch(/registro_seq/);
+    expect(m.schemaVersion).toMatch(/^\d{14}_\w+/); // nome da última migração aplicada (muda a cada migração nova)
     expect(m.counts.user).toBeGreaterThanOrEqual(6);
     expect(m.counts.record).toBeGreaterThan(300);
     expect(readdirSync(dir)).toContain(m.file);

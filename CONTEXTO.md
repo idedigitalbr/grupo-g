@@ -103,6 +103,8 @@ Detalhes em `DESIGN.md`.
 
 ## 7. Pendente
 
+- **Envio de imagens (23/12):** `POST /api/v1/files` (só logado, PNG/JPG/WebP até 1,5 MB, tipo conferido pelos bytes, 300 por conta) guarda a imagem na tabela `upload` do banco e `GET /api/v1/files/<id>` entrega publicamente com cache longo (`server/src/lib/uploads.ts`). No site, `prepareImage` reduz a foto e, online e logado, envia e devolve o endereço público; sem API devolve data URL como antes. Sem pasta/volume novo na VPS. O backup JSON (`backup.ts`) ainda NÃO inclui a tabela `upload` (só o pg_dump completo leva as imagens): incluir antes de depender dele. A VPS precisa rodar a migração `20261223160000_uploads` (o container da API já roda `prisma migrate deploy` ao subir).
+
 - **Selo "Verificado" (23/12):** componente `src/components/VerifiedSeal.tsx` (tooltip shadcn em `ui/tooltip.tsx`). Aparece em loja/arquiteto quando `verified === true`. Esse valor vem do servidor em `_meta.verified` (`withVerified` em `server/src/lib/records.ts`: há usuário ativo com `storeSlug`/`professionalSlug` igual ao id) e `src/api/sync.ts` copia para `dbStores`/`dbProfessionals`. Nunca guardar flag manual no front. Sem API (demonstração) ninguém tem selo.
 
 - **shadcn/ui está completo (19/12)**: nenhum `<button>`, campo de texto, radio ou barra deslizante nativo sobrou fora de `src/components/ui/`. Regra para telas novas: usar `Button` (`variant="bare"` quando a classe da tela dá o visual), `Input` (`bare` idem), `RadioGroup`, `Checkbox`, `Slider` e `GSelect` (lista simples = `Select` do Radix; `mega` = modal próprio). Os controles com visual do protótipo antigo precisam de seletor com 2 classes em CSS, porque o reset de `button` do CSS antigo ganha de `:where()`.
