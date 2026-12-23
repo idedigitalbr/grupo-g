@@ -28,7 +28,7 @@ function loadDraft(userId: string): { values: Values; step: number } | null {
   }
 }
 
-function ImageField({ field, value, error, onChange }: { field: FieldDef; value: string; error?: string; onChange: (next: string) => void }) {
+function ImageField({ field, value, error, onChange, onBusy }: { field: FieldDef; value: string; error?: string; onChange: (next: string) => void; onBusy: (busy: boolean) => void }) {
   const input = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState('');
@@ -37,6 +37,7 @@ function ImageField({ field, value, error, onChange }: { field: FieldDef; value:
   const pick = async (file: File | undefined) => {
     if (!file) return;
     setBusy(true);
+    onBusy(true);
     setProblem('');
     try {
       onChange(await prepareImage(file, kind));
@@ -44,6 +45,7 @@ function ImageField({ field, value, error, onChange }: { field: FieldDef; value:
       setProblem(failure instanceof ImageError ? failure.message : 'Não foi possível usar essa imagem. Tente outra.');
     } finally {
       setBusy(false);
+      onBusy(false);
       if (input.current) input.current.value = '';
     }
   };
@@ -79,6 +81,8 @@ export default function OnboardingModal({ type }: { type: OnboardingType }) {
   const [step, setStep] = useState(Math.min(draft?.step ?? 0, last));
   const [state, setState] = useState<'form' | 'sending' | 'done'>('form');
   const [error, setError] = useState('');
+  /* quantas fotos ainda estão sendo preparadas ou enviadas: os botões esperam */
+  const [uploading, setUploading] = useState(0);
   const body = useRef<HTMLDivElement>(null);
 
   const { register, control, trigger, getValues, watch, formState: { errors } } = useForm<Values>({
@@ -134,7 +138,7 @@ export default function OnboardingModal({ type }: { type: OnboardingType }) {
     const error_ = errors[field.name]?.message as string | undefined;
     let node;
     if (field.type === 'image') {
-      node = <Controller control={control} name={field.name} render={({ field: bound }) => <ImageField field={field} value={String(bound.value ?? '')} error={error_} onChange={(next) => { bound.onChange(next); void trigger(field.name); }} />} />;
+      node = <Controller control={control} name={field.name} render={({ field: bound }) => <ImageField field={field} value={String(bound.value ?? '')} error={error_} onBusy={(on) => setUploading((count) => Math.max(0, count + (on ? 1 : -1)))} onChange={(next) => { bound.onChange(next); void trigger(field.name); }} />} />;
     } else if (field.type === 'select') {
       node = <>
         <Label htmlFor={id}>{field.label}{field.optional ? '' : ' *'}</Label>
@@ -219,8 +223,8 @@ export default function OnboardingModal({ type }: { type: OnboardingType }) {
             <div className="onb-nav">
               {step > 0 && <Button type="button" variant="outline" disabled={state === 'sending'} onClick={() => setStep(step - 1)}>Voltar</Button>}
               {step < last
-                ? <Button type="button" className="onb-primary" onClick={() => void next()}>Continuar →</Button>
-                : <Button type="button" className="onb-primary" disabled={state === 'sending'} onClick={() => void finish()}>{state === 'sending' ? 'Enviando…' : 'Concluir cadastro ↗'}</Button>}
+                ? <Button type="button" className="onb-primary" disabled={uploading > 0} onClick={() => void next()}>{uploading > 0 ? 'Enviando imagem…' : 'Continuar →'}</Button>
+                : <Button type="button" className="onb-primary" disabled={state === 'sending' || uploading > 0} onClick={() => void finish()}>{state === 'sending' ? 'Enviando…' : 'Concluir cadastro ↗'}</Button>}
             </div>
           </footer>
         </>}

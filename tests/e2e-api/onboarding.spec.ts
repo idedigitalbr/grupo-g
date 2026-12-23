@@ -1,4 +1,8 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect as baseExpect, test, type Page } from '@playwright/test';
+
+/* O servidor de teste compila cada rota na primeira chamada: espera até 30 s em vez de 5 s. */
+const expect = baseExpect.configure({ timeout: 30_000 });
+test.describe.configure({ timeout: 120_000 });
 
 /*
  * Cadastro por tipo de conta e passo a passo obrigatório, com a API e o banco de verdade
@@ -71,6 +75,7 @@ test('lojista: escolhe o tipo, preenche o passo a passo, o painel só abre no fi
   await page.locator('#onb-logo').setInputFiles({ name: 'logo.png', mimeType: 'image/png', buffer: PNG });
   await page.locator('#onb-img').setInputFiles({ name: 'loja.png', mimeType: 'image/png', buffer: PNG });
   await expect(page.getByAltText(/Prévia: Logo da loja/)).toBeVisible();
+  await expect(page.getByAltText(/Prévia: Foto da loja/)).toBeVisible();
   await page.getByRole('button', { name: /Continuar/ }).click();
 
   /* revisão e conclusão */
@@ -117,6 +122,8 @@ test('arquiteto: passo a passo com os dados do perfil e o perfil entra na vitrin
   await page.getByLabel(/Telefone ou WhatsApp/).fill('91988887777');
   await page.locator('#onb-img').setInputFiles({ name: 'eu.png', mimeType: 'image/png', buffer: PNG });
   await page.locator('#onb-cover').setInputFiles({ name: 'capa.png', mimeType: 'image/png', buffer: PNG });
+  await expect(page.getByAltText(/Prévia: Foto de capa/)).toBeVisible();
+  await expect(page.getByAltText(/Prévia: Sua foto/)).toBeVisible();
   await page.getByRole('button', { name: /Continuar/ }).click();
   await page.getByRole('button', { name: /Concluir cadastro/ }).click();
   await expect(page.getByText('Cadastro concluído!')).toBeVisible();
