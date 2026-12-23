@@ -3,6 +3,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { useMemo, useRef, useState, type ReactNode } from 'react';
 import ProfessionalCard from '../components/ProfessionalCard';
 import PromoGrid from '../components/PromoGrid';
+import VerifiedSeal from '../components/VerifiedSeal';
 import PublicLayout from './PublicLayout';
 import { assetUrl, useDemoData, type ProfessionalRecord, type StoreRecord } from './useDemoData';
 import { LIST_PAGE_SIZE, LoadMoreButton } from './LoadMore';
@@ -164,10 +165,9 @@ function storeMonogram(name: string): { initials: string; sub: string } {
   return { initials, sub: (words[0] || name).slice(0, 9).toUpperCase() };
 }
 
-const VerifiedIcon = () => <svg className="gpd-verified" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="m12 1.8 2.5 1.9 3.1-.2.9 3 2.6 1.7-1 3 1 2.9-2.6 1.8-.9 3-3.1-.2L12 22.2l-2.5-1.9-3.1.2-.9-3-2.6-1.8 1-2.9-1-3 2.6-1.7.9-3 3.1.2Z" /><path d="m8.3 12.2 2.4 2.4 5-5" fill="none" stroke="#0E0D0B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 
 function StoreCard({ item }: { item: StoreRecord }) {
-  const confirmed = item.status.startsWith('Vínculo');
+  const confirmed = item.verified === true; /* conta real no banco (selo calculado pelo servidor) */
   const badge = storeMonogram(item.name);
   const category = storeCategoryOf(item.segment);
   const segment = item.segment === 'A confirmar' ? 'Segmento a confirmar' : item.segment;
@@ -183,7 +183,7 @@ function StoreCard({ item }: { item: StoreRecord }) {
           </span>
           <div className="gpd-store-id">
             <h3>{item.name}</h3>
-            <span className="gpd-card-segment">{segment}{confirmed && <VerifiedIcon />}{confirmed && <span className="sr-only"> (loja verificada)</span>}</span>
+            <span className="gpd-card-segment">{segment}{confirmed && <VerifiedSeal />}</span>
             <span className="gpd-store-rating"><StarIcon /><strong>{rating.scoreLabel}</strong><span>({reviewsLabel(rating.reviews)})</span></span>
           </div>
         </div>

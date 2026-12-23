@@ -4,6 +4,7 @@ import { flyIn, rememberCard } from './cardFlight';
 import '../pages/directory.css';
 import '../pages/store-card.css';
 import { Button } from '@/components/ui/button';
+import VerifiedSeal from './VerifiedSeal';
 import { appHref } from '@/lib/routes';
 
 function Ico({ children, className }: { children: ReactNode; className?: string }) {
@@ -39,7 +40,7 @@ export default function ProfessionalCard({ item, hero = false, favorite = false 
         <img src={assetUrl(item.img)} alt={`Foto de ${item.name}`} loading={hero ? undefined : 'lazy'} />
       </div>
       <div className="gpd-card-body">
-        <Title className="gpd-pro-name">{item.name}</Title>
+        <Title className="gpd-pro-name">{item.name}{item.verified === true && <> <VerifiedSeal size={hero ? 20 : 16} className="gpd-pro-seal" /></>}</Title>
         <span className="gpd-pro-kicker">{item.role}</span>
         <p className="gpd-pro-desc">{item.specialty}</p>
         <div className="gpd-pro-meta">

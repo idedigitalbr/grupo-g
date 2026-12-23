@@ -16,6 +16,7 @@ import { CouponTicket, COUPON_PAGE_SIZE } from '../components/CouponTicket';
 import './store-profile.css';
 import { Input } from '@/components/ui/input';
 import { appHref } from '@/lib/routes';
+import VerifiedSeal from '../components/VerifiedSeal';
 
 /* ---------- Ícones de linha e preenchidos (SVG local) ---------- */
 
@@ -617,16 +618,16 @@ function StoreSidebar({ store }: { store: StoreRecord }) {
         </ul>
       </div>
 
-      <a className="gps-verified-card" href={appHref(`/lojas/${store.id}/sobre`)}>
+      {store.verified === true && <a className="gps-verified-card" href={appHref(`/lojas/${store.id}/sobre`)}>
         <div className="gps-verified-left">
           <VerifiedBadgeIcon className="gps-verified-badge" />
           <div className="min-w-0">
             <h3>Loja Verificada</h3>
-            <p>Empresa verificada pelo G+, com dados e endereço confirmados.</p>
+            <p>Conta verificada pelo G+: esta loja tem cadastro e acesso próprios na plataforma.</p>
           </div>
         </div>
         <span className="gps-chevron-muted"><ChevronRightIcon /></span>
-      </a>
+      </a>}
       </div>
 
       <div className="gps-sidebar-foot">
@@ -841,7 +842,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                 <h1 className="gps-store-name">{store.name}</h1>
                 <div className="gps-store-meta">
                   <span>{displaySegment}</span>
-                  <VerifiedBadgeIcon className="gps-verified-ico" />
+                  {store.verified === true && <VerifiedSeal size={16} />}
                 </div>
                 <div className="gps-store-rating">
                   <StarFilledIcon className="gps-star-ico" />

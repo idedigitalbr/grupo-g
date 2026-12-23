@@ -1,8 +1,8 @@
 import { allStores, demoEngine, publishedProducts } from '../panels/demoEngine';
 import { useDemoStore } from '../stores/demoStore';
 
-export type StoreRecord = { id: string; name: string; segment: string; rep: string; instagram: string; img: string; city: string; status: string; description: string; score?: string | number | null };
-export type ProfessionalRecord = { id: string; name: string; role: string; specialty: string; place: string; img: string; cover: string; score: string; projects: number; description: string };
+export type StoreRecord = { id: string; name: string; segment: string; rep: string; instagram: string; img: string; city: string; status: string; description: string; score?: string | number | null; verified?: boolean };
+export type ProfessionalRecord = { id: string; name: string; role: string; specialty: string; place: string; img: string; cover: string; score: string; projects: number; description: string; verified?: boolean };
 export type ProductRecord = { id: string; name: string; category: string; store: string; img: string; description?: string };
 export type BenefitRecord = { id: string; name: string; category: string; partner: string; img: string; stars: number; validity: string; rule: string };
 export type EventRecord = { id: string; name: string; date: string; time: string; place: string; status: string };

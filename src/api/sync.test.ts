@@ -29,10 +29,19 @@ describe('applySnapshot', () => {
 
   it('lojas e arquitetos do banco entram como cópia só de leitura (dbStores e dbProfessionals)', () => {
     const { data, baseline } = applySnapshot(base(), { stores: [{ id: 'bontempo', name: 'Do banco', _meta: meta }], professionals: [{ id: 'marina', _meta: meta }] });
-    expect(data.dbStores).toEqual([{ id: 'bontempo', name: 'Do banco' }]);
-    expect(data.dbProfessionals).toEqual([{ id: 'marina' }]);
+    expect(data.dbStores).toEqual([{ id: 'bontempo', name: 'Do banco', verified: false }]);
+    expect(data.dbProfessionals).toEqual([{ id: 'marina', verified: false }]);
     expect(data.stores).toEqual([{ id: 'bontempo' }]);
     expect(baseline.size).toBe(0); // nunca volta como gravação
+  });
+
+  it('o selo Verificado vem de _meta.verified (calculado pelo servidor) e só vale com true', () => {
+    const { data } = applySnapshot(base(), {
+      stores: [{ id: 'a', _meta: { ...meta, verified: true } }, { id: 'b', _meta: meta }],
+      professionals: [{ id: 'p', _meta: { ...meta, verified: true } }],
+    });
+    expect(data.dbStores.map((store: { verified: boolean }) => store.verified)).toEqual([true, false]);
+    expect(data.dbProfessionals[0].verified).toBe(true);
   });
 
   it('não sincroniza lista sem id ou com id repetido', () => {

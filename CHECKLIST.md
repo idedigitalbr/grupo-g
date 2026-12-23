@@ -23,6 +23,7 @@ Atualizado em 22/12/2026, conferido no código. Usar este arquivo para ir marcan
 | Técnico | ✅ shadcn/ui, React Hook Form + Zod e auditoria de acessibilidade (inclui `/orcamento` e `/validar-cupom`) fechados em 19/12 |
 | Código antigo | ✅ limpeza de 19/12: arquivos, cópias e CSS do protótipo sem uso removidos (ver CHANGELOG) |
 | Stack com banco, API, CLI e IA (local, `server/`) | ✔️ em andamento desde 22/12: ver o bloco "Stack backend" no fim deste arquivo e `docs/PLANO-STACK.md` |
+| Selo "Verificado" (23/12) | ✅ lojas e arquitetos com conta real no banco ganham o selo dourado com a dica "Conta verificada" (cards, topo da loja, perfil do arquiteto). O servidor calcula (`_meta.verified`: existe usuário ativo ligado à loja/perfil), então quem ganha conta recebe o selo sozinho; quem é só exemplo continua sem selo |
 | Cliente | ⏳ 15 itens aguardando resposta |
 
 ---

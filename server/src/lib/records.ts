@@ -13,11 +13,23 @@ export const MAX_PAGE_SIZE = 100;
 const MAX_BODY_BYTES = 200_000;
 const KEY_RE = /^[\w.@:-]{1,120}$/;
 
-export type ApiRecord = Record<string, unknown> & { id: string; _meta: { ownerId: string | null; storeSlug: string | null; createdAt: string; updatedAt: string } };
+export type ApiRecord = Record<string, unknown> & { id: string; _meta: { ownerId: string | null; storeSlug: string | null; createdAt: string; updatedAt: string; verified?: boolean } };
 
 export function toApi(r: DbRecord): ApiRecord {
   const data = (r.data && typeof r.data === 'object' && !Array.isArray(r.data) ? r.data : {}) as Record<string, unknown>;
   return { ...data, id: r.key, _meta: { ownerId: r.ownerId, storeSlug: r.storeSlug, createdAt: r.createdAt.toISOString(), updatedAt: r.updatedAt.toISOString() } };
+}
+
+/**
+ * Selo "Verificado": loja ou arquiteto que tem uma conta real (usuário ativo ligado a ele no banco).
+ * Calculado na hora, nunca guardado: quando alguém ganha uma conta o selo aparece sozinho.
+ */
+export async function withVerified<T extends ApiRecord>(items: T[], collection: string): Promise<T[]> {
+  const column = collection === 'stores' ? 'storeSlug' : collection === 'professionals' ? 'professionalSlug' : null;
+  if (!column || !items.length) return items;
+  const users = await db.user.findMany({ where: { status: 'ativo', [column]: { not: null } }, select: { storeSlug: true, professionalSlug: true } });
+  const slugs = new Set(users.map((user) => user[column]));
+  return items.map((item) => ({ ...item, _meta: { ...item._meta, verified: slugs.has(item.id) } }));
 }
 
 function assertCollection(collection: string): void {
@@ -60,7 +72,7 @@ export async function listRecords(actor: Actor | null, collection: string, opts:
   const rows = await db.record.findMany({ where: { AND: [where, ...(opts.after ? [{ seq: { gt: opts.after } }] : [])] }, orderBy: { seq: 'asc' }, take: limit + 1 });
   const more = rows.length > limit;
   const page = more ? rows.slice(0, limit) : rows;
-  return { items: page.map(toApi), total, nextCursor: more ? page[page.length - 1].seq : null, pageSize: limit };
+  return { items: await withVerified(page.map(toApi), collection), total, nextCursor: more ? page[page.length - 1].seq : null, pageSize: limit };
 }
 
 async function find(collection: string, key: string): Promise<DbRecord | null> {
@@ -76,7 +88,7 @@ export async function getRecord(actor: Actor | null, collection: string, key: st
     throw notFound();
   }
   if (!can(actor, 'read', collection, r)) throw notFound(); // não revela que existe
-  return toApi(r);
+  return (await withVerified([toApi(r)], collection))[0];
 }
 
 /** Dono e loja do novo registro: quem cria é o dono; a loja vem do perfil (lojista) ou do campo de destino. */
@@ -154,7 +166,7 @@ export async function snapshot(actor: Actor | null, perCollection = 1000) {
     const filter = readFilter(actor, name);
     if (!filter) continue;
     const rows = await db.record.findMany({ where: { AND: [filter, { collection: name, deletedAt: null }] }, orderBy: { seq: 'asc' }, take: perCollection });
-    out[name] = rows.map(toApi);
+    out[name] = await withVerified(rows.map(toApi), name);
   }
   return out;
 }

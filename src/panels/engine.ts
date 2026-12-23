@@ -85,7 +85,7 @@ export type EngineState = {
   projectDraft?: ProjectDraft;
 };
 
-export type StoreRecord = { id: string; name: string; segment: string; img: string; rep: string; instagram: string; city: string; description: string; status: string; company: string };
+export type StoreRecord = { id: string; name: string; segment: string; img: string; rep: string; instagram: string; city: string; description: string; status: string; company: string; verified?: boolean };
 
 export type Engine = {
   state: EngineState;

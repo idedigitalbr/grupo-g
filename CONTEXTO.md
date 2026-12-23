@@ -103,6 +103,8 @@ Detalhes em `DESIGN.md`.
 
 ## 7. Pendente
 
+- **Selo "Verificado" (23/12):** componente `src/components/VerifiedSeal.tsx` (tooltip shadcn em `ui/tooltip.tsx`). Aparece em loja/arquiteto quando `verified === true`. Esse valor vem do servidor em `_meta.verified` (`withVerified` em `server/src/lib/records.ts`: há usuário ativo com `storeSlug`/`professionalSlug` igual ao id) e `src/api/sync.ts` copia para `dbStores`/`dbProfessionals`. Nunca guardar flag manual no front. Sem API (demonstração) ninguém tem selo.
+
 - **shadcn/ui está completo (19/12)**: nenhum `<button>`, campo de texto, radio ou barra deslizante nativo sobrou fora de `src/components/ui/`. Regra para telas novas: usar `Button` (`variant="bare"` quando a classe da tela dá o visual), `Input` (`bare` idem), `RadioGroup`, `Checkbox`, `Slider` e `GSelect` (lista simples = `Select` do Radix; `mega` = modal próprio). Os controles com visual do protótipo antigo precisam de seletor com 2 classes em CSS, porque o reset de `button` do CSS antigo ganha de `:where()`.
 - O estilo antigo do topo do perfil do arquiteto já foi removido de `professional-profile.css` (19/12).
 - Mais prints do perfil do arquiteto devem chegar.

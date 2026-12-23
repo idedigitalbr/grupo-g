@@ -69,7 +69,7 @@ export function applySnapshot(base: any, collections: Record<string, unknown>): 
   const baseline: Baseline = new Map();
   for (const [name, raw] of Object.entries(collections)) {
     const mirror = READ_ONLY_MIRRORS[name];
-    if (mirror && Array.isArray(raw)) data[mirror] = raw.filter((item): item is Record<string, unknown> => !!item && typeof item === 'object').map(stripMeta);
+    if (mirror && Array.isArray(raw)) data[mirror] = raw.filter((item): item is Record<string, unknown> => !!item && typeof item === 'object').map((item) => ({ ...stripMeta(item), verified: (item._meta as { verified?: boolean } | undefined)?.verified === true }));
     if (LOCAL_ONLY_COLLECTIONS.has(name)) continue;
     if (!Array.isArray(base?.[name]) || !Array.isArray(raw)) continue;
     const items = recentFirst(raw.filter((item): item is Record<string, unknown> => !!item && typeof item === 'object')).map(stripMeta);
