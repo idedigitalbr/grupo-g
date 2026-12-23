@@ -389,3 +389,10 @@ pm run test:e2e:api, 12 testes) e no servidor (server/tests/flows.test.ts)
 - [ ] Tirar o /grupo-g/ fixo (ite.config.ts, src/lib/routes.ts, testes) e trocar o 404.html do Pages por reescrita para index.html no servidor
 - [ ] Domínio, DNS, BETTER_AUTH_URL, CORS_ORIGINS e segredos de produção (fora do Git)
 - [ ] Definir a entrega (CI publica por SSH, imagem em registry ou pull na VPS) e o backup do banco fora da máquina
+
+### Pacote de publicação na VPS (23/12/2026) — pronto, ainda não subido
+- [✅] Base do site configurável: VITE_BASE=/ publica na raiz (padrão continua /grupo-g/ em dev, testes e CI). Build com base / conferido.
+- [✅] Pasta deploy/: docker-compose.yml (Postgres, API e site nginx com limite de memória), web.Dockerfile, 
+ginx.conf, .env.example, deploy.sh (cria o .env com segredos aleatórios, sobe tudo, espera a API, roda o seed de demonstração com --seed) e README.md. O .env real nunca vai ao Git.
+- [✅] Cookie de login só ganha o atributo Secure quando BETTER_AUTH_URL é https (em http puro, ex.: acesso por IP, o navegador descartaria o cookie).
+- [ ] **Falta:** a VPS nova (a antiga está com RAM e swap quase cheios; não foi mexida). O compose ainda não foi testado com Docker de verdade (não há Docker neste PC); o primeiro ./deploy.sh na VPS é o teste. Domínio, HTTPS e backup fora da máquina continuam pendentes.

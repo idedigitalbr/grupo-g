@@ -237,3 +237,9 @@ pm run test:e2e:api na raiz (11 testes de navegador com a API e o banco gplus_e2
 - **O que falta:** (1) o Compose nunca foi testado, falta Docker no PC; (2) não há container nem servidor para o site Vite (hoje só 
 pm run build gera dist/); (3) não há proxy com HTTPS (Caddy ou Nginx) juntando site e /api; (4) o ite.config.ts fixa ase: '/grupo-g/' e copia 404.html para o Pages, e na VPS o site provavelmente vai na raiz do domínio (ajustar BASE, src/lib/routes.ts e os testes Playwright); (5) domínio e DNS, BETTER_AUTH_URL/CORS_ORIGINS e segredos de produção; (6) o CI não publica nada: falta decidir o jeito de entregar (SSH, imagem em registry ou pull na VPS).
 - **Branch local ase-5-api:** trabalho em andamento do servidor (rotas de domínio, admin audit/users, teste de contrato), marcado "não testado, não mesclar". Foi enviada ao GitHub só como backup; não entra na main sem revisão.
+
+## VPS: pacote pronto (23/12/2026)
+- Criada a pasta deploy/ (compose de produção com Postgres 17, API Next.js e site nginx, cada um com limite de memória; deploy.sh <ip> --seed faz tudo e gera os segredos na VPS). ite.config.ts aceita VITE_BASE (na VPS /); padrão segue /grupo-g/. Cookie Secure só com BETTER_AUTH_URL https.
+- VPS antiga (169.58.3.241): analisada só em leitura, não alterada. RAM ~1 GB livre, swap 6 GB quase cheio, disco 87%, ~30 containers de outros sites. Não recomendada: o 
+ext build e o Postgres competiriam com os outros sites. Aguardando os dados de uma VPS nova.
+- Site e API ficam em portas diferentes do mesmo IP (80 e 3100): o cookie de login funciona (mesmo "site", portas diferentes).

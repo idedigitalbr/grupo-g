@@ -1,0 +1,69 @@
+# Grupo G+ completo na VPS: site (nginx) + API (Next.js) + PostgreSQL.
+# Tudo com limite de memoria (VPS pequena). Nao publica nada alem de duas portas: WEB_PORT e API_PORT.
+#
+# Uso (na VPS, dentro da pasta deploy/): ./deploy.sh <IP-ou-dominio>
+# Detalhes em deploy/README.md.
+name: gplus
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    mem_limit: ${DB_MEM:-256m}
+    environment:
+      POSTGRES_USER: gplus
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?rode ./deploy.sh (ele cria o .env)}
+      POSTGRES_DB: gplus
+    # poucas conexoes e memoria compartilhada pequena: o app e usado por poucas pessoas
+    command: ["postgres", "-c", "shared_buffers=64MB", "-c", "max_connections=30", "-c", "work_mem=4MB", "-c", "maintenance_work_mem=32MB"]
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gplus -d gplus"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    # sem "ports": o banco nao fica exposto fora do Compose
+
+  api:
+    build:
+      context: ../server
+    restart: unless-stopped
+    mem_limit: ${API_MEM:-512m}
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      NODE_OPTIONS: --max-old-space-size=${API_HEAP_MB:-320}
+      DATABASE_URL: postgresql://gplus:${POSTGRES_PASSWORD}@db:5432/gplus
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?rode ./deploy.sh (ele cria o .env)}
+      BETTER_AUTH_URL: ${API_URL:?rode ./deploy.sh (ele cria o .env)}
+      CORS_ORIGINS: ${SITE_URL:?rode ./deploy.sh (ele cria o .env)}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-GPlus@Demo2026}
+      BACKUP_DIR: /backups
+    volumes:
+      - backups:/backups
+    ports:
+      - "${API_PORT:-3100}:3100"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3100/api/saude').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/web.Dockerfile
+      args:
+        VITE_API_URL: ${API_URL:?rode ./deploy.sh (ele cria o .env)}
+    restart: unless-stopped
+    mem_limit: ${WEB_MEM:-48m}
+    ports:
+      - "${WEB_PORT:-80}:80"
+
+volumes:
+  dbdata:
+  backups:

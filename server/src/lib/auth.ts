@@ -33,5 +33,6 @@ export const auth = betterAuth({
     },
   },
   session: { expiresIn: 60 * 60 * 24 * 14, updateAge: 60 * 60 * 24 },
-  advanced: { useSecureCookies: process.env.NODE_ENV === 'production' },
+  /* cookie "Secure" so quando o endereco publico e https (em http puro, ex.: acesso por IP, o navegador descartaria o cookie) */
+  advanced: { useSecureCookies: process.env.NODE_ENV === 'production' && (process.env.BETTER_AUTH_URL ?? '').startsWith('https://') },
 });

@@ -5,7 +5,8 @@ import { copyFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const BASE = '/grupo-g/';
+/* VITE_BASE troca o prefixo na publicacao (na VPS: VITE_BASE=/). Padrao: /grupo-g/ (dev, testes e CI). */
+const BASE = (process.env.VITE_BASE ?? '/grupo-g/').replace(/\/*$/, '/');
 
 /**
  * Endereços normais (/painel/lojista) em hospedagem estática:

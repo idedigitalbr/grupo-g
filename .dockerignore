@@ -1,0 +1,12 @@
+node_modules
+dist
+server
+.git
+test-results
+docs
+.impeccable
+.claude
+*.log
+.env
+.env.*
+!.env.example
