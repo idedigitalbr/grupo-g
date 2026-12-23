@@ -5,31 +5,89 @@
   "segment": "Decoração",
   "rep": "Gisele Zouein",
   "instagram": "@actualhome",
-  "img": "assets/img/stitch/photo-05.webp",
+  "img": "assets/img/lojas/actual-home/capa.webp",
   "city": "Belém · PA",
-  "status": "Cadastro histórico · confirmar",
+  "status": "Perfil ativo no G+",
   "company": "Actual Home",
   "score": null,
   "visits": 128,
   "leads": 8,
   "points": 450,
-  "description": "Actual Home consta na base histórica do documento do cliente. O vínculo atual, a categoria, o endereço, os contatos e os materiais oficiais precisam ser confirmados antes da publicação."
+  "description": "Actual Home é uma loja de decoração em Belém (PA). Seleciona peças decorativas, objetos de mesa, quadros, tapetes e iluminação de apoio para finalizar ambientes.",
+  "tagline": "Decoração com identidade para cada ambiente",
+  "about": [
+   "Actual Home é uma loja de decoração em Belém (PA) e integra a rede Grupo G+. Seleciona peças decorativas, objetos de mesa, quadros, tapetes e iluminação de apoio para finalizar ambientes. A seleção privilegia peças de cerâmica, fibras naturais e iluminação de apoio.",
+   "A loja trabalha lado a lado com arquitetos e decoradores: separa amostras, monta composições para aprovação e organiza a compra das peças do projeto. Pelo G+, arquitetos e clientes encontram os produtos e serviços da loja, pedem orçamento e acompanham o atendimento em um só lugar."
+  ],
+  "mission": "Finalizar ambientes com peças escolhidas com critério, para que o projeto fique completo e com identidade.",
+  "vision": "Ser a parceira de decoração preferida de arquitetos e clientes que buscam peças autorais em Belém.",
+  "values": "Bom gosto sem exagero, honestidade na indicação das peças e atenção aos detalhes do projeto.",
+  "perks": [
+   "Curadoria de peças decorativas",
+   "Composições para aprovação",
+   "Atendimento a arquitetos",
+   "Embalagem cuidadosa",
+   "Troca combinada em caso de avaria"
+  ],
+  "logo": "assets/img/lojas/actual-home/logo.webp",
+  "gallery": [
+   "assets/img/lojas/actual-home/capa.webp",
+   "assets/img/lojas/actual-home/galeria-1.webp",
+   "assets/img/lojas/actual-home/galeria-2.webp"
+  ],
+  "address": "Bairro Nazaré, Belém – PA",
+  "phone": "(91) 90000-0100",
+  "whatsapp": "(91) 90000-0101",
+  "contactEmail": "contato@actual-home.example",
+  "hours": "Seg a Sex 9h às 18h · Sáb 9h às 13h",
+  "demoContent": true,
+  "contentVersion": "lojas-v1",
+  "contentNote": "Conteúdo demonstrativo coerente com o ramo da loja; confirmar textos, produtos, horários e contatos com o cliente."
  },
  {
   "id": "amx-futura",
   "name": "AMX Futura",
-  "segment": "A confirmar",
+  "segment": "Esquadrias de alumínio",
   "rep": "Aristágoras",
   "instagram": "@amx_futura",
-  "img": "assets/img/stitch/photo-09.webp",
+  "img": "assets/img/lojas/amx-futura/capa.webp",
   "city": "Belém · PA",
-  "status": "Cadastro histórico · confirmar",
+  "status": "Perfil ativo no G+",
   "company": "AMX Futura",
   "score": null,
   "visits": 165,
   "leads": 11,
   "points": 623,
-  "description": "AMX Futura consta na base histórica do documento do cliente. O vínculo atual, a categoria, o endereço, os contatos e os materiais oficiais precisam ser confirmados antes da publicação."
+  "description": "AMX Futura é uma loja de esquadrias em Belém (PA). Fabrica e instala esquadrias de alumínio: janelas, portas, fachadas de vidro, brises e guarda-corpos.",
+  "tagline": "Esquadrias e fachadas com acabamento técnico",
+  "about": [
+   "AMX Futura é uma loja de esquadrias em Belém (PA) e integra a rede Grupo G+. Fabrica e instala esquadrias de alumínio: janelas, portas, fachadas de vidro, brises e guarda-corpos. Atende obras residenciais e comerciais com projetos de fachada em vidro e alumínio.",
+   "A equipe mede os vãos, indica a linha e o vidro adequados ao clima e à acústica e executa a fabricação e a instalação com vedação conferida. Pelo G+, arquitetos e clientes encontram os produtos e serviços da loja, pedem orçamento e acompanham o atendimento em um só lugar."
+  ],
+  "mission": "Entregar esquadrias bem vedadas, silenciosas e duráveis.",
+  "vision": "Ser a parceira de arquitetos em esquadrias e fachadas na região de Belém.",
+  "values": "Vedação, durabilidade e fidelidade ao detalhamento do projeto.",
+  "perks": [
+   "Medição no local",
+   "Linhas de alumínio variadas",
+   "Vidros por desempenho",
+   "Fabricação sob medida",
+   "Instalação com vedação conferida"
+  ],
+  "logo": "assets/img/lojas/amx-futura/logo.webp",
+  "gallery": [
+   "assets/img/lojas/amx-futura/capa.webp",
+   "assets/img/lojas/amx-futura/galeria-1.webp",
+   "assets/img/lojas/amx-futura/galeria-2.webp"
+  ],
+  "address": "Bairro Marco, Belém – PA",
+  "phone": "(91) 90000-0200",
+  "whatsapp": "(91) 90000-0201",
+  "contactEmail": "contato@amx-futura.example",
+  "hours": "Seg a Sex 8h às 17h30 · Sáb 8h às 12h",
+  "demoContent": true,
+  "contentVersion": "lojas-v1",
+  "contentNote": "Conteúdo demonstrativo coerente com o ramo da loja; confirmar textos, produtos, horários e contatos com o cliente."
  },
  {
   "id": "art-pedras",
@@ -37,15 +95,44 @@
   "segment": "Pedras e mármores",
   "rep": "Ronaldo Trindade",
   "instagram": "@artpedras",
-  "img": "assets/img/stitch/photo-14.webp",
+  "img": "assets/img/lojas/art-pedras/capa.webp",
   "city": "Belém · PA",
-  "status": "Vínculo confirmado em pesquisa",
+  "status": "Perfil ativo no G+",
   "company": "Art Pedras",
   "score": null,
   "visits": 202,
   "leads": 14,
   "points": 796,
-  "description": "Art Pedras aparece com evidência pública de vínculo com o G+ na investigação complementar. Dados institucionais, endereço, contatos e autorização de uso de imagem ainda devem ser confirmados."
+  "description": "Art Pedras é uma loja de pedras e mármores em Belém (PA). Trabalha chapas de mármore, granito e quartzito e executa bancadas, pias, soleiras, escadas e painéis.",
+  "tagline": "Pedras naturais cortadas e instaladas sob medida",
+  "about": [
+   "Art Pedras é uma loja de pedras e mármores em Belém (PA) e integra a rede Grupo G+. Trabalha chapas de mármore, granito e quartzito e executa bancadas, pias, soleiras, escadas e painéis. Trabalha mármores, granitos e quartzitos para bancadas, pias e painéis.",
+   "O cliente ou o arquiteto escolhe a chapa, a equipe faz a medição, o corte e o acabamento e agenda a instalação com cuidado nas emendas. Pelo G+, arquitetos e clientes encontram os produtos e serviços da loja, pedem orçamento e acompanham o atendimento em um só lugar."
+  ],
+  "mission": "Entregar pedras bem escolhidas e bem trabalhadas, com medidas exatas e acabamento limpo.",
+  "vision": "Ser a primeira lembrança de arquitetos de Belém quando o projeto pede pedra natural.",
+  "values": "Respeito ao material, precisão no corte, honestidade sobre manutenção e prazo.",
+  "perks": [
+   "Escolha de chapas com o arquiteto",
+   "Medição e corte sob medida",
+   "Acabamento polido ou escovado",
+   "Instalação por equipe própria",
+   "Orientação de manutenção"
+  ],
+  "logo": "assets/img/lojas/art-pedras/logo.webp",
+  "gallery": [
+   "assets/img/lojas/art-pedras/capa.webp",
+   "assets/img/lojas/art-pedras/galeria-1.webp",
+   "assets/img/lojas/art-pedras/galeria-2.webp"
+  ],
+  "address": "Bairro São Brás, Belém – PA",
+  "phone": "(91) 90000-0300",
+  "whatsapp": "(91) 90000-0301",
+  "contactEmail": "contato@art-pedras.example",
+  "hours": "Seg a Sex 8h às 18h · Sáb 8h às 12h",
+  "demoContent": true,
+  "contentVersion": "lojas-v1",
+  "contentNote": "Conteúdo demonstrativo coerente com o ramo da loja; confirmar textos, produtos, horários e contatos com o cliente."
  },
  {
   "id": "belem-shopping-vidros",
@@ -53,15 +140,44 @@
   "segment": "Vidros e materiais de construção",
   "rep": "Jogi Mutó",
   "instagram": "@belemshopping.vidros",
-  "img": "assets/img/stitch/photo-08.webp",
+  "img": "assets/img/lojas/belem-shopping-vidros/capa.webp",
   "city": "Belém · PA",
-  "status": "Vínculo confirmado em pesquisa",
+  "status": "Perfil ativo no G+",
   "company": "Belém Shopping Vidros",
   "score": null,
   "visits": 239,
   "leads": 17,
   "points": 969,
-  "description": "Belém Shopping Vidros aparece com evidência pública de vínculo com o G+ na investigação complementar. Dados institucionais, endereço, contatos e autorização de uso de imagem ainda devem ser confirmados."
+  "description": "Belém Shopping Vidros é uma loja de vidros em Belém (PA). Fornece e instala vidros temperados e laminados, boxes, espelhos, guarda-corpos, divisórias e fechamentos.",
+  "tagline": "Vidros e espelhos com medição no local",
+  "about": [
+   "Belém Shopping Vidros é uma loja de vidros em Belém (PA) e integra a rede Grupo G+. Fornece e instala vidros temperados e laminados, boxes, espelhos, guarda-corpos, divisórias e fechamentos. Atende de boxes de banheiro a fechamentos de varanda, com instalação própria.",
+   "A equipe mede no local, indica a espessura e as ferragens adequadas ao uso e instala com vedação e acabamento conferidos com o cliente. Pelo G+, arquitetos e clientes encontram os produtos e serviços da loja, pedem orçamento e acompanham o atendimento em um só lugar."
+  ],
+  "mission": "Entregar vidros seguros, bem medidos e bem instalados em residências e escritórios.",
+  "vision": "Ser a opção confiável em vidraçaria para projetos de arquitetura em Belém.",
+  "values": "Segurança em primeiro lugar, medidas conferidas duas vezes e limpeza na obra.",
+  "perks": [
+   "Medição no local",
+   "Vidro temperado e laminado",
+   "Ferragens em aço inox",
+   "Instalação por equipe própria",
+   "Orçamento por escrito"
+  ],
+  "logo": "assets/img/lojas/belem-shopping-vidros/logo.webp",
+  "gallery": [
+   "assets/img/lojas/belem-shopping-vidros/capa.webp",
+   "assets/img/lojas/belem-shopping-vidros/galeria-1.webp",
+   "assets/img/lojas/belem-shopping-vidros/galeria-2.webp"
+  ],
+  "address": "Bairro Umarizal, Belém – PA",
+  "phone": "(91) 90000-0400",
+  "whatsapp": "(91) 90000-0401",
+  "contactEmail": "contato@belem-shopping-vidros.example",
+  "hours": "Seg a Sex 8h às 18h · Sáb 8h às 13h",
+  "demoContent": true,
+  "contentVersion": "lojas-v1",
+  "contentNote": "Conteúdo demonstrativo coerente com o ramo da loja; confirmar textos, produtos, horários e contatos com o cliente."
  },
  {
   "id": "bontempo",
@@ -69,15 +185,44 @@
   "segment": "Móveis planejados",
   "rep": "Paulo Lopes",
   "instagram": "@bontempobelemoficial",
-  "img": "assets/img/stitch/photo-19.webp",
+  "img": "assets/img/lojas/bontempo/capa.webp",
   "city": "Belém · PA",
-  "status": "Vínculo confirmado em pesquisa",
+  "status": "Perfil ativo no G+",
   "company": "Bontempo Belém",
   "score": null,
   "visits": 276,
   "leads": 20,
   "points": 1142,
-  "description": "Bontempo Belém aparece com evidência pública de vínculo com o G+ na investigação complementar. Dados institucionais, endereço, contatos e autorização de uso de imagem ainda devem ser confirmados."
+  "description": "Bontempo Belém é uma loja de planejados em Belém (PA). Projeta e fabrica móveis planejados para cozinhas, dormitórios, closets, salas e áreas de serviço.",
+  "tagline": "Móveis planejados do projeto à instalação",
+  "about": [
+   "Bontempo Belém é uma loja de planejados em Belém (PA) e integra a rede Grupo G+. Projeta e fabrica móveis planejados para cozinhas, dormitórios, closets, salas e áreas de serviço. Cozinhas, closets e salas projetados em 3D e instalados por equipe própria.",
+   "Do levantamento de medidas ao detalhamento do projeto, a equipe valida cada módulo com o arquiteto, apresenta o projeto em 3D e cuida da fabricação e da instalação. Pelo G+, arquitetos e clientes encontram os produtos e serviços da loja, pedem orçamento e acompanham o atendimento em um só lugar."
+  ],
+  "mission": "Transformar as medidas e a rotina de cada cliente em móveis sob medida, funcionais e bem executados.",
+  "vision": "Ser reconhecida pelo cuidado com o projeto e com a instalação dos planejados em Belém e região.",
+  "values": "Precisão nas medidas, transparência nas etapas, ferragens de qualidade e prazo acompanhado.",
+  "perks": [
+   "Projeto em 3D antes da fabricação",
+   "Medição no local",
+   "Ferragens com amortecimento",
+   "Instalação por equipe própria",
+   "Acompanhamento até a entrega"
+  ],
+  "logo": "assets/img/lojas/bontempo/logo.webp",
+  "gallery": [
+   "assets/img/lojas/bontempo/capa.webp",
+   "assets/img/lojas/bontempo/galeria-1.webp",
+   "assets/img/lojas/bontempo/galeria-2.webp"
+  ],
+  "address": "Bairro Batista Campos, Belém – PA",
+  "phone": "(91) 90000-0500",
+  "whatsapp": "(91) 90000-0501",
+  "contactEmail": "contato@bontempo.example",
+  "hours": "Seg a Sex 9h às 18h · Sáb 9h às 13h",
+  "demoContent": true,
+  "contentVersion": "lojas-v1",
+  "contentNote": "Conteúdo demonstrativo coerente com o ramo da loja; confirmar textos, produtos, horários e contatos com o cliente."
  },
  {
   "id": "bordallo-gesso",
@@ -85,15 +230,44 @@
   "segment": "Gesso e drywall",
   "rep": "Beto Bordalo",
   "instagram": "@bordalogesso_",
-  "img": "assets/img/stitch/photo-09.webp",
+  "img": "assets/img/lojas/bordallo-gesso/capa.webp",
   "city": "Belém · PA",
-  "status": "Cadastro histórico · confirmar",
+  "status": "Perfil ativo no G+",
   "company": "Bordallo Gesso",
   "score": null,
   "visits": 313,
   "leads": 23,
   "points": 1315,
-  "description": "Bordallo Gesso consta na base histórica do documento do cliente. O vínculo atual, a categoria, o endereço, os contatos e os materiais oficiais precisam ser confirmados antes da publicação."
+  "description": "Bordallo Gesso é uma loja de gesso e drywall em Belém (PA). Executa forros rebaixados, sancas iluminadas, paredes em drywall, molduras e detalhes em gesso.",
+  "tagline": "Forros, sancas e paredes em gesso e drywall",
+  "about": [
+   "Bordallo Gesso é uma loja de gesso e drywall em Belém (PA) e integra a rede Grupo G+. Executa forros rebaixados, sancas iluminadas, paredes em drywall, molduras e detalhes em gesso. Executa projetos de forro com iluminação embutida e acabamento pronto para pintura.",
+   "A equipe interpreta o projeto de forro e iluminação, confere as medidas na obra e executa com acabamento pronto para pintura. Pelo G+, arquitetos e clientes encontram os produtos e serviços da loja, pedem orçamento e acompanham o atendimento em um só lugar."
+  ],
+  "mission": "Entregar forros e paredes em gesso retos, limpos e prontos para receber a pintura.",
+  "vision": "Ser a equipe de gesso e drywall que arquitetos indicam sem receio de retrabalho.",
+  "values": "Linhas retas, limpeza na obra, prazo combinado e comunicação direta com o arquiteto.",
+  "perks": [
+   "Execução conforme projeto de forro",
+   "Sancas e iluminação embutida",
+   "Acabamento pronto para pintura",
+   "Equipe própria",
+   "Limpeza ao final"
+  ],
+  "logo": "assets/img/lojas/bordallo-gesso/logo.webp",
+  "gallery": [
+   "assets/img/lojas/bordallo-gesso/capa.webp",
+   "assets/img/lojas/bordallo-gesso/galeria-1.webp",
+   "assets/img/lojas/bordallo-gesso/galeria-2.webp"
+  ],
+  "address": "Bairro Pedreira, Belém – PA",
+  "phone": "(91) 90000-0600",
+  "whatsapp": "(91) 90000-0601",
+  "contactEmail": "contato@bordallo-gesso.example",
+  "hours": "Seg a Sex 7h30 às 17h",
+  "demoContent": true,
+  "contentVersion": "lojas-v1",
+  "contentNote": "Conteúdo demonstrativo coerente com o ramo da loja; confirmar textos, produtos, horários e contatos com o cliente."
  },
  {
   "id": "breton",
@@ -101,15 +275,44 @@
   "segment": "Mobiliário",
   "rep": "Juliana Hong",
   "instagram": "@bretonbelem",
-  "img": "assets/img/stitch/photo-02.webp",
+  "img": "assets/img/lojas/breton/capa.webp",
   "city": "Belém · PA",
-  "status": "Cadastro histórico · confirmar",
+  "status": "Perfil ativo no G+",
   "company": "Breton",
   "score": null,
   "visits": 350,
   "leads": 26,
   "points": 1488,
-  "description": "Breton consta na base histórica do documento do cliente. O vínculo atual, a categoria, o endereço, os contatos e os materiais oficiais precisam ser confirmados antes da publicação."
+  "description": "Breton é uma loja de móveis em Belém (PA). Reúne sofás, poltronas, mesas, cadeiras e peças de apoio selecionados para projetos residenciais e corporativos.",
+  "tagline": "Mobiliário de design para salas e quartos",
+  "about": [
+   "Breton é uma loja de móveis em Belém (PA) e integra a rede Grupo G+. Reúne sofás, poltronas, mesas, cadeiras e peças de apoio selecionados para projetos residenciais e corporativos. Trabalha estofados e peças em madeira com acabamento cuidadoso.",
+   "O atendimento é consultivo: a equipe recebe a planta ou o briefing do arquiteto, sugere combinações de peças e acabamentos e acompanha a entrega até a montagem. Pelo G+, arquitetos e clientes encontram os produtos e serviços da loja, pedem orçamento e acompanham o atendimento em um só lugar."
+  ],
+  "mission": "Oferecer mobiliário bem acabado e atendimento claro para que cada ambiente seja decidido com segurança, do projeto à montagem.",
+  "vision": "Ser a referência em mobiliário para quem projeta e para quem mora ou trabalha em Belém e região.",
+  "values": "Clareza no orçamento, cuidado com o acabamento, prazo combinado e respeito ao projeto do arquiteto.",
+  "perks": [
+   "Curadoria de peças e acabamentos",
+   "Apoio ao projeto do arquiteto",
+   "Atendimento consultivo",
+   "Entrega e montagem combinadas",
+   "Orçamento por escrito"
+  ],
+  "logo": "assets/img/lojas/breton/logo.webp",
+  "gallery": [
+   "assets/img/lojas/breton/capa.webp",
+   "assets/img/lojas/breton/galeria-1.webp",
+   "assets/img/lojas/breton/galeria-2.webp"
+  ],
+  "address": "Bairro Nazaré, Belém – PA",
+  "phone": "(91) 90000-0700",
+  "whatsapp": "(91) 90000-0701",
+  "contactEmail": "contato@breton.example",
+  "hours": "Seg a Sex 9h às 18h · Sáb 9h às 14h",
+  "demoContent": true,
+  "contentVersion": "lojas-v1",
+  "contentNote": "Conteúdo demonstrativo coerente com o ramo da loja; confirmar textos, produtos, horários e contatos com o cliente."
  },
  {
   "id": "casa-bela",
@@ -117,15 +320,44 @@
   "segment": "Móveis e decoração",
   "rep": "Luciana Henriques",
   "instagram": "@casabelabelem",
-  "img": "assets/img/stitch/photo-15.webp",
+  "img": "assets/img/lojas/casa-bela/capa.webp",
   "city": "Belém · PA",
-  "status": "Cadastro histórico · confirmar",
+  "status": "Perfil ativo no G+",
   "company": "Grupo Casa Bela / Simmons",
   "score": null,
   "visits": 387,
   "leads": 29,
   "points": 1661,
-  "description": "Casa Bela consta na base histórica do documento do cliente. O vínculo atual, a categoria, o endereço, os contatos e os materiais oficiais precisam ser confirmados antes da publicação."
+  "description": "Casa Bela é uma loja de móveis e decoração em Belém (PA). Reúne sofás, poltronas, mesas, cadeiras e peças de apoio selecionados para projetos residenciais e corporativos.",
+  "tagline": "Móveis e decoração para a casa inteira",
+  "about": [
+   "Casa Bela é uma loja de móveis e decoração em Belém (PA) e integra a rede Grupo G+. Reúne sofás, poltronas, mesas, cadeiras e peças de apoio selecionados para projetos residenciais e corporativos. Une mobiliário e objetos decorativos para entregar o ambiente completo.",
+   "O atendimento é consultivo: a equipe recebe a planta ou o briefing do arquiteto, sugere combinações de peças e acabamentos e acompanha a entrega até a montagem. Pelo G+, arquitetos e clientes encontram os produtos e serviços da loja, pedem orçamento e acompanham o atendimento em um só lugar."
+  ],
+  "mission": "Oferecer mobiliário bem acabado e atendimento claro para que cada ambiente seja decidido com segurança, do projeto à montagem.",
+  "vision": "Ser a referência em mobiliário para quem projeta e para quem mora ou trabalha em Belém e região.",
+  "values": "Clareza no orçamento, cuidado com o acabamento, prazo combinado e respeito ao projeto do arquiteto.",
+  "perks": [
+   "Curadoria de peças e acabamentos",
+   "Apoio ao projeto do arquiteto",
+   "Atendimento consultivo",
+   "Entrega e montagem combinadas",
+   "Orçamento por escrito"
+  ],
+  "logo": "assets/img/lojas/casa-bela/logo.webp",
+  "gallery": [
+   "assets/img/lojas/casa-bela/capa.webp",
+   "assets/img/lojas/casa-bela/galeria-1.webp",
+   "assets/img/lojas/casa-bela/galeria-2.webp"
+  ],
+  "address": "Bairro Umarizal, Belém – PA",
+  "phone": "(91) 90000-0800",
+  "whatsapp": "(91) 90000-0801",
+  "contactEmail": "contato@casa-bela.example",
+  "hours": "Seg a Sex 9h às 18h30 · Sáb 9h às 14h",
+  "demoContent": true,
+  "contentVersion": "lojas-v1",
+  "contentNote": "Conteúdo demonstrativo coerente com o ramo da loja; confirmar textos, produtos, horários e contatos com o cliente."
  },
  {
   "id": "chamsi-brunini",
@@ -133,15 +365,44 @@
   "segment": "Tecidos, cortinas e papéis de parede",
   "rep": "Chamsi Brunini",
   "instagram": "@chamsibrunini",
-  "img": "assets/img/stitch/photo-09.webp",
+  "img": "assets/img/lojas/chamsi-brunini/capa.webp",
   "city": "Belém · PA",
-  "status": "Cadastro histórico · confirmar",
+  "status": "Perfil ativo no G+",
   "company": "Chamsi Brunini",
   "score": null,
   "visits": 164,
   "leads": 10,
   "points": 1834,
-  "description": "Chamsi Brunini consta na base histórica do documento do cliente. O vínculo atual, a categoria, o endereço, os contatos e os materiais oficiais precisam ser confirmados antes da publicação."
+  "description": "Chamsi Brunini é uma loja de tecidos e cortinas em Belém (PA). Trabalha tecidos para estofados, cortinas, persianas, papéis de parede e acessórios têxteis para casa.",
+  "tagline": "Tecidos, cortinas e papéis de parede sob medida",
+  "about": [
+   "Chamsi Brunini é uma loja de tecidos e cortinas em Belém (PA) e integra a rede Grupo G+. Trabalha tecidos para estofados, cortinas, persianas, papéis de parede e acessórios têxteis para casa. Leva amostras até a casa do cliente e confecciona a peça com instalação.",
+   "A loja leva as amostras até o cliente, mede as janelas, indica o caimento adequado e confecciona a peça sob medida, com instalação. Pelo G+, arquitetos e clientes encontram os produtos e serviços da loja, pedem orçamento e acompanham o atendimento em um só lugar."
+  ],
+  "mission": "Vestir janelas e ambientes com tecidos bem escolhidos, confeccionados sob medida e bem instalados.",
+  "vision": "Ser referência em têxteis para decoração em Belém, com amostras em casa e confecção própria.",
+  "values": "Cuidado com o caimento, honestidade sobre durabilidade dos tecidos e prazos realistas.",
+  "perks": [
+   "Amostras em casa",
+   "Confecção sob medida",
+   "Instalação inclusa",
+   "Cortinas e persianas motorizadas",
+   "Atendimento a arquitetos"
+  ],
+  "logo": "assets/img/lojas/chamsi-brunini/logo.webp",
+  "gallery": [
+   "assets/img/lojas/chamsi-brunini/capa.webp",
+   "assets/img/lojas/chamsi-brunini/galeria-1.webp",
+   "assets/img/lojas/chamsi-brunini/galeria-2.webp"
+  ],
+  "address": "Bairro Nazaré, Belém – PA",
+  "phone": "(91) 90000-0900",
+  "whatsapp": "(91) 90000-0901",
+  "contactEmail": "contato@chamsi-brunini.example",
+  "hours": "Seg a Sex 9h às 18h · Sáb 9h às 12h",
+  "demoContent": true,
+  "contentVersion": "lojas-v1",
+  "contentNote": "Conteúdo demonstrativo coerente com o ramo da loja; confirmar textos, produtos, horários e contatos com o cliente."
  },
  {
   "id": "forma-home-boutique",
@@ -149,31 +410,89 @@
   "segment": "Revestimentos premium",
   "rep": "Lays Rodrigues",
   "instagram": "@formahomeboutique",
-  "img": "assets/img/stitch/photo-14.webp",
+  "img": "assets/img/lojas/forma-home-boutique/capa.webp",
   "city": "Belém · PA",
-  "status": "Vínculo confirmado em pesquisa",
+  "status": "Perfil ativo no G+",
   "company": "FORMA Home Boutique",
   "score": null,
   "visits": 201,
   "leads": 13,
   "points": 2007,
-  "description": "FORMA Home Boutique aparece com evidência pública de vínculo com o G+ na investigação complementar. Dados institucionais, endereço, contatos e autorização de uso de imagem ainda devem ser confirmados."
+  "description": "FORMA Home Boutique é uma loja de revestimentos em Belém (PA). Reúne porcelanatos, cerâmicas, pisos e revestimentos de parede para áreas internas e externas.",
+  "tagline": "Revestimentos premium para projetos autorais",
+  "about": [
+   "FORMA Home Boutique é uma loja de revestimentos em Belém (PA) e integra a rede Grupo G+. Reúne porcelanatos, cerâmicas, pisos e revestimentos de parede para áreas internas e externas. Seleciona porcelanatos e superfícies de grande formato para projetos residenciais.",
+   "O atendimento começa pela amostra: o cliente e o arquiteto comparam acabamentos, a loja calcula as quantidades e organiza a entrega por lote, para manter o mesmo tom. Pelo G+, arquitetos e clientes encontram os produtos e serviços da loja, pedem orçamento e acompanham o atendimento em um só lugar."
+  ],
+  "mission": "Ajudar a escolher e comprar a quantidade certa de revestimento, com amostra, cálculo e entrega por lote.",
+  "vision": "Ser referência em superfícies para projetos residenciais e comerciais em Belém.",
+  "values": "Transparência no cálculo, cuidado com o lote e orientação técnica de aplicação.",
+  "perks": [
+   "Amostras para aprovação",
+   "Cálculo de quantidades",
+   "Entrega por lote",
+   "Orientação de assentamento",
+   "Atendimento a arquitetos"
+  ],
+  "logo": "assets/img/lojas/forma-home-boutique/logo.webp",
+  "gallery": [
+   "assets/img/lojas/forma-home-boutique/capa.webp",
+   "assets/img/lojas/forma-home-boutique/galeria-1.webp",
+   "assets/img/lojas/forma-home-boutique/galeria-2.webp"
+  ],
+  "address": "Bairro Batista Campos, Belém – PA",
+  "phone": "(91) 90000-1000",
+  "whatsapp": "(91) 90000-1001",
+  "contactEmail": "contato@forma-home-boutique.example",
+  "hours": "Seg a Sex 9h às 18h · Sáb 9h às 13h",
+  "demoContent": true,
+  "contentVersion": "lojas-v1",
+  "contentNote": "Conteúdo demonstrativo coerente com o ramo da loja; confirmar textos, produtos, horários e contatos com o cliente."
  },
  {
   "id": "glasssystem",
   "name": "GlassSystem",
-  "segment": "Vidros (a confirmar)",
+  "segment": "Vidros e esquadrias",
   "rep": "Jogi Mutó",
   "instagram": "@glasssystembelem",
-  "img": "assets/img/stitch/photo-08.webp",
+  "img": "assets/img/lojas/glasssystem/capa.webp",
   "city": "Belém · PA",
-  "status": "Cadastro histórico · confirmar",
+  "status": "Perfil ativo no G+",
   "company": "GlassSystem",
   "score": null,
   "visits": 238,
   "leads": 16,
   "points": 2180,
-  "description": "GlassSystem consta na base histórica do documento do cliente. O vínculo atual, a categoria, o endereço, os contatos e os materiais oficiais precisam ser confirmados antes da publicação."
+  "description": "GlassSystem é uma loja de vidros em Belém (PA). Fornece e instala vidros temperados e laminados, boxes, espelhos, guarda-corpos, divisórias e fechamentos.",
+  "tagline": "Sistemas de vidro para casas e escritórios",
+  "about": [
+   "GlassSystem é uma loja de vidros em Belém (PA) e integra a rede Grupo G+. Fornece e instala vidros temperados e laminados, boxes, espelhos, guarda-corpos, divisórias e fechamentos. Trabalha divisórias, fechamentos e guarda-corpos em vidro laminado e temperado.",
+   "A equipe mede no local, indica a espessura e as ferragens adequadas ao uso e instala com vedação e acabamento conferidos com o cliente. Pelo G+, arquitetos e clientes encontram os produtos e serviços da loja, pedem orçamento e acompanham o atendimento em um só lugar."
+  ],
+  "mission": "Entregar vidros seguros, bem medidos e bem instalados em residências e escritórios.",
+  "vision": "Ser a opção confiável em vidraçaria para projetos de arquitetura em Belém.",
+  "values": "Segurança em primeiro lugar, medidas conferidas duas vezes e limpeza na obra.",
+  "perks": [
+   "Medição no local",
+   "Vidro temperado e laminado",
+   "Ferragens em aço inox",
+   "Instalação por equipe própria",
+   "Orçamento por escrito"
+  ],
+  "logo": "assets/img/lojas/glasssystem/logo.webp",
+  "gallery": [
+   "assets/img/lojas/glasssystem/capa.webp",
+   "assets/img/lojas/glasssystem/galeria-1.webp",
+   "assets/img/lojas/glasssystem/galeria-2.webp"
+  ],
+  "address": "Bairro Marco, Belém – PA",
+  "phone": "(91) 90000-1100",
+  "whatsapp": "(91) 90000-1101",
+  "contactEmail": "contato@glasssystem.example",
+  "hours": "Seg a Sex 8h às 17h30 · Sáb 8h às 12h",
+  "demoContent": true,
+  "contentVersion": "lojas-v1",
+  "contentNote": "Conteúdo demonstrativo coerente com o ramo da loja; confirmar textos, produtos, horários e contatos com o cliente."
  },
  {
   "id": "lasso-construcoes",
@@ -181,15 +500,44 @@
   "segment": "Arquitetura e construção",
   "rep": "Diogo Lasso",
   "instagram": "@lasso_construcoes",
-  "img": "assets/img/stitch/photo-06.webp",
+  "img": "assets/img/lojas/lasso-construcoes/capa.webp",
   "city": "Belém · PA",
-  "status": "Cadastro histórico · confirmar",
+  "status": "Perfil ativo no G+",
   "company": "Lasso Construções",
   "score": null,
   "visits": 275,
   "leads": 19,
   "points": 2353,
-  "description": "Lasso Construções consta na base histórica do documento do cliente. O vínculo atual, a categoria, o endereço, os contatos e os materiais oficiais precisam ser confirmados antes da publicação."
+  "description": "Lasso Construções é uma loja de arquitetura e obras em Belém (PA). Atua com projeto arquitetônico, reformas e acompanhamento de obras residenciais e comerciais.",
+  "tagline": "Projeto, reforma e acompanhamento de obras",
+  "about": [
+   "Lasso Construções é uma loja de arquitetura e obras em Belém (PA) e integra a rede Grupo G+. Atua com projeto arquitetônico, reformas e acompanhamento de obras residenciais e comerciais. Integra projeto e execução em obras residenciais e comerciais de médio porte.",
+   "O trabalho começa pelo levantamento e pelo briefing, passa por estudo preliminar, projeto executivo e compatibilização e segue com visitas e relatórios durante a obra. Pelo G+, arquitetos e clientes encontram os produtos e serviços da loja, pedem orçamento e acompanham o atendimento em um só lugar."
+  ],
+  "mission": "Conduzir projetos e obras com clareza de prazos, custos e decisões, do primeiro desenho à entrega.",
+  "vision": "Ser reconhecida pela organização e pelo cuidado técnico em obras na região metropolitana de Belém.",
+  "values": "Responsabilidade técnica, comunicação frequente e registro de cada decisão do projeto.",
+  "perks": [
+   "Projeto e obra integrados",
+   "Relatórios de andamento",
+   "Compatibilização de projetos",
+   "Fornecedores homologados",
+   "Atendimento consultivo"
+  ],
+  "logo": "assets/img/lojas/lasso-construcoes/logo.webp",
+  "gallery": [
+   "assets/img/lojas/lasso-construcoes/capa.webp",
+   "assets/img/lojas/lasso-construcoes/galeria-1.webp",
+   "assets/img/lojas/lasso-construcoes/galeria-2.webp"
+  ],
+  "address": "Bairro Reduto, Belém – PA",
+  "phone": "(91) 90000-1200",
+  "whatsapp": "(91) 90000-1201",
+  "contactEmail": "contato@lasso-construcoes.example",
+  "hours": "Seg a Sex 8h às 17h30",
+  "demoContent": true,
+  "contentVersion": "lojas-v1",
+  "contentNote": "Conteúdo demonstrativo coerente com o ramo da loja; confirmar textos, produtos, horários e contatos com o cliente."
  },
  {
   "id": "lighting",
@@ -197,15 +545,44 @@
   "segment": "Iluminação",
   "rep": "Wagner Macedo",
   "instagram": "@lightbelem",
-  "img": "assets/img/stitch/photo-08.webp",
+  "img": "assets/img/lojas/lighting/capa.webp",
   "city": "Belém · PA",
-  "status": "Vínculo confirmado em pesquisa",
+  "status": "Perfil ativo no G+",
   "company": "Light Belém",
   "score": null,
   "visits": 312,
   "leads": 22,
   "points": 2526,
-  "description": "Light Belém aparece com evidência pública de vínculo com o G+ na investigação complementar. Dados institucionais, endereço, contatos e autorização de uso de imagem ainda devem ser confirmados."
+  "description": "Light Belém é uma loja de iluminação em Belém (PA). Fornece luminárias, pendentes, arandelas, fitas de LED e sistemas de iluminação para casas e comércios.",
+  "tagline": "Iluminação decorativa e técnica para projetos",
+  "about": [
+   "Light Belém é uma loja de iluminação em Belém (PA) e integra a rede Grupo G+. Fornece luminárias, pendentes, arandelas, fitas de LED e sistemas de iluminação para casas e comércios. Reúne pendentes, arandelas e perfis de LED com apoio na especificação.",
+   "A equipe estuda os pontos de luz com o arquiteto, sugere temperatura de cor e potência e acompanha a especificação até a entrega das peças. Pelo G+, arquitetos e clientes encontram os produtos e serviços da loja, pedem orçamento e acompanham o atendimento em um só lugar."
+  ],
+  "mission": "Iluminar bem cada ambiente, com a peça e a temperatura de cor certas para cada uso.",
+  "vision": "Ser a referência em iluminação decorativa e técnica para projetos em Belém.",
+  "values": "Qualidade da luz, economia de energia e orientação técnica antes da venda.",
+  "perks": [
+   "Estudo de pontos de luz",
+   "Indicação de temperatura de cor",
+   "Peças decorativas e técnicas",
+   "Apoio na especificação",
+   "Atendimento a arquitetos"
+  ],
+  "logo": "assets/img/lojas/lighting/logo.webp",
+  "gallery": [
+   "assets/img/lojas/lighting/capa.webp",
+   "assets/img/lojas/lighting/galeria-1.webp",
+   "assets/img/lojas/lighting/galeria-2.webp"
+  ],
+  "address": "Bairro Umarizal, Belém – PA",
+  "phone": "(91) 90000-1300",
+  "whatsapp": "(91) 90000-1301",
+  "contactEmail": "contato@lighting.example",
+  "hours": "Seg a Sex 9h às 18h · Sáb 9h às 13h",
+  "demoContent": true,
+  "contentVersion": "lojas-v1",
+  "contentNote": "Conteúdo demonstrativo coerente com o ramo da loja; confirmar textos, produtos, horários e contatos com o cliente."
  },
  {
   "id": "msato",
@@ -213,15 +590,44 @@
   "segment": "Automação",
   "rep": "Sato",
   "instagram": "@msatoautomacao",
-  "img": "assets/img/stitch/photo-09.webp",
+  "img": "assets/img/lojas/msato/capa.webp",
   "city": "Belém · PA",
-  "status": "Cadastro histórico · confirmar",
+  "status": "Perfil ativo no G+",
   "company": "MSato",
   "score": null,
   "visits": 349,
   "leads": 25,
   "points": 2699,
-  "description": "MSato consta na base histórica do documento do cliente. O vínculo atual, a categoria, o endereço, os contatos e os materiais oficiais precisam ser confirmados antes da publicação."
+  "description": "MSato é uma loja de automação em Belém (PA). Projeta e instala automação residencial: iluminação, cortinas, som ambiente, segurança e controle por aplicativo.",
+  "tagline": "Automação residencial simples de usar",
+  "about": [
+   "MSato é uma loja de automação em Belém (PA) e integra a rede Grupo G+. Projeta e instala automação residencial: iluminação, cortinas, som ambiente, segurança e controle por aplicativo. Projeta cenários de luz, cortinas, som e segurança integrados por aplicativo.",
+   "A equipe levanta as necessidades do cliente com o arquiteto, define o sistema, configura os cenários e treina os moradores para o uso diário. Pelo G+, arquitetos e clientes encontram os produtos e serviços da loja, pedem orçamento e acompanham o atendimento em um só lugar."
+  ],
+  "mission": "Tornar a casa mais confortável e segura, com tecnologia simples de usar no dia a dia.",
+  "vision": "Ser a parceira de tecnologia de arquitetos que projetam casas conectadas em Belém.",
+  "values": "Simplicidade de uso, segurança dos dados e suporte depois da instalação.",
+  "perks": [
+   "Projeto de automação",
+   "Configuração de cenários",
+   "Treinamento dos moradores",
+   "Suporte depois da instalação",
+   "Integração com o projeto elétrico"
+  ],
+  "logo": "assets/img/lojas/msato/logo.webp",
+  "gallery": [
+   "assets/img/lojas/msato/capa.webp",
+   "assets/img/lojas/msato/galeria-1.webp",
+   "assets/img/lojas/msato/galeria-2.webp"
+  ],
+  "address": "Bairro Marco, Belém – PA",
+  "phone": "(91) 90000-1400",
+  "whatsapp": "(91) 90000-1401",
+  "contactEmail": "contato@msato.example",
+  "hours": "Seg a Sex 8h às 17h",
+  "demoContent": true,
+  "contentVersion": "lojas-v1",
+  "contentNote": "Conteúdo demonstrativo coerente com o ramo da loja; confirmar textos, produtos, horários e contatos com o cliente."
  },
  {
   "id": "muiraquita",
@@ -229,15 +635,44 @@
   "segment": "Materiais de construção",
   "rep": "Leonardo Maia",
   "instagram": "@muiraquitaloja",
-  "img": "assets/img/stitch/photo-14.webp",
+  "img": "assets/img/lojas/muiraquita/capa.webp",
   "city": "Belém · PA",
-  "status": "Cadastro histórico · confirmar",
+  "status": "Perfil ativo no G+",
   "company": "Muiraquitã",
   "score": null,
   "visits": 386,
   "leads": 28,
   "points": 472,
-  "description": "Muiraquitã consta na base histórica do documento do cliente. O vínculo atual, a categoria, o endereço, os contatos e os materiais oficiais precisam ser confirmados antes da publicação."
+  "description": "Muiraquitã é uma loja de materiais de construção em Belém (PA). Reúne materiais básicos e de acabamento para obras e reformas: alvenaria, argamassas, hidráulica, elétrica e ferramentas.",
+  "tagline": "Materiais para obras e reformas, com entrega",
+  "about": [
+   "Muiraquitã é uma loja de materiais de construção em Belém (PA) e integra a rede Grupo G+. Reúne materiais básicos e de acabamento para obras e reformas: alvenaria, argamassas, hidráulica, elétrica e ferramentas. Abastece obras com lista de materiais, cálculo de quantidades e entrega no canteiro.",
+   "A equipe levanta a lista de materiais com o mestre de obras ou com o arquiteto, calcula quantidades e organiza a entrega no canteiro. Pelo G+, arquitetos e clientes encontram os produtos e serviços da loja, pedem orçamento e acompanham o atendimento em um só lugar."
+  ],
+  "mission": "Abastecer obras e reformas com o material certo, na quantidade certa e no prazo combinado.",
+  "vision": "Ser a loja de materiais mais confiável para obras na região de Belém.",
+  "values": "Quantidade correta, material de procedência conhecida e entrega no prazo.",
+  "perks": [
+   "Lista de materiais por obra",
+   "Cálculo de quantidades",
+   "Entrega no canteiro",
+   "Atendimento a construtoras",
+   "Orientação técnica"
+  ],
+  "logo": "assets/img/lojas/muiraquita/logo.webp",
+  "gallery": [
+   "assets/img/lojas/muiraquita/capa.webp",
+   "assets/img/lojas/muiraquita/galeria-1.webp",
+   "assets/img/lojas/muiraquita/galeria-2.webp"
+  ],
+  "address": "Bairro Guamá, Belém – PA",
+  "phone": "(91) 90000-1500",
+  "whatsapp": "(91) 90000-1501",
+  "contactEmail": "contato@muiraquita.example",
+  "hours": "Seg a Sex 7h30 às 17h30 · Sáb 7h30 às 12h",
+  "demoContent": true,
+  "contentVersion": "lojas-v1",
+  "contentNote": "Conteúdo demonstrativo coerente com o ramo da loja; confirmar textos, produtos, horários e contatos com o cliente."
  },
  {
   "id": "new-moveis",
@@ -245,15 +680,44 @@
   "segment": "Móveis",
   "rep": "Natalia Nunes",
   "instagram": "@newmoveisbelem",
-  "img": "assets/img/stitch/photo-02.webp",
+  "img": "assets/img/lojas/new-moveis/capa.webp",
   "city": "Belém · PA",
-  "status": "Cadastro histórico · confirmar",
+  "status": "Perfil ativo no G+",
   "company": "New Móveis",
   "score": null,
   "visits": 163,
   "leads": 9,
   "points": 645,
-  "description": "New Móveis consta na base histórica do documento do cliente. O vínculo atual, a categoria, o endereço, os contatos e os materiais oficiais precisam ser confirmados antes da publicação."
+  "description": "New Móveis é uma loja de móveis em Belém (PA). Reúne sofás, poltronas, mesas, cadeiras e peças de apoio selecionados para projetos residenciais e corporativos.",
+  "tagline": "Móveis práticos para o dia a dia",
+  "about": [
+   "New Móveis é uma loja de móveis em Belém (PA) e integra a rede Grupo G+. Reúne sofás, poltronas, mesas, cadeiras e peças de apoio selecionados para projetos residenciais e corporativos. Reúne linhas de móveis para sala, quarto e escritório com bom custo-benefício.",
+   "O atendimento é consultivo: a equipe recebe a planta ou o briefing do arquiteto, sugere combinações de peças e acabamentos e acompanha a entrega até a montagem. Pelo G+, arquitetos e clientes encontram os produtos e serviços da loja, pedem orçamento e acompanham o atendimento em um só lugar."
+  ],
+  "mission": "Oferecer mobiliário bem acabado e atendimento claro para que cada ambiente seja decidido com segurança, do projeto à montagem.",
+  "vision": "Ser a referência em mobiliário para quem projeta e para quem mora ou trabalha em Belém e região.",
+  "values": "Clareza no orçamento, cuidado com o acabamento, prazo combinado e respeito ao projeto do arquiteto.",
+  "perks": [
+   "Curadoria de peças e acabamentos",
+   "Apoio ao projeto do arquiteto",
+   "Atendimento consultivo",
+   "Entrega e montagem combinadas",
+   "Orçamento por escrito"
+  ],
+  "logo": "assets/img/lojas/new-moveis/logo.webp",
+  "gallery": [
+   "assets/img/lojas/new-moveis/capa.webp",
+   "assets/img/lojas/new-moveis/galeria-1.webp",
+   "assets/img/lojas/new-moveis/galeria-2.webp"
+  ],
+  "address": "Bairro São Brás, Belém – PA",
+  "phone": "(91) 90000-1600",
+  "whatsapp": "(91) 90000-1601",
+  "contactEmail": "contato@new-moveis.example",
+  "hours": "Seg a Sex 9h às 18h · Sáb 9h às 14h",
+  "demoContent": true,
+  "contentVersion": "lojas-v1",
+  "contentNote": "Conteúdo demonstrativo coerente com o ramo da loja; confirmar textos, produtos, horários e contatos com o cliente."
  },
  {
   "id": "oca-paisagismo",
@@ -261,31 +725,89 @@
   "segment": "Paisagismo",
   "rep": "Endy Queiroz e Yuri Mússio",
   "instagram": "@oca_paisagismo",
-  "img": "assets/img/stitch/photo-06.webp",
+  "img": "assets/img/lojas/oca-paisagismo/capa.webp",
   "city": "Belém · PA",
-  "status": "Cadastro histórico · confirmar",
+  "status": "Perfil ativo no G+",
   "company": "Oca Paisagismo",
   "score": null,
   "visits": 200,
   "leads": 12,
   "points": 818,
-  "description": "Oca Paisagismo consta na base histórica do documento do cliente. O vínculo atual, a categoria, o endereço, os contatos e os materiais oficiais precisam ser confirmados antes da publicação."
+  "description": "Oca Paisagismo é uma loja de paisagismo em Belém (PA). Cria e mantém jardins, varandas, áreas externas e jardins verticais, com espécies adequadas ao clima de Belém.",
+  "tagline": "Jardins e áreas externas para o clima amazônico",
+  "about": [
+   "Oca Paisagismo é uma loja de paisagismo em Belém (PA) e integra a rede Grupo G+. Cria e mantém jardins, varandas, áreas externas e jardins verticais, com espécies adequadas ao clima de Belém. Cria projetos de paisagismo com espécies adequadas e manutenção programada.",
+   "O projeto começa pela visita ao local e pela conversa sobre o uso do espaço; depois vêm o plano de plantio, a execução e a orientação de manutenção. Pelo G+, arquitetos e clientes encontram os produtos e serviços da loja, pedem orçamento e acompanham o atendimento em um só lugar."
+  ],
+  "mission": "Levar vegetação bem escolhida para dentro e para fora das casas, com projeto e manutenção simples.",
+  "vision": "Ser referência em paisagismo para o clima amazônico, com espécies adequadas e manutenção possível.",
+  "values": "Respeito ao clima local, escolha responsável de espécies e orientação clara de cuidados.",
+  "perks": [
+   "Visita técnica",
+   "Espécies adequadas ao clima",
+   "Projeto e execução",
+   "Manutenção programada",
+   "Orientação de cuidados"
+  ],
+  "logo": "assets/img/lojas/oca-paisagismo/logo.webp",
+  "gallery": [
+   "assets/img/lojas/oca-paisagismo/capa.webp",
+   "assets/img/lojas/oca-paisagismo/galeria-1.webp",
+   "assets/img/lojas/oca-paisagismo/galeria-2.webp"
+  ],
+  "address": "Bairro Marambaia, Belém – PA",
+  "phone": "(91) 90000-1700",
+  "whatsapp": "(91) 90000-1701",
+  "contactEmail": "contato@oca-paisagismo.example",
+  "hours": "Seg a Sex 8h às 17h",
+  "demoContent": true,
+  "contentVersion": "lojas-v1",
+  "contentNote": "Conteúdo demonstrativo coerente com o ramo da loja; confirmar textos, produtos, horários e contatos com o cliente."
  },
  {
   "id": "oplima",
   "name": "Oplima",
-  "segment": "A confirmar",
+  "segment": "Marcenaria sob medida",
   "rep": "Trícia Rodrigues",
   "instagram": "@oplima.on",
-  "img": "assets/img/stitch/photo-09.webp",
+  "img": "assets/img/lojas/oplima/capa.webp",
   "city": "Belém · PA",
-  "status": "Cadastro histórico · confirmar",
+  "status": "Perfil ativo no G+",
   "company": "Oplima",
   "score": null,
   "visits": 237,
   "leads": 15,
   "points": 991,
-  "description": "Oplima consta na base histórica do documento do cliente. O vínculo atual, a categoria, o endereço, os contatos e os materiais oficiais precisam ser confirmados antes da publicação."
+  "description": "Oplima é uma loja de planejados em Belém (PA). Projeta e fabrica móveis planejados para cozinhas, dormitórios, closets, salas e áreas de serviço.",
+  "tagline": "Marcenaria sob medida com projeto próprio",
+  "about": [
+   "Oplima é uma loja de planejados em Belém (PA) e integra a rede Grupo G+. Projeta e fabrica móveis planejados para cozinhas, dormitórios, closets, salas e áreas de serviço. Produz peças únicas de marcenaria, de painéis a mobiliário de apoio.",
+   "Do levantamento de medidas ao detalhamento do projeto, a equipe valida cada módulo com o arquiteto, apresenta o projeto em 3D e cuida da fabricação e da instalação. Pelo G+, arquitetos e clientes encontram os produtos e serviços da loja, pedem orçamento e acompanham o atendimento em um só lugar."
+  ],
+  "mission": "Transformar as medidas e a rotina de cada cliente em móveis sob medida, funcionais e bem executados.",
+  "vision": "Ser reconhecida pelo cuidado com o projeto e com a instalação dos planejados em Belém e região.",
+  "values": "Precisão nas medidas, transparência nas etapas, ferragens de qualidade e prazo acompanhado.",
+  "perks": [
+   "Projeto em 3D antes da fabricação",
+   "Medição no local",
+   "Ferragens com amortecimento",
+   "Instalação por equipe própria",
+   "Acompanhamento até a entrega"
+  ],
+  "logo": "assets/img/lojas/oplima/logo.webp",
+  "gallery": [
+   "assets/img/lojas/oplima/capa.webp",
+   "assets/img/lojas/oplima/galeria-1.webp",
+   "assets/img/lojas/oplima/galeria-2.webp"
+  ],
+  "address": "Bairro Condor, Belém – PA",
+  "phone": "(91) 90000-1800",
+  "whatsapp": "(91) 90000-1801",
+  "contactEmail": "contato@oplima.example",
+  "hours": "Seg a Sex 8h às 17h30",
+  "demoContent": true,
+  "contentVersion": "lojas-v1",
+  "contentNote": "Conteúdo demonstrativo coerente com o ramo da loja; confirmar textos, produtos, horários e contatos com o cliente."
  },
  {
   "id": "simmons",
@@ -293,15 +815,44 @@
   "segment": "Colchões",
   "rep": "João Batista",
   "instagram": "@grupocasabelasimmons",
-  "img": "assets/img/stitch/photo-05.webp",
+  "img": "assets/img/lojas/simmons/capa.webp",
   "city": "Belém · PA",
-  "status": "Cadastro histórico · confirmar",
+  "status": "Perfil ativo no G+",
   "company": "Grupo Casa Bela / Simmons",
   "score": null,
   "visits": 274,
   "leads": 18,
   "points": 1164,
-  "description": "Simmons consta na base histórica do documento do cliente. O vínculo atual, a categoria, o endereço, os contatos e os materiais oficiais precisam ser confirmados antes da publicação."
+  "description": "Simmons é uma loja de colchões em Belém (PA). Trabalha colchões, bases, cabeceiras, travesseiros e acessórios para o descanso.",
+  "tagline": "Colchões e acessórios para dormir melhor",
+  "about": [
+   "Simmons é uma loja de colchões em Belém (PA) e integra a rede Grupo G+. Trabalha colchões, bases, cabeceiras, travesseiros e acessórios para o descanso. Orienta a escolha por firmeza, tamanho e perfil de sono, com teste na loja.",
+   "O cliente testa os modelos na loja, a equipe orienta sobre firmeza e tamanho conforme o peso e o hábito de sono e combina a entrega. Pelo G+, arquitetos e clientes encontram os produtos e serviços da loja, pedem orçamento e acompanham o atendimento em um só lugar."
+  ],
+  "mission": "Ajudar cada pessoa a escolher o colchão certo para dormir melhor.",
+  "vision": "Ser reconhecida pelo atendimento de quem quer escolher bem o colchão em Belém.",
+  "values": "Orientação honesta, conforto comprovado no teste e entrega combinada.",
+  "perks": [
+   "Teste dos modelos na loja",
+   "Orientação de firmeza",
+   "Entrega combinada",
+   "Bases e cabeceiras",
+   "Atendimento a arquitetos"
+  ],
+  "logo": "assets/img/lojas/simmons/logo.webp",
+  "gallery": [
+   "assets/img/lojas/simmons/capa.webp",
+   "assets/img/lojas/simmons/galeria-1.webp",
+   "assets/img/lojas/simmons/galeria-2.webp"
+  ],
+  "address": "Bairro Nazaré, Belém – PA",
+  "phone": "(91) 90000-1900",
+  "whatsapp": "(91) 90000-1901",
+  "contactEmail": "contato@simmons.example",
+  "hours": "Seg a Sex 9h às 19h · Sáb 9h às 15h",
+  "demoContent": true,
+  "contentVersion": "lojas-v1",
+  "contentNote": "Conteúdo demonstrativo coerente com o ramo da loja; confirmar textos, produtos, horários e contatos com o cliente."
  },
  {
   "id": "starflex",
@@ -309,15 +860,44 @@
   "segment": "Mobiliário",
   "rep": "Victor Bastos",
   "instagram": "@starflex_oficial",
-  "img": "assets/img/stitch/photo-02.webp",
+  "img": "assets/img/lojas/starflex/capa.webp",
   "city": "Belém · PA",
-  "status": "Cadastro histórico · confirmar",
+  "status": "Perfil ativo no G+",
   "company": "Starflex",
   "score": null,
   "visits": 311,
   "leads": 21,
   "points": 1337,
-  "description": "Starflex consta na base histórica do documento do cliente. O vínculo atual, a categoria, o endereço, os contatos e os materiais oficiais precisam ser confirmados antes da publicação."
+  "description": "Starflex é uma loja de móveis em Belém (PA). Reúne sofás, poltronas, mesas, cadeiras e peças de apoio selecionados para projetos residenciais e corporativos.",
+  "tagline": "Mobiliário residencial e corporativo",
+  "about": [
+   "Starflex é uma loja de móveis em Belém (PA) e integra a rede Grupo G+. Reúne sofás, poltronas, mesas, cadeiras e peças de apoio selecionados para projetos residenciais e corporativos. Atende projetos de móveis para casa e escritório, com orçamento por ambiente.",
+   "O atendimento é consultivo: a equipe recebe a planta ou o briefing do arquiteto, sugere combinações de peças e acabamentos e acompanha a entrega até a montagem. Pelo G+, arquitetos e clientes encontram os produtos e serviços da loja, pedem orçamento e acompanham o atendimento em um só lugar."
+  ],
+  "mission": "Oferecer mobiliário bem acabado e atendimento claro para que cada ambiente seja decidido com segurança, do projeto à montagem.",
+  "vision": "Ser a referência em mobiliário para quem projeta e para quem mora ou trabalha em Belém e região.",
+  "values": "Clareza no orçamento, cuidado com o acabamento, prazo combinado e respeito ao projeto do arquiteto.",
+  "perks": [
+   "Curadoria de peças e acabamentos",
+   "Apoio ao projeto do arquiteto",
+   "Atendimento consultivo",
+   "Entrega e montagem combinadas",
+   "Orçamento por escrito"
+  ],
+  "logo": "assets/img/lojas/starflex/logo.webp",
+  "gallery": [
+   "assets/img/lojas/starflex/capa.webp",
+   "assets/img/lojas/starflex/galeria-1.webp",
+   "assets/img/lojas/starflex/galeria-2.webp"
+  ],
+  "address": "Bairro Marco, Belém – PA",
+  "phone": "(91) 90000-2000",
+  "whatsapp": "(91) 90000-2001",
+  "contactEmail": "contato@starflex.example",
+  "hours": "Seg a Sex 8h30 às 18h · Sáb 9h às 13h",
+  "demoContent": true,
+  "contentVersion": "lojas-v1",
+  "contentNote": "Conteúdo demonstrativo coerente com o ramo da loja; confirmar textos, produtos, horários e contatos com o cliente."
  },
  {
   "id": "studio-tintas",
@@ -325,47 +905,134 @@
   "segment": "Tintas",
   "rep": "Maryna Maia",
   "instagram": "@studiotintaspa",
-  "img": "assets/img/stitch/photo-14.webp",
+  "img": "assets/img/lojas/studio-tintas/capa.webp",
   "city": "Belém · PA",
-  "status": "Cadastro histórico · confirmar",
+  "status": "Perfil ativo no G+",
   "company": "Studio Tintas",
   "score": null,
   "visits": 348,
   "leads": 24,
   "points": 1510,
-  "description": "Studio Tintas consta na base histórica do documento do cliente. O vínculo atual, a categoria, o endereço, os contatos e os materiais oficiais precisam ser confirmados antes da publicação."
+  "description": "Studio Tintas é uma loja de tintas em Belém (PA). Reúne tintas, texturas, vernizes, seladores e acessórios, com sistema de cores personalizadas.",
+  "tagline": "Tintas, texturas e cores sob medida",
+  "about": [
+   "Studio Tintas é uma loja de tintas em Belém (PA) e integra a rede Grupo G+. Reúne tintas, texturas, vernizes, seladores e acessórios, com sistema de cores personalizadas. Ajuda a escolher cor e acabamento e prepara a cor no sistema de colorimetria.",
+   "A loja ajuda a escolher a cor e o acabamento, calcula o rendimento por ambiente e prepara a cor no sistema de colorimetria. Pelo G+, arquitetos e clientes encontram os produtos e serviços da loja, pedem orçamento e acompanham o atendimento em um só lugar."
+  ],
+  "mission": "Ajudar o cliente e o arquiteto a escolher a cor e o acabamento certos para cada superfície.",
+  "vision": "Ser a loja de tintas preferida por quem projeta e executa pintura em Belém.",
+  "values": "Indicação técnica correta, cor fiel à amostra aprovada e cálculo honesto de quantidade.",
+  "perks": [
+   "Colorimetria personalizada",
+   "Cálculo de rendimento",
+   "Indicação por superfície",
+   "Amostras de cor",
+   "Atendimento a arquitetos"
+  ],
+  "logo": "assets/img/lojas/studio-tintas/logo.webp",
+  "gallery": [
+   "assets/img/lojas/studio-tintas/capa.webp",
+   "assets/img/lojas/studio-tintas/galeria-1.webp",
+   "assets/img/lojas/studio-tintas/galeria-2.webp"
+  ],
+  "address": "Bairro Batista Campos, Belém – PA",
+  "phone": "(91) 90000-2100",
+  "whatsapp": "(91) 90000-2101",
+  "contactEmail": "contato@studio-tintas.example",
+  "hours": "Seg a Sex 8h às 18h · Sáb 8h às 13h",
+  "demoContent": true,
+  "contentVersion": "lojas-v1",
+  "contentNote": "Conteúdo demonstrativo coerente com o ramo da loja; confirmar textos, produtos, horários e contatos com o cliente."
  },
  {
   "id": "uniflex-belem",
   "name": "Uniflex Belém",
-  "segment": "A confirmar",
+  "segment": "Pisos e revestimentos",
   "rep": "Paulo Lopes",
   "instagram": "@uniflexbelem",
-  "img": "assets/img/stitch/photo-09.webp",
+  "img": "assets/img/lojas/uniflex-belem/capa.webp",
   "city": "Belém · PA",
-  "status": "Cadastro histórico · confirmar",
+  "status": "Perfil ativo no G+",
   "company": "Uniflex Belém",
   "score": null,
   "visits": 385,
   "leads": 27,
   "points": 1683,
-  "description": "Uniflex Belém consta na base histórica do documento do cliente. O vínculo atual, a categoria, o endereço, os contatos e os materiais oficiais precisam ser confirmados antes da publicação."
+  "description": "Uniflex Belém é uma loja de revestimentos em Belém (PA). Reúne porcelanatos, cerâmicas, pisos e revestimentos de parede para áreas internas e externas.",
+  "tagline": "Pisos e revestimentos para obras e reformas",
+  "about": [
+   "Uniflex Belém é uma loja de revestimentos em Belém (PA) e integra a rede Grupo G+. Reúne porcelanatos, cerâmicas, pisos e revestimentos de parede para áreas internas e externas. Apoia obras com amostras, cálculo de quantidades e entrega por lote.",
+   "O atendimento começa pela amostra: o cliente e o arquiteto comparam acabamentos, a loja calcula as quantidades e organiza a entrega por lote, para manter o mesmo tom. Pelo G+, arquitetos e clientes encontram os produtos e serviços da loja, pedem orçamento e acompanham o atendimento em um só lugar."
+  ],
+  "mission": "Ajudar a escolher e comprar a quantidade certa de revestimento, com amostra, cálculo e entrega por lote.",
+  "vision": "Ser referência em superfícies para projetos residenciais e comerciais em Belém.",
+  "values": "Transparência no cálculo, cuidado com o lote e orientação técnica de aplicação.",
+  "perks": [
+   "Amostras para aprovação",
+   "Cálculo de quantidades",
+   "Entrega por lote",
+   "Orientação de assentamento",
+   "Atendimento a arquitetos"
+  ],
+  "logo": "assets/img/lojas/uniflex-belem/logo.webp",
+  "gallery": [
+   "assets/img/lojas/uniflex-belem/capa.webp",
+   "assets/img/lojas/uniflex-belem/galeria-1.webp",
+   "assets/img/lojas/uniflex-belem/galeria-2.webp"
+  ],
+  "address": "Bairro Pedreira, Belém – PA",
+  "phone": "(91) 90000-2200",
+  "whatsapp": "(91) 90000-2201",
+  "contactEmail": "contato@uniflex-belem.example",
+  "hours": "Seg a Sex 8h às 18h · Sáb 8h às 12h",
+  "demoContent": true,
+  "contentVersion": "lojas-v1",
+  "contentNote": "Conteúdo demonstrativo coerente com o ramo da loja; confirmar textos, produtos, horários e contatos com o cliente."
  },
  {
   "id": "utilitta",
   "name": "Utilittà",
-  "segment": "A confirmar",
+  "segment": "Casa e utilidades",
   "rep": "Brenda Abucater",
   "instagram": "@utilitta",
-  "img": "assets/img/stitch/photo-08.webp",
+  "img": "assets/img/lojas/utilitta/capa.webp",
   "city": "Belém · PA",
-  "status": "Cadastro histórico · confirmar",
+  "status": "Perfil ativo no G+",
   "company": "Utilittà",
   "score": null,
   "visits": 162,
   "leads": 8,
   "points": 1856,
-  "description": "Utilittà consta na base histórica do documento do cliente. O vínculo atual, a categoria, o endereço, os contatos e os materiais oficiais precisam ser confirmados antes da publicação."
+  "description": "Utilittà é uma loja de casa e utilidades em Belém (PA). Reúne itens de utilidades, organização e decoração para equipar a casa e o escritório.",
+  "tagline": "Utilidades e decoração para equipar a casa",
+  "about": [
+   "Utilittà é uma loja de casa e utilidades em Belém (PA) e integra a rede Grupo G+. Reúne itens de utilidades, organização e decoração para equipar a casa e o escritório. Monta kits por ambiente para casa nova, presente e projetos de decoração.",
+   "A loja separa os itens por ambiente, monta kits para presente ou para projeto e organiza a entrega. Pelo G+, arquitetos e clientes encontram os produtos e serviços da loja, pedem orçamento e acompanham o atendimento em um só lugar."
+  ],
+  "mission": "Facilitar o dia a dia com itens úteis e bonitos para a casa.",
+  "vision": "Ser a loja de utilidades e decoração mais lembrada em Belém.",
+  "values": "Variedade, preço justo e atendimento atencioso.",
+  "perks": [
+   "Kits por ambiente",
+   "Itens para presente",
+   "Entrega combinada",
+   "Troca combinada",
+   "Atendimento a arquitetos"
+  ],
+  "logo": "assets/img/lojas/utilitta/logo.webp",
+  "gallery": [
+   "assets/img/lojas/utilitta/capa.webp",
+   "assets/img/lojas/utilitta/galeria-1.webp",
+   "assets/img/lojas/utilitta/galeria-2.webp"
+  ],
+  "address": "Bairro Reduto, Belém – PA",
+  "phone": "(91) 90000-2300",
+  "whatsapp": "(91) 90000-2301",
+  "contactEmail": "contato@utilitta.example",
+  "hours": "Seg a Sex 9h às 18h · Sáb 9h às 14h",
+  "demoContent": true,
+  "contentVersion": "lojas-v1",
+  "contentNote": "Conteúdo demonstrativo coerente com o ramo da loja; confirmar textos, produtos, horários e contatos com o cliente."
  },
  {
   "id": "voraus-door",
@@ -373,14 +1040,43 @@
   "segment": "Portas",
   "rep": "Jogi Mutó",
   "instagram": "@vorausdoorbelem",
-  "img": "assets/img/stitch/photo-19.webp",
+  "img": "assets/img/lojas/voraus-door/capa.webp",
   "city": "Belém · PA",
-  "status": "Cadastro histórico · confirmar",
+  "status": "Perfil ativo no G+",
   "company": "Voraus Door",
   "score": null,
   "visits": 199,
   "leads": 11,
   "points": 2029,
-  "description": "Voraus Door consta na base histórica do documento do cliente. O vínculo atual, a categoria, o endereço, os contatos e os materiais oficiais precisam ser confirmados antes da publicação."
+  "description": "Voraus Door é uma loja de portas em Belém (PA). Fornece e instala portas de madeira, laminadas, pivotantes, de correr e ocultas, além de fechaduras e batentes.",
+  "tagline": "Portas de madeira com instalação cuidadosa",
+  "about": [
+   "Voraus Door é uma loja de portas em Belém (PA) e integra a rede Grupo G+. Fornece e instala portas de madeira, laminadas, pivotantes, de correr e ocultas, além de fechaduras e batentes. Fornece portas pivotantes, de correr e ocultas, com ferragens selecionadas.",
+   "A equipe confere os vãos no local, indica o tipo de porta e de ferragem e instala com prumo e acabamento, deixando o ambiente limpo. Pelo G+, arquitetos e clientes encontram os produtos e serviços da loja, pedem orçamento e acompanham o atendimento em um só lugar."
+  ],
+  "mission": "Entregar portas bem medidas, bem ferradas e bem instaladas.",
+  "vision": "Ser referência em portas para projetos de arquitetura em Belém.",
+  "values": "Prumo e nível, ferragem adequada ao uso e cuidado com o acabamento.",
+  "perks": [
+   "Conferência de vãos",
+   "Portas sob medida",
+   "Ferragens selecionadas",
+   "Instalação por equipe própria",
+   "Atendimento a arquitetos"
+  ],
+  "logo": "assets/img/lojas/voraus-door/logo.webp",
+  "gallery": [
+   "assets/img/lojas/voraus-door/capa.webp",
+   "assets/img/lojas/voraus-door/galeria-1.webp",
+   "assets/img/lojas/voraus-door/galeria-2.webp"
+  ],
+  "address": "Bairro Batista Campos, Belém – PA",
+  "phone": "(91) 90000-2400",
+  "whatsapp": "(91) 90000-2401",
+  "contactEmail": "contato@voraus-door.example",
+  "hours": "Seg a Sex 8h às 17h30 · Sáb 8h às 12h",
+  "demoContent": true,
+  "contentVersion": "lojas-v1",
+  "contentNote": "Conteúdo demonstrativo coerente com o ramo da loja; confirmar textos, produtos, horários e contatos com o cliente."
  }
 ]

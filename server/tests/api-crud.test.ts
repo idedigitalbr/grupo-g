@@ -30,10 +30,15 @@ describe('lista com "Ver mais"', () => {
     expect(first.pageSize).toBe(18);
     const second = await (await L('products', `?after=${first.nextCursor}`)).json();
     expect(second.items).toHaveLength(18);
-    const third = await (await L('products', `?after=${second.nextCursor}`)).json();
-    expect(third.items).toHaveLength(first.total - 36);
-    expect(third.nextCursor).toBeNull();
-    const ids = [...first.items, ...second.items, ...third.items].map((i: { id: string }) => i.id);
+    const ids: string[] = [...first.items, ...second.items].map((i: { id: string }) => i.id);
+    let cursor: string | null = second.nextCursor;
+    while (cursor) {
+      const page = await (await L('products', `?after=${cursor}`)).json();
+      expect(page.items.length).toBeLessThanOrEqual(18);
+      ids.push(...page.items.map((i: { id: string }) => i.id));
+      cursor = page.nextCursor;
+    }
+    expect(ids).toHaveLength(first.total);
     expect(new Set(ids).size).toBe(first.total);
   });
   it('filtra por campo e busca por texto', async () => {

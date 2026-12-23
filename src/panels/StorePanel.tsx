@@ -127,7 +127,7 @@ function Window({ engine }: ScreenProps) {
       }
       return;
     }
-    engine.state.storeOverrides = { ...engine.state.storeOverrides, [store.id]: { name: data.name, segment: data.segment, rep: data.rep, instagram: data.instagram, city: data.city, description: data.description, img: data.img || store.img, logo: data.logo || current.logo || '' } };
+    engine.state.storeOverrides = { ...engine.state.storeOverrides, [store.id]: { name: data.name, segment: data.segment, rep: data.rep, instagram: data.instagram, city: data.city, description: data.description, tagline: data.tagline, whatsapp: data.whatsapp, hours: data.hours, img: data.img || store.img, logo: data.logo || current.logo || '' } };
     engine.addAudit(`Atualizou vitrine de ${data.name}`, 'Vitrine');
     engine.commit();
     engine.toast('Vitrine atualizada neste navegador.');
@@ -138,13 +138,16 @@ function Window({ engine }: ScreenProps) {
       <div className="grid xl:grid-cols-[1fr_.7fr] gap-5">
         <ProfileForm key={`${store.id}-${store.name}-${store.img}-${current.logo ?? ''}-${store.description}`} engine={engine} type="store-profile" submitLabel="Salvar alterações" onSave={save} fields={[
           { name: 'name', label: 'Nome público', value: store.name, required: true },
+          { name: 'tagline', label: 'Slogan da loja', value: current.tagline ?? '', placeholder: 'Uma frase curta que resume a loja' },
           { name: 'segment', label: 'Categoria', value: store.segment, options: live ? [...new Set([...STORE_SEGMENTS, store.segment])] : [...new Set(engine.stores.map((item) => item.segment))] },
           { name: 'description', label: 'Sobre a loja', type: 'textarea', value: store.description, help: live ? 'Aparece na aba Sobre da sua vitrine. Mínimo de 40 caracteres.' : undefined },
           { name: 'rep', label: 'Responsável', value: store.rep },
           { name: 'phone', label: 'Telefone ou WhatsApp', type: 'tel', value: current.phone ?? '', placeholder: '(91) 90000-0000' },
+          { name: 'whatsapp', label: 'WhatsApp', type: 'tel', value: current.whatsapp ?? '', placeholder: '(91) 90000-0000' },
           { name: 'contactEmail', label: 'E-mail de contato', type: 'email', value: current.contactEmail ?? '' },
           { name: 'instagram', label: 'Instagram', value: store.instagram },
           { name: 'address', label: 'Endereço', value: current.address ?? '', placeholder: 'Rua, número e bairro' },
+          { name: 'hours', label: 'Horário de atendimento', value: current.hours ?? '', placeholder: 'Seg a Sex 9h às 18h' },
           { name: 'city', label: 'Cidade', value: store.city },
           { name: 'logo', label: 'Logo da loja', type: 'image', imageKind: 'logo', value: current.logo ?? '', help: 'PNG, JPG ou WebP. Fundo claro funciona melhor.' },
           { name: 'img', label: 'Foto da loja', type: 'image', imageKind: 'photo', value: store.img, help: 'Fachada ou ambiente. Imagem horizontal fica melhor.' },

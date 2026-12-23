@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { assetUrl, type StoreRecord } from './useDemoData';
+import { assetUrl, useDemoData, type StoreRecord } from './useDemoData';
 import { Button } from '../components/ui/button';
 import { reviewsLabel, storeRatingOf } from '../lib/storeRating';
 import './store-about.css';
@@ -37,6 +37,9 @@ const InstagramIcon = () => <Ico size={26}><rect x="3.5" y="3.5" width="17" heig
 const CityIcon = () => <Ico size={26}><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></Ico>;
 const ActivityIcon = () => <Ico size={26}><path d="M3 12h4l2.5-7 4 14 2.5-7H21" /></Ico>;
 const UserIcon = () => <Ico size={26}><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></Ico>;
+const ClockIcon = () => <Ico size={26}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></Ico>;
+const PhoneIcon = () => <Ico size={26}><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z" /></Ico>;
+const MailIcon = () => <Ico size={26}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></Ico>;
 const InfoIcon = () => <Ico size={14}><circle cx="12" cy="12" r="9" /><path d="M12 11v5" /><path d="M12 8h.01" /></Ico>;
 const ChevronLeftIcon = () => <Ico size={18}><path d="m15 18-6-6 6-6" /></Ico>;
 const ChevronRightIcon = () => <Ico size={18}><path d="m9 18 6-6-6-6" /></Ico>;
@@ -96,7 +99,8 @@ const GOOGLE_REVIEWS = [
   },
 ] as const;
 
-const METRICS = [
+/* Perfil do arquiteto (owner = 'profissional') ainda usa números de exemplo; as lojas mostram só o que está no banco. */
+const PRO_METRICS = [
   { value: '+10 anos', label: 'Atuação no Pará' },
   { value: '+640', label: 'Obras atendidas' },
   { value: '3 unidades', label: 'Região metropolitana' },
@@ -235,16 +239,39 @@ type StoreAboutProps = {
 
 export default function StoreAbout({ store, badge, segment, owner = 'loja' }: StoreAboutProps) {
   const pro = owner === 'profissional';
+  const demo = useDemoData(true);
+  const own = !pro && !!store.about?.length; /* loja com apresentação completa gravada no banco */
+  const productCount = demo?.products.filter((item) => item.store === store.id && item.category !== 'Serviço').length ?? 0;
+  const serviceCount = demo?.products.filter((item) => item.store === store.id && item.category === 'Serviço').length ?? 0;
+  const couponCount = demo?.coupons.filter((item) => item.store === store.id).length ?? 0;
+  const metrics: ReadonlyArray<{ value: string; label: string }> = !pro
+    ? [
+      { value: String(productCount), label: productCount === 1 ? 'Produto no catálogo' : 'Produtos no catálogo' },
+      { value: String(serviceCount), label: serviceCount === 1 ? 'Serviço oferecido' : 'Serviços oferecidos' },
+      { value: String(couponCount), label: couponCount === 1 ? 'Cupom ativo' : 'Cupons ativos' },
+      { value: store.city.split('·')[0].trim(), label: 'Cidade de atendimento' },
+    ]
+    : PRO_METRICS;
+  const [photoMain, photoA, photoB] = store.gallery && store.gallery.length >= 3
+    ? store.gallery
+    : ['assets/img/stitch/photo-19.webp', 'assets/img/stitch/photo-14.webp', 'assets/img/stitch/photo-18.webp'];
+  const extra = (label: string, value: string | undefined, icon: ReactNode) => (!pro && value ? [{ label, value, icon }] : []);
   const record = [
     [
       { label: pro ? 'Especialidade' : 'Segmento', value: store.segment, icon: <LayersIcon /> },
       { label: 'Instagram', value: store.instagram, icon: <InstagramIcon /> },
+      ...extra('Endereço', store.address, <PinIcon size={26} />),
     ],
     [
       { label: 'Cidade', value: store.city, icon: <CityIcon /> },
       { label: 'Status', value: store.status, icon: <ActivityIcon /> },
+      ...extra('Horário', store.hours, <ClockIcon />),
     ],
-    [{ label: pro ? 'Atuação' : 'Representante', value: store.rep, icon: <UserIcon /> }],
+    [
+      { label: pro ? 'Atuação' : 'Representante', value: store.rep, icon: <UserIcon /> },
+      ...extra('Telefone', store.phone, <PhoneIcon />),
+      ...extra('E-mail', store.contactEmail, <MailIcon />),
+    ],
   ];
 
   return (
@@ -253,14 +280,16 @@ export default function StoreAbout({ store, badge, segment, owner = 'loja' }: St
         <div className="gsa-gallery">
           <figure className="gsa-photo gsa-photo-main">
             <img
-              src={assetUrl('assets/img/stitch/photo-19.webp')}
-              alt={pro ? `Escritório de ${store.name} com amostras de madeira e mármores` : `Showroom ${store.name} com amostras de madeira e mármores`}
+              src={assetUrl(photoMain)}
+              alt={pro ? `Escritório de ${store.name} com amostras de madeira e mármores` : `Fachada da loja ${store.name}`}
             />
             <div className="gsa-scrim" aria-hidden="true" />
             <div className="gps-store-badge gsa-brand" role="img" aria-label={`Marca ${store.name}`}>
-              <span className="gps-store-badge-mono">{badge.initials}</span>
-              <span className="gps-store-badge-bar" />
-              <span className="gps-store-badge-sub">{badge.sub}</span>
+              {store.logo ? <img className="gps-store-badge-img" src={assetUrl(store.logo)} alt="" /> : <>
+                <span className="gps-store-badge-mono">{badge.initials}</span>
+                <span className="gps-store-badge-bar" />
+                <span className="gps-store-badge-sub">{badge.sub}</span>
+              </>}
             </div>
             <figcaption className="gsa-head">
               <span className="gsa-place"><PinIcon size={15} /> {store.city}</span>
@@ -268,32 +297,41 @@ export default function StoreAbout({ store, badge, segment, owner = 'loja' }: St
             </figcaption>
           </figure>
           <figure className="gsa-photo gsa-photo-a">
-            <img src={assetUrl('assets/img/stitch/photo-14.webp')} alt="Lâminas de pedra natural em exposição" loading="lazy" />
+            <img src={assetUrl(photoA)} alt={own ? `Ambiente da loja ${store.name}` : 'Lâminas de pedra natural em exposição'} loading="lazy" />
           </figure>
           <figure className="gsa-photo gsa-photo-b">
-            <img src={assetUrl('assets/img/stitch/photo-18.webp')} alt="Detalhe de madeira maciça com acabamento artesanal" loading="lazy" />
+            <img src={assetUrl(photoB)} alt={own ? `Detalhe de produtos da loja ${store.name}` : 'Detalhe de madeira maciça com acabamento artesanal'} loading="lazy" />
           </figure>
         </div>
 
         <div className="gsa-copy">
-          <p className="gsa-lead">
-            {pro
-              ? <><strong>{store.name}</strong> faz parte da rede de profissionais do Grupo G+ e assina projetos de {segment.toLowerCase()} em {store.city}.</>
-              : <>A <strong>{store.name}</strong> integra o ecossistema Grupo G+ conectando especificadores, arquitetos e clientes a soluções de {segment.toLowerCase()} em Belém e região.</>}
-          </p>
-          <p className="gsa-note">{store.description}</p>
+          {own ? (
+            <>
+              <p className="gsa-lead">{store.about?.[0]}</p>
+              {store.about?.[1] && <p className="gsa-note">{store.about[1]}</p>}
+            </>
+          ) : (
+            <>
+              <p className="gsa-lead">
+                {pro
+                  ? <><strong>{store.name}</strong> faz parte da rede de profissionais do Grupo G+ e assina projetos de {segment.toLowerCase()} em {store.city}.</>
+                  : <>A <strong>{store.name}</strong> integra o ecossistema Grupo G+ conectando especificadores, arquitetos e clientes a soluções de {segment.toLowerCase()} em Belém e região.</>}
+              </p>
+              <p className="gsa-note">{store.description}</p>
+            </>
+          )}
         </div>
 
         <div className="gsa-metrics">
           <dl className="gsa-metrics-grid">
-            {METRICS.map((metric) => (
+            {metrics.map((metric) => (
               <div className="gsa-metric" key={metric.label}>
                 <dt>{metric.value}</dt>
                 <dd>{metric.label}</dd>
               </div>
             ))}
           </dl>
-          <p className="gsa-illustrative"><InfoIcon /> Dados ilustrativos</p>
+          {pro && <p className="gsa-illustrative"><InfoIcon /> Dados ilustrativos</p>}
         </div>
       </article>
 
@@ -307,7 +345,7 @@ export default function StoreAbout({ store, badge, segment, owner = 'loja' }: St
             <p>
               {pro
                 ? 'Criar projetos que traduzem a rotina de cada cliente em ambientes bonitos, funcionais e possíveis de executar, do briefing à entrega da obra.'
-                : 'Atender projetos residenciais e corporativos com especificação precisa, transparência comercial e materiais selecionados para valorizar cada ambiente.'}
+                : store.mission ?? 'Atender projetos residenciais e corporativos com especificação precisa, transparência comercial e materiais selecionados para valorizar cada ambiente.'}
             </p>
           </div>
         </article>
@@ -320,7 +358,7 @@ export default function StoreAbout({ store, badge, segment, owner = 'loja' }: St
             <p>
               {pro
                 ? 'Ser referência em arquitetura no Pará, com parceiros G+ confiáveis e uma jornada de projeto clara para quem contrata.'
-                : 'Consolidar parcerias duradouras com clientes e profissionais da construção civil no Pará, unindo showroom físico e jornada digital no G+.'}
+                : store.vision ?? 'Consolidar parcerias duradouras com clientes e profissionais da construção civil no Pará, unindo showroom físico e jornada digital no G+.'}
             </p>
           </div>
         </article>
@@ -333,7 +371,7 @@ export default function StoreAbout({ store, badge, segment, owner = 'loja' }: St
             <p>
               {pro
                 ? 'Escuta atenta, clareza nas decisões e responsabilidade técnica: cada etapa do projeto é explicada, registrada e combinada com você.'
-                : 'Transparência com o cliente, respeito aos prazos combinados e curadoria técnica em cada material indicado, sempre com atendimento próximo.'}
+                : store.values ?? 'Transparência com o cliente, respeito aos prazos combinados e curadoria técnica em cada material indicado, sempre com atendimento próximo.'}
             </p>
           </div>
         </article>
@@ -359,7 +397,7 @@ export default function StoreAbout({ store, badge, segment, owner = 'loja' }: St
         </dl>
       </section>
 
-      <StoreReviews storeId={store.id} />
+      {pro && <StoreReviews storeId={store.id} />}
     </section>
   );
 }

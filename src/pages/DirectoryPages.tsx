@@ -128,9 +128,9 @@ function storeCategoryOf(segment: string): StoreCategory | '' {
   if (s.includes('pedra')) return 'Pedras e mármores';
   if (s.includes('revest')) return 'Revestimentos';
   if (s.includes('ilumina')) return 'Iluminação';
-  if (s.includes('vidro')) return 'Vidros e esquadrias';
-  if (s.includes('planejad') || s.includes('move') || s.includes('mobili') || s.includes('colch')) return 'Móveis e planejados';
-  if (s.includes('decor') || s.includes('tecido') || s.includes('cortina') || s.includes('papel')) return 'Decoração';
+  if (s.includes('vidro') || s.includes('esquadria')) return 'Vidros e esquadrias';
+  if (s.includes('planejad') || s.includes('marcenaria') || s.includes('move') || s.includes('mobili') || s.includes('colch')) return 'Móveis e planejados';
+  if (s.includes('decor') || s.includes('utilidade') || s.includes('tecido') || s.includes('cortina') || s.includes('papel')) return 'Decoração';
   if (s.includes('paisag')) return 'Paisagismo';
   if (s.includes('constru') || s.includes('gesso') || s.includes('tinta') || s.includes('porta') || s.includes('material') || s.includes('automa')) return 'Construção';
   return '';

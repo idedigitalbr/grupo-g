@@ -1,7 +1,12 @@
 import { allStores, demoEngine, publishedProducts } from '../panels/demoEngine';
 import { useDemoStore } from '../stores/demoStore';
 
-export type StoreRecord = { id: string; name: string; segment: string; rep: string; instagram: string; img: string; city: string; status: string; description: string; score?: string | number | null; verified?: boolean; phone?: string; contactEmail?: string; address?: string; logo?: string; hours?: string; whatsapp?: string; tagline?: string; perks?: string[]; gallery?: string[] };
+export type StoreRecord = {
+  id: string; name: string; segment: string; rep: string; instagram: string; img: string; city: string; status: string; description: string; score?: string | number | null; verified?: boolean;
+  /* apresentação completa gravada no banco (opcional: lojas novas começam só com o básico) */
+  logo?: string; gallery?: string[]; tagline?: string; about?: string[]; mission?: string; vision?: string; values?: string; perks?: string[];
+  phone?: string; whatsapp?: string; contactEmail?: string; address?: string; hours?: string;
+};
 export type ProfessionalRecord = { id: string; name: string; role: string; specialty: string; place: string; img: string; cover: string; score: string; projects: number; description: string; verified?: boolean; phone?: string; contactEmail?: string; instagram?: string; cau?: string; about?: string; services?: { title: string; note: string }[] };
 export type ProductRecord = { id: string; name: string; category: string; store: string; img: string; description?: string };
 export type BenefitRecord = { id: string; name: string; category: string; partner: string; img: string; stars: number; validity: string; rule: string };

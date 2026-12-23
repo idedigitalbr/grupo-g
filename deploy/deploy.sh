@@ -82,6 +82,10 @@ fi
 echo "Conteudo dos arquitetos..."
 docker compose exec -T api npm run seed:professionals --silent || echo "Aviso: o conteudo dos arquitetos nao foi aplicado (veja: docker compose logs api)."
 
+# Conteudo completo das 24 lojas (descricao, logo, galeria, contato, produtos, servicos e cupons).
+# Idempotente: so completa o que falta e nunca sobrescreve o que a propria loja editou. Se falhar, o site segue no ar.
+docker compose exec -T api npm run seed:lojas || echo "Aviso: seed:lojas falhou (veja: docker compose logs api); o site continua no ar."
+
 echo "Memoria depois:"; free -m | sed -n '1,3p'
 docker stats --no-stream --format '  {{.Name}}: {{.MemUsage}}' $(docker compose ps -q)
 echo

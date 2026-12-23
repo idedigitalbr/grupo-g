@@ -629,13 +629,12 @@ test('página da loja segue o layout da vitrine do print em desktop e celular', 
   await tabs.getByRole('link', { name: 'Sobre' }).click();
   await expect(page).toHaveURL(/\/lojas\/amx-futura\/sobre$/);
   await expect(page.getByRole('heading', { name: 'Nossa História e Trajetória', level: 2 })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'O que nossos clientes dizem no Google.', level: 2 })).toBeVisible();
-  await expect(page.locator('.gsa-review')).toHaveCount(6);
+  // Lojas não mostram avaliações de exemplo: só o que está cadastrado (história, números reais e ficha da loja)
+  await expect(page.getByRole('heading', { name: 'O que nossos clientes dizem no Google.', level: 2 })).toHaveCount(0);
+  await expect(page.locator('.gsa-review')).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Ficha cadastral no G+', level: 3 })).toBeVisible();
   await expect(page.locator('.gsa-purpose-card')).toHaveCount(3);
   await expect(page.getByRole('heading', { name: 'Valores', exact: true })).toBeVisible();
-  const reviews = page.getByRole('group', { name: 'Avaliações de clientes' });
-  await page.getByRole('button', { name: 'Próximas avaliações' }).click();
-  await expect.poll(() => reviews.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
   await expect(page.getByRole('button', { name: 'Pedir orçamento' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Solicitar orçamento' }).first()).toBeVisible();
 
