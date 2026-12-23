@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it } from 'vitest';
 import HelpPage from './HelpPage';
+import { appHref } from '@/lib/routes';
 
 afterEach(cleanup);
 
@@ -44,7 +45,7 @@ describe('HelpPage', () => {
   it('leva para a página de contato e mantém o rodapé público', () => {
     renderPage();
 
-    expect(screen.getByRole('link', { name: 'Fale conosco' })).toHaveAttribute('href', '#/contatos');
+    expect(screen.getByRole('link', { name: 'Fale conosco' })).toHaveAttribute('href', appHref('/contatos'));
     expect(screen.getByRole('contentinfo')).toBeInTheDocument();
   });
 });

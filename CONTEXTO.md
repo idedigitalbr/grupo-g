@@ -16,7 +16,7 @@ Ler nesta ordem: este arquivo, `CHECKLIST.md`, `DESIGN.md`, `ARCHITECTURE.md`.
 - Protótipo web navegável do ecossistema Grupo G+ (plataforma GMAIS PLUS): conecta clientes, arquitetos/profissionais, 24 lojas associadas, parceiros, colaboradores e administração.
 - Não é marketplace transacional: o cliente monta o "Meu Projeto G+", escolhe quem recebe o briefing e a negociação acontece fora da plataforma. Há pontos, estrelas, ranking, Clube de Parceiros, eventos e CRM para lojistas.
 - Tudo é demonstração: sem backend, sem login real, dados no navegador.
-- Stack: React 19, TypeScript, Vite, React Router (`HashRouter`), Zustand, shadcn/ui, React Hook Form, Zod, Vitest, Playwright.
+- Stack: React 19, TypeScript, Vite, React Router (`BrowserRouter`, endereços sem `#`; painéis em `/painel/<perfil>`), Zustand, shadcn/ui, React Hook Form, Zod, Vitest, Playwright.
 - Repositório local: `D:\.GITHUB\grupo-g` (Windows).
 - Remoto: https://github.com/idedigitalbr/grupo-g (branch `main`, repositório **público**).
 - Site: https://idedigitalbr.github.io/grupo-g/ (publica sozinho a cada push na `main`, se os testes passarem).
@@ -219,3 +219,11 @@ pm run test:e2e:api na raiz (11 testes de navegador com a API e o banco gplus_e2
 - **Próximos passos (fase 11, a pedido):** e-mail, upload de imagens, chat em tempo real, recuperar senha, Google e 2FA da administração, CI do server/ no GitHub. Dependem do cliente: regras de pontos e ranking, planos, LGPD, fotos e dados reais das 24 lojas, CRM antigo.
 - **CI do servidor (22/12):** .github/workflows/server-ci.yml roda lint, typecheck, testes (PostgreSQL embutido) e build de server/ quando algo em server/ muda. Não publica nada.
 - **Entregas entre perfis no servidor (23/12, server/src/lib/flows.ts):** pedido de orçamento do cliente vira lead no CRM da loja de destino (e a etapa do lead volta para o pedido, campo stage); projeto do cliente com professionalIds vira oportunidade (OP-<projeto>-<n>) no CRM de cada arquiteto escolhido, e a etapa que o arquiteto muda (Em conversa, Proposta enviada, Concluída) volta para o status do projeto do cliente, só se o cliente escolheu aquele arquiteto. Antes disso cada tela gravava só na coleção de quem criou e o outro perfil não via nada. Limites: visitante sem login que pede orçamento ainda não grava (a API só aceita quem entrou); o CRM da administração (/admin/crm: segmentos, importação) segue demonstrativo.
+
+## Endereços dos painéis: /painel/<perfil> (22/12/2026)
+
+- **Padrão pedido pelo cliente:** painéis em `/painel/cliente`, `/painel/profissional` (arquiteto), `/painel/lojista`, `/painel/parceiro`, `/painel/colaborador` e `/painel/admin`, com os CRMs por baixo (ex.: `/painel/lojista/leads`). Acabou o `/#/lojista`.
+- **Como funciona:** o site usa `BrowserRouter` (sem `#`). Todas as rotas e o prefixo do site (`/grupo-g/` no Pages, vem do `BASE_URL`) ficam em `src/lib/routes.ts`: `appHref('/lojas')` para links, `panelPath('lojista', 'leads')` para painéis. Não escrever `href="#/..."` nem `/lojista` solto: usar esses helpers.
+- **Links antigos:** `/#/lojista` (hash) e `/lojista/leads` (sem /painel) redirecionam para o endereço novo (`src/main.tsx` e `src/App.tsx`).
+- **GitHub Pages:** o build copia `index.html` para `404.html` (plugin em `vite.config.ts`), então abrir um endereço direto funciona. No Vite local, `/painel/...` sem `/grupo-g` é redirecionado.
+- **Prévias:** `/evolucao/<nome>` continua igual (não é painel). `/painel` sozinho leva ao painel de quem está logado.

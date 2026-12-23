@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { assetUrl, type DemoSnapshot } from './useDemoData';
 import './header-panels.css';
 import { Button } from '@/components/ui/button';
+import { appHref } from '@/lib/routes';
 
 /* Painéis laterais do header: "Sua lista / Carrinho de cotação" e "Seus favoritos".
    Abrem pela direita, fecham no X, no fundo escuro ou com Esc. Ficam num portal no
@@ -30,7 +31,7 @@ function quoteItems(data: DemoSnapshot | null): DrawerItem[] {
     const product = data.products.find((item) => item.id === id);
     if (!product) return [];
     const store = data.stores.find((item) => item.id === product.store);
-    return [{ id, name: product.name, detail: store?.name || 'Loja parceira', img: product.img, href: `#/produto/${id}` }];
+    return [{ id, name: product.name, detail: store?.name || 'Loja parceira', img: product.img, href: appHref(`/produto/${id}`) }];
   });
 }
 
@@ -38,11 +39,11 @@ function favoriteItems(data: DemoSnapshot | null): DrawerItem[] {
   if (!data) return [];
   return data.favorites.flatMap((id) => {
     const professional = data.professionals.find((item) => item.id === id);
-    if (professional) return [{ id, name: professional.name, detail: professional.role || 'Arquiteto', img: professional.img, href: `#/profissionais/${id}` }];
+    if (professional) return [{ id, name: professional.name, detail: professional.role || 'Arquiteto', img: professional.img, href: appHref(`/profissionais/${id}`) }];
     const store = data.stores.find((item) => item.id === id);
-    if (store) return [{ id, name: store.name, detail: store.segment || 'Loja', img: store.img, href: `#/lojas/${id}` }];
+    if (store) return [{ id, name: store.name, detail: store.segment || 'Loja', img: store.img, href: appHref(`/lojas/${id}`) }];
     const product = data.products.find((item) => item.id === id);
-    if (product) return [{ id, name: product.name, detail: product.category || 'Produto', img: product.img, href: `#/produto/${id}` }];
+    if (product) return [{ id, name: product.name, detail: product.category || 'Produto', img: product.img, href: appHref(`/produto/${id}`) }];
     return [];
   });
 }
@@ -110,8 +111,8 @@ export function QuoteDrawer({ data, onClose }: { data: DemoSnapshot | null; onCl
     onClose={onClose}
     footer={items.length ? <>
       <p className="ghp-note">Sem pagamento aqui: enviamos sua lista às lojas e elas respondem com as condições.</p>
-      <a className="ghp-btn ghp-btn-primary ghp-btn-block" href="#/selecao" onClick={onClose}>Solicitar cotação ({items.length})</a>
-      <a className="ghp-btn ghp-btn-ghost ghp-btn-block" href="#/catalogo" onClick={onClose}>Continuar explorando</a>
+      <a className="ghp-btn ghp-btn-primary ghp-btn-block" href={appHref('/selecao')} onClick={onClose}>Solicitar cotação ({items.length})</a>
+      <a className="ghp-btn ghp-btn-ghost ghp-btn-block" href={appHref('/catalogo')} onClick={onClose}>Continuar explorando</a>
     </> : undefined}
   >
     {items.length
@@ -121,7 +122,7 @@ export function QuoteDrawer({ data, onClose }: { data: DemoSnapshot | null; onCl
         title="Sua lista de cotação está vazia"
         copy="Adicione produtos do catálogo para montar sua lista e pedir uma cotação às lojas."
         cta="Ver catálogo"
-        href="#/catalogo"
+        href={appHref('/catalogo')}
         onClose={onClose}
       />}
   </Drawer>;
@@ -133,7 +134,7 @@ export function FavoritesDrawer({ data, onClose }: { data: DemoSnapshot | null; 
     eyebrow="Seus salvos"
     title="Favoritos"
     onClose={onClose}
-    footer={items.length ? <a className="ghp-btn ghp-btn-ghost ghp-btn-block" href="#/cliente/favoritos" onClick={onClose}>Ver todos os favoritos</a> : undefined}
+    footer={items.length ? <a className="ghp-btn ghp-btn-ghost ghp-btn-block" href={appHref('/painel/cliente/favoritos')} onClick={onClose}>Ver todos os favoritos</a> : undefined}
   >
     {items.length
       ? <ItemList items={items} removeAction="favorite" removeLabel="Remover dos favoritos:" onClose={onClose} />
@@ -142,7 +143,7 @@ export function FavoritesDrawer({ data, onClose }: { data: DemoSnapshot | null; 
         title="Nenhum favorito ainda"
         copy="Toque no coração de lojas, arquitetos e produtos para guardar tudo aqui."
         cta="Explorar lojas"
-        href="#/lojas"
+        href={appHref('/lojas')}
         onClose={onClose}
       />}
   </Drawer>;

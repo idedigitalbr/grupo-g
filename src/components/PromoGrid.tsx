@@ -2,6 +2,7 @@ import { Children, useCallback, useEffect, useLayoutEffect, useMemo, useRef, use
 import { campaigns as defaultCampaigns } from '../data/campaigns';
 import { bannerPositions, eligibleCampaigns, type PromotionalCampaign } from '../lib/promo';
 import './promo.css';
+import { appHref } from '@/lib/routes';
 
 type Props = {
   /** onde a lista está: 'lojas', 'catalogo', 'loja-perfil'... */
@@ -60,7 +61,7 @@ export function PromoBanner({ campaign, placement, slot }: { campaign: Promotion
   return (
     <aside className="promo-banner" ref={ref} aria-label={`${campaign.sponsored ? 'Publicidade' : 'Grupo G+'}: ${campaign.title ?? campaign.name}`}>
       <a
-        href={external ? campaign.destinationUrl : `#${campaign.destinationUrl}`}
+        href={external ? campaign.destinationUrl : appHref(campaign.destinationUrl)}
         {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
         onClick={() => announce('promotion_click', { campaignId: campaign.id, placement, slot, destination: campaign.destinationUrl })}
       >

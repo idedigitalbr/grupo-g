@@ -8,16 +8,16 @@ const API = 'http://localhost:3107';
 const PASSWORD = 'GPlus@Demo2026';
 
 const PROFILES = [
-  { name: 'cliente', email: 'cliente@gplus.local', route: /#\/cliente/, other: '#/lojista' },
-  { name: 'arquiteto', email: 'arquiteto@gplus.local', route: /#\/profissional/, other: '#/admin' },
-  { name: 'lojista', email: 'lojista@gplus.local', route: /#\/lojista/, other: '#/cliente' },
-  { name: 'parceiro', email: 'parceiro@gplus.local', route: /#\/parceiro/, other: '#/lojista' },
-  { name: 'colaborador', email: 'colaborador@gplus.local', route: /#\/colaborador/, other: '#/admin' },
-  { name: 'admin', email: 'admin@gplus.local', route: /#\/admin/, other: null },
+  { name: 'cliente', email: 'cliente@gplus.local', route: /\/painel\/cliente/, other: 'painel/lojista' },
+  { name: 'arquiteto', email: 'arquiteto@gplus.local', route: /\/painel\/profissional/, other: 'painel/admin' },
+  { name: 'lojista', email: 'lojista@gplus.local', route: /\/painel\/lojista/, other: 'painel/cliente' },
+  { name: 'parceiro', email: 'parceiro@gplus.local', route: /\/painel\/parceiro/, other: 'painel/lojista' },
+  { name: 'colaborador', email: 'colaborador@gplus.local', route: /\/painel\/colaborador/, other: 'painel/admin' },
+  { name: 'admin', email: 'admin@gplus.local', route: /\/painel\/admin/, other: null },
 ] as const;
 
 async function login(page: Page, email: string) {
-  await page.goto('./#/entrar');
+  await page.goto('./entrar');
   await page.getByPlaceholder('voce@email.com').fill(email);
   await page.getByPlaceholder('Sua senha').fill(PASSWORD);
   await page.getByRole('button', { name: /Entrar/ }).click();
@@ -45,8 +45,8 @@ for (const p of PROFILES) {
 }
 
 test('visitante sem login: painel manda para a tela de entrar e a API recusa dados privados', async ({ page }) => {
-  await page.goto('./#/lojista');
-  await expect(page).toHaveURL(/#\/entrar/);
+  await page.goto('./painel/lojista');
+  await expect(page).toHaveURL(/\/entrar/);
   const res = await page.request.get(`${API}/api/v1/projects`);
   expect(res.status()).toBe(401);
   const stores = await page.request.get(`${API}/api/v1/stores?limit=3`);
@@ -55,18 +55,18 @@ test('visitante sem login: painel manda para a tela de entrar e a API recusa dad
 });
 
 test('senha errada não entra', async ({ page }) => {
-  await page.goto('./#/entrar');
+  await page.goto('./entrar');
   await page.getByPlaceholder('voce@email.com').fill('lojista@gplus.local');
   await page.getByPlaceholder('Sua senha').fill('senha-errada-123');
   await page.getByRole('button', { name: /Entrar/ }).click();
-  await expect(page).toHaveURL(/#\/entrar/);
+  await expect(page).toHaveURL(/\/entrar/);
   await expect(page.locator('#root')).not.toContainText('Olá, Bontempo');
 });
 
 test('lojista registra um contato pela tela e ele vai para o banco com a loja certa; o cliente não o vê', async ({ page, browser }) => {
   await login(page, 'lojista@gplus.local');
-  await expect(page).toHaveURL(/#\/lojista/);
-  await page.goto('./#/lojista/leads');
+  await expect(page).toHaveURL(/\/painel\/lojista/);
+  await page.goto('./painel/lojista/leads');
   await page.getByRole('button', { name: 'Registrar contato' }).click();
   const dialog = page.getByRole('dialog');
   await dialog.getByRole('textbox', { name: /Nome do contato/ }).fill('Contato e2e do lojista');
@@ -88,7 +88,7 @@ test('lojista registra um contato pela tela e ele vai para o banco com a loja ce
   const other = await browser.newContext();
   const clientPage = await other.newPage();
   await login(clientPage, 'cliente@gplus.local');
-  await expect(clientPage).toHaveURL(/#\/cliente/);
+  await expect(clientPage).toHaveURL(/\/painel\/cliente/);
   const leaks = await clientPage.request.get(`${API}/api/v1/leads`);
   expect(leaks.status()).toBe(403);
   await other.close();
@@ -96,7 +96,7 @@ test('lojista registra um contato pela tela e ele vai para o banco com a loja ce
 
 test('cliente cria um projeto pelo briefing da API e só ele o enxerga', async ({ page, browser }) => {
   await login(page, 'cliente@gplus.local');
-  await expect(page).toHaveURL(/#\/cliente/);
+  await expect(page).toHaveURL(/\/painel\/cliente/);
   const created = await page.request.post(`${API}/api/v1/projects`, { data: { name: 'Projeto e2e do cliente', type: 'Interiores' }, headers: { Origin: 'http://localhost:3108' } });
   expect(created.status()).toBe(201);
   const id = (await created.json()).id as string;
@@ -104,7 +104,7 @@ test('cliente cria um projeto pelo briefing da API e só ele o enxerga', async (
   const arq = await browser.newContext();
   const arqPage = await arq.newPage();
   await login(arqPage, 'arquiteto@gplus.local');
-  await expect(arqPage).toHaveURL(/#\/profissional/);
+  await expect(arqPage).toHaveURL(/\/painel\/profissional/);
   expect((await arqPage.request.get(`${API}/api/v1/projects/${id}`)).status()).toBe(404); // não revela nem que existe
   await arq.close();
 });
@@ -114,7 +114,7 @@ test('CRM de ponta a ponta: pedido do cliente vira lead da loja e projeto do cli
   const client = await browser.newContext();
   const clientPage = await client.newPage();
   await login(clientPage, 'cliente@gplus.local');
-  await expect(clientPage).toHaveURL(/#\/cliente/);
+  await expect(clientPage).toHaveURL(/\/painel\/cliente/);
   const quote = await clientPage.request.post(`${API}/api/v1/quoteRequests`, { headers: origin, data: { id: 'ORC-E2E-1', store: 'bontempo', items: ['ST-001'], name: 'Mariana E2E', contact: 'mariana@exemplo.com', detail: 'Cadeira Aurora — pedido e2e' } });
   expect(quote.status()).toBe(201);
   const project = await clientPage.request.post(`${API}/api/v1/projects`, { headers: origin, data: { id: 'PRJ-E2E-1', name: 'Projeto CRM e2e', type: 'Interiores', status: 'Aguardando propostas', professionalIds: ['marina-cavalcante'] } });
@@ -124,8 +124,8 @@ test('CRM de ponta a ponta: pedido do cliente vira lead da loja e projeto do cli
   const shop = await browser.newContext();
   const shopPage = await shop.newPage();
   await login(shopPage, 'lojista@gplus.local');
-  await expect(shopPage).toHaveURL(/#\/lojista/);
-  await shopPage.goto('./#/lojista/leads');
+  await expect(shopPage).toHaveURL(/\/painel\/lojista/);
+  await shopPage.goto('./painel/lojista/leads');
   const lead = shopPage.getByRole('heading', { name: 'Mariana E2E' });
   await expect(shopPage.getByRole('heading', { name: 'Leads e CRM' })).toBeVisible();
   for (let i = 0; i < 6 && !(await lead.isVisible()); i += 1) {
@@ -141,8 +141,8 @@ test('CRM de ponta a ponta: pedido do cliente vira lead da loja e projeto do cli
   const arq = await browser.newContext();
   const arqPage = await arq.newPage();
   await login(arqPage, 'arquiteto@gplus.local');
-  await expect(arqPage).toHaveURL(/#\/profissional/);
-  await arqPage.goto('./#/profissional/crm');
+  await expect(arqPage).toHaveURL(/\/painel\/profissional/);
+  await arqPage.goto('./painel/profissional/crm');
   await expect(arqPage.getByRole('heading', { name: 'Projeto CRM e2e' })).toBeVisible();
   await arqPage.getByRole('combobox', { name: 'Etapa de Projeto CRM e2e' }).click();
   await arqPage.getByRole('option', { name: 'Em conversa' }).click();
@@ -160,7 +160,7 @@ test('CRM de ponta a ponta: pedido do cliente vira lead da loja e projeto do cli
 
 test('administração lê auditoria e contas; os outros perfis não', async ({ page }) => {
   await login(page, 'admin@gplus.local');
-  await expect(page).toHaveURL(/#\/admin/);
+  await expect(page).toHaveURL(/\/painel\/admin/);
   const audit = await page.request.get(`${API}/api/v1/admin/audit?limit=3`);
   expect(audit.status()).toBe(200);
   expect((await audit.json()).items.length).toBeGreaterThan(0);

@@ -12,6 +12,7 @@ import GSelect from '../components/GSelect';
 import { assetUrl } from '../pages/useDemoData';
 import type { Engine, ProjectDraft } from './engine';
 import { Icon, PageHeading } from './ui';
+import { appHref } from '@/lib/routes';
 
 const STEPS = [
   ['01', 'Sobre o projeto', 'Identifique o espaço e o contexto.'],
@@ -94,7 +95,7 @@ export default function ProjectWizard({ engine }: { engine: Engine }) {
     submitProject(engine, values);
     engine.commit();
     engine.toast('Projeto criado e solicitações encaminhadas.');
-    navigate('/cliente/projetos');
+    navigate('/painel/cliente/projetos');
   }, (problems) => {
     const first = problems.recipients?.message || problems.consent?.message || problems.name?.message;
     if (first) engine.toast(String(first), 'error');
@@ -129,7 +130,7 @@ export default function ProjectWizard({ engine }: { engine: Engine }) {
 
   return (
     <>
-      <PageHeading title="Criar Meu Projeto G+" subtitle="Conte o que você está planejando. Você poderá revisar antes de enviar." action={<Button asChild variant="outline"><a href="#/cliente/projetos">Voltar aos projetos</a></Button>} />
+      <PageHeading title="Criar Meu Projeto G+" subtitle="Conte o que você está planejando. Você poderá revisar antes de enviar." action={<Button asChild variant="outline"><a href={appHref('/painel/cliente/projetos')}>Voltar aos projetos</a></Button>} />
       <div className="wizard-layout">
         <aside className="wizard-aside">
           

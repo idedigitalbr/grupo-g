@@ -21,7 +21,9 @@ A migração para React terminou: o motor JavaScript antigo foi removido.
 ## Base
 
 - React inicializa a aplicação em `src/main.tsx`.
-- `HashRouter` mantém a navegação compatível com GitHub Pages.
+- `BrowserRouter` com endereços normais, sem `#`. O prefixo do site (`/grupo-g/` no GitHub Pages) vem do `BASE_URL` do Vite e todas as rotas ficam em `src/lib/routes.ts` (`appHref`, `panelPath`). Os painéis ficam em `/painel/<perfil>` (cliente, profissional, lojista, parceiro, colaborador, admin) e os CRMs por baixo (ex.: `/painel/lojista/leads`).
+- No GitHub Pages o `vite build` copia o `index.html` para `404.html`: endereço que não é arquivo (ex.: `/grupo-g/painel/lojista`) cai nele, o app abre e o React Router lê o caminho. No Vite local, `/painel/...` sem o `/grupo-g` é redirecionado para `/grupo-g/painel/...`.
+- Links antigos continuam valendo: `/#/lojista` e `/lojista/leads` viram `/painel/lojista` e `/painel/lojista/leads` (`routeFromLegacyHash` em `src/main.tsx` e `App.tsx`, redirecionamento por rota em `App.tsx`).
 - As telas públicas principais já são componentes React: home, Sobre, páginas institucionais, ajuda, dicas, contato, entrada/cadastro, catálogo, diretórios, perfis de loja e profissional, comparação, seleção e páginas de rede.
 - Todos os painéis, o orçamento, a validação de cupom e as prévias são componentes React em `src/panels/` (`DashboardShell`, `RolePanel` e um arquivo por perfil).
 - Zustand com persistência versionada em `src/stores/appStore.ts` e camada de serviços mockados em `src/services/`.

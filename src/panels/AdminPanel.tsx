@@ -15,6 +15,7 @@ import ProfileForm from './ProfileForm';
 import RolePanel, { type ScreenProps } from './RolePanel';
 import { ChartPanel, Crm } from './shared';
 import { EmptyState, Icon, Kpi, PageHeading, Panel, Pill, StatusChip, Table, Validity } from './ui';
+import { appHref } from '@/lib/routes';
 
 /* Botão cuja ação (e janela) é tratada pelo DashboardShell via `data-action`. */
 function Action({ name, id, className = 'text-link', children }: { name: string; id?: string; className?: string; children: ReactNode }) {
@@ -47,7 +48,7 @@ function Home({ engine }: ScreenProps) {
   const activity = [['message-circle', 'Nova mensagem recebida', 'Mariana Costa enviou uma mensagem', 'há 12 min'], ['award', 'Pontuação confirmada', 'Lançamento de pontos por uma loja associada', 'há 1 h'], ['user-check', 'Novo cadastro aprovado', 'Lucas Ferreira · Profissional', 'ontem'], ['megaphone', 'Campanha atualizada', 'Semana dos ambientes', 'ontem']];
   return (
     <>
-      <PageHeading title="Visão geral do ecossistema" subtitle="Acompanhe cadastros, oportunidades, campanhas, participação e governança." action={<Button asChild><a href="#/admin/relatorios">Ver relatórios <Icon engine={engine} name="arrow-up-right" /></a></Button>} />
+      <PageHeading title="Visão geral do ecossistema" subtitle="Acompanhe cadastros, oportunidades, campanhas, participação e governança." action={<Button asChild><a href={appHref('/painel/admin/relatorios')}>Ver relatórios <Icon engine={engine} name="arrow-up-right" /></a></Button>} />
       <div className="grid md:grid-cols-4 gap-4">
         <Kpi engine={engine} label="Lojas na base histórica" value={String(engine.stores.length)} delta="Nomes informados pelo cliente" icon="store" />
         <Kpi engine={engine} label="Profissionais" value="186" delta="Cadastros demonstrativos" icon="users" tone="green" />
@@ -59,10 +60,10 @@ function Home({ engine }: ScreenProps) {
           <ChartPanel title="Movimentação do ecossistema" sub="Dados fictícios para demonstrar os indicadores" />
           <Panel title="Pendências operacionais" sub="Itens que exigem acompanhamento">
             <div className="quick-links">
-              <a href="#/admin/usuarios"><Icon engine={engine} name="user-check" /><span>Cadastros aguardando aprovação</span><Pill text="02" kind="warning" /></a>
-              <a href="#/admin/pontuacao"><Icon engine={engine} name="award" /><span>Solicitações de pontuação em análise</span><Pill text={String(state.pointRequests.filter((item) => item.status === 'Em análise').length)} kind="warning" /></a>
-              <a href="#/admin/governanca"><Icon engine={engine} name="scale" /><span>Regras de rateio e premiação</span><Pill text="Validar" kind="warning" /></a>
-              <a href="#/admin/migracao"><Icon engine={engine} name="database" /><span>Integração e migração do CRM legado</span><Pill text="Pendente" kind="warning" /></a>
+              <a href={appHref('/painel/admin/usuarios')}><Icon engine={engine} name="user-check" /><span>Cadastros aguardando aprovação</span><Pill text="02" kind="warning" /></a>
+              <a href={appHref('/painel/admin/pontuacao')}><Icon engine={engine} name="award" /><span>Solicitações de pontuação em análise</span><Pill text={String(state.pointRequests.filter((item) => item.status === 'Em análise').length)} kind="warning" /></a>
+              <a href={appHref('/painel/admin/governanca')}><Icon engine={engine} name="scale" /><span>Regras de rateio e premiação</span><Pill text="Validar" kind="warning" /></a>
+              <a href={appHref('/painel/admin/migracao')}><Icon engine={engine} name="database" /><span>Integração e migração do CRM legado</span><Pill text="Pendente" kind="warning" /></a>
             </div>
           </Panel>
         </div>
@@ -75,7 +76,7 @@ function Home({ engine }: ScreenProps) {
           <div className="admin-shortcuts">
             
             <div className="grid grid-cols-2 gap-2">
-              {[['banners', 'images', 'Banners'], ['jogo', 'trophy', 'Jogo G+'], ['crm', 'send', 'CRM'], ['governanca', 'scale', 'Rateio']].map(([path, icon, label]) => <a key={path} href={`#/admin/${path}`}><Icon engine={engine} name={icon} />{label}</a>)}
+              {[['banners', 'images', 'Banners'], ['jogo', 'trophy', 'Jogo G+'], ['crm', 'send', 'CRM'], ['governanca', 'scale', 'Rateio']].map(([path, icon, label]) => <a key={path} href={appHref(`/painel/admin/${path}`)}><Icon engine={engine} name={icon} />{label}</a>)}
             </div>
           </div>
         </div>
@@ -114,7 +115,7 @@ function Companies({ engine }: ScreenProps) {
       <div className="panel">
         <Table paged headers={['Loja', 'Segmento', 'Representante', 'Instagram', 'Categoria / status', 'Ação']} rows={stores.map((store) => [
           <><strong>{store.name}</strong><small className="table-sub">{store.company}</small></>, store.segment, store.rep, store.instagram,
-          <Pill text={store.status} kind={store.status.startsWith('Vínculo') ? 'success' : 'warning'} />, <a className="text-link" href={`#/lojas/${store.id}`}>Ver vitrine</a>])} />
+          <Pill text={store.status} kind={store.status.startsWith('Vínculo') ? 'success' : 'warning'} />, <a className="text-link" href={appHref(`/lojas/${store.id}`)}>Ver vitrine</a>])} />
       </div>
       <div className="detail-side-note mt-5">Casa Bela e Simmons são indicadas como pertencentes ao mesmo grupo empresarial. Paulo Lopes e Jogi Mutó possuem vínculos com mais de uma loja. Oca Paisagismo e Lasso Construções precisam de decisão de categoria.</div>
     </>
@@ -192,7 +193,7 @@ function Coupons({ engine }: ScreenProps) {
   return (
     <>
       <PageHeading title="Cupons e benefícios" subtitle="Acompanhe promoções das lojas e vantagens do Clube de Parceiros." />
-      <div className="tab-row"><a className="tab-button active" href="#/admin/cupons">Visão geral</a><a className="tab-button" href="#/admin/parceiros">Parceiros</a></div>
+      <div className="tab-row"><a className="tab-button active" href={appHref('/painel/admin/cupons')}>Visão geral</a><a className="tab-button" href={appHref('/painel/admin/parceiros')}>Parceiros</a></div>
       <div className="grid md:grid-cols-3 gap-4">
         <Kpi engine={engine} label="Cupons de lojas" value={String(state.coupons.length)} delta="Códigos promocionais" icon="ticket" />
         <Kpi engine={engine} label="Benefícios G+" value={String(state.benefits.length)} delta="Clube de parceiros" icon="gift" tone="green" />
@@ -533,7 +534,7 @@ function Roadmap({ engine }: ScreenProps) {
       <div className="panel mt-5">
         <Head title="Pré-visualizações da evolução" sub="Estruturas desenhadas para orientar as próximas fases, sem ativar recursos fora do MVP." />
         <div className="grid md:grid-cols-3 gap-3">
-          {EVOLUTIONS.map(([slug, title, icon, short]) => <a className="roadmap-preview-card" key={slug} href={`#/evolucao/${slug}`}><span><Icon engine={engine} name={icon} /></span><strong>{title}</strong><small>{short}</small><em>Ver prévia <Icon engine={engine} name="arrow-up-right" /></em></a>)}
+          {EVOLUTIONS.map(([slug, title, icon, short]) => <a className="roadmap-preview-card" key={slug} href={appHref(`/evolucao/${slug}`)}><span><Icon engine={engine} name={icon} /></span><strong>{title}</strong><small>{short}</small><em>Ver prévia <Icon engine={engine} name="arrow-up-right" /></em></a>)}
         </div>
       </div>
       <div className="panel mt-5">
@@ -645,8 +646,8 @@ export function EvolutionPanel({ ready }: { ready: boolean }) {
   if (!engine) return <p role="status">Carregando…</p>;
   const [slug, , icon, , title, copy, detail] = EVOLUTIONS.find((item) => item[0] === pathname.split('/')[2]) ?? EVOLUTIONS[0];
   return (
-    <DashboardShell engine={engine} role="admin" path="/admin/roadmap">
-      <PageHeading title={title} subtitle={copy} action={<Button asChild variant="outline"><a href="#/admin/roadmap">Voltar ao roadmap</a></Button>} />
+    <DashboardShell engine={engine} role="admin" path="/painel/admin/roadmap">
+      <PageHeading title={title} subtitle={copy} action={<Button asChild variant="outline"><a href={appHref('/painel/admin/roadmap')}>Voltar ao roadmap</a></Button>} />
       <div className="postlaunch-hero"><div><h2>{title}</h2><p>{detail}</p><Pill text="Fora do MVP inicial" kind="info" /></div><span className="postlaunch-icon"><Icon engine={engine} name={icon} className="w-12 h-12" /></span></div>
       <div className="grid xl:grid-cols-2 gap-5 mt-5">
         <div className="panel"><h2 className="panel-title">Estrutura prevista</h2><Checks items={[['Experiência e interface dedicadas', 'Planejada', 'info'], ['Regras e permissões', 'A especificar', 'warning'], ['Integrações e dados', 'A especificar', 'warning'], ['Custos, limites e operação', 'A estimar', 'warning'], ['Homologação e aceite', 'Fase futura', 'neutral']]} /></div>

@@ -11,6 +11,7 @@ import './store-vitrine.css';
 import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
 import CategoryBadge from '../components/CategoryBadge';
+import { appHref } from '@/lib/routes';
 
 /* número = foto do acervo; nome = recorte do layout de referência */
 const photo = (id: string) => assetUrl(/^\d+$/.test(id) ? `assets/img/stitch/photo-${id}.webp` : `assets/img/loja/${id}.webp`);
@@ -187,7 +188,7 @@ type Props = {
 export default function StoreVitrine({ storeId, storeName, products, favorites, onCategory, onOpen, profile }: Props) {
   const [liked, setLiked] = useState<string[]>([]);
   const pro = Boolean(profile);
-  const base = profile?.home ?? `#/lojas/${storeId}`;
+  const base = profile?.home ?? appHref(`/lojas/${storeId}`);
   const productsHref = pro ? `${base}/projetos` : `${base}/produtos`;
   const servicesHref = pro ? `${base}/produtos` : `${base}/servicos`;
   const contact = pro ? 'request-professional' : 'request-store-contact';

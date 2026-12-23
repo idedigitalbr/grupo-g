@@ -1,6 +1,6 @@
 # Grupo G+ | Protótipo web
 
-Protótipo demonstrativo do ecossistema Grupo G+. A aplicação usa React, TypeScript, Vite, React Router com `HashRouter`, Zustand, shadcn/ui, React Hook Form e Zod. Todas as telas e painéis estão em React.
+Protótipo demonstrativo do ecossistema Grupo G+. A aplicação usa React, TypeScript, Vite, React Router com endereços normais (painéis em `/painel/<perfil>`), Zustand, shadcn/ui, React Hook Form e Zod. Todas as telas e painéis estão em React.
 
 **Para continuar o trabalho, comece pelo [CONTEXTO.md](CONTEXTO.md)** e acompanhe o avanço no [CHECKLIST.md](CHECKLIST.md).
 

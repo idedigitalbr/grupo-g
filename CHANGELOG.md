@@ -1,5 +1,12 @@
 ﻿# Changelog
 
+## Painéis em /painel/<perfil>, sem `#` (22/12/2026)
+
+- Os painéis agora ficam em `/painel/cliente`, `/painel/profissional`, `/painel/lojista`, `/painel/parceiro`, `/painel/colaborador` e `/painel/admin`, com os CRMs por baixo (ex.: `/painel/lojista/leads`). O site inteiro passou do `HashRouter` (`/#/lojas`) para o `BrowserRouter` (`/lojas`).
+- Links antigos continuam funcionando: `/#/lojista`, `/#/lojas?q=x` e `/lojista/leads` redirecionam para o endereço novo.
+- GitHub Pages: o build gera `404.html` (cópia do `index.html`), então abrir `/grupo-g/painel/lojista` direto funciona. No Vite local, `/painel/...` sem o `/grupo-g` redireciona para o endereço certo.
+- Rotas centralizadas em `src/lib/routes.ts`; testes unitários e de navegador atualizados.
+
 ## Rota do serviço no arquiteto e texto próprio dos serviços (22/12/2026)
 
 - Serviço do perfil do arquiteto com rota própria: `/profissionais/:nome/produtos/:servico` (link que pode ser copiado; ao fechar volta para a lista).

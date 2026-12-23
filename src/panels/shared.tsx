@@ -3,6 +3,7 @@ import GSelect from '../components/GSelect';
 import { LoadMoreButton, useLoadMore } from '../pages/LoadMore';
 import type { Engine, Opportunity } from './engine';
 import { Kpi, PageHeading, Panel, StatusChip, Table } from './ui';
+import { appHref } from '@/lib/routes';
 
 /* Blocos usados por mais de um painel. */
 
@@ -55,7 +56,7 @@ export function Crm({ engine, role }: { engine: Engine; role: 'admin' | 'profiss
       <PageHeading
         title={admin ? 'Funil global de oportunidades' : 'CRM de projetos'}
         subtitle={admin ? 'Indicadores operacionais e estados comerciais agregados; dados de exemplo.' : 'Acompanhe contatos, briefings e propostas em um funil de trabalho.'}
-        action={admin ? <Button type="button" variant="outline" data-action="export-leads">Exportar leads</Button> : <Button asChild><a href="#/profissional/propostas">Nova proposta</a></Button>}
+        action={admin ? <Button type="button" variant="outline" data-action="export-leads">Exportar leads</Button> : <Button asChild><a href={appHref('/painel/profissional/propostas')}>Nova proposta</a></Button>}
       />
       <div className="grid md:grid-cols-3 gap-4 mb-5">
         <Kpi engine={engine} label="Oportunidades" value={String(rows.length)} delta="Registros demonstrativos" icon="inbox" />

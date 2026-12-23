@@ -10,13 +10,14 @@ import Messages from './Messages';
 import ProfileForm from './ProfileForm';
 import ProjectWizard from './ProjectWizard';
 import { EmptyState, Icon, Kpi, PageHeading, Panel, Pill, QuickLink, StatusChip, Table } from './ui';
+import { appHref } from '@/lib/routes';
 
 const projectImage = (engine: Engine, index: number) => assetUrl(engine.images[['room', 'house', 'detail'][index % 3]] ?? '');
 
 function Home({ engine }: { engine: Engine }) {
   return (
     <>
-      <PageHeading title="Seu projeto começa aqui" subtitle="Acompanhe ideias, profissionais e conversas em um só lugar." action={<Button asChild><a href="#/cliente/projetos/novo">Criar projeto <Icon engine={engine} name="plus" /></a></Button>} />
+      <PageHeading title="Seu projeto começa aqui" subtitle="Acompanhe ideias, profissionais e conversas em um só lugar." action={<Button asChild><a href={appHref('/painel/cliente/projetos/novo')}>Criar projeto <Icon engine={engine} name="plus" /></a></Button>} />
       <div className="grid md:grid-cols-3 gap-4">
         <Kpi engine={engine} label="Projetos ativos" value="02" delta="Em acompanhamento" icon="folder-kanban" />
         <Kpi engine={engine} label="Propostas recebidas" value="03" delta="De profissionais G+" icon="file-check" tone="green" />
@@ -24,34 +25,34 @@ function Home({ engine }: { engine: Engine }) {
       </div>
       <div className="grid xl:grid-cols-[1.35fr_.8fr] gap-5 mt-5">
         <div className="space-y-5">
-          <Panel title="Seus projetos" sub="Continue de onde parou" action={<Button asChild variant="outline"><a href="#/cliente/projetos">Ver projetos</a></Button>}>
+          <Panel title="Seus projetos" sub="Continue de onde parou" action={<Button asChild variant="outline"><a href={appHref('/painel/cliente/projetos')}>Ver projetos</a></Button>}>
             <div className="project-list">
               {engine.state.projects.slice(0, 3).map((project, index) => (
                 <div className="project-row" key={project.id}>
                   <img src={projectImage(engine, index)} alt="" />
                   <div className="flex-1 min-w-0"><strong>{project.name}</strong><small>{project.type} · {project.date}</small></div>
                   <StatusChip status={project.status} />
-                  <a className="text-link" href={`#/cliente/projetos/${project.id}`}>Abrir</a>
+                  <a className="text-link" href={appHref(`/painel/cliente/projetos/${project.id}`)}>Abrir</a>
                 </div>
               ))}
             </div>
           </Panel>
-          <Panel title="Uma boa conexão para começar" sub="Profissionais em destaque" action={<Button asChild variant="outline"><a href="#/profissionais">Explorar profissionais</a></Button>}>
+          <Panel title="Uma boa conexão para começar" sub="Profissionais em destaque" action={<Button asChild variant="outline"><a href={appHref('/profissionais')}>Explorar profissionais</a></Button>}>
             <div className="mini-prof-list">
               {engine.professionals.slice(0, 3).map((item) => (
-                <div className="mini-prof" key={item.id}><img src={assetUrl(item.img)} alt="" /><div><strong>{item.name}</strong><small>{item.specialty}</small></div><a href={`#/profissionais/${item.id}`}>Ver</a></div>
+                <div className="mini-prof" key={item.id}><img src={assetUrl(item.img)} alt="" /><div><strong>{item.name}</strong><small>{item.specialty}</small></div><a href={appHref(`/profissionais/${item.id}`)}>Ver</a></div>
               ))}
             </div>
           </Panel>
         </div>
         <div className="space-y-5">
-          <div className="feature-mini"><h3>Conte sua ideia.<br />Encontre quem realiza.</h3><p>Organize seu briefing e envie uma solicitação para profissionais selecionados.</p><a href="#/cliente/projetos/novo">Começar agora <Icon engine={engine} name="arrow-up-right" /></a></div>
+          <div className="feature-mini"><h3>Conte sua ideia.<br />Encontre quem realiza.</h3><p>Organize seu briefing e envie uma solicitação para profissionais selecionados.</p><a href={appHref('/painel/cliente/projetos/novo')}>Começar agora <Icon engine={engine} name="arrow-up-right" /></a></div>
           <Panel title="Atalhos rápidos">
             <div className="quick-links">
-              <QuickLink engine={engine} href="/cliente/solicitacoes" icon="send" label="Minhas solicitações" />
-              <QuickLink engine={engine} href="/cliente/mensagens" icon="message-circle" label="Mensagens" />
-              <QuickLink engine={engine} href="/cliente/beneficios" icon="gift" label="Benefícios" />
-              <QuickLink engine={engine} href="/cliente/privacidade" icon="shield-check" label="Privacidade" />
+              <QuickLink engine={engine} href="/painel/cliente/solicitacoes" icon="send" label="Minhas solicitações" />
+              <QuickLink engine={engine} href="/painel/cliente/mensagens" icon="message-circle" label="Mensagens" />
+              <QuickLink engine={engine} href="/painel/cliente/beneficios" icon="gift" label="Benefícios" />
+              <QuickLink engine={engine} href="/painel/cliente/privacidade" icon="shield-check" label="Privacidade" />
             </div>
           </Panel>
         </div>
@@ -64,7 +65,7 @@ function Projects({ engine }: { engine: Engine }) {
   const pager = useLoadMore(engine.state.projects);
   return (
     <>
-      <PageHeading title="Meus projetos" subtitle="Organize suas ideias e acompanhe as solicitações enviadas." action={<Button asChild><a href="#/cliente/projetos/novo">Novo projeto <Icon engine={engine} name="plus" /></a></Button>} />
+      <PageHeading title="Meus projetos" subtitle="Organize suas ideias e acompanhe as solicitações enviadas." action={<Button asChild><a href={appHref('/painel/cliente/projetos/novo')}>Novo projeto <Icon engine={engine} name="plus" /></a></Button>} />
       <div className="grid-cards-3">
         {pager.shown.map((project, index) => (
           <article className="project-card card-glow" key={project.id}>
@@ -74,7 +75,7 @@ function Projects({ engine }: { engine: Engine }) {
               <h3>{project.name}</h3>
               <p>{project.description || 'Projeto acompanhado pelo Meu Projeto G+'}</p>
               <div className="flex justify-between items-center mt-4"><StatusChip status={project.status} /><small>{project.recipients} destinatário(s)</small></div>
-              <Button asChild variant="outline" className="w-full mt-5"><a href={`#/cliente/projetos/${project.id}`}>Acompanhar projeto <Icon engine={engine} name="arrow-up-right" /></a></Button>
+              <Button asChild variant="outline" className="w-full mt-5"><a href={appHref(`/painel/cliente/projetos/${project.id}`)}>Acompanhar projeto <Icon engine={engine} name="arrow-up-right" /></a></Button>
             </div>
           </article>
         ))}
@@ -88,7 +89,7 @@ function ProjectDetail({ engine, project }: { engine: Engine; project: Project }
   const facts: [string, React.ReactNode][] = [['Tipo', project.type], ['Data de criação', project.date], ['Profissionais selecionados', project.recipients], ['Status atual', <StatusChip status={project.status} />]];
   return (
     <>
-      <PageHeading title={project.name} subtitle="Acompanhe as etapas e as respostas vinculadas a este projeto." action={<Button asChild variant="outline"><a href="#/cliente/projetos">Voltar aos projetos</a></Button>} />
+      <PageHeading title={project.name} subtitle="Acompanhe as etapas e as respostas vinculadas a este projeto." action={<Button asChild variant="outline"><a href={appHref('/painel/cliente/projetos')}>Voltar aos projetos</a></Button>} />
       <div className="grid xl:grid-cols-[1fr_.7fr] gap-5">
         <div className="space-y-5">
           <Panel title="Resumo do projeto" sub={project.id}>
@@ -106,8 +107,8 @@ function ProjectDetail({ engine, project }: { engine: Engine; project: Project }
         <div className="space-y-5">
           <Panel title="Próximos passos">
             <div className="quick-links">
-              <QuickLink engine={engine} href="/cliente/solicitacoes" icon="file-text" label="Ver solicitações" />
-              <QuickLink engine={engine} href="/cliente/mensagens" icon="message-circle" label="Conversar com profissionais" />
+              <QuickLink engine={engine} href="/painel/cliente/solicitacoes" icon="file-text" label="Ver solicitações" />
+              <QuickLink engine={engine} href="/painel/cliente/mensagens" icon="message-circle" label="Conversar com profissionais" />
             </div>
           </Panel>
           <div className="detail-side-note">O G+ não intermedeia pagamentos nem formaliza a contratação. A negociação e a contratação acontecem diretamente entre as partes.</div>
@@ -128,11 +129,11 @@ function Requests({ engine }: { engine: Engine }) {
       item.client,
       item.budget,
       <StatusChip status={item.status} />,
-      <a className="text-link" href="#/cliente/mensagens">Conversar <Icon engine={engine} name="arrow-up-right" /></a>,
+      <a className="text-link" href={appHref('/painel/cliente/mensagens')}>Conversar <Icon engine={engine} name="arrow-up-right" /></a>,
     ]);
   return (
     <>
-      <PageHeading title="Solicitações e propostas" subtitle="Acompanhe os profissionais que receberam seus pedidos e as respostas." action={<Button asChild><a href="#/cliente/projetos/novo">Novo projeto</a></Button>} />
+      <PageHeading title="Solicitações e propostas" subtitle="Acompanhe os profissionais que receberam seus pedidos e as respostas." action={<Button asChild><a href={appHref('/painel/cliente/projetos/novo')}>Novo projeto</a></Button>} />
       <div className="tab-row">
         {REQUEST_TABS.map(([id, label]) => <Button variant="bare" type="button" key={id} className={`tab-button${tab === id ? ' active' : ''}`} aria-pressed={tab === id} onClick={() => { engine.state.activeTab = id; engine.commit(); }}>{label}</Button>)}
       </div>
@@ -150,7 +151,7 @@ function Quotes({ engine }: { engine: Engine }) {
   ]);
   return (
     <>
-      <PageHeading title="Orçamentos de produtos e serviços" subtitle="Acompanhe as solicitações enviadas às lojas. Não há pedidos pagos pelo G+." action={<Button asChild><a href="#/catalogo">Explorar catálogo</a></Button>} />
+      <PageHeading title="Orçamentos de produtos e serviços" subtitle="Acompanhe as solicitações enviadas às lojas. Não há pedidos pagos pelo G+." action={<Button asChild><a href={appHref('/catalogo')}>Explorar catálogo</a></Button>} />
       <Panel title="Minhas solicitações" sub="Registro demonstrativo"><Table headers={['Protocolo', 'Loja', 'Itens', 'Status']} rows={rows} empty="Ainda não há solicitações." /></Panel>
     </>
   );
@@ -161,7 +162,7 @@ function Favorites({ engine }: { engine: Engine }) {
   const stores = engine.stores.filter((item) => engine.state.favorites.includes(item.id));
   const list = (items: { id: string; name: string; img: string; detail: string }[], base: string) => (
     <div className="mini-prof-list">
-      {items.map((item) => <div className="mini-prof" key={item.id}><img src={assetUrl(item.img)} alt="" /><div><strong>{item.name}</strong><small>{item.detail}</small></div><a href={`#/${base}/${item.id}`}>Ver</a></div>)}
+      {items.map((item) => <div className="mini-prof" key={item.id}><img src={assetUrl(item.img)} alt="" /><div><strong>{item.name}</strong><small>{item.detail}</small></div><a href={appHref(`/${base}/${item.id}`)}>Ver</a></div>)}
     </div>
   );
   return (
@@ -210,8 +211,8 @@ function Profile({ engine }: { engine: Engine }) {
         ]} />
         <Panel title="Sua conta">
           <div className="quick-links">
-            <QuickLink engine={engine} href="/cliente/privacidade" icon="shield-check" label="Privacidade e consentimentos" />
-            <QuickLink engine={engine} href="/cliente/mensagens" icon="message-circle" label="Central de mensagens" />
+            <QuickLink engine={engine} href="/painel/cliente/privacidade" icon="shield-check" label="Privacidade e consentimentos" />
+            <QuickLink engine={engine} href="/painel/cliente/mensagens" icon="message-circle" label="Central de mensagens" />
           </div>
         </Panel>
       </div>
@@ -272,17 +273,17 @@ function Privacy({ engine }: { engine: Engine }) {
 
 function ClientContent({ engine, path }: { engine: Engine; path: string }) {
   switch (path) {
-    case '/cliente/projetos': return <Projects engine={engine} />;
-    case '/cliente/projetos/novo': return <ProjectWizard engine={engine} />;
-    case '/cliente/solicitacoes': return <Requests engine={engine} />;
-    case '/cliente/orcamentos': return <Quotes engine={engine} />;
-    case '/cliente/mensagens': return <Messages engine={engine} role="cliente" />;
-    case '/cliente/favoritos': return <Favorites engine={engine} />;
-    case '/cliente/beneficios': return <Benefits engine={engine} />;
-    case '/cliente/perfil': return <Profile engine={engine} />;
-    case '/cliente/privacidade': return <Privacy engine={engine} />;
+    case '/painel/cliente/projetos': return <Projects engine={engine} />;
+    case '/painel/cliente/projetos/novo': return <ProjectWizard engine={engine} />;
+    case '/painel/cliente/solicitacoes': return <Requests engine={engine} />;
+    case '/painel/cliente/orcamentos': return <Quotes engine={engine} />;
+    case '/painel/cliente/mensagens': return <Messages engine={engine} role="cliente" />;
+    case '/painel/cliente/favoritos': return <Favorites engine={engine} />;
+    case '/painel/cliente/beneficios': return <Benefits engine={engine} />;
+    case '/painel/cliente/perfil': return <Profile engine={engine} />;
+    case '/painel/cliente/privacidade': return <Privacy engine={engine} />;
     default: {
-      if (path.startsWith('/cliente/projetos/')) {
+      if (path.startsWith('/painel/cliente/projetos/')) {
         const project = engine.state.projects.find((item) => item.id === path.split('/')[3]) ?? engine.state.projects[0];
         if (project) return <ProjectDetail engine={engine} project={project} />;
       }
@@ -295,6 +296,6 @@ export default function ClientPanel({ ready }: { ready: boolean }) {
   const engine = useEngine(ready);
   const { pathname } = useLocation();
   if (!engine) return <p role="status">Carregando…</p>;
-  const path = pathname === '/orcamento' ? '/cliente/projetos/novo' : pathname.replace(/\/+$/, '');
+  const path = pathname === '/orcamento' ? '/painel/cliente/projetos/novo' : pathname.replace(/\/+$/, '');
   return <DashboardShell engine={engine} role="cliente" path={path}><ClientContent key={path} engine={engine} path={path} /></DashboardShell>;
 }

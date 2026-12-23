@@ -4,6 +4,7 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { afterEach, describe, expect, it } from 'vitest';
 import PublicLayout from './PublicLayout';
+import { appHref } from '@/lib/routes';
 
 afterEach(cleanup);
 
@@ -24,7 +25,7 @@ describe('PublicLayout', () => {
   it('mostra o cabeçalho público com menu principal e atalhos', () => {
     renderLayout();
 
-    expect(screen.getByRole('link', { name: 'Grupo G+ — Início' })).toHaveAttribute('href', '#/');
+    expect(screen.getByRole('link', { name: 'Grupo G+ — Início' })).toHaveAttribute('href', appHref('/'));
     const nav = screen.getByRole('navigation', { name: 'Navegação principal' });
     expect(within(nav).getAllByRole('link').map((link) => link.textContent)).toEqual(['Lojas', 'Arquitetos']);
     expect(within(nav).getByRole('link', { name: 'Lojas' })).toHaveAttribute('aria-current', 'page');
@@ -41,7 +42,7 @@ describe('PublicLayout', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Minha cotação' }));
     const drawer = screen.getByRole('dialog', { name: 'Carrinho de cotação' });
     expect(within(drawer).getByText('Sua lista de cotação está vazia')).toBeInTheDocument();
-    expect(within(drawer).getByRole('link', { name: 'Ver catálogo' })).toHaveAttribute('href', '#/catalogo');
+    expect(within(drawer).getByRole('link', { name: 'Ver catálogo' })).toHaveAttribute('href', appHref('/catalogo'));
 
     fireEvent.click(within(drawer).getByRole('button', { name: 'Fechar' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
@@ -68,8 +69,8 @@ describe('PublicLayout', () => {
     expect(button).toHaveAttribute('aria-expanded', 'true');
     const menu = screen.getByRole('menu', { name: 'Menu da conta' });
     expect(menu).toHaveTextContent('Você não entrou');
-    expect(within(menu).getByRole('menuitem', { name: 'Entrar' })).toHaveAttribute('href', '#/entrar');
-    expect(within(menu).getByRole('menuitem', { name: 'Criar conta' })).toHaveAttribute('href', '#/cadastro');
+    expect(within(menu).getByRole('menuitem', { name: 'Entrar' })).toHaveAttribute('href', appHref('/entrar'));
+    expect(within(menu).getByRole('menuitem', { name: 'Criar conta' })).toHaveAttribute('href', appHref('/cadastro'));
   });
 
   it('o menu da conta mostra o perfil que fez login', () => {
@@ -79,8 +80,8 @@ describe('PublicLayout', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Minha conta: Lojista' }));
     const menu = screen.getByRole('menu', { name: 'Menu da conta' });
     expect(within(menu).getByLabelText('Você entrou como Lojista')).toBeInTheDocument();
-    expect(within(menu).getByRole('menuitem', { name: /Painel da loja/ })).toHaveAttribute('href', '#/lojista');
-    expect(within(menu).getByRole('menuitem', { name: 'Leads e CRM' })).toHaveAttribute('href', '#/lojista/leads');
+    expect(within(menu).getByRole('menuitem', { name: /Painel da loja/ })).toHaveAttribute('href', appHref('/painel/lojista'));
+    expect(within(menu).getByRole('menuitem', { name: 'Leads e CRM' })).toHaveAttribute('href', appHref('/painel/lojista/leads'));
     expect(within(menu).getByRole('menuitem', { name: 'Trocar perfil' })).toHaveAttribute('data-action', 'role-menu');
 
     fireEvent.click(within(menu).getByRole('menuitem', { name: 'Sair' }));
@@ -125,8 +126,8 @@ describe('PublicLayout', () => {
     const { unmount } = renderLayout();
 
     const footer = screen.getByRole('contentinfo');
-    expect(within(footer).getByRole('link', { name: 'Termos de Uso' })).toHaveAttribute('href', '#/termos');
-    expect(within(footer).getByRole('link', { name: 'Privacidade (LGPD)' })).toHaveAttribute('href', '#/privacidade');
+    expect(within(footer).getByRole('link', { name: 'Termos de Uso' })).toHaveAttribute('href', appHref('/termos'));
+    expect(within(footer).getByRole('link', { name: 'Privacidade (LGPD)' })).toHaveAttribute('href', appHref('/privacidade'));
 
     unmount();
     renderLayout({ hideFooter: true });

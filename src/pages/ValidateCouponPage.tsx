@@ -6,6 +6,7 @@ import GSelect from '../components/GSelect';
 import { Icon } from '../panels/ui';
 import { useEngine } from '../panels/engine';
 import PublicLayout from './PublicLayout';
+import { appHref } from '@/lib/routes';
 
 export default function ValidateCouponPage({ ready }: { ready: boolean }) {
   const engine = useEngine(ready);
@@ -22,7 +23,7 @@ export default function ValidateCouponPage({ ready }: { ready: boolean }) {
     <PublicLayout>
       <main className="public-page">
         <div className="container-narrow">
-          <div className="breadcrumb"><a href="#/">Início</a> / Validar cupom</div>
+          <div className="breadcrumb"><a href={appHref('/')}>Início</a> / Validar cupom</div>
           
           <h1 className="display-title">Validar benefício.</h1>
           <p className="section-copy">Área demonstrativa para o atendente conferir um código ativo sem precisar acessar o painel administrativo.</p>

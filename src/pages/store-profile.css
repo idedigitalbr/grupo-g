@@ -1847,7 +1847,7 @@ html[data-theme='dark'] .gps-reviews-kicker {
   color: var(--gps-on-surface-muted);
 }
 
-/* Barra lateral presa ao rolar, igual ao diretório (#/lojas) */
+/* Barra lateral presa ao rolar, igual ao diretório (/lojas) */
 @media (min-width: 1024px) {
   .gps-sidebar {
     position: sticky;

@@ -94,7 +94,7 @@ export function QuoteForm({ engine, items }: { engine: Engine | null; items: { i
     const stores = registerQuote(engine, data, items);
     engine.commit();
     engine.toast(`Solicitações registradas para ${stores} loja(s).`);
-    navigate('/cliente/orcamentos');
+    navigate('/painel/cliente/orcamentos');
   });
   return (
     <form className="panel pg-product-info" onSubmit={submit} noValidate>

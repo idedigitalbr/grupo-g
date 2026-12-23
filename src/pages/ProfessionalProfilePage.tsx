@@ -16,6 +16,7 @@ import StoreCardModal, { type CardDetail } from './StoreCardModal';
 import './store-profile.css';
 import './professional-profile.css';
 import { Button } from '@/components/ui/button';
+import { appHref } from '@/lib/routes';
 
 /* Perfil do arquiteto: topo, abas, banner final, header e rodapé são fixos do perfil;
    o conteúdo das abas usa o mesmo layout aprovado da loja (vitrine, catálogo, serviços, cupons, dicas e sobre),
@@ -189,7 +190,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
                 
                 <h1 className="gpa-h2">Perfil não encontrado</h1>
                 <p className="gpa-tab-copy">Volte ao diretório para conhecer outros arquitetos e escritórios.</p>
-                <a className="gpa-pill-outline" href="#/profissionais">Voltar ao diretório <ArrowRightIcon /></a>
+                <a className="gpa-pill-outline" href={appHref('/profissionais')}>Voltar ao diretório <ArrowRightIcon /></a>
               </>
             )}
           </div>
@@ -199,7 +200,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
   }
 
   const favorite = data.favorites.includes(professional.id);
-  const home = `#/profissionais/${professional.id}`;
+  const home = appHref(`/profissionais/${professional.id}`);
   const contact = 'request-professional';
 
   /* Projetos: fazem o papel dos produtos da loja */

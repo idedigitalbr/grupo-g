@@ -15,6 +15,7 @@ import { reviewsLabel, storeRatingOf } from '../lib/storeRating';
 import { CouponTicket, COUPON_PAGE_SIZE } from '../components/CouponTicket';
 import './store-profile.css';
 import { Input } from '@/components/ui/input';
+import { appHref } from '@/lib/routes';
 
 /* ---------- Ícones de linha e preenchidos (SVG local) ---------- */
 
@@ -616,7 +617,7 @@ function StoreSidebar({ store }: { store: StoreRecord }) {
         </ul>
       </div>
 
-      <a className="gps-verified-card" href={`#/lojas/${store.id}/sobre`}>
+      <a className="gps-verified-card" href={appHref(`/lojas/${store.id}/sobre`)}>
         <div className="gps-verified-left">
           <VerifiedBadgeIcon className="gps-verified-badge" />
           <div className="min-w-0">
@@ -676,7 +677,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
           <div className="gps-container gps-fallback">
             <h1>Loja não encontrada</h1>
             <p>Volte ao diretório para escolher outra loja ou showroom do Grupo G+.</p>
-            <a className="gps-btn-gold" href="#/lojas">Ver todas as lojas</a>
+            <a className="gps-btn-gold" href={appHref('/lojas')}>Ver todas as lojas</a>
           </div>
         </main>
       </PublicLayout>
@@ -796,7 +797,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
   };
 
   const heroRating = storeRatingOf(store.id);
-  const tabHref = (slug: StoreTab) => (slug === 'vitrine' ? `#/lojas/${store.id}` : `#/lojas/${store.id}/${slug}`);
+  const tabHref = (slug: StoreTab) => (slug === 'vitrine' ? appHref(`/lojas/${store.id}`) : appHref(`/lojas/${store.id}/${slug}`));
 
   return (
     <PublicLayout>
@@ -958,7 +959,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                     title="Até 10% em compras da loja"
                     rule="Cashback de até 10% em compras da loja"
                     validity="Sem vencimento"
-                    link={{ href: `#/lojas/${store.id}/cupons`, label: 'Saiba mais' }}
+                    link={{ href: appHref(`/lojas/${store.id}/cupons`), label: 'Saiba mais' }}
                     headline={{ big: '10%', small: 'CASHBACK' }}
                   />
                 </section>

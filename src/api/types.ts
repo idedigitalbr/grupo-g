@@ -16,12 +16,12 @@ export interface ApiMe {
 
 /** Rota do painel de cada perfil (as mesmas que a tela de entrar de demonstração já usa). */
 export const PANEL_ROUTE: Record<ApiRole, string> = {
-  CLIENTE: '/cliente',
-  ARQUITETO: '/profissional',
-  LOJISTA: '/lojista',
-  PARCEIRO: '/parceiro',
-  COLABORADOR: '/colaborador',
-  ADMIN: '/admin',
+  CLIENTE: '/painel/cliente',
+  ARQUITETO: '/painel/profissional',
+  LOJISTA: '/painel/lojista',
+  PARCEIRO: '/painel/parceiro',
+  COLABORADOR: '/painel/colaborador',
+  ADMIN: '/painel/admin',
 };
 
-export const panelRouteFor = (role: ApiRole | undefined | null): string => (role ? PANEL_ROUTE[role] ?? '/cliente' : '/cliente');
+export const panelRouteFor = (role: ApiRole | undefined | null): string => (role ? PANEL_ROUTE[role] ?? '/painel/cliente' : '/painel/cliente');

@@ -6,6 +6,7 @@ import { Table as DataTable, TableBody, TableCell, TableHead, TableHeader, Table
 import type { VariantProps } from 'class-variance-authority';
 import type { Engine } from './engine';
 import { LoadMoreButton, useLoadMore } from '../pages/LoadMore';
+import { appHref } from '@/lib/routes';
 
 /* Peças visuais dos painéis, com as mesmas classes usadas no protótipo. */
 
@@ -100,7 +101,7 @@ export function EmptyState({ engine, title, copy, action }: { engine: Engine; ti
 }
 
 export function QuickLink({ engine, href, icon, label, end }: { engine: Engine; href: string; icon: string; label: string; end?: ReactNode }) {
-  return <a href={`#${href}`}><Icon engine={engine} name={icon} /><span>{label}</span>{end ?? <Icon engine={engine} name="chevron-right" />}</a>;
+  return <a href={appHref(href)}><Icon engine={engine} name={icon} /><span>{label}</span>{end ?? <Icon engine={engine} name="chevron-right" />}</a>;
 }
 
 export function Validity({ value }: { engine: Engine; value: string }) {

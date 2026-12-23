@@ -42,7 +42,7 @@ export function runPublicAction(engine: Engine, action: string, id: string, extr
       state.projectStep = 1;
       engine.commit();
       engine.toast('Profissional selecionado. Complete o briefing para enviar a solicitação.');
-      go('/cliente/projetos/novo');
+      go('/painel/cliente/projetos/novo');
       return;
     case 'event-public-rsvp': runAction(engine, 'event-rsvp', id, go); return;
     case 'role-menu':

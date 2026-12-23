@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { setDemoRole, useDemoRole, type DemoRole } from './demoSession';
 import './header-panels.css';
 import { Button } from '@/components/ui/button';
+import { appHref, panelPath } from '@/lib/routes';
 
 /* Menu suspenso da conta no header. O conteúdo muda conforme o perfil que fez login
    (cliente, arquiteto, lojista, parceiro, colaborador ou admin), com o perfil bem
@@ -51,11 +52,11 @@ const profiles: Record<DemoRole, Profile> = {
     panel: 'Painel do cliente', panelCopy: 'Projetos, orçamentos e benefícios',
     chips: [{ label: 'Cliente Ouro', icon: 'crown', gold: true }, { label: '1.240 pts', icon: 'star' }],
     links: [
-      { label: 'Meus projetos', href: '#/cliente/projetos', icon: 'folder' },
-      { label: 'Orçamentos de lojas', href: '#/cliente/orcamentos', icon: 'clipboard' },
-      { label: 'Favoritos', href: '#/cliente/favoritos', icon: 'heart' },
-      { label: 'Mensagens', href: '#/cliente/mensagens', icon: 'chat' },
-      { label: 'Meu perfil', href: '#/cliente/perfil', icon: 'person' },
+      { label: 'Meus projetos', href: appHref('/painel/cliente/projetos'), icon: 'folder' },
+      { label: 'Orçamentos de lojas', href: appHref('/painel/cliente/orcamentos'), icon: 'clipboard' },
+      { label: 'Favoritos', href: appHref('/painel/cliente/favoritos'), icon: 'heart' },
+      { label: 'Mensagens', href: appHref('/painel/cliente/mensagens'), icon: 'chat' },
+      { label: 'Meu perfil', href: appHref('/painel/cliente/perfil'), icon: 'person' },
     ],
   },
   profissional: {
@@ -63,11 +64,11 @@ const profiles: Record<DemoRole, Profile> = {
     panel: 'Painel do arquiteto', panelCopy: 'Oportunidades, CRM e portfólio',
     chips: [{ label: 'Arquiteto Diamante', icon: 'crown', gold: true }, { label: '9.210 pts', icon: 'star' }],
     links: [
-      { label: 'Oportunidades', href: '#/profissional/oportunidades', icon: 'inbox' },
-      { label: 'CRM de projetos', href: '#/profissional/crm', icon: 'kanban' },
-      { label: 'Meu portfólio', href: '#/profissional/portfolio', icon: 'images' },
-      { label: 'Ranking e Jogo G+', href: '#/profissional/ranking', icon: 'trophy' },
-      { label: 'Benefícios', href: '#/profissional/beneficios', icon: 'gift' },
+      { label: 'Oportunidades', href: appHref('/painel/profissional/oportunidades'), icon: 'inbox' },
+      { label: 'CRM de projetos', href: appHref('/painel/profissional/crm'), icon: 'kanban' },
+      { label: 'Meu portfólio', href: appHref('/painel/profissional/portfolio'), icon: 'images' },
+      { label: 'Ranking e Jogo G+', href: appHref('/painel/profissional/ranking'), icon: 'trophy' },
+      { label: 'Benefícios', href: appHref('/painel/profissional/beneficios'), icon: 'gift' },
     ],
   },
   lojista: {
@@ -75,11 +76,11 @@ const profiles: Record<DemoRole, Profile> = {
     panel: 'Painel da loja', panelCopy: 'Vitrine, leads e campanhas',
     chips: [{ label: 'Loja verificada', icon: 'crown', gold: true }, { label: '38 leads', icon: 'star' }],
     links: [
-      { label: 'Minha vitrine', href: '#/lojista/vitrine', icon: 'store' },
-      { label: 'Catálogo', href: '#/lojista/catalogo', icon: 'package' },
-      { label: 'Leads e CRM', href: '#/lojista/leads', icon: 'kanban' },
-      { label: 'Campanhas', href: '#/lojista/campanhas', icon: 'megaphone' },
-      { label: 'Equipe e acessos', href: '#/lojista/equipe', icon: 'users' },
+      { label: 'Minha vitrine', href: appHref('/painel/lojista/vitrine'), icon: 'store' },
+      { label: 'Catálogo', href: appHref('/painel/lojista/catalogo'), icon: 'package' },
+      { label: 'Leads e CRM', href: appHref('/painel/lojista/leads'), icon: 'kanban' },
+      { label: 'Campanhas', href: appHref('/painel/lojista/campanhas'), icon: 'megaphone' },
+      { label: 'Equipe e acessos', href: appHref('/painel/lojista/equipe'), icon: 'users' },
     ],
   },
   parceiro: {
@@ -87,10 +88,10 @@ const profiles: Record<DemoRole, Profile> = {
     panel: 'Painel do parceiro', panelCopy: 'Vantagens, cupons e relatórios',
     chips: [{ label: 'Parceiro ativo', icon: 'crown', gold: true }, { label: '12 cupons', icon: 'star' }],
     links: [
-      { label: 'Minhas vantagens', href: '#/parceiro/beneficios', icon: 'gift' },
-      { label: 'Validar cupons', href: '#/parceiro/resgates', icon: 'qr' },
-      { label: 'Relatórios', href: '#/parceiro/relatorios', icon: 'chart' },
-      { label: 'Perfil do parceiro', href: '#/parceiro/perfil', icon: 'store' },
+      { label: 'Minhas vantagens', href: appHref('/painel/parceiro/beneficios'), icon: 'gift' },
+      { label: 'Validar cupons', href: appHref('/painel/parceiro/resgates'), icon: 'qr' },
+      { label: 'Relatórios', href: appHref('/painel/parceiro/relatorios'), icon: 'chart' },
+      { label: 'Perfil do parceiro', href: appHref('/painel/parceiro/perfil'), icon: 'store' },
     ],
   },
   colaborador: {
@@ -98,9 +99,9 @@ const profiles: Record<DemoRole, Profile> = {
     panel: 'Painel do colaborador', panelCopy: 'Benefícios e voucher',
     chips: [{ label: 'Voucher ativo', icon: 'crown', gold: true }, { label: '3 vantagens', icon: 'star' }],
     links: [
-      { label: 'Benefícios', href: '#/colaborador/beneficios', icon: 'gift' },
-      { label: 'Meu voucher', href: '#/colaborador/voucher', icon: 'qr' },
-      { label: 'Meu perfil', href: '#/colaborador/perfil', icon: 'person' },
+      { label: 'Benefícios', href: appHref('/painel/colaborador/beneficios'), icon: 'gift' },
+      { label: 'Meu voucher', href: appHref('/painel/colaborador/voucher'), icon: 'qr' },
+      { label: 'Meu perfil', href: appHref('/painel/colaborador/perfil'), icon: 'person' },
     ],
   },
   admin: {
@@ -108,10 +109,10 @@ const profiles: Record<DemoRole, Profile> = {
     panel: 'Painel administrativo', panelCopy: 'Usuários, empresas e banners',
     chips: [{ label: 'Acesso total', icon: 'crown', gold: true }, { label: 'Admin editor', icon: 'star' }],
     links: [
-      { label: 'Usuários e acessos', href: '#/admin/usuarios', icon: 'users' },
-      { label: 'Empresas e lojas', href: '#/admin/empresas', icon: 'store' },
-      { label: 'Banners e home', href: '#/admin/banners', icon: 'images' },
-      { label: 'Campanhas', href: '#/admin/campanhas', icon: 'megaphone' },
+      { label: 'Usuários e acessos', href: appHref('/painel/admin/usuarios'), icon: 'users' },
+      { label: 'Empresas e lojas', href: appHref('/painel/admin/empresas'), icon: 'store' },
+      { label: 'Banners e home', href: appHref('/painel/admin/banners'), icon: 'images' },
+      { label: 'Campanhas', href: appHref('/painel/admin/campanhas'), icon: 'megaphone' },
     ],
   },
 };
@@ -179,7 +180,7 @@ export default function HeaderUserMenu() {
           <Button variant="bare" type="button" className="ghp-switch" role="menuitem" data-action="role-menu" onClick={close}><Icon name="users" />Trocar perfil</Button>
         </div>
 
-        <a className="ghp-panel-link" role="menuitem" href={`#/${role}`} onClick={close}>
+        <a className="ghp-panel-link" role="menuitem" href={appHref(panelPath(role as DemoRole))} onClick={close}>
           <span className="ghp-panel-icon"><Icon name={profile.icon} /></span>
           <span><strong>{profile.panel}</strong><small>{profile.panelCopy}</small></span>
           <Icon name="external" />
@@ -193,7 +194,7 @@ export default function HeaderUserMenu() {
           {profile.links.map((item) => <Row key={item.href} {...item} onClick={close} />)}
         </div>
 
-        <a className="ghp-logout" role="menuitem" href="#/" onClick={() => { setDemoRole(null); close(); }}><Icon name="logout" />Sair</a>
+        <a className="ghp-logout" role="menuitem" href={appHref('/')} onClick={() => { setDemoRole(null); close(); }}><Icon name="logout" />Sair</a>
       </> : <>
         <div className="ghp-identity">
           <span className="ghp-avatar ghp-avatar-guest" aria-hidden="true"><UserIcon /></span>
@@ -203,8 +204,8 @@ export default function HeaderUserMenu() {
           </span>
         </div>
         <p className="ghp-guest-copy">Entre para ver seus orçamentos, favoritos e benefícios do seu perfil.</p>
-        <a className="ghp-btn ghp-btn-primary ghp-btn-block" role="menuitem" href="#/entrar" onClick={close}><Icon name="login" />Entrar</a>
-        <a className="ghp-btn ghp-btn-ghost ghp-btn-block" role="menuitem" href="#/cadastro" onClick={close}>Criar conta</a>
+        <a className="ghp-btn ghp-btn-primary ghp-btn-block" role="menuitem" href={appHref('/entrar')} onClick={close}><Icon name="login" />Entrar</a>
+        <a className="ghp-btn ghp-btn-ghost ghp-btn-block" role="menuitem" href={appHref('/cadastro')} onClick={close}>Criar conta</a>
       </>}
     </div>}
   </div>;

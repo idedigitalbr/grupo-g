@@ -11,20 +11,21 @@ import { assetUrl } from '../pages/useDemoData';
 import ProfileForm from './ProfileForm';
 import RolePanel, { type ScreenProps } from './RolePanel';
 import { EmptyState, Icon, Kpi, PageHeading, Panel, Pill, QuickLink, StatusChip, Table, Validity } from './ui';
+import { appHref } from '@/lib/routes';
 
 /* ---------------- Parceiro ---------------- */
 
 function PartnerHome({ engine }: ScreenProps) {
   return (
     <>
-      <PageHeading title="Bem-vindo ao Clube de Parceiros G+" subtitle="Gerencie suas vantagens e valide os códigos apresentados pelos participantes." action={<Button asChild><a href="#/parceiro/resgates">Validar cupom <Icon engine={engine} name="scan-line" /></a></Button>} />
+      <PageHeading title="Bem-vindo ao Clube de Parceiros G+" subtitle="Gerencie suas vantagens e valide os códigos apresentados pelos participantes." action={<Button asChild><a href={appHref('/painel/parceiro/resgates')}>Validar cupom <Icon engine={engine} name="scan-line" /></a></Button>} />
       <div className="grid md:grid-cols-3 gap-4">
         <Kpi engine={engine} label="Vantagens ativas" value={String(engine.state.benefits.length)} delta="Disponíveis na rede" icon="gift" />
         <Kpi engine={engine} label="Resgates demonstrativos" value="56" delta="No período" icon="ticket" tone="green" />
         <Kpi engine={engine} label="Validações pendentes" value="02" delta="Acompanhar códigos" icon="qr-code" tone="yellow" />
       </div>
       <div className="grid xl:grid-cols-[1fr_.8fr] gap-5 mt-5">
-        <Panel title="Suas vantagens" sub="Benefícios vinculados ao seu estabelecimento" action={<Button asChild variant="outline"><a href="#/parceiro/beneficios">Gerenciar vantagens</a></Button>}>
+        <Panel title="Suas vantagens" sub="Benefícios vinculados ao seu estabelecimento" action={<Button asChild variant="outline"><a href={appHref('/painel/parceiro/beneficios')}>Gerenciar vantagens</a></Button>}>
           <div className="activity-list">
             {engine.state.benefits.slice(0, 3).map((item) => (
               <div className="activity-row" key={item.id}><img className="mini-avatar" src={assetUrl(item.img)} alt="" /><div><strong>{item.name}</strong><small>{item.category}</small><Validity engine={engine} value={item.validity} /></div><Pill text="Ativo" kind="success" /></div>
@@ -32,7 +33,7 @@ function PartnerHome({ engine }: ScreenProps) {
           </div>
         </Panel>
         <Panel title="Validar no balcão" sub="O atendente pode consultar o código sem entrar no painel">
-          <div className="validation-callout"><span><Icon engine={engine} name="scan-line" className="w-8 h-8" /></span><h3>Validação simples e segura</h3><p>Consulte o código temporário, confira validade e limite de uso e registre o resgate.</p><Button asChild className="w-full"><a href="#/parceiro/resgates">Abrir validador</a></Button></div>
+          <div className="validation-callout"><span><Icon engine={engine} name="scan-line" className="w-8 h-8" /></span><h3>Validação simples e segura</h3><p>Consulte o código temporário, confira validade e limite de uso e registre o resgate.</p><Button asChild className="w-full"><a href={appHref('/painel/parceiro/resgates')}>Abrir validador</a></Button></div>
         </Panel>
       </div>
     </>
@@ -115,14 +116,14 @@ function PartnerProfile({ engine }: ScreenProps) {
 function EmployeeHome({ engine }: ScreenProps) {
   return (
     <>
-      <PageHeading title="Seus benefícios estão aqui" subtitle="Consulte vantagens de educação, saúde, gastronomia e serviços parceiros." action={<Button asChild><a href="#/colaborador/beneficios">Explorar benefícios <Icon engine={engine} name="arrow-up-right" /></a></Button>} />
+      <PageHeading title="Seus benefícios estão aqui" subtitle="Consulte vantagens de educação, saúde, gastronomia e serviços parceiros." action={<Button asChild><a href={appHref('/painel/colaborador/beneficios')}>Explorar benefícios <Icon engine={engine} name="arrow-up-right" /></a></Button>} />
       <div className="grid md:grid-cols-3 gap-4">
         <Kpi engine={engine} label="Benefícios disponíveis" value={String(engine.state.employeeBenefits.length)} delta="Conforme vínculo empresarial" icon="gift" />
         <Kpi engine={engine} label="Vouchers utilizados" value={String(engine.state.redemptions.filter((item) => item.audience === 'Colaborador').length)} delta="Histórico demonstrativo" icon="ticket" tone="green" />
         <Kpi engine={engine} label="Vínculo" value="A confirmar" delta="Elegibilidade depende da empresa" icon="building-2" tone="yellow" />
       </div>
       <div className="grid xl:grid-cols-[1fr_.8fr] gap-5 mt-5">
-        <Panel title="Vantagens para colaboradores" sub="Educação, saúde, gastronomia e serviços" action={<Button asChild variant="outline"><a href="#/colaborador/beneficios">Ver todas</a></Button>}>
+        <Panel title="Vantagens para colaboradores" sub="Educação, saúde, gastronomia e serviços" action={<Button asChild variant="outline"><a href={appHref('/painel/colaborador/beneficios')}>Ver todas</a></Button>}>
           <div className="activity-list">
             {engine.state.employeeBenefits.slice(0, 3).map((item) => (
               <div className="activity-row" key={item.id}><span className="activity-icon"><Icon engine={engine} name="gift" /></span><div><strong>{item.name}</strong><small>{item.partner} · {item.category}</small></div><Pill text="Disponível" kind="success" /></div>
@@ -131,7 +132,7 @@ function EmployeeHome({ engine }: ScreenProps) {
         </Panel>
         <Panel title="Elegibilidade">
           <div className="detail-side-note">O acesso do colaborador depende de vínculo com uma empresa participante, regras de elegibilidade e limites definidos no Motor de Regras. O protótipo não verifica vínculo real.</div>
-          <div className="quick-links mt-3"><QuickLink engine={engine} href="/colaborador/voucher" icon="qr-code" label="Meus vouchers" /><QuickLink engine={engine} href="/colaborador/perfil" icon="user-round" label="Meu cadastro" /></div>
+          <div className="quick-links mt-3"><QuickLink engine={engine} href="/painel/colaborador/voucher" icon="qr-code" label="Meus vouchers" /><QuickLink engine={engine} href="/painel/colaborador/perfil" icon="user-round" label="Meu cadastro" /></div>
         </Panel>
       </div>
     </>
@@ -169,7 +170,7 @@ function Voucher({ engine }: ScreenProps) {
     return (
       <>
         <PageHeading title="Meu voucher" subtitle="Ative uma vantagem para gerar um código temporário." />
-        <EmptyState engine={engine} title="Nenhum voucher ativo" copy="Escolha um benefício disponível." action={<Button asChild><a href="#/colaborador/beneficios">Ver benefícios</a></Button>} />
+        <EmptyState engine={engine} title="Nenhum voucher ativo" copy="Escolha um benefício disponível." action={<Button asChild><a href={appHref('/painel/colaborador/beneficios')}>Ver benefícios</a></Button>} />
       </>
     );
   }

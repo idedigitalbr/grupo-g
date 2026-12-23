@@ -577,7 +577,7 @@
 }
 
 /* Card inteiro clicavel: o corpo do card tambem leva ao link principal */
-article:has(a[href^="#/"]),
-.card:has(a[href^="#/"]) {
+article:has(a[href^="/"]),
+.card:has(a[href^="/"]) {
   cursor: pointer;
 }

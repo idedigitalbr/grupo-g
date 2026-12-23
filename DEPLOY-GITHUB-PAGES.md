@@ -10,4 +10,6 @@ Antes de habilitar a publicação pública:
 4. No repositório, selecionar **Settings → Pages → Build and deployment → Source → GitHub Actions**.
 5. Publicar uma versão aprovada na branch `main`.
 
+Os endereços não usam `#` (ex.: `/grupo-g/painel/lojista`). O build gera `404.html` como cópia do `index.html`, para o Pages abrir o app em qualquer endereço do site.
+
 URL esperada: `https://idedigitalbr.github.io/grupo-g/`.

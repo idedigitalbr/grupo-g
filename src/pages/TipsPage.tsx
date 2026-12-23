@@ -4,6 +4,7 @@ import { LoadMoreButton, useLoadMore } from './LoadMore';
 import PublicLayout from './PublicLayout';
 import PromoGrid from '../components/PromoGrid';
 import { TipView } from '../components/detail/DetailViews';
+import { appHref } from '@/lib/routes';
 
 export const tips = [
   { id: 'acabamentos', title: 'Como escolher o acabamento ideal para sua cozinha', photo: '07', text: 'Compare resistência, limpeza e manutenção. Leve amostras ao ambiente, observe a luz natural e consulte um profissional para especificar o material adequado.' },
@@ -39,14 +40,14 @@ export default function TipsPage() {
       <div className="pg-heading"><h1 className="display-title">Inspiração e conhecimento.</h1><p className="section-copy">Conteúdo editorial para apoiar suas decisões.</p></div>
       <h2 className="sr-only">Artigos de inspiração e conhecimento</h2>
       <PromoGrid placement="dicas" className="grid-cards-3">{pager.shown.map((item) => <article className="photo-card" key={item.id}>
-        <a href={`#/dicas/${item.id}`} className="pg-product-photo"><img loading="lazy" src={photoUrl(item.photo)} alt="Referência visual de arquitetura" /></a>
-        <div className="photo-card-body"><h3>{item.title}</h3><p className="section-copy">{item.text.slice(0, 92)}…</p><a className="text-link" href={`#/dicas/${item.id}`}>Ler artigo ↗</a></div>
+        <a href={appHref(`/dicas/${item.id}`)} className="pg-product-photo"><img loading="lazy" src={photoUrl(item.photo)} alt="Referência visual de arquitetura" /></a>
+        <div className="photo-card-body"><h3>{item.title}</h3><p className="section-copy">{item.text.slice(0, 92)}…</p><a className="text-link" href={appHref(`/dicas/${item.id}`)}>Ler artigo ↗</a></div>
       </article>)}</PromoGrid>
       {pager.hasMore && <LoadMoreButton onClick={pager.more} />}
     </> : tip ? <>
-      <a className="text-link" href="#/dicas">← Todas as dicas</a>
+      <a className="text-link" href={appHref('/dicas')}>← Todas as dicas</a>
       <TipView level={1} id={tip.id} title={tip.title} text={tip.text} image={photoUrl(tip.photo)} related={tips.filter((item) => item.id !== tip.id).slice(0, 3).map((item) => ({ id: item.id, title: item.title, image: photoUrl(item.photo) }))} />
-      <div className="mt-6"><Button asChild><a href="#/profissionais">Encontrar profissionais</a></Button></div>
-    </> : <div className="pg-heading"><h1 className="display-title">Artigo não encontrado</h1><a className="text-link" href="#/dicas">Voltar às dicas</a></div>}
+      <div className="mt-6"><Button asChild><a href={appHref('/profissionais')}>Encontrar profissionais</a></Button></div>
+    </> : <div className="pg-heading"><h1 className="display-title">Artigo não encontrado</h1><a className="text-link" href={appHref('/dicas')}>Voltar às dicas</a></div>}
   </div></main></PublicLayout>;
 }

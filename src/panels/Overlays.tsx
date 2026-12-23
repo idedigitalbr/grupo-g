@@ -6,6 +6,7 @@ import type { Engine, Role } from './engine';
 import { modalConfig, type ModalConfig } from './modals';
 import ProfileForm from './ProfileForm';
 import { Icon } from './ui';
+import { appHref, panelPath } from '@/lib/routes';
 
 export type Overlay = { name: string; id: string };
 
@@ -41,7 +42,7 @@ export default function Overlays({ engine, overlay, go, onClose }: { engine: Eng
         <div className="modal-top"><div><DialogTitle className="display text-2xl text-gplus-plum mt-2">Escolha um perfil</DialogTitle><p className="text-xs text-gray-500 mt-2">Cada acesso apresenta uma jornada e um conjunto de permissões diferente.</p></div></div>
         <div className="role-grid">
           {(Object.keys(ROLE_ICONS) as Role[]).map((role) => (
-            <a key={role} href={`#/${role}`} className="role-option" onClick={onClose}>
+            <a key={role} href={appHref(panelPath(role))} className="role-option" onClick={onClose}>
               <span className="role-icon"><Icon engine={engine} name={ROLE_ICONS[role]} /></span>
               <div><strong>{engine.roleInfo[role].label}</strong><small>{engine.roleInfo[role].sub}</small></div>
               <Icon engine={engine} name="arrow-up-right" />

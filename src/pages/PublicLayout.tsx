@@ -8,6 +8,7 @@ import { useDemoData } from './useDemoData';
 import { useHeaderAutoHide } from './useHeaderAutoHide';
 import './public-chrome.css';
 import { Input } from '@/components/ui/input';
+import { appHref } from '@/lib/routes';
 
 const logoUrl = `${import.meta.env.BASE_URL}assets/img/gplus-logo-gold.webp`;
 
@@ -55,7 +56,7 @@ export default function PublicLayout({ children, hideFooter = false, overlay = f
   return <>
     <header className={`public-header gph-header${overlay ? ' gph-header-overlay' : ''}`}>
       <div className="gph-inner">
-        <a href="#/" className="gph-brand" aria-label="Grupo G+ — Início">
+        <a href={appHref('/')} className="gph-brand" aria-label="Grupo G+ — Início">
           <span className="gph-brand-badge"><img src={logoUrl} alt="G+" /></span>
           <span className="gph-brand-text" aria-hidden="true">
             <small>Plataforma</small>
@@ -65,7 +66,7 @@ export default function PublicLayout({ children, hideFooter = false, overlay = f
 
         <nav className="gph-nav" aria-label="Navegação principal">
           {navItems.map((item) => <a
-            href={`#${item.path}`}
+            href={appHref(item.path)}
             key={item.path}
             className={isActive(item.path) ? 'is-active' : undefined}
             aria-current={pathname === item.path ? 'page' : undefined}
@@ -113,7 +114,7 @@ export default function PublicLayout({ children, hideFooter = false, overlay = f
 
       <nav id="react-public-menu" className={`gph-mobile${menuOpen ? ' open' : ''}`} aria-label="Menu móvel">
         {mobileItems.map(([label, path]) => <a
-          href={`#${path}`}
+          href={appHref(path)}
           key={path}
           className={isActive(path) ? 'is-active' : undefined}
           onClick={() => setMenuOpen(false)}
@@ -128,7 +129,7 @@ export default function PublicLayout({ children, hideFooter = false, overlay = f
     {children}
     {!hideFooter && <footer className="public-footer gpf-footer">
       <div className="gpf-main">
-        <a href="#/" className="gpf-brand" aria-label="Grupo G+ — voltar ao início">
+        <a href={appHref('/')} className="gpf-brand" aria-label="Grupo G+ — voltar ao início">
           <img src={logoUrl} alt="G+" />
         </a>
         <div className="gpf-socials" aria-label="Redes sociais do Grupo G+ (links ilustrativos)">
@@ -153,9 +154,9 @@ export default function PublicLayout({ children, hideFooter = false, overlay = f
         <div className="gpf-bottom-inner">
           <span>Copyright © 2026 Grupo G+ – Todos os direitos reservados</span>
           <span className="gpf-legal">
-            <a href="#/termos">Termos de Uso</a>
+            <a href={appHref('/termos')}>Termos de Uso</a>
             <span aria-hidden="true">•</span>
-            <a href="#/privacidade">Privacidade (LGPD)</a>
+            <a href={appHref('/privacidade')}>Privacidade (LGPD)</a>
           </span>
           <span>Plataforma oficial <strong>G+</strong></span>
         </div>

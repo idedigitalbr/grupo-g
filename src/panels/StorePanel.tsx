@@ -8,6 +8,7 @@ import ProfileForm from './ProfileForm';
 import RolePanel, { type ScreenProps } from './RolePanel';
 import { ChartPanel } from './shared';
 import { Icon, Kpi, PageHeading, Panel, Pill, QuickLink, StatusChip, Table, Validity } from './ui';
+import { appHref } from '@/lib/routes';
 
 const activeStore = (engine: Engine): StoreRecord => engine.stores.find((store) => store.id === engine.state.activeStoreId) ?? engine.stores[0];
 
@@ -20,8 +21,8 @@ function Home({ engine }: ScreenProps) {
   const own = engine.state.leads.filter((lead) => lead.store === store.id);
   return (
     <>
-      <PageHeading title={`Olá, ${store.name}. Sua vitrine está em movimento.`} subtitle="Acompanhe contatos, campanhas, pontuação e desempenho da sua loja." action={<Button asChild><a href="#/lojista/vitrine">Atualizar vitrine <Icon engine={engine} name="arrow-up-right" /></a></Button>} />
-      <div className="store-context-strip"><div><span>LOJA ATIVA</span><strong>{store.name}</strong><small>{store.segment} · Representante: {store.rep}</small></div><a href="#/lojista/lojas">Trocar loja <Icon engine={engine} name="chevrons-up-down" /></a></div>
+      <PageHeading title={`Olá, ${store.name}. Sua vitrine está em movimento.`} subtitle="Acompanhe contatos, campanhas, pontuação e desempenho da sua loja." action={<Button asChild><a href={appHref('/painel/lojista/vitrine')}>Atualizar vitrine <Icon engine={engine} name="arrow-up-right" /></a></Button>} />
+      <div className="store-context-strip"><div><span>LOJA ATIVA</span><strong>{store.name}</strong><small>{store.segment} · Representante: {store.rep}</small></div><a href={appHref('/painel/lojista/lojas')}>Trocar loja <Icon engine={engine} name="chevrons-up-down" /></a></div>
       <div className="grid md:grid-cols-4 gap-4">
         <Kpi engine={engine} label="Visualizações" value="1.284" delta="+12% no período" icon="eye" />
         <Kpi engine={engine} label="Contatos recebidos" value={String(own.length)} delta="Leads demonstrativos" icon="users" tone="green" />
@@ -30,7 +31,7 @@ function Home({ engine }: ScreenProps) {
       </div>
       <div className="grid xl:grid-cols-[1.15fr_.85fr] gap-5 mt-5">
         <div className="space-y-5">
-          <Panel title="Leads recentes" sub="Contatos e oportunidades vinculados à loja" action={<Button asChild variant="outline"><a href="#/lojista/leads">Abrir CRM</a></Button>}>
+          <Panel title="Leads recentes" sub="Contatos e oportunidades vinculados à loja" action={<Button asChild variant="outline"><a href={appHref('/painel/lojista/leads')}>Abrir CRM</a></Button>}>
             <div className="activity-list">
               {(own.length ? own : engine.state.leads).slice(0, 3).map((lead) => (
                 <div className="activity-row" key={lead.id}><span className="activity-icon"><Icon engine={engine} name="user-round" /></span><div><strong>{lead.name}</strong><small>{lead.detail} · {lead.value}</small></div><StatusChip status={lead.stage} /></div>
@@ -42,13 +43,13 @@ function Home({ engine }: ScreenProps) {
         <div className="space-y-5">
           <Panel title="Ações da loja">
             <div className="quick-links">
-              <QuickLink engine={engine} href="/lojista/catalogo" icon="package" label="Gerenciar catálogo" />
-              <QuickLink engine={engine} href="/lojista/campanhas" icon="megaphone" label="Criar campanha" />
-              <QuickLink engine={engine} href="/lojista/cupons" icon="ticket" label="Gerenciar cupons" />
-              <QuickLink engine={engine} href="/lojista/pontuacao" icon="award" label="Lançar pontuação" />
+              <QuickLink engine={engine} href="/painel/lojista/catalogo" icon="package" label="Gerenciar catálogo" />
+              <QuickLink engine={engine} href="/painel/lojista/campanhas" icon="megaphone" label="Criar campanha" />
+              <QuickLink engine={engine} href="/painel/lojista/cupons" icon="ticket" label="Gerenciar cupons" />
+              <QuickLink engine={engine} href="/painel/lojista/pontuacao" icon="award" label="Lançar pontuação" />
             </div>
           </Panel>
-          <div className="store-tip"><strong>Relacionamento também é resultado.</strong><p>Registre as pontuações em dia para manter o histórico e a experiência dos profissionais atualizados.</p><a href="#/lojista/pontuacao">Registrar agora <Icon engine={engine} name="arrow-up-right" /></a></div>
+          <div className="store-tip"><strong>Relacionamento também é resultado.</strong><p>Registre as pontuações em dia para manter o histórico e a experiência dos profissionais atualizados.</p><a href={appHref('/painel/lojista/pontuacao')}>Registrar agora <Icon engine={engine} name="arrow-up-right" /></a></div>
         </div>
       </div>
     </>
@@ -169,7 +170,7 @@ function Campaigns({ engine }: ScreenProps) {
         <Kpi engine={engine} label="Canais conectados" value="03" delta="Portal, Instagram e WhatsApp" icon="share-2" tone="yellow" />
       </div>
       <div className="panel mt-5"><Table paged headers={['Campanha', 'Público', 'Período', 'Canais', 'Status']} rows={items.map((item) => [item.name, item.audience, item.period, (item.channels ?? []).join(' · '), <StatusChip status={item.status} />])} /></div>
-      <div className="omni-strip mt-5"><div><strong>Uma campanha, uma mensagem.</strong><p>O cadastro central organiza a versão para portal, Instagram, WhatsApp e e-mail. Publicação real depende de integração e revisão.</p></div><a href="#/admin/crm">Ver central omnichannel <Icon engine={engine} name="arrow-up-right" /></a></div>
+      <div className="omni-strip mt-5"><div><strong>Uma campanha, uma mensagem.</strong><p>O cadastro central organiza a versão para portal, Instagram, WhatsApp e e-mail. Publicação real depende de integração e revisão.</p></div><a href={appHref('/painel/admin/crm')}>Ver central omnichannel <Icon engine={engine} name="arrow-up-right" /></a></div>
     </>
   );
 }

@@ -10,6 +10,7 @@ import { buildServiceContent } from '../../content/serviceContent';
 import { buildProductContent } from '../../content/productContent';
 import { buildTipArticle } from '../../content/tipContent';
 import './detail-views.css';
+import { appHref } from '@/lib/routes';
 
 const scrollToId = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 const Title = ({ level, className, children }: { level: 1 | 2; className?: string; children: ReactNode }) => {
@@ -283,7 +284,7 @@ export function TipView({ id, title, text, image, level = 2, related = [], onAct
       {related.length > 0 && (
         <section className="gdv-t-related">
           <H>Leia também</H>
-          <div>{related.map((tip) => <a key={tip.id} href={`#/dicas/${tip.id}`} onClick={onAction}><img src={tip.image} alt="" loading="lazy" /><strong>{tip.title}</strong></a>)}</div>
+          <div>{related.map((tip) => <a key={tip.id} href={appHref(`/dicas/${tip.id}`)} onClick={onAction}><img src={tip.image} alt="" loading="lazy" /><strong>{tip.title}</strong></a>)}</div>
         </section>
       )}
     </article>

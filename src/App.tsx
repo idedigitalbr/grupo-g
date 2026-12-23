@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import AboutPage from './pages/AboutPage';
 import PublicInfoPage from './pages/PublicInfoPage';
 import HelpPage from './pages/HelpPage';
@@ -24,26 +24,86 @@ import { useTheme } from './lib/theme';
 import NotFoundPage from './pages/NotFoundPage';
 import PublicActions from './panels/PublicActions';
 import './pages/theme.css';
+import { BASE, PANEL_ROLES, panelPath, routeFromLegacyHash, stripBase, type PanelRole } from '@/lib/routes';
+import { panelRouteFor, useSession } from './api';
+import { rememberRoleFromPath, useDemoRole } from './pages/demoSession';
+
+/** Rota do app (sem o prefixo do site) para onde um link aponta; null se o link vai para fora do app. */
+function routeOfLink(link: HTMLAnchorElement): string | null {
+  const raw = link.getAttribute('href');
+  if (!raw || !raw.startsWith('/') || raw.startsWith('//')) return null;
+  const url = new URL(raw, window.location.origin);
+  const route = stripBase(url.pathname);
+  return route === null ? null : `${route}${url.search}${url.hash}`;
+}
+
+/** /painel sozinho leva ao painel de quem está logado (ou do perfil de demonstração), senão à tela de entrar. */
+function PanelIndex() {
+  const status = useSession((state) => state.status);
+  const user = useSession((state) => state.user);
+  const init = useSession((state) => state.init);
+  const demoRole = useDemoRole();
+  useEffect(() => { void init(); }, [init]);
+  if (status === 'checking') return null;
+  return <Navigate to={user ? panelRouteFor(user.role) : demoRole ? panelPath(demoRole) : '/entrar'} replace />;
+}
+
+/** Endereços antigos dos painéis (/lojista/leads) levam ao novo (/painel/lojista/leads). */
+function LegacyPanelRedirect({ role }: { role: PanelRole }) {
+  const rest = useParams()['*'] ?? '';
+  const { search } = useLocation();
+  return <Navigate to={`${panelPath(role, rest)}${search}`} replace />;
+}
 
 function AppRoutes() {
   const location = useLocation();
+  const navigate = useNavigate();
   useTheme(location.pathname, true);
 
+  useEffect(() => { rememberRoleFromPath(location.pathname); }, [location.pathname]);
+
+  /* Links antigos com # (/#/lojista, #/lojas?q=x) continuam funcionando: viram o endereço novo. */
   useEffect(() => {
+    const fromHash = () => {
+      const route = routeFromLegacyHash(window.location.hash);
+      if (route) navigate(route, { replace: true });
+    };
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+    return () => window.removeEventListener('hashchange', fromHash);
+  }, [navigate]);
+
+  useEffect(() => {
+    const plain = (event: MouseEvent) => event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+
+    /* Links do site navegam dentro do app, sem recarregar a página. */
+    const followLink = (event: MouseEvent) => {
+      if (plain(event)) return;
+      const link = (event.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[href]');
+      if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download')) return;
+      const route = routeOfLink(link);
+      if (route === null) return;
+      event.preventDefault();
+      navigate(route);
+    };
+
+    /* Clicar num card abre o primeiro link dele. */
     const openCard = (event: MouseEvent) => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (plain(event)) return;
       const target = event.target as HTMLElement | null;
       if (!target || target.closest('a, button, input, select, textarea, label, summary, [role="button"], [contenteditable="true"]')) return;
       const card = target.closest<HTMLElement>('article, .card');
-      if (!card) return;
-      const link = card.querySelector<HTMLAnchorElement>('a[href^="#/"]');
-      const href = link?.getAttribute('href');
-      if (!href) return;
-      window.location.hash = href.slice(1);
+      const link = card?.querySelector<HTMLAnchorElement>('a[href^="/"]');
+      const route = link ? routeOfLink(link) : null;
+      if (route !== null) navigate(route);
     };
+    document.addEventListener('click', followLink);
     document.addEventListener('click', openCard);
-    return () => document.removeEventListener('click', openCard);
-  }, []);
+    return () => {
+      document.removeEventListener('click', followLink);
+      document.removeEventListener('click', openCard);
+    };
+  }, [navigate]);
 
   return (
     <>
@@ -84,12 +144,14 @@ function AppRoutes() {
         <Route path="/orcamento" element={<ClientPanel ready />} />
         <Route path="/validar-cupom" element={<ValidateCouponPage ready />} />
         <Route path="/evolucao/*" element={<EvolutionPanel ready />} />
-        <Route path="/cliente/*" element={<PanelGate role="CLIENTE"><ClientPanel ready /></PanelGate>} />
-        <Route path="/profissional/*" element={<PanelGate role="ARQUITETO"><ArchitectPanel ready /></PanelGate>} />
-        <Route path="/lojista/*" element={<PanelGate role="LOJISTA"><StorePanel ready /></PanelGate>} />
-        <Route path="/parceiro/*" element={<PanelGate role="PARCEIRO"><PartnerPanel ready /></PanelGate>} />
-        <Route path="/colaborador/*" element={<PanelGate role="COLABORADOR"><EmployeePanel ready /></PanelGate>} />
-        <Route path="/admin/*" element={<PanelGate role="ADMIN"><AdminPanel ready /></PanelGate>} />
+        <Route path="/painel/cliente/*" element={<PanelGate role="CLIENTE"><ClientPanel ready /></PanelGate>} />
+        <Route path="/painel/profissional/*" element={<PanelGate role="ARQUITETO"><ArchitectPanel ready /></PanelGate>} />
+        <Route path="/painel/lojista/*" element={<PanelGate role="LOJISTA"><StorePanel ready /></PanelGate>} />
+        <Route path="/painel/parceiro/*" element={<PanelGate role="PARCEIRO"><PartnerPanel ready /></PanelGate>} />
+        <Route path="/painel/colaborador/*" element={<PanelGate role="COLABORADOR"><EmployeePanel ready /></PanelGate>} />
+        <Route path="/painel/admin/*" element={<PanelGate role="ADMIN"><AdminPanel ready /></PanelGate>} />
+        <Route path="/painel" element={<PanelIndex />} />
+        {PANEL_ROLES.map((role) => <Route key={role} path={`/${role}/*`} element={<LegacyPanelRedirect role={role} />} />)}
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </>
@@ -98,8 +160,8 @@ function AppRoutes() {
 
 export default function App() {
   return (
-    <HashRouter>
+    <BrowserRouter basename={BASE || undefined}>
       <AppRoutes />
-    </HashRouter>
+    </BrowserRouter>
   );
 }

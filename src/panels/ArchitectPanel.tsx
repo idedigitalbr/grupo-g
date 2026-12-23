@@ -12,13 +12,14 @@ import ProfileForm from './ProfileForm';
 import RolePanel, { type ScreenProps } from './RolePanel';
 import { ChartPanel, Crm, Progress } from './shared';
 import { EmptyState, Icon, Kpi, PageHeading, Panel, Pill, QuickLink, StatusChip, Table } from './ui';
+import { appHref } from '@/lib/routes';
 
 const ME = 'Marina Cavalcante';
 
 function Home({ engine }: ScreenProps) {
   return (
     <>
-      <PageHeading title="Olá, Marina. Vamos movimentar sua rede?" subtitle="Acompanhe oportunidades, reputação, pontos e relacionamento G+." action={<Button asChild><a href="#/profissional/oportunidades">Ver oportunidades <Icon engine={engine} name="arrow-up-right" /></a></Button>} />
+      <PageHeading title="Olá, Marina. Vamos movimentar sua rede?" subtitle="Acompanhe oportunidades, reputação, pontos e relacionamento G+." action={<Button asChild><a href={appHref('/painel/profissional/oportunidades')}>Ver oportunidades <Icon engine={engine} name="arrow-up-right" /></a></Button>} />
       <div className="grid md:grid-cols-4 gap-4">
         <Kpi engine={engine} label="Novas oportunidades" value="08" delta="3 recebidas hoje" icon="inbox" />
         <Kpi engine={engine} label="Em negociação" value="05" delta="Projetos em andamento" icon="messages-square" tone="green" />
@@ -27,7 +28,7 @@ function Home({ engine }: ScreenProps) {
       </div>
       <div className="grid xl:grid-cols-[1.15fr_.85fr] gap-5 mt-5">
         <div className="space-y-5">
-          <Panel title="Oportunidades recentes" sub="Pedidos que podem combinar com seu perfil" action={<Button asChild variant="outline"><a href="#/profissional/oportunidades">Ver todas</a></Button>}>
+          <Panel title="Oportunidades recentes" sub="Pedidos que podem combinar com seu perfil" action={<Button asChild variant="outline"><a href={appHref('/painel/profissional/oportunidades')}>Ver todas</a></Button>}>
             <div className="opportunity-list">
               {engine.state.opportunities.slice(0, 3).map((item) => (
                 <div className="opportunity-row" key={item.id}>
@@ -44,14 +45,14 @@ function Home({ engine }: ScreenProps) {
           <div className="star-summary">
             <div className="flex justify-between items-start"><div><h3>3 estrelas</h3><p>Nível de demonstração; regras oficiais pendentes.</p></div><div className="star-big">★★★</div></div>
             <div className="mt-5"><div className="flex justify-between text-xs mb-2"><span>Missões do próximo nível</span><strong>4 de 6 lojas</strong></div><Progress value={4} max={6} color="yellow" /></div>
-            <a href="#/profissional/jogo">Acompanhar missões <Icon engine={engine} name="arrow-up-right" /></a>
+            <a href={appHref('/painel/profissional/jogo')}>Acompanhar missões <Icon engine={engine} name="arrow-up-right" /></a>
           </div>
           <Panel title="Acesso rápido">
             <div className="quick-links">
-              <QuickLink engine={engine} href="/profissional/pontuacao" icon="receipt" label="Extrato de pontos" />
-              <QuickLink engine={engine} href="/profissional/beneficios" icon="gift" label="Clube de Parceiros" />
-              <QuickLink engine={engine} href="/profissional/eventos" icon="calendar-days" label="Agenda de eventos" />
-              <QuickLink engine={engine} href="/profissional/selo" icon="badge-check" label="Meu selo digital" />
+              <QuickLink engine={engine} href="/painel/profissional/pontuacao" icon="receipt" label="Extrato de pontos" />
+              <QuickLink engine={engine} href="/painel/profissional/beneficios" icon="gift" label="Clube de Parceiros" />
+              <QuickLink engine={engine} href="/painel/profissional/eventos" icon="calendar-days" label="Agenda de eventos" />
+              <QuickLink engine={engine} href="/painel/profissional/selo" icon="badge-check" label="Meu selo digital" />
             </div>
           </Panel>
         </div>
@@ -80,7 +81,7 @@ function Opportunities({ engine }: ScreenProps) {
                   <Button type="button" data-action="accept-opportunity" data-id={item.id}>Aceitar</Button>
                   <Button type="button" variant="outline" data-action="decline-opportunity" data-id={item.id}>Recusar</Button>
                 </>
-              ) : <Button asChild variant="outline"><a href="#/profissional/propostas">Acompanhar <Icon engine={engine} name="arrow-up-right" /></a></Button>}
+              ) : <Button asChild variant="outline"><a href={appHref('/painel/profissional/propostas')}>Acompanhar <Icon engine={engine} name="arrow-up-right" /></a></Button>}
             </div>
           </article>
         ))}
@@ -132,7 +133,7 @@ function Portfolio({ engine }: ScreenProps) {
         <div className="portfolio-score">
           <strong>82%</strong><span>perfil completo</span>
           <Progress value={82} max={100} color="yellow" />
-          <a className="text-link" href="#/profissional/perfil">Completar perfil</a>
+          <a className="text-link" href={appHref('/painel/profissional/perfil')}>Completar perfil</a>
         </div>
       </section>
       <div className="portfolio-toolbar">
@@ -205,7 +206,7 @@ function Game({ engine }: ScreenProps) {
       <div className="game-hero"><div><h2>Reconhecimento que se constrói ao longo do ano.</h2><p>Consulte missões, evolução e vantagens vinculadas à sua participação.</p></div><div className="game-stars">★★★<small>3 estrelas · demonstração</small></div></div>
       <div className="grid xl:grid-cols-3 gap-4 mt-5">
         {tracks.map(([icon, title, value, text, note, path, link]) => (
-          <article className="track-card card-glow" key={title}><span><Icon engine={engine} name={icon} /></span><h3>{title}</h3><strong>{value}</strong><p>{text}</p><div className="track-note">{note}</div><a href={`#/profissional/${path}`}>{link} <Icon engine={engine} name="arrow-up-right" /></a></article>
+          <article className="track-card card-glow" key={title}><span><Icon engine={engine} name={icon} /></span><h3>{title}</h3><strong>{value}</strong><p>{text}</p><div className="track-note">{note}</div><a href={appHref(`/painel/profissional/${path}`)}>{link} <Icon engine={engine} name="arrow-up-right" /></a></article>
         ))}
       </div>
       <div className="panel mt-5">
@@ -275,7 +276,7 @@ function Coupon({ engine }: ScreenProps) {
     return (
       <>
         <PageHeading title="Meus cupons ativos" subtitle="Ative uma vantagem no Clube de Parceiros para gerar seu código temporário." />
-        <EmptyState engine={engine} title="Nenhum cupom ativo" copy="Acesse o Clube de Parceiros para ativar uma vantagem." action={<Button asChild><a href="#/profissional/beneficios">Ver benefícios</a></Button>} />
+        <EmptyState engine={engine} title="Nenhum cupom ativo" copy="Acesse o Clube de Parceiros para ativar uma vantagem." action={<Button asChild><a href={appHref('/painel/profissional/beneficios')}>Ver benefícios</a></Button>} />
       </>
     );
   }
@@ -364,7 +365,7 @@ function Community({ engine }: ScreenProps) {
   const posts = [
     ['DESTAQUE DA REDE · 16 DEZ', 'Materiais naturais e novas possibilidades para interiores.', 'Uma seleção de referências para inspirar projetos residenciais e comerciais.', '/lojas', 'Explorar lojas da base'],
     ['CONEXÃO PROFISSIONAL · 14 DEZ', 'Conheça outros profissionais do ecossistema.', 'Amplie sua rede e acompanhe projetos e especialidades.', '/profissionais', 'Ver profissionais'],
-    ['AGENDA · JANEIRO 2027', 'Encontro G+ — Tendências 2027.', 'Encontro demonstrativo, com local a confirmar.', '/profissional/eventos', 'Ver agenda'],
+    ['AGENDA · JANEIRO 2027', 'Encontro G+ — Tendências 2027.', 'Encontro demonstrativo, com local a confirmar.', '/painel/profissional/eventos', 'Ver agenda'],
   ];
   return (
     <>
@@ -373,7 +374,7 @@ function Community({ engine }: ScreenProps) {
         <div className="space-y-4">
           <Panel title="Movimento da comunidade" sub="Feed demonstrativo, com conteúdo moderado pela administração">
             {posts.map(([eyebrow, title, text, href, link]) => (
-              <div className="community-post" key={title}><span className="eyebrow">{eyebrow}</span><h3>{title}</h3><p>{text}</p><a className="text-link" href={`#${href}`}>{link} <Icon engine={engine} name="arrow-up-right" /></a></div>
+              <div className="community-post" key={title}><span className="eyebrow">{eyebrow}</span><h3>{title}</h3><p>{text}</p><a className="text-link" href={appHref(href)}>{link} <Icon engine={engine} name="arrow-up-right" /></a></div>
             ))}
           </Panel>
           <Panel title="Indicações e networking">

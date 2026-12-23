@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react';
 import { useLocation } from 'react-router-dom';
 import DashboardShell from './DashboardShell';
+import { panelPath } from '@/lib/routes';
 import { useEngine, type Engine, type Role } from './engine';
 
 export type ScreenProps = { engine: Engine };
@@ -14,6 +15,6 @@ export default function RolePanel({ ready, role, screens, home: Home }: { ready:
   const { pathname } = useLocation();
   if (!engine) return <p role="status">Carregando…</p>;
   const path = pathname.replace(/\/+$/, '');
-  const Screen = screens[path.slice(role.length + 2)] ?? Home;
+  const Screen = screens[path.slice(panelPath(role).length + 1)] ?? Home;
   return <DashboardShell engine={engine} role={role} path={path}><Screen key={path} engine={engine} /></DashboardShell>;
 }

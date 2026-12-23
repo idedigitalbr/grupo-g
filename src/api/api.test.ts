@@ -154,8 +154,8 @@ describe('sessão', () => {
 describe('painel por perfil', () => {
   it('cada perfil abre o seu painel', () => {
     expect(['CLIENTE', 'ARQUITETO', 'LOJISTA', 'PARCEIRO', 'COLABORADOR', 'ADMIN'].map((role) => panelRouteFor(role as never))).toEqual([
-      '/cliente', '/profissional', '/lojista', '/parceiro', '/colaborador', '/admin',
+      '/painel/cliente', '/painel/profissional', '/painel/lojista', '/painel/parceiro', '/painel/colaborador', '/painel/admin',
     ]);
-    expect(panelRouteFor(null)).toBe('/cliente');
+    expect(panelRouteFor(null)).toBe('/painel/cliente');
   });
 });

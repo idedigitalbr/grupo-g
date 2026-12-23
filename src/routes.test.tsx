@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import App from './App';
 import professionals from './data/demo/professionals.json';
 import stores from './data/demo/stores.json';
+import { appHref } from './lib/routes';
 
 /* Toda rota precisa renderizar conteúdo, sem texto "undefined". */
 
@@ -23,12 +24,12 @@ const panels: Record<string, string[]> = {
 
 async function check(routes: string[]) {
   const failures: string[] = [];
-  window.location.hash = '#/sobre';
+  window.history.pushState({}, '', appHref('/sobre'));
   const view = render(<App />);
   for (const route of routes) {
     await act(async () => {
-      window.location.hash = `#${route}`;
-      window.dispatchEvent(new HashChangeEvent('hashchange'));
+      window.history.pushState({}, '', appHref(route));
+      window.dispatchEvent(new PopStateEvent('popstate'));
     });
     const text = view.container.textContent ?? '';
     if (text.length < 80) failures.push(`${route}: página vazia`);
@@ -45,9 +46,25 @@ describe('rotas', () => {
   });
 
   it('telas públicas e painéis renderizam', async () => {
-    const routes = [...fixed, ...Object.entries(panels).flatMap(([role, pages]) => pages.map((page) => (page ? `/${role}/${page}` : `/${role}`)))];
+    const routes = [...fixed, ...Object.entries(panels).flatMap(([role, pages]) => pages.map((page) => { const base = role === 'evolucao' ? '/evolucao' : `/painel/${role}`; return page ? `${base}/${page}` : base; }))];
     expect(await check(routes)).toEqual([]);
   }, 120_000);
+
+  it('links antigos continuam funcionando (/#/lojista e /lojista/leads levam a /painel/lojista)', async () => {
+    window.history.pushState({}, '', appHref('/sobre'));
+    render(<App />);
+    await act(async () => {
+      window.history.pushState({}, '', `${appHref('/')}#/lojista/leads`);
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    });
+    expect(window.location.pathname).toBe(appHref('/painel/lojista/leads'));
+    expect(window.location.hash).toBe('');
+    await act(async () => {
+      window.history.pushState({}, '', appHref('/cliente/projetos'));
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    });
+    expect(window.location.pathname).toBe(appHref('/painel/cliente/projetos'));
+  });
 
   it('páginas de cada loja e profissional renderizam', async () => {
     const storeRoutes = stores.flatMap((store) => ['', '/produtos', '/cupons', '/dicas', '/sobre'].map((tab) => `/lojas/${store.id}${tab}`));

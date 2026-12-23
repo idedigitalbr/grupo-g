@@ -7,50 +7,50 @@
   "nav": [
    [
     "Visão geral",
-    "/cliente",
+    "/painel/cliente",
     "layout-dashboard",
     "INÍCIO"
    ],
    [
     "Meus projetos",
-    "/cliente/projetos",
+    "/painel/cliente/projetos",
     "folder-kanban"
    ],
    [
     "Solicitações",
-    "/cliente/solicitacoes",
+    "/painel/cliente/solicitacoes",
     "send"
    ],
    [
     "Orçamentos de lojas",
-    "/cliente/orcamentos",
+    "/painel/cliente/orcamentos",
     "clipboard-list"
    ],
    [
     "Mensagens",
-    "/cliente/mensagens",
+    "/painel/cliente/mensagens",
     "message-circle"
    ],
    [
     "Favoritos",
-    "/cliente/favoritos",
+    "/painel/cliente/favoritos",
     "heart"
    ],
    [
     "Benefícios",
-    "/cliente/beneficios",
+    "/painel/cliente/beneficios",
     "gift",
     "EXPERIÊNCIA"
    ],
    [
     "Meu perfil",
-    "/cliente/perfil",
+    "/painel/cliente/perfil",
     "user-round",
     "CONTA"
    ],
    [
     "Privacidade",
-    "/cliente/privacidade",
+    "/painel/cliente/privacidade",
     "shield-check"
    ]
   ]
@@ -63,81 +63,81 @@
   "nav": [
    [
     "Visão geral",
-    "/profissional",
+    "/painel/profissional",
     "layout-dashboard",
     "INÍCIO"
    ],
    [
     "Oportunidades",
-    "/profissional/oportunidades",
+    "/painel/profissional/oportunidades",
     "inbox"
    ],
    [
     "CRM de projetos",
-    "/profissional/crm",
+    "/painel/profissional/crm",
     "kanban"
    ],
    [
     "Propostas",
-    "/profissional/propostas",
+    "/painel/profissional/propostas",
     "file-text"
    ],
    [
     "Meu portfólio",
-    "/profissional/portfolio",
+    "/painel/profissional/portfolio",
     "images",
     "PRESENÇA"
    ],
    [
     "Pontuação",
-    "/profissional/pontuacao",
+    "/painel/profissional/pontuacao",
     "award",
     "JOGO G+"
    ],
    [
     "Jogo G+",
-    "/profissional/jogo",
+    "/painel/profissional/jogo",
     "trophy"
    ],
    [
     "Ranking",
-    "/profissional/ranking",
+    "/painel/profissional/ranking",
     "medal"
    ],
    [
     "Benefícios",
-    "/profissional/beneficios",
+    "/painel/profissional/beneficios",
     "gift"
    ],
    [
     "Eventos",
-    "/profissional/eventos",
+    "/painel/profissional/eventos",
     "calendar-days",
     "RELACIONAMENTO"
    ],
    [
     "Comunidade",
-    "/profissional/comunidade",
+    "/painel/profissional/comunidade",
     "users-round"
    ],
    [
     "Pesquisas G+",
-    "/profissional/pesquisas",
+    "/painel/profissional/pesquisas",
     "clipboard-list"
    ],
    [
     "Meu selo digital",
-    "/profissional/selo",
+    "/painel/profissional/selo",
     "badge-check"
    ],
    [
     "Mensagens",
-    "/profissional/mensagens",
+    "/painel/profissional/mensagens",
     "message-circle"
    ],
    [
     "Meu perfil",
-    "/profissional/perfil",
+    "/painel/profissional/perfil",
     "user-round",
     "CONTA"
    ]
@@ -151,61 +151,61 @@
   "nav": [
    [
     "Visão geral",
-    "/lojista",
+    "/painel/lojista",
     "layout-dashboard",
     "INÍCIO"
    ],
    [
     "Minhas lojas",
-    "/lojista/lojas",
+    "/painel/lojista/lojas",
     "store"
    ],
    [
     "Minha vitrine",
-    "/lojista/vitrine",
+    "/painel/lojista/vitrine",
     "panels-top-left",
     "PRESENÇA"
    ],
    [
     "Catálogo",
-    "/lojista/catalogo",
+    "/painel/lojista/catalogo",
     "package"
    ],
    [
     "Leads e CRM",
-    "/lojista/leads",
+    "/painel/lojista/leads",
     "kanban",
     "COMERCIAL"
    ],
    [
     "Campanhas",
-    "/lojista/campanhas",
+    "/painel/lojista/campanhas",
     "megaphone"
    ],
    [
     "Cupons",
-    "/lojista/cupons",
+    "/painel/lojista/cupons",
     "ticket"
    ],
    [
     "Lançar pontuação",
-    "/lojista/pontuacao",
+    "/painel/lojista/pontuacao",
     "award",
     "RELACIONAMENTO"
    ],
    [
     "Equipe e acessos",
-    "/lojista/equipe",
+    "/painel/lojista/equipe",
     "users"
    ],
    [
     "Participação G+",
-    "/lojista/gamificacao",
+    "/painel/lojista/gamificacao",
     "star"
    ],
    [
     "Indicadores",
-    "/lojista/indicadores",
+    "/painel/lojista/indicadores",
     "chart-no-axes-combined",
     "GESTÃO"
    ]
@@ -219,29 +219,29 @@
   "nav": [
    [
     "Visão geral",
-    "/parceiro",
+    "/painel/parceiro",
     "layout-dashboard",
     "INÍCIO"
    ],
    [
     "Minhas vantagens",
-    "/parceiro/beneficios",
+    "/painel/parceiro/beneficios",
     "gift"
    ],
    [
     "Validar cupons",
-    "/parceiro/resgates",
+    "/painel/parceiro/resgates",
     "qr-code",
     "OPERAÇÃO"
    ],
    [
     "Relatórios",
-    "/parceiro/relatorios",
+    "/painel/parceiro/relatorios",
     "chart-no-axes-combined"
    ],
    [
     "Perfil do parceiro",
-    "/parceiro/perfil",
+    "/painel/parceiro/perfil",
     "building-2",
     "CONTA"
    ]
@@ -255,24 +255,24 @@
   "nav": [
    [
     "Visão geral",
-    "/colaborador",
+    "/painel/colaborador",
     "layout-dashboard",
     "INÍCIO"
    ],
    [
     "Benefícios",
-    "/colaborador/beneficios",
+    "/painel/colaborador/beneficios",
     "gift",
     "VANTAGENS"
    ],
    [
     "Meu voucher",
-    "/colaborador/voucher",
+    "/painel/colaborador/voucher",
     "qr-code"
    ],
    [
     "Meu perfil",
-    "/colaborador/perfil",
+    "/painel/colaborador/perfil",
     "user-round",
     "CONTA"
    ]
@@ -286,122 +286,122 @@
   "nav": [
    [
     "Visão geral",
-    "/admin",
+    "/painel/admin",
     "layout-dashboard",
     "INÍCIO"
    ],
    [
     "Usuários e acessos",
-    "/admin/usuarios",
+    "/painel/admin/usuarios",
     "users"
    ],
    [
     "Empresas e lojas",
-    "/admin/empresas",
+    "/painel/admin/empresas",
     "store"
    ],
    [
     "Profissionais",
-    "/admin/profissionais",
+    "/painel/admin/profissionais",
     "briefcase-business",
     "CADASTROS"
    ],
    [
     "Banners e home",
-    "/admin/banners",
+    "/painel/admin/banners",
     "images"
    ],
    [
     "Conteúdo e moderação",
-    "/admin/conteudo",
+    "/painel/admin/conteudo",
     "files"
    ],
    [
     "Campanhas",
-    "/admin/campanhas",
+    "/painel/admin/campanhas",
     "megaphone"
    ],
    [
     "Cupons e benefícios",
-    "/admin/cupons",
+    "/painel/admin/cupons",
     "ticket"
    ],
    [
     "Pontuação",
-    "/admin/pontuacao",
+    "/painel/admin/pontuacao",
     "award",
     "JOGO G+"
    ],
    [
     "Jogo e missões",
-    "/admin/jogo",
+    "/painel/admin/jogo",
     "trophy"
    ],
    [
     "Eventos",
-    "/admin/eventos",
+    "/painel/admin/eventos",
     "calendar-days"
    ],
    [
     "Pesquisas e NPS",
-    "/admin/pesquisas",
+    "/painel/admin/pesquisas",
     "clipboard-list"
    ],
    [
     "Parceiros",
-    "/admin/parceiros",
+    "/painel/admin/parceiros",
     "handshake",
     "RELACIONAMENTO"
    ],
    [
     "CRM e comunicação",
-    "/admin/crm",
+    "/painel/admin/crm",
     "send"
    ],
    [
     "Funil global",
-    "/admin/leads",
+    "/painel/admin/leads",
     "kanban"
    ],
    [
     "Solicitações de suporte",
-    "/admin/suporte",
+    "/painel/admin/suporte",
     "message-circle"
    ],
    [
     "Relatórios",
-    "/admin/relatorios",
+    "/painel/admin/relatorios",
     "chart-no-axes-combined",
     "GESTÃO"
    ],
    [
     "CRM legado e migração",
-    "/admin/migracao",
+    "/painel/admin/migracao",
     "database"
    ],
    [
     "Rateio e governança",
-    "/admin/governanca",
+    "/painel/admin/governanca",
     "scale"
    ],
    [
     "Roadmap do produto",
-    "/admin/roadmap",
+    "/painel/admin/roadmap",
     "route"
    ],
    [
     "Modelo econômico",
-    "/admin/monetizacao",
+    "/painel/admin/monetizacao",
     "coins"
    ],
    [
     "Auditoria",
-    "/admin/auditoria",
+    "/painel/admin/auditoria",
     "shield-check"
    ],
    [
     "Configurações",
-    "/admin/configuracoes",
+    "/painel/admin/configuracoes",
     "settings"
    ]
   ]

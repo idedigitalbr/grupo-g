@@ -1,4 +1,5 @@
 import PublicLayout from './PublicLayout';
+import { appHref } from '@/lib/routes';
 
 const pages = {
   termos: {
@@ -18,7 +19,7 @@ const pages = {
 export default function PublicInfoPage({ type }: { type: keyof typeof pages }) {
   const page = pages[type];
   return <PublicLayout><main className="public-page"><div className="container-narrow">
-    <div className="breadcrumb"><a href="#/">Início</a> / {page.title}</div>
+    <div className="breadcrumb"><a href={appHref('/')}>Início</a> / {page.title}</div>
     
     <h1 className="display-title">{page.title}</h1>
     <p className="static-copy">{page.copy}</p>

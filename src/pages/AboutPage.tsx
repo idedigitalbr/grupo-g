@@ -1,11 +1,12 @@
 import PublicLayout from './PublicLayout';
+import { appHref } from '@/lib/routes';
 
 export default function AboutPage() {
   return (
     <PublicLayout>
       <main className="public-page">
         <div className="container-narrow">
-          <div className="breadcrumb"><a href="#/">Início</a> / Sobre o G+</div>
+          <div className="breadcrumb"><a href={appHref('/')}>Início</a> / Sobre o G+</div>
           
           <h1 className="display-title">Sobre o G+</h1>
           <p className="static-copy">
@@ -19,7 +20,7 @@ export default function AboutPage() {
               Descoberta, contato, solicitações e propostas ficam organizados em uma jornada demonstrativa.
               A contratação e as condições comerciais são tratadas diretamente entre as partes.
             </p>
-            <a className="text-link" href="#/lojas">Explorar lojas e profissionais</a>
+            <a className="text-link" href={appHref('/lojas')}>Explorar lojas e profissionais</a>
           </section>
         </div>
       </main>

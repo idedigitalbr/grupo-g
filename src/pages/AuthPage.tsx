@@ -7,6 +7,7 @@ import { z } from 'zod';
 import { ApiError, ApiUnavailableError, isLiveMode, panelRouteFor, useSession, type ApiRole } from '../api';
 import GSelect from '../components/GSelect';
 import './auth.css';
+import { appHref, panelPath, type PanelRole } from '@/lib/routes';
 
 const base = import.meta.env.BASE_URL;
 
@@ -71,7 +72,7 @@ function LiveAuth({ register }: { register: boolean }) {
 }
 
 /* Perfis de demonstração: entrar num painel já "faz o login" nesse perfil. */
-const demoProfiles = [
+const demoProfiles: { role: PanelRole; label: string; sub: string; icon: string }[] = [
   { role: 'cliente', label: 'Cliente', sub: 'Meu espaço G+', icon: 'C' },
   { role: 'profissional', label: 'Arquiteto', sub: 'Painel profissional', icon: 'A' },
   { role: 'lojista', label: 'Lojista', sub: 'Painel comercial', icon: 'L' },
@@ -100,8 +101,8 @@ export default function AuthPage({ register }: { register: boolean; ready?: bool
       </div>
     </div>
     <div className="auth-form-wrap"><div className="auth-form">
-      <a href="#/" className="auth-back">← Voltar ao início</a>
-      <a href="#/" className="auth-brand" aria-label="Plataforma GMAIS PLUS — Início">
+      <a href={appHref('/')} className="auth-back">← Voltar ao início</a>
+      <a href={appHref('/')} className="auth-brand" aria-label="Plataforma GMAIS PLUS — Início">
         <span className="auth-logo">
           <span className="auth-logo-glow" aria-hidden="true" />
           <img src={`${base}assets/img/gplus-logo-gold.webp`} alt="" />
@@ -133,7 +134,7 @@ export default function AuthPage({ register }: { register: boolean; ready?: bool
         <div className="auth-roles" aria-hidden={!open}>
           <strong className="auth-roles-title">Escolha com qual perfil entrar</strong>
           <div className="auth-roles-grid">
-            {demoProfiles.map((profile) => <a key={profile.role} href={`#/${profile.role}`} className="auth-role" tabIndex={open ? 0 : -1}>
+            {demoProfiles.map((profile) => <a key={profile.role} href={appHref(panelPath(profile.role))} className="auth-role" tabIndex={open ? 0 : -1}>
               <span className="auth-role-icon" aria-hidden="true">{profile.icon}</span>
               <span><strong>{profile.label}</strong><small>{profile.sub}</small></span>
             </a>)}
@@ -142,7 +143,7 @@ export default function AuthPage({ register }: { register: boolean; ready?: bool
       </div>}
       {offline && <p className="auth-offline" role="status">A conta real não está disponível agora. Você pode explorar a plataforma em modo demonstração.</p>}
 
-      <p className="auth-switch">{register ? 'Já possui conta?' : 'Ainda não tem acesso?'} <a href={register ? '#/entrar' : '#/cadastro'}>{register ? 'Entrar' : 'Criar conta'}</a></p>
+      <p className="auth-switch">{register ? 'Já possui conta?' : 'Ainda não tem acesso?'} <a href={register ? appHref('/entrar') : appHref('/cadastro')}>{register ? 'Entrar' : 'Criar conta'}</a></p>
     </div></div>
   </main>;
 }

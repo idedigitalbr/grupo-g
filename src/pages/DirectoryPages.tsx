@@ -13,6 +13,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { PanelRight } from 'lucide-react';
 import { reviewsLabel, storeRatingOf } from '../lib/storeRating';
+import { appHref } from '@/lib/routes';
 
 /* ---------- Ícones de linha (SVG local) ---------- */
 
@@ -191,7 +192,7 @@ function StoreCard({ item }: { item: StoreRecord }) {
         <div className="gpd-store-tags">{tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
         <div className="gpd-store-foot">
           <span className="gpd-card-loc"><PinIcon />{item.city}</span>
-          <a className="gpd-card-btn gpd-store-link" href={`#/lojas/${item.id}`} aria-label={`Visitar loja ${item.name}`}>Visitar loja <ArrowRightIcon /></a>
+          <a className="gpd-card-btn gpd-store-link" href={appHref(`/lojas/${item.id}`)} aria-label={`Visitar loja ${item.name}`}>Visitar loja <ArrowRightIcon /></a>
         </div>
       </div>
     </article>
@@ -637,7 +638,7 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
                     <span className="gpd-promo-icon"><UserPlusIcon /></span>
                     <h3>É arquiteto(a) do G+?</h3>
                     <p>Crie seu perfil, divulgue seus projetos e receba novas oportunidades.</p>
-                    <a href="#/cadastro">Cadastrar meu perfil <ArrowRightIcon /></a>
+                    <a href={appHref('/cadastro')}>Cadastrar meu perfil <ArrowRightIcon /></a>
                   </div>
                 )}
                 </div>

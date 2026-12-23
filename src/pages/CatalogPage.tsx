@@ -9,6 +9,7 @@ import { assetUrl, useDemoData } from './useDemoData';
 import GSelect from '../components/GSelect';
 import CategoryBadge from '../components/CategoryBadge';
 import PromoGrid from '../components/PromoGrid';
+import { appHref } from '@/lib/routes';
 
 export default function CatalogPage({ ready }: { ready: boolean }) {
   const location = useLocation();
@@ -37,21 +38,21 @@ export default function CatalogPage({ ready }: { ready: boolean }) {
         </div>
         <div className="filter-box-foot"><Button variant="outline" className="w-full" type="button" onClick={() => { setQuery(''); setCategory(''); setStoreId(''); }}>Limpar filtros</Button></div>
       </aside>
-      <div><div className="results-toolbar"><span className="sr-only">{visible.length} {visible.length === 1 ? 'solução' : 'soluções'}</span><div className="flex flex-wrap gap-2 ml-auto"><Button asChild variant="outline"><a href="#/comparar">Comparar ({data.compareItems.length})</a></Button><Button asChild><a href="#/selecao">Minha seleção ({data.quoteSelection.length})</a></Button></div></div>
+      <div><div className="results-toolbar"><span className="sr-only">{visible.length} {visible.length === 1 ? 'solução' : 'soluções'}</span><div className="flex flex-wrap gap-2 ml-auto"><Button asChild variant="outline"><a href={appHref('/comparar')}>Comparar ({data.compareItems.length})</a></Button><Button asChild><a href={appHref('/selecao')}>Minha seleção ({data.quoteSelection.length})</a></Button></div></div>
         <PromoGrid placement="catalogo" className="grid-cards-3">{pager.shown.map((item) => {
           const selected = data.quoteSelection.includes(item.id);
           const compared = data.compareItems.includes(item.id);
           const storeName = stores.find((store) => store.id === item.store)?.name ?? 'Loja';
           return <article className="photo-card pg-product" key={item.id}>
-            <a className="pg-product-photo" href={`#/produto/${item.id}`}><img src={assetUrl(item.img)} alt={`Referência ilustrativa de ${item.name}`} /></a>
-            <div className="photo-card-body"><CategoryBadge>{item.category}</CategoryBadge><h3><a href={`#/produto/${item.id}`}>{item.name}</a></h3><p className="muted-line">{storeName}</p>
-              <div className="pg-card-actions"><Button asChild variant="outline"><a href={`#/produto/${item.id}`}>Ver detalhes</a></Button><Button variant="bare" className={`pg-icon-button${selected ? ' selected' : ''}`} type="button" data-action="pg-add" data-id={item.id} aria-pressed={selected} aria-label={`${selected ? 'Remover' : 'Adicionar'} ${item.name} ${selected ? 'da' : 'à'} seleção`}>{selected ? '✓' : '+'}</Button><Button variant="bare" className={`pg-icon-button${compared ? ' selected' : ''}`} type="button" data-action="pg-compare" data-id={item.id} aria-pressed={compared} aria-label={`${compared ? 'Remover' : 'Adicionar'} ${item.name} ${compared ? 'da' : 'à'} comparação`}>⚖</Button></div>
+            <a className="pg-product-photo" href={appHref(`/produto/${item.id}`)}><img src={assetUrl(item.img)} alt={`Referência ilustrativa de ${item.name}`} /></a>
+            <div className="photo-card-body"><CategoryBadge>{item.category}</CategoryBadge><h3><a href={appHref(`/produto/${item.id}`)}>{item.name}</a></h3><p className="muted-line">{storeName}</p>
+              <div className="pg-card-actions"><Button asChild variant="outline"><a href={appHref(`/produto/${item.id}`)}>Ver detalhes</a></Button><Button variant="bare" className={`pg-icon-button${selected ? ' selected' : ''}`} type="button" data-action="pg-add" data-id={item.id} aria-pressed={selected} aria-label={`${selected ? 'Remover' : 'Adicionar'} ${item.name} ${selected ? 'da' : 'à'} seleção`}>{selected ? '✓' : '+'}</Button><Button variant="bare" className={`pg-icon-button${compared ? ' selected' : ''}`} type="button" data-action="pg-compare" data-id={item.id} aria-pressed={compared} aria-label={`${compared ? 'Remover' : 'Adicionar'} ${item.name} ${compared ? 'da' : 'à'} comparação`}>⚖</Button></div>
             </div>
           </article>;
         })}</PromoGrid>
         {pager.hasMore && <LoadMoreButton onClick={pager.more} />}
         {visible.length === 0 && <p className="empty-panel">Nenhuma solução encontrada. Experimente outros filtros.</p>}
-        {query && <div className="pg-search-alternatives">Também procure por <a href={`#/lojas?q=${encodeURIComponent(query)}`}>lojas</a> e <a href={`#/profissionais?q=${encodeURIComponent(query)}`}>profissionais</a>.</div>}
+        {query && <div className="pg-search-alternatives">Também procure por <a href={appHref(`/lojas?q=${encodeURIComponent(query)}`)}>lojas</a> e <a href={appHref(`/profissionais?q=${encodeURIComponent(query)}`)}>profissionais</a>.</div>}
       </div>
     </div>}
   </div></main></PublicLayout>;

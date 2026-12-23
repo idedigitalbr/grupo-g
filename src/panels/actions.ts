@@ -85,10 +85,10 @@ export function runAction(engine: Engine, action: string, id: string, go: Go): b
       if (!benefit) break;
       state.activeEmployeeVoucher = { code: code('GC'), benefitId: benefit.id, name: benefit.name, partner: benefit.partner, rule: benefit.rule, createdAt: Date.now(), expiresAt: Date.now() + FIFTEEN_MINUTES, used: false };
       done(engine, 'Vantagem ativada. Voucher válido por 15 minutos.');
-      go('/colaborador/voucher');
+      go('/painel/colaborador/voucher');
       break;
     }
-    case 'clear-employee-voucher': state.activeEmployeeVoucher = null; done(engine); go('/colaborador/beneficios'); break;
+    case 'clear-employee-voucher': state.activeEmployeeVoucher = null; done(engine); go('/painel/colaborador/beneficios'); break;
     case 'activate-benefit': {
       const benefit = find(state.benefits);
       if (!benefit) break;
@@ -98,10 +98,10 @@ export function runAction(engine: Engine, action: string, id: string, go: Go): b
       if (benefit.limit && used >= benefit.limit) { engine.toast('O limite mensal deste benefício foi atingido.', 'error'); break; }
       state.activeCoupon = { code: code('GP'), benefitId: benefit.id, name: benefit.name, partner: benefit.partner, rule: benefit.rule, createdAt: Date.now(), expiresAt: Date.now() + FIFTEEN_MINUTES, used: false };
       done(engine, 'Cupom ativado. Código válido por 15 minutos.');
-      go('/profissional/cupom');
+      go('/painel/profissional/cupom');
       break;
     }
-    case 'clear-coupon': state.activeCoupon = null; done(engine); go('/profissional/beneficios'); break;
+    case 'clear-coupon': state.activeCoupon = null; done(engine); go('/painel/profissional/beneficios'); break;
     case 'event-rsvp': {
       const event = find(state.events);
       if (!event) break;
