@@ -5,7 +5,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { z } from 'zod';
 import { ApiError, ApiUnavailableError, isLiveMode, panelRouteFor, useSession, type ApiRole } from '../api';
-import { DEMO_PASSWORD, isDemoLoginEnabled, toLoginEmail } from '../api/loginIdentifier';
+import { demoLogin, toLoginEmail } from '../api/loginIdentifier';
 import GSelect from '../components/GSelect';
 import './auth.css';
 import { appHref, panelPath, type PanelRole } from '@/lib/routes';
@@ -36,6 +36,7 @@ function LiveAuth({ register }: { register: boolean }) {
   const { status, user, login, register: signUp, logout } = useSession();
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const demo = demoLogin();
 
   if (status === 'authenticated' && user) {
     return <div className="auth-live auth-live-done">
@@ -79,10 +80,10 @@ function LiveAuth({ register }: { register: boolean }) {
       {error && <p className="auth-live-error" role="alert">{error}</p>}
       <Button className="w-full" type="submit">{busy ? 'Aguarde…' : register ? 'Criar conta' : 'Entrar'} ↗</Button>
       {register && <p className="auth-live-note">O cadastro cria uma conta de Cliente. Perfis de arquiteto, lojista, parceiro e colaborador são liberados pela equipe G+.</p>}
-      {!register && isDemoLoginEnabled() && <div className="auth-demo-quick">
+      {!register && demo && <div className="auth-demo-quick">
         <small>Demonstração: entrar com um clique</small>
         <div className="auth-demo-quick-grid">
-          {DEMO_USERS.map((item) => <Button key={item.user} type="button" variant="outline" onClick={() => void enter(() => login(toLoginEmail(item.user), DEMO_PASSWORD))}>Entrar como {item.label}</Button>)}
+          {DEMO_USERS.map((item) => <Button key={item.user} type="button" variant="outline" onClick={() => void enter(() => login(toLoginEmail(item.user), demo.password))}>Entrar como {item.label}</Button>)}
         </div>
       </div>}
     </fieldset>

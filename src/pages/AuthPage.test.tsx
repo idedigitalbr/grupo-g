@@ -78,6 +78,7 @@ describe('AuthPage', () => {
     cleanup();
 
     vi.stubEnv('VITE_DEMO_LOGIN', '1');
+    vi.stubEnv('VITE_DEMO_PASSWORD', 'senha-de-teste');
     useSession.setState({ status: 'checking', user: null });
     renderPage();
     await waitFor(() => expect(screen.getAllByRole('button', { name: /Entrar como/ })).toHaveLength(6));  });
