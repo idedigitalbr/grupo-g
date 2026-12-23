@@ -3,16 +3,17 @@ import { scopeAllows } from '@/lib/apikeys';
 import { COLLECTIONS, isCollection, type Action, type Rule } from '@/lib/collections';
 import type { Actor } from '@/lib/actor';
 
-type RecordOwnership = { ownerId: string | null; storeSlug: string | null };
+type RecordOwnership = { ownerId: string | null; storeSlug: string | null; key?: string };
 
 function ruleFor(rules: Rule[], actor: Actor): Rule | null {
   return rules.find((r) => r.roles.includes(actor.role)) ?? null;
 }
 
-function matches(rule: Rule, actor: Actor, rec: RecordOwnership | null): boolean {
+function matches(rule: Rule, actor: Actor, rec: RecordOwnership | null, collection = ''): boolean {
   if (rule.scope === 'any') return true;
   if (!rec) return true; // criação: o registro nasce do próprio ator
-  const isOwn = rec.ownerId === actor.id;
+  // o perfil público do arquiteto também é de quem tem conta ligada a ele (professionalSlug), não só de quem o criou
+  const isOwn = rec.ownerId === actor.id || (collection === 'professionals' && !!rec.key && !!actor.professionalSlug && rec.key === actor.professionalSlug);
   const isStore = !!actor.storeSlug && rec.storeSlug === actor.storeSlug;
   if (rule.scope === 'own') return isOwn;
   if (rule.scope === 'store') return isStore;
@@ -32,7 +33,7 @@ export function can(actor: Actor | null, action: Action, collection: string, rec
   if (actor.role === 'ADMIN') return true;
   const rules = action === 'read' ? (def.read === 'public' ? [] : def.read) : def[action];
   const rule = ruleFor(rules, actor);
-  return !!rule && matches(rule, actor, record);
+  return !!rule && matches(rule, actor, record, collection);
 }
 
 /** Filtro de listagem: só devolve o que o ator pode ler. `null` = sem acesso à coleção. */

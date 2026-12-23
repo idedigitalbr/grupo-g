@@ -8,6 +8,7 @@ import { ApiError, badRequest, forbidden, notFound } from '@/lib/errors';
 import { audit } from '@/lib/audit';
 import { afterCreate, afterUpdate } from '@/lib/flows';
 import { storeEditInput } from '@/lib/onboarding';
+import { sanitizeOwnerWrite } from '@/lib/profile';
 
 export const PAGE_SIZE = 18;
 export const MAX_PAGE_SIZE = 100;
@@ -119,6 +120,8 @@ export async function createRecord(actor: Actor, collection: string, body: unkno
   const own = ownership(actor, collection, key, data, meta);
   if (!can(actor, 'create', collection, { ownerId: own.ownerId, storeSlug: own.storeSlug })) throw forbidden();
   if (actor.role === 'LOJISTA' && COLLECTIONS[collection].storeField) data[COLLECTIONS[collection].storeField as string] = actor.storeSlug;
+  const checked = sanitizeOwnerWrite(actor, collection, data, null);
+  if (checked) Object.assign(data, checked);
   const existing = await db.record.findUnique({ where: { collection_key: { collection, key } } });
   if (existing && !existing.deletedAt) throw new ApiError(409, 'ja_existe', `Já existe ${collection}/${key}.`);
   const saved = existing
@@ -146,7 +149,10 @@ export async function updateRecord(actor: Actor, collection: string, key: string
     data = edit.data;
     mode = 'merge';
   }
-  const next = mode === 'merge' ? { ...base, ...data } : data;
+  /* o arquiteto só altera os campos de apresentação do próprio perfil e do próprio portfólio (profile.ts); no perfil, sempre por mesclagem */
+  const checked = sanitizeOwnerWrite(actor, collection, data, base);
+  if (checked && collection === 'professionals') mode = 'merge';
+  const next = mode === 'merge' ? { ...base, ...(checked ?? data) } : checked ? { ...checked } : data;
   const storeField = COLLECTIONS[collection].storeField;
   if (actor.role !== 'ADMIN' && storeField && current.storeSlug) next[storeField] = current.storeSlug; // ninguém muda a loja do registro
   const patch: Prisma.RecordUpdateInput = { data: next as Prisma.InputJsonValue };

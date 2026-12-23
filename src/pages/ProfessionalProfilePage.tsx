@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import PublicLayout from './PublicLayout';
 import { photoUrl, tips } from './TipsPage';
+import { projectsOf } from '../api/ownProfile';
 import { assetUrl, useDemoData, type PortfolioRecord, type ProfessionalRecord, type StoreRecord } from './useDemoData';
 import ctaArt from '../assets/professional/cta-art.webp';
 import { CouponTicket, COUPON_PAGE_SIZE } from '../components/CouponTicket';
@@ -43,13 +44,31 @@ const SOCIALS = [
   { key: 'site', label: 'Site', href: 'https://www.google.com/', icon: <Ico><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></Ico> },
 ] as const;
 
-function ProfessionalSocials({ name }: { name: string }) {
+/** Perfil com conta real: só mostra o que a pessoa informou, com o endereço certo. Os de exemplo seguem como estavam. */
+function socialsOf(item: ProfessionalRecord) {
+  if (!item.verified) return { real: false, list: SOCIALS.map((social) => ({ ...social })) };
+  const handle = String(item.instagram ?? '').replace(/^@/, '').trim();
+  const digits = String(item.phone ?? '').replace(/\D/g, '');
+  const mail = String(item.contactEmail ?? '').trim();
+  const list = [
+    ...(handle ? [{ ...SOCIALS[0], href: `https://www.instagram.com/${encodeURIComponent(handle)}/` }] : []),
+    ...(digits ? [{ ...SOCIALS[3], href: `https://wa.me/${digits.length <= 11 ? `55${digits}` : digits}` }] : []),
+    ...(mail ? [{ ...SOCIALS[4], key: 'email', label: 'E-mail', href: `mailto:${mail}` }] : []),
+  ];
+  return { real: true, list };
+}
+
+function ProfessionalSocials({ item }: { item: ProfessionalRecord }) {
+  const { real, list } = socialsOf(item);
+  const name = item.name;
+  const suffix = real ? '' : ' (exemplo)';
+  if (!list.length) return null;
   return (
-    <ul className="gpa-socials" aria-label={`Redes e contato de ${name} (exemplo)`}>
-      {SOCIALS.map((social) => (
+    <ul className="gpa-socials" aria-label={`Redes e contato de ${name}${suffix}`}>
+      {list.map((social) => (
         <li key={social.key}>
           <Button asChild variant="bare" className="gpa-social">
-            <a href={social.href} target="_blank" rel="noopener noreferrer" aria-label={`${social.label} de ${name} (exemplo)`} title={social.label}>
+            <a href={social.href} target="_blank" rel="noopener noreferrer" aria-label={`${social.label} de ${name}${suffix}`} title={social.label}>
               {social.icon}
             </a>
           </Button>
@@ -61,7 +80,6 @@ function ProfessionalSocials({ name }: { name: string }) {
 
 /* ---------- Dados da página ---------- */
 
-const OWN_PORTFOLIO_ID = 'marina-cavalcante';
 const FEATURED_PROJECT_IDS = ['PF-02', 'PF-01', 'PF-05', 'PF-06', 'PF-04'];
 
 /* "produtos" segue como endereço da aba Serviços (links antigos); "portfolio" abre a aba Projetos */
@@ -107,9 +125,9 @@ function serviceGroup(label: string): string {
 }
 
 function buildProjects(item: ProfessionalRecord, projects: PortfolioRecord[], variant: 'featured' | 'full'): DisplayProject[] {
-  const own = item.id === OWN_PORTFOLIO_ID && projects.length > 0;
-  if (own) {
-    const list = variant === 'full' ? projects : [...projects].sort((a, b) => {
+  const mine = projectsOf(item.id, projects);
+  if (mine.length > 0) {
+    const list = variant === 'full' ? mine : [...mine].sort((a, b) => {
       const ai = FEATURED_PROJECT_IDS.indexOf(a.id);
       const bi = FEATURED_PROJECT_IDS.indexOf(b.id);
       return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
@@ -243,7 +261,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
     name: professional.name,
     segment: professional.specialty,
     rep: professional.role,
-    instagram: 'A confirmar',
+    instagram: professional.verified && professional.instagram ? professional.instagram : 'A confirmar',
     img: professional.img,
     city: professional.place,
     status: 'Ativo no G+',
@@ -284,7 +302,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
                   
                   <h2 className="gpa-h2" id="gpa-about-title">Sobre o profissional</h2>
                   <p className="gpa-about-text">{professional.description}</p>
-                  <ProfessionalSocials name={professional.name} />
+                  <ProfessionalSocials item={professional} />
                 </div>
                 <span className="gpa-about-divider" aria-hidden="true" />
                 <div className="gpa-services">

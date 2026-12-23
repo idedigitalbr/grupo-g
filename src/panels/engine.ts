@@ -29,7 +29,7 @@ export type EventRecord = { id: string; name: string; date: string; time: string
 export type PointRecord = { id: string; professional: string; store: string; amount: string; points: number; date: string; status: string };
 export type ActiveCoupon = { code: string; name: string; partner: string; rule: string; createdAt: number; expiresAt: number; used?: boolean };
 export type Mission = { id: string; star: number; title: string; detail: string; progress: number; target: number; status: string; kind?: string };
-export type PortfolioItem = { id: string; title: string; category: string; year?: string; image: string; description?: string };
+export type PortfolioItem = { id: string; title: string; category: string; year?: string; image: string; description?: string; professionalId?: string };
 
 export type Campaign = { id: string; name: string; audience: string; period: string; channels?: string[]; status: string; store: string };
 export type StoreCoupon = { id: string; name: string; code: string; rule: string; validity: string; uses: number; status: string; store: string };

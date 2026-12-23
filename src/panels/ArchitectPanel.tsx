@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- registros do banco e do portfólio, sem esquema fixo */
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -14,6 +15,9 @@ import { ChartPanel, Crm, Progress } from './shared';
 import { EmptyState, Icon, Kpi, PageHeading, Panel, Pill, QuickLink, StatusChip, Table } from './ui';
 import { Navigate } from 'react-router-dom';
 import { appHref, panelPath } from '@/lib/routes';
+import { projectsOf, useOwnProfessional } from '../api/ownProfile';
+import PortfolioDialog from './PortfolioDialog';
+import ProfessionalProfileEditor from './ProfessionalProfileEditor';
 
 const ME = 'Marina Cavalcante';
 
@@ -62,15 +66,30 @@ function Home({ engine }: ScreenProps) {
   );
 }
 
+/** Quanto do perfil público já está preenchido (só com conta real). */
+function completeness(record: Record<string, any>, projects: number): { percent: number; missing: string[] } {
+  const checks: [string, boolean][] = [
+    ['Foto', !!record.img], ['Foto de capa', !!record.cover], ['Texto sobre você', String(record.description ?? '').length >= 40], ['Especialidades', !!record.specialty],
+    ['Cidade', !!record.place], ['Telefone ou WhatsApp', !!record.phone], ['Instagram', !!record.instagram], ['Registro profissional', !!record.cau && !/confirmar/i.test(record.cau)], ['Pelo menos um projeto no portfólio', projects > 0],
+  ];
+  return { percent: Math.round((checks.filter(([, ok]) => ok).length / checks.length) * 100), missing: checks.filter(([, ok]) => !ok).map(([label]) => label) };
+}
+
 function Portfolio({ engine }: ScreenProps) {
-  const professional = engine.professionals[0];
-  const items = engine.state.portfolioProjects ?? [];
+  const own = useOwnProfessional();
+  const [editing, setEditing] = useState<{ item: any | null } | null>(null);
+  const professional: any = own ? own.record : engine.professionals[0];
+  const items: any[] = own ? projectsOf(own.slug, engine.state.portfolioProjects ?? []) : engine.state.portfolioProjects ?? [];
+  const percent = own ? completeness(own.record, items.length).percent : 82;
   const active = engine.state.portfolioFilter || 'Todos';
   const visible = active === 'Todos' ? items : items.filter((item) => item.category === active);
   const pager = useLoadMore(visible, active);
-  const add = <Button type="button" data-action="add-portfolio">Adicionar projeto <Icon engine={engine} name="plus" /></Button>;
+ const add = own
+    ? <Button type="button" onClick={() => setEditing({ item: null })}>Adicionar projeto <Icon engine={engine} name="plus" /></Button>
+    : <Button type="button" data-action="add-portfolio">Adicionar projeto <Icon engine={engine} name="plus" /></Button>;
   return (
     <>
+      {own && editing && <PortfolioDialog slug={own.slug} item={editing.item} onClose={() => setEditing(null)} />}
       <PageHeading title="Meu portfólio" subtitle="Apresente projetos, especialidades e repertório." action={add} />
       <section className="portfolio-hero">
         <img className="portfolio-avatar" src={assetUrl(professional.img)} alt={`Retrato de ${professional.name}`} />
@@ -78,13 +97,13 @@ function Portfolio({ engine }: ScreenProps) {
           
           <h2>{professional.name}</h2>
           <p className="portfolio-role">{professional.role} · {professional.place}</p>
-          <p className="portfolio-bio">Projetos de arquitetura e interiores com foco em funcionalidade, identidade e escolhas atemporais. Atendimento residencial, comercial e consultoria.</p>
-          <div className="portfolio-tags">{['Interiores', 'Residencial', 'Comercial'].map((tag) => <span className="chip" key={tag}>{tag}</span>)}</div>
-          <div className="portfolio-stats"><span><b>{items.length}</b> projetos publicados</span><span><b>{professional.stars} ★</b> nível G+</span><span><b>{professional.points?.toLocaleString('pt-BR')}</b> pontos</span></div>
+          <p className="portfolio-bio">{own ? professional.description : 'Projetos de arquitetura e interiores com foco em funcionalidade, identidade e escolhas atemporais. Atendimento residencial, comercial e consultoria.'}</p>
+          <div className="portfolio-tags">{(own ? String(professional.specialty ?? '').split(/\s*,\s*/).filter(Boolean) : ['Interiores', 'Residencial', 'Comercial']).map((tag: string) => <span className="chip" key={tag}>{tag}</span>)}</div>
+          <div className="portfolio-stats"><span><b>{items.length}</b> projetos publicados</span><span><b>{professional.stars ?? 0} ★</b> nível G+</span><span><b>{(professional.points ?? 0).toLocaleString('pt-BR')}</b> pontos</span></div>
         </div>
         <div className="portfolio-score">
-          <strong>82%</strong><span>perfil completo</span>
-          <Progress value={82} max={100} color="yellow" />
+          <strong>{percent}%</strong><span>perfil completo</span>
+          <Progress value={percent} max={100} color="yellow" />
           <a className="text-link" href={appHref('/painel/profissional/perfil')}>Completar perfil</a>
         </div>
       </section>
@@ -104,7 +123,9 @@ function Portfolio({ engine }: ScreenProps) {
               {engine.state.pendingDeletePortfolio === item.id ? (
                 <div className="portfolio-confirm"><span>Excluir este projeto?</span><Button variant="bare" type="button" className="confirm" data-action="confirm-delete-portfolio" data-id={item.id}>Excluir</Button><Button variant="bare" type="button" className="cancel" data-action="cancel-delete-portfolio">Cancelar</Button></div>
               ) : (
-                <div className="portfolio-actions"><Button variant="bare" type="button" data-action="edit-portfolio" data-id={item.id}><Icon engine={engine} name="pencil" className="w-3 h-3" /> Editar</Button><Button variant="bare" type="button" className="danger" data-action="delete-portfolio" data-id={item.id}><Icon engine={engine} name="trash-2" className="w-3 h-3" /> Excluir</Button></div>
+                <div className="portfolio-actions">{own
+                    ? <Button variant="bare" type="button" onClick={() => setEditing({ item })}><Icon engine={engine} name="pencil" className="w-3 h-3" /> Editar</Button>
+                    : <Button variant="bare" type="button" data-action="edit-portfolio" data-id={item.id}><Icon engine={engine} name="pencil" className="w-3 h-3" /> Editar</Button>}<Button variant="bare" type="button" className="danger" data-action="delete-portfolio" data-id={item.id}><Icon engine={engine} name="trash-2" className="w-3 h-3" /> Excluir</Button></div>
               )}
             </div>
           </article>
@@ -405,7 +426,27 @@ function Badge({ engine }: ScreenProps) {
   );
 }
 
+function OwnProfile({ own, engine }: ScreenProps & { own: NonNullable<ReturnType<typeof useOwnProfessional>> }) {
+  const projects = projectsOf(own.slug, engine.state.portfolioProjects ?? []).length;
+  const { percent, missing } = completeness(own.record, projects);
+  return (
+    <>
+      <PageHeading title="Meu perfil profissional" subtitle="O que você salvar aqui aparece na hora no diretório de arquitetos e no seu perfil público." />
+      <div className="grid xl:grid-cols-[1.4fr_.6fr] gap-5 items-start">
+        <ProfessionalProfileEditor own={own} />
+        <Panel title="Checklist de perfil">
+          <div className="portfolio-score" style={{ marginBottom: 12 }}><strong>{percent}%</strong><span>perfil completo</span><Progress value={percent} max={100} color="yellow" /></div>
+          <div className="checklist-rows">{missing.length ? missing.map((label) => <div key={label}>{label} <Pill text="Pendente" kind="warning" /></div>) : <div>Tudo preenchido <Pill text="Concluído" kind="success" /></div>}</div>
+          <p className="form-help" style={{ marginTop: 12 }}>Os projetos do portfólio são gerenciados em <a className="text-link" href={appHref('/painel/profissional/portfolio')}>Meu portfólio</a>.</p>
+        </Panel>
+      </div>
+    </>
+  );
+}
+
 function Profile({ engine }: ScreenProps) {
+  const own = useOwnProfessional();
+  if (own) return <OwnProfile own={own} engine={engine} />;
   return (
     <>
       <PageHeading title="Meu perfil profissional" subtitle="Gerencie sua apresentação pública, especialidades e dados de registro." />

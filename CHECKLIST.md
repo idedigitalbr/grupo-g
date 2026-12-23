@@ -24,6 +24,7 @@ Atualizado em 22/12/2026, conferido no código. Usar este arquivo para ir marcan
 | Código antigo | ✅ limpeza de 19/12: arquivos, cópias e CSS do protótipo sem uso removidos (ver CHANGELOG) |
 | Stack com banco, API, CLI e IA (local, `server/`) | ✔️ em andamento desde 22/12: ver o bloco "Stack backend" no fim deste arquivo e `docs/PLANO-STACK.md` |
 | Selo "Verificado" (23/12) | ✅ lojas e arquitetos com conta real no banco ganham o selo dourado com a dica "Conta verificada" (cards, topo da loja, perfil do arquiteto). O servidor calcula (`_meta.verified`: existe usuário ativo ligado à loja/perfil), então quem ganha conta recebe o selo sozinho; quem é só exemplo continua sem selo |
+| Painel do arquiteto grava o perfil (23/12) | ✅ `/painel/profissional/perfil` (com API e conta real) edita foto, capa, sobre, formação, especialidades, cidade/UF, telefone, e-mail, Instagram e registro, e `/painel/profissional/portfolio` publica, edita e apaga projetos com foto enviada ao servidor. Grava com `PATCH /api/v1/professionals/<id>` e a cópia local troca na hora: `/profissionais` e o perfil público mostram a mudança sem recarregar (Instagram e WhatsApp do perfil público viram links reais). Servidor: o dono só edita o próprio perfil (conta ligada por `professionalSlug` ou dona do registro) e só os campos de apresentação; pontos, estrelas, nota e situação seguem da equipe G+. Sem API (demonstração) o painel continua como antes |
 | Cliente | ⏳ 15 itens aguardando resposta |
 
 ---
