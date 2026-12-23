@@ -89,3 +89,40 @@ export async function seedDemo(options: { withAccounts?: boolean } = {}): Promis
   await audit({ actor: null, via: 'sistema', action: 'seed', summary: `Carregou dados de demonstração (${Object.keys(counts).length} coleções)` });
   return { users: withAccounts ? DEMO_ACCOUNTS.length : 0, collections: counts };
 }
+
+/** Nome de usuário de uma loja ou arquiteto: "lojaactualhome" (loja) ou "marinacavalcante" (arquiteto). Entra com o usuário (o site completa @gplus.local). */
+export const directoryUsername = (kind: 'store' | 'professional', slug: string): string =>
+  `${kind === 'store' ? 'loja' : ''}${slug.replace(/[^a-z0-9]/gi, '').toLowerCase()}`;
+
+/** Uma conta por loja (LOJISTA) e por arquiteto (ARQUITETO) do diretório, cada uma ligada ao seu registro. */
+export function directoryAccounts(): DemoAccount[] {
+  const stores = read<Item[]>('stores.json');
+  const professionals = read<Item[]>('professionals.json');
+  return [
+    ...stores.map((s): DemoAccount => ({
+      email: `${directoryUsername('store', s.id)}@gplus.local`,
+      name: `${String(s.name ?? s.id)}`,
+      role: 'LOJISTA',
+      storeSlug: s.id,
+    })),
+    ...professionals.map((p): DemoAccount => ({
+      email: `${directoryUsername('professional', p.id)}@gplus.local`,
+      name: `${String(p.name ?? p.id)}`,
+      role: 'ARQUITETO',
+      professionalSlug: p.id,
+    })),
+  ];
+}
+
+/** Cria (sem duplicar) as contas do diretório e passa a ser dono do registro de cada loja/arquiteto. */
+export async function seedDirectoryAccounts(): Promise<{ accounts: number }> {
+  const accounts = directoryAccounts();
+  for (const acc of accounts) {
+    const userId = await ensureAccount(acc);
+    if (acc.professionalSlug) {
+      await db.record.updateMany({ where: { collection: 'professionals', key: acc.professionalSlug }, data: { ownerId: userId } });
+    }
+  }
+  await audit({ actor: null, via: 'sistema', action: 'seed', summary: `Criou ${accounts.length} contas do diretório (lojas e arquitetos)` });
+  return { accounts: accounts.length };
+}
