@@ -5,6 +5,7 @@ import GSelect from '../components/GSelect';
 import { LoadMoreButton, useLoadMore } from '../pages/LoadMore';
 import { assetUrl } from '../pages/useDemoData';
 import type { Engine, StoreRecord } from './engine';
+import CrmMoreFilters, { parseMoney, sortRows, type CrmSort } from './CrmFilters';
 import { AfterSalesPanel, ContactsPanel, CrmTabs, useCrmTab } from './CrmTabs';
 import KanbanBoard, { type KanbanTone } from './Kanban';
 import ProfileForm from './ProfileForm';
@@ -135,9 +136,13 @@ const brl = (value: number) => value.toLocaleString('pt-BR', { style: 'currency'
 function Leads({ engine }: ScreenProps) {
   const [tab, setTab] = useCrmTab();
   const [query, setQuery] = useState('');
+  const [stageFilter, setStageFilter] = useState('Todas');
+  const [sort, setSort] = useState<CrmSort>('recentes');
+  const [onlyPriced, setOnlyPriced] = useState(false);
   const mine = engine.state.leads.filter((lead) => lead.store === engine.state.activeStoreId);
   const needle = query.trim().toLowerCase();
-  const leads = mine.filter((lead) => !needle || `${lead.id} ${lead.name} ${lead.detail}`.toLowerCase().includes(needle));
+  const filtersActive = stageFilter !== 'Todas' || sort !== 'recentes' || onlyPriced || needle !== '';
+  const leads = sortRows(mine.filter((lead) => (stageFilter === 'Todas' || lead.stage === stageFilter) && (!onlyPriced || parseMoney(lead.value) > 0) && (!needle || `${lead.id} ${lead.name} ${lead.detail}`.toLowerCase().includes(needle))), sort);
   const total = (stage?: string) => mine.filter((lead) => !stage || lead.stage === stage).reduce((sum, lead) => sum + moneyOf(lead.value), 0);
   const open = mine.filter((lead) => lead.stage !== 'Concluído');
   const won = mine.filter((lead) => lead.stage === 'Concluído').length;
@@ -165,6 +170,7 @@ function Leads({ engine }: ScreenProps) {
       <div className="crm-filters">
         <label><span>Buscar lead</span><span className="crm-search"><Icon engine={engine} name="search" /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Contato, número ou descrição" aria-label="Buscar lead" /></span></label>
       </div>
+      <CrmMoreFilters stages={LEAD_STAGES} stage={stageFilter} onStage={setStageFilter} sort={sort} onSort={setSort} onlyPriced={onlyPriced} onOnlyPriced={setOnlyPriced} onClear={() => { setQuery(''); setStageFilter('Todas'); setSort('recentes'); setOnlyPriced(false); }} active={filtersActive} />
       <div className="crm-frame">
         <div className="crm-frame-head"><h2>Funil de leads<small>{leads.length} {leads.length === 1 ? 'lead' : 'leads'} · arraste os cards entre as etapas</small></h2></div>
       <KanbanBoard

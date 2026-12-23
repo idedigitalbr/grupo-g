@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import GSelect from '../components/GSelect';
 import { LoadMoreButton, useLoadMore } from '../pages/LoadMore';
 import type { Engine, Opportunity } from './engine';
+import CrmMoreFilters, { parseMoney, sortRows, type CrmSort } from './CrmFilters';
 import { AfterSalesPanel, ContactsPanel, CrmTabs, useCrmTab } from './CrmTabs';
 import KanbanBoard, { type KanbanTone } from './Kanban';
 import { Icon, Kpi, PageHeading, Panel, StatusChip, Table } from './ui';
@@ -51,18 +52,24 @@ export function Crm({ engine, role }: { engine: Engine; role: 'admin' | 'profiss
   const [tab, setTab] = useCrmTab();
   const [query, setQuery] = useState('');
   const [kind, setKind] = useState('Todos');
+  const [stageFilter, setStageFilter] = useState('Todas');
+  const [sort, setSort] = useState<CrmSort>('recentes');
+  const [onlyPriced, setOnlyPriced] = useState(false);
   const projects: CrmRow[] = engine.state.opportunities.map((item) => ({ id: item.id, name: item.client, title: item.title, status: item.status, kind: 'Projeto', place: item.location, value: item.budget, when: item.date }));
   const all: CrmRow[] = admin
     ? [...projects, ...engine.state.leads.map((lead) => ({ id: lead.id, name: lead.name, title: lead.detail, status: LEAD_STATUS[lead.stage] || lead.stage, kind: 'Loja', place: engine.storeName(lead.store), value: lead.value, when: '' }))]
     : projects;
   const needle = query.trim().toLowerCase();
-  const rows = all.filter((row) => (kind === 'Todos' || row.kind === kind) && (!needle || `${row.id} ${row.name} ${row.title} ${row.place}`.toLowerCase().includes(needle)));
+  const stageActive = stageFilter !== 'Todas';
+  const filtersActive = stageActive || sort !== 'recentes' || onlyPriced || kind !== 'Todos' || needle !== '';
+  const rows = sortRows(all.filter((row) => (kind === 'Todos' || row.kind === kind) && (!stageActive || row.status === stageFilter) && (!onlyPriced || parseMoney(row.value) > 0) && (!needle || `${row.id} ${row.name} ${row.title} ${row.place}`.toLowerCase().includes(needle))), sort);
+  const clearFilters = () => { setQuery(''); setKind('Todos'); setStageFilter('Todas'); setSort('recentes'); setOnlyPriced(false); };
   const mode = engine.state.pgCrmMode?.[role] || 'kanban';
   const count = (status: string) => String(all.filter((row) => row.status === status).length);
   const won = all.filter((row) => row.status === 'Concluída').length;
   const lost = all.filter((row) => row.status === 'Recusada').length;
   const rate = won + lost ? `${Math.round((won / (won + lost)) * 100)}%` : '—';
-  const list = useLoadMore(rows, `${needle}|${kind}`);
+  const list = useLoadMore(rows, `${needle}|${kind}|${stageFilter}|${sort}|${onlyPriced}`);
   /** Troca a etapa de um card (do arquiteto ou, no admin, também de lead de loja). Devolve o motivo se não puder. */
   const moveRow = (row: { id: string; kind: string }, stage: string): string | void => {
     if (row.kind === 'Loja') {
@@ -100,6 +107,7 @@ export function Crm({ engine, role }: { engine: Engine; role: 'admin' | 'profiss
         <label><span>Buscar oportunidade</span><span className="crm-search"><Icon engine={engine} name="search" /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Número, cliente ou projeto" aria-label="Buscar oportunidade" /></span></label>
         {admin && <label><span>Origem</span><GSelect ariaLabel="Origem" value={kind} options={['Todos', 'Projeto', 'Loja'].map((item) => ({ value: item, label: item === 'Todos' ? 'Todas' : item }))} onChange={setKind} /></label>}
       </div>
+      <CrmMoreFilters stages={CRM_STAGES} stage={stageFilter} onStage={setStageFilter} sort={sort} onSort={setSort} onlyPriced={onlyPriced} onOnlyPriced={setOnlyPriced} onClear={clearFilters} active={filtersActive} />
       <div className="crm-frame">
         <div className="crm-frame-head">
           <h2>Oportunidades por etapa<small>{rows.length} {rows.length === 1 ? 'registro' : 'registros'} · arraste os cards entre as etapas</small></h2>
