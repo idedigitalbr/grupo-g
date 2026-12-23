@@ -243,3 +243,8 @@ pm run build gera dist/); (3) não há proxy com HTTPS (Caddy ou Nginx) juntando
 - VPS antiga (169.58.3.241): analisada só em leitura, não alterada. RAM ~1 GB livre, swap 6 GB quase cheio, disco 87%, ~30 containers de outros sites. Não recomendada: o 
 ext build e o Postgres competiriam com os outros sites. Aguardando os dados de uma VPS nova.
 - Site e API ficam em portas diferentes do mesmo IP (80 e 3100): o cookie de login funciona (mesmo "site", portas diferentes).
+## VPS: G+ no ar (23/12/2026)
+- **Endereço:** https://grupog.appide.site (VPS do Comercial do Norte, 189.12.124.12; o sslip.io antigo redireciona). Tudo em /opt/grupo-g, 3 containers gplus-* com limite de memória (banco 256 MB, API 512 MB, site 48 MB) só em 127.0.0.1:3110/3111; o Caddy da VPS leva /api/* e /docs* para a API. Loja intocada (Caddyfile só ganhou blocos novos, com backup Caddyfile.bak-gplus*).
+- **Atualizar:** enviar o código (git archive HEAD + scp para /opt/grupo-g) e rodar deploy/deploy.sh sem argumentos. .env e senhas só na VPS (chmod 600). Contas @gplus.local com senha aleatória (guardada fora do repositório). Passo a passo completo em deploy/README.md.
+- **Armadilhas encontradas:** 
+pm ci no Docker precisa de --ignore-scripts (o postinstall do Prisma exige o schema); better-auth limita login a 3 por 10 s (429); cookie Secure só com https.

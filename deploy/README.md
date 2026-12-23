@@ -31,3 +31,13 @@ Senha padrão `GPlus@Demo2026` (ou o valor de `DEMO_PASSWORD` no `.env`).
 ```bash
 docker compose exec -T db pg_dump -U gplus gplus | gzip > gplus-$(date +%F).sql.gz
 ```
+
+## Em produção hoje: VPS Comercial do Norte (23/12/2026)
+- **Endereço:** https://grupog.appide.site (DNS A no Cloudflare, sem proxy). O endereço antigo gplus.189-12-124-12.sslip.io só redireciona para ele. Documentação da API: /docs e /api/v1/openapi.json.
+- **Onde fica:** /opt/grupo-g na VPS (código em /opt/grupo-g, .env em /opt/grupo-g/deploy/.env com permissão 600, fora do Git). Containers gplus-db-1, gplus-api-1, gplus-web-1 (projeto Compose gplus), volumes gplus_dbdata e gplus_backups, ouvindo só em 127.0.0.1:3110 (site) e 127.0.0.1:3111 (API).
+- **Proxy:** o Caddy da VPS (/etc/caddy/Caddyfile) tem um bloco por nome; /api/* e /docs* vão para 3111, o resto para 3110. Antes de qualquer mudança no Caddyfile: copiar para Caddyfile.bak-..., caddy validate, systemctl reload caddy. As rotas da loja nunca são alteradas.
+- **Primeiro deploy:** ./deploy.sh grupog.appide.site --behind-proxy --seed.
+- **Atualizar (depois de mudar o código):** enviar o código para /opt/grupo-g (git archive HEAD e scp, ou git pull se a VPS tiver acesso ao GitHub) e rodar cd /opt/grupo-g/deploy && ./deploy.sh (sem argumentos, reaproveita o .env).
+- **Contas de demonstração:** cliente@, rquiteto@, lojista@, parceiro@, colaborador@ e dmin@ + gplus.local. A senha é aleatória e fica só no .env da VPS (DEMO_PASSWORD) e num arquivo local do responsável.
+- **Limite de login:** 3 tentativas a cada 10 segundos por endereço; acima disso a API responde 429.
+- **Backups:** o volume gplus_backups guarda os backups feitos pela API; o dump manual está na seção "Backup do banco" acima. Falta rotina automática fora da VPS.

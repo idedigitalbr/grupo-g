@@ -1,12 +1,14 @@
 FROM node:24-slim AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci
+# sem scripts: o postinstall (prisma generate) precisa do schema, que so entra no proximo estagio
+RUN npm ci --ignore-scripts
 
 FROM node:24-slim AS build
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+RUN apt-get update && apt-get install -y --no-install-recommends openssl && rm -rf /var/lib/apt/lists/*
 RUN npx prisma generate && npm run build
 
 FROM node:24-slim AS run

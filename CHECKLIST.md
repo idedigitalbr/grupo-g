@@ -396,3 +396,7 @@ pm run test:e2e:api, 12 testes) e no servidor (server/tests/flows.test.ts)
 ginx.conf, .env.example, deploy.sh (cria o .env com segredos aleatórios, sobe tudo, espera a API, roda o seed de demonstração com --seed) e README.md. O .env real nunca vai ao Git.
 - [✅] Cookie de login só ganha o atributo Secure quando BETTER_AUTH_URL é https (em http puro, ex.: acesso por IP, o navegador descartaria o cookie).
 - [ ] **Falta:** a VPS nova (a antiga está com RAM e swap quase cheios; não foi mexida). O compose ainda não foi testado com Docker de verdade (não há Docker neste PC); o primeiro ./deploy.sh na VPS é o teste. Domínio, HTTPS e backup fora da máquina continuam pendentes.
+### G+ no ar na VPS (23/12/2026)
+- [✅] https://grupog.appide.site (G+ completo: site + API + PostgreSQL, login real, 6 contas de demonstração). Detalhes, containers e como atualizar: deploy/README.md. Loja da VPS (Comercial do Norte) não foi alterada.
+- [✅] Corrigidos no caminho: server/Dockerfile (npm ci sem scripts + openssl) e deploy.sh (aceitava --seed como se fosse o endereço).
+- [ ] Falta: rotina de backup do banco para fora da VPS, trocar a senha SSH e usar chave, definir o domínio definitivo, ajuste fino do limite de login (429) se a apresentação pedir.

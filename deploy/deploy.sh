@@ -12,16 +12,17 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-HOST="${1:-}"
+HOST=""
 SEED=0
 SCHEME=http
 PROXY=0
-for arg in "${@:2}"; do
+for arg in "$@"; do
   case "$arg" in
     --seed) SEED=1 ;;
     --https) SCHEME=https ;;
     --behind-proxy) PROXY=1; SCHEME=https ;;
-    *) echo "Opcao desconhecida: $arg"; exit 2 ;;
+    -*) echo "Opcao desconhecida: $arg"; exit 2 ;;
+    *) HOST="$arg" ;;
   esac
 done
 
