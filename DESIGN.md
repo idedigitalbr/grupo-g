@@ -123,3 +123,4 @@ Decisão do usuário: seguir a Impeccable ao pé da letra em todas as telas. Res
 - **Títulos:** 	ext-wrap: balance; parágrafos 	ext-wrap: pretty; os painéis têm um h2 oculto logo após o h1, sem pulo de nível.
 - **Conexão (G+ Connect):** destaques no alto em duas colunas e agenda em 3 colunas, sem coluna gigante ao lado de uma curta.
 - Mantidas por decisão do usuário (animações): o hover dourado dos cards (borda girando, brilho e zoom do ícone) e a chegada do topo do perfil.
+- **Tema padrão por seção (23/12):** páginas de LOJAS (`/lojas`, `/explorar-lojas`, página da loja) abrem SEMPRE no modo claro; ARQUITETOS (`/profissionais`, `/explorar`, perfil) e a home abrem SEMPRE no modo escuro. O botão do tema alterna só por enquanto: a escolha fica em memória (`src/lib/theme.ts`), vale dentro da seção e some ao reabrir o site ou entrar em outra seção. Nada vai para o localStorage.
