@@ -1,0 +1,1838 @@
+{
+ "marina-cavalcante": {
+  "specialty": "Interiores contemporâneos, Residencial, Comercial",
+  "about": "A Marina conduz cada projeto a partir da rotina de quem vai morar ou trabalhar no espaço. O ponto de partida é um briefing detalhado, seguido de estudos de layout, paleta de materiais naturais e iluminação em camadas.\n\nSeu escritório atende apartamentos, casas e pequenos espaços comerciais em Belém e região, com acompanhamento de obra opcional e compatibilização de marcenaria, elétrica e iluminação.",
+  "services": [
+   {
+    "title": "Projeto de interiores completo",
+    "note": "Layout, materiais, marcenaria e iluminação ambiente a ambiente."
+   },
+   {
+    "title": "Arquitetura residencial",
+    "note": "Casas e apartamentos com foco em conforto e funcionalidade."
+   },
+   {
+    "title": "Projeto comercial",
+    "note": "Lojas, consultórios e escritórios com identidade própria."
+   },
+   {
+    "title": "Projeto de marcenaria",
+    "note": "Móveis sob medida desenhados junto com o projeto."
+   },
+   {
+    "title": "Acompanhamento de obra",
+    "note": "Visitas técnicas e controle de cronograma e qualidade."
+   },
+   {
+    "title": "Consultoria de materiais",
+    "note": "Paleta, texturas e especificação de acabamentos."
+   }
+  ],
+  "phone": "(91) 90000-0001",
+  "contactEmail": "contato.marina-cavalcante@example.com",
+  "instagram": "@exemplo.marinacavalcante",
+  "img": "assets/img/profissionais/marina-cavalcante/avatar.webp",
+  "cover": "assets/img/profissionais/marina-cavalcante/capa.webp",
+  "projects": []
+ },
+ "lucas-ferreira": {
+  "specialty": "Residencial, Comercial, Conforto térmico",
+  "about": "O Lucas projeta pensando primeiro no terreno e no clima: implantação, orientação solar e ventilação definem o partido arquitetônico antes de qualquer acabamento.\n\nTrabalha com residências e edifícios corporativos de pequeno porte, entregando projeto executivo completo e especificação técnica de materiais, com atenção a custo e prazo.",
+  "services": [
+   {
+    "title": "Projeto arquitetônico residencial",
+    "note": "Estudo preliminar, anteprojeto e projeto executivo."
+   },
+   {
+    "title": "Projeto corporativo",
+    "note": "Escritórios e unidades comerciais com fluxo eficiente."
+   },
+   {
+    "title": "Estudo de implantação",
+    "note": "Orientação solar, ventilação e aproveitamento do terreno."
+   },
+   {
+    "title": "Especificação de acabamentos",
+    "note": "Memorial técnico e orçamento de referência."
+   },
+   {
+    "title": "Compatibilização de projetos",
+    "note": "Arquitetura, estrutura e instalações no mesmo modelo."
+   },
+   {
+    "title": "Acompanhamento técnico",
+    "note": "Visitas de obra e relatórios de andamento."
+   }
+  ],
+  "phone": "(91) 90000-0002",
+  "contactEmail": "contato.lucas-ferreira@example.com",
+  "instagram": "@exemplo.lucasferreira",
+  "img": "assets/img/profissionais/lucas-ferreira/avatar.webp",
+  "cover": "assets/img/profissionais/lucas-ferreira/capa.webp",
+  "projects": [
+   {
+    "title": "Casa de pedra e vidro",
+    "category": "Residencial",
+    "year": "2026",
+    "description": "Volumes em pedra e grandes panos de vidro voltados ao jardim.",
+    "shot": "fachada",
+    "id": "PF-lucas-ferreira-1",
+    "image": "assets/img/profissionais/lucas-ferreira/projeto-1.webp"
+   },
+   {
+    "title": "Residência com piscina",
+    "category": "Residencial",
+    "year": "2025",
+    "description": "Implantação em lote amplo, com área de lazer integrada.",
+    "shot": "externa",
+    "id": "PF-lucas-ferreira-2",
+    "image": "assets/img/profissionais/lucas-ferreira/projeto-2.webp"
+   },
+   {
+    "title": "Sede corporativa compacta",
+    "category": "Comercial",
+    "year": "2025",
+    "description": "Escritório de planta flexível com salas de reunião envidraçadas.",
+    "shot": "escritorio",
+    "id": "PF-lucas-ferreira-3",
+    "image": "assets/img/profissionais/lucas-ferreira/projeto-3.webp"
+   },
+   {
+    "title": "Showroom de acabamentos",
+    "category": "Comercial",
+    "year": "2024",
+    "description": "Espaço expositivo com bancadas, amostras e circulação clara.",
+    "shot": "comercial",
+    "id": "PF-lucas-ferreira-4",
+    "image": "assets/img/profissionais/lucas-ferreira/projeto-4.webp"
+   },
+   {
+    "title": "Sala de jantar contemporânea",
+    "category": "Interiores",
+    "year": "2025",
+    "description": "Ambiente social com mesa generosa e iluminação pendente.",
+    "shot": "jantar",
+    "id": "PF-lucas-ferreira-5",
+    "image": "assets/img/profissionais/lucas-ferreira/projeto-5.webp"
+   },
+   {
+    "title": "Cozinha integrada à varanda",
+    "category": "Residencial",
+    "year": "2024",
+    "description": "Cozinha aberta com bancada em madeira e acesso ao quintal.",
+    "shot": "cozinha",
+    "id": "PF-lucas-ferreira-6",
+    "image": "assets/img/profissionais/lucas-ferreira/projeto-6.webp"
+   },
+   {
+    "title": "Estudo de revestimentos",
+    "category": "Detalhamento",
+    "year": "2024",
+    "description": "Pedras e madeiras especificadas para áreas molhadas e sociais.",
+    "shot": "detalhe",
+    "id": "PF-lucas-ferreira-7",
+    "image": "assets/img/profissionais/lucas-ferreira/projeto-7.webp"
+   }
+  ]
+ },
+ "ana-beatriz": {
+  "specialty": "Interiores afetivos, Curadoria de mobiliário, Luminotécnica",
+  "about": "A Ana Beatriz desenha interiores que contam a história de quem vive neles. Mistura peças autorais, mobiliário selecionado e objetos afetivos, sempre com luz planejada para cada momento do dia.\n\nO atendimento é próximo e por etapas: conversa inicial, conceito, projeto detalhado e curadoria de compra, com apoio na instalação final.",
+  "services": [
+   {
+    "title": "Design de interiores autoral",
+    "note": "Conceito, layout e projeto detalhado de cada ambiente."
+   },
+   {
+    "title": "Curadoria de mobiliário",
+    "note": "Seleção de móveis, tapetes e peças decorativas."
+   },
+   {
+    "title": "Projeto luminotécnico",
+    "note": "Cenas de iluminação para cada uso do ambiente."
+   },
+   {
+    "title": "Styling e finalização",
+    "note": "Montagem final com objetos, plantas e obras."
+   },
+   {
+    "title": "Projeto de quartos e suítes",
+    "note": "Conforto, privacidade e boa noite de sono."
+   },
+   {
+    "title": "Consultoria online",
+    "note": "Sessões de orientação por vídeo, sem obra."
+   }
+  ],
+  "phone": "(91) 90000-0003",
+  "contactEmail": "contato.ana-beatriz@example.com",
+  "instagram": "@exemplo.anabeatriz",
+  "img": "assets/img/profissionais/ana-beatriz/avatar.webp",
+  "cover": "assets/img/profissionais/ana-beatriz/capa.webp",
+  "projects": [
+   {
+    "title": "Sala de estar afetiva",
+    "category": "Interiores",
+    "year": "2026",
+    "description": "Sofá confortável, tapete texturizado e luz quente.",
+    "shot": "sala",
+    "id": "PF-ana-beatriz-1",
+    "image": "assets/img/profissionais/ana-beatriz/projeto-1.webp"
+   },
+   {
+    "title": "Jantar para receber",
+    "category": "Interiores",
+    "year": "2026",
+    "description": "Mesa de madeira e cadeiras confortáveis para longas conversas.",
+    "shot": "jantar",
+    "id": "PF-ana-beatriz-2",
+    "image": "assets/img/profissionais/ana-beatriz/projeto-2.webp"
+   },
+   {
+    "title": "Quarto de casal aconchegante",
+    "category": "Interiores",
+    "year": "2025",
+    "description": "Cabeceira estofada, cortinas leves e iluminação indireta.",
+    "shot": "quarto",
+    "id": "PF-ana-beatriz-3",
+    "image": "assets/img/profissionais/ana-beatriz/projeto-3.webp"
+   },
+   {
+    "title": "Cozinha com identidade",
+    "category": "Interiores",
+    "year": "2025",
+    "description": "Marcenaria em tom quente e bancada de pedra escura.",
+    "shot": "cozinha",
+    "id": "PF-ana-beatriz-4",
+    "image": "assets/img/profissionais/ana-beatriz/projeto-4.webp"
+   },
+   {
+    "title": "Lavabo de destaque",
+    "category": "Interiores",
+    "year": "2024",
+    "description": "Espelho redondo, pedra clara e luz de efeito.",
+    "shot": "banheiro",
+    "id": "PF-ana-beatriz-5",
+    "image": "assets/img/profissionais/ana-beatriz/projeto-5.webp"
+   },
+   {
+    "title": "Home office inspirador",
+    "category": "Interiores",
+    "year": "2024",
+    "description": "Mesa ampla, estantes e muita luz natural.",
+    "shot": "escritorio",
+    "id": "PF-ana-beatriz-6",
+    "image": "assets/img/profissionais/ana-beatriz/projeto-6.webp"
+   },
+   {
+    "title": "Cadeiras de autor",
+    "category": "Mobiliário",
+    "year": "2025",
+    "description": "Curadoria de peças em madeira e tecido para sala de jantar.",
+    "shot": "detalhe",
+    "id": "PF-ana-beatriz-7",
+    "image": "assets/img/profissionais/ana-beatriz/projeto-7.webp"
+   }
+  ]
+ },
+ "pedro-martins": {
+  "specialty": "Reformas, Arquitetura residencial, Acompanhamento de obra",
+  "about": "O Pedro é especialista em transformar imóveis existentes. Faz o levantamento do que está bom, do que precisa mudar e monta um plano de obra com etapas, custos de referência e prazos claros.\n\nAcompanha a execução de perto, para que o resultado final seja fiel ao projeto e sem surpresas no orçamento.",
+  "services": [
+   {
+    "title": "Reforma completa",
+    "note": "Projeto, detalhamento e acompanhamento de todas as etapas."
+   },
+   {
+    "title": "Integração de ambientes",
+    "note": "Derrubada de paredes, novos fluxos e áreas sociais abertas."
+   },
+   {
+    "title": "Levantamento e diagnóstico",
+    "note": "Medições, vistoria e análise do estado do imóvel."
+   },
+   {
+    "title": "Projeto executivo",
+    "note": "Plantas, cortes e detalhes para a equipe de obra."
+   },
+   {
+    "title": "Acompanhamento de obra",
+    "note": "Visitas semanais e controle de cronograma."
+   },
+   {
+    "title": "Regularização",
+    "note": "Apoio com documentação e aprovação em órgãos."
+   }
+  ],
+  "phone": "(91) 90000-0004",
+  "contactEmail": "contato.pedro-martins@example.com",
+  "instagram": "@exemplo.pedromartins",
+  "img": "assets/img/profissionais/pedro-martins/avatar.webp",
+  "cover": "assets/img/profissionais/pedro-martins/capa.webp",
+  "projects": [
+   {
+    "title": "Reforma de apartamento",
+    "category": "Reforma",
+    "year": "2026",
+    "description": "Apartamento antigo transformado em plantas abertas e iluminadas.",
+    "shot": "sala",
+    "id": "PF-pedro-martins-1",
+    "image": "assets/img/profissionais/pedro-martins/projeto-1.webp"
+   },
+   {
+    "title": "Casa reformada com varanda",
+    "category": "Reforma",
+    "year": "2025",
+    "description": "Ampliação da área social e nova fachada.",
+    "shot": "fachada",
+    "id": "PF-pedro-martins-2",
+    "image": "assets/img/profissionais/pedro-martins/projeto-2.webp"
+   },
+   {
+    "title": "Cozinha integrada",
+    "category": "Reforma",
+    "year": "2025",
+    "description": "Parede removida, ilha criada e circulação liberada.",
+    "shot": "cozinha",
+    "id": "PF-pedro-martins-3",
+    "image": "assets/img/profissionais/pedro-martins/projeto-3.webp"
+   },
+   {
+    "title": "Banheiro suíte renovado",
+    "category": "Reforma",
+    "year": "2024",
+    "description": "Revestimentos novos, nicho e iluminação embutida.",
+    "shot": "banheiro",
+    "id": "PF-pedro-martins-4",
+    "image": "assets/img/profissionais/pedro-martins/projeto-4.webp"
+   },
+   {
+    "title": "Sala de jantar ampliada",
+    "category": "Reforma",
+    "year": "2024",
+    "description": "Integração com a sala de estar e novo projeto de luz.",
+    "shot": "jantar",
+    "id": "PF-pedro-martins-5",
+    "image": "assets/img/profissionais/pedro-martins/projeto-5.webp"
+   },
+   {
+    "title": "Área externa com piscina",
+    "category": "Reforma",
+    "year": "2025",
+    "description": "Deck, paisagismo e iluminação de jardim.",
+    "shot": "externa",
+    "id": "PF-pedro-martins-6",
+    "image": "assets/img/profissionais/pedro-martins/projeto-6.webp"
+   },
+   {
+    "title": "Consultório adaptado",
+    "category": "Comercial",
+    "year": "2024",
+    "description": "Reforma para clínica com recepção e consultórios.",
+    "shot": "comercial",
+    "id": "PF-pedro-martins-7",
+    "image": "assets/img/profissionais/pedro-martins/projeto-7.webp"
+   }
+  ]
+ },
+ "camila-rocha": {
+  "specialty": "Projetos residenciais, Marcenaria sob medida, Iluminação natural",
+  "about": "A Camila projeta casas e apartamentos em que cada metro é bem aproveitado. Circulação fluida, marcenaria desenhada sob medida e luz natural bem trabalhada são as marcas do seu trabalho.\n\nAtende famílias em Belém e região com projeto completo, desde a planta até o detalhamento de móveis.",
+  "services": [
+   {
+    "title": "Projeto residencial completo",
+    "note": "Planta, volumetria e projeto executivo."
+   },
+   {
+    "title": "Marcenaria sob medida",
+    "note": "Armários, closets e painéis desenhados com o projeto."
+   },
+   {
+    "title": "Estudo de circulação",
+    "note": "Fluxos pensados para a rotina da família."
+   },
+   {
+    "title": "Projeto de iluminação",
+    "note": "Luz natural e artificial integradas."
+   },
+   {
+    "title": "Projeto de áreas externas",
+    "note": "Varandas, quintais e áreas de lazer."
+   },
+   {
+    "title": "Acompanhamento de obra",
+    "note": "Suporte técnico durante a execução."
+   }
+  ],
+  "phone": "(91) 90000-0005",
+  "contactEmail": "contato.camila-rocha@example.com",
+  "instagram": "@exemplo.camilarocha",
+  "img": "assets/img/profissionais/camila-rocha/avatar.webp",
+  "cover": "assets/img/profissionais/camila-rocha/capa.webp",
+  "projects": [
+   {
+    "title": "Casa familiar luminosa",
+    "category": "Residencial",
+    "year": "2026",
+    "description": "Planta aberta com generosas aberturas para o jardim.",
+    "shot": "fachada",
+    "id": "PF-camila-rocha-1",
+    "image": "assets/img/profissionais/camila-rocha/projeto-1.webp"
+   },
+   {
+    "title": "Sala com marcenaria integrada",
+    "category": "Residencial",
+    "year": "2025",
+    "description": "Painel ripado, estante e nichos sob medida.",
+    "shot": "sala",
+    "id": "PF-camila-rocha-2",
+    "image": "assets/img/profissionais/camila-rocha/projeto-2.webp"
+   },
+   {
+    "title": "Cozinha funcional",
+    "category": "Residencial",
+    "year": "2025",
+    "description": "Ilha, armários até o teto e iluminação de trabalho.",
+    "shot": "cozinha",
+    "id": "PF-camila-rocha-3",
+    "image": "assets/img/profissionais/camila-rocha/projeto-3.webp"
+   },
+   {
+    "title": "Jantar com pé-direito alto",
+    "category": "Residencial",
+    "year": "2024",
+    "description": "Mesa central e iluminação pendente em destaque.",
+    "shot": "jantar",
+    "id": "PF-camila-rocha-4",
+    "image": "assets/img/profissionais/camila-rocha/projeto-4.webp"
+   },
+   {
+    "title": "Banheiro amplo",
+    "category": "Residencial",
+    "year": "2024",
+    "description": "Chuveiro integrado, pedra clara e espelho redondo.",
+    "shot": "banheiro",
+    "id": "PF-camila-rocha-5",
+    "image": "assets/img/profissionais/camila-rocha/projeto-5.webp"
+   },
+   {
+    "title": "Casa com área de lazer",
+    "category": "Residencial",
+    "year": "2025",
+    "description": "Piscina, deck e varanda gourmet.",
+    "shot": "externa",
+    "id": "PF-camila-rocha-6",
+    "image": "assets/img/profissionais/camila-rocha/projeto-6.webp"
+   },
+   {
+    "title": "Detalhes de acabamento",
+    "category": "Marcenaria",
+    "year": "2024",
+    "description": "Madeira, tecido e metal combinados em peças sob medida.",
+    "shot": "detalhe",
+    "id": "PF-camila-rocha-7",
+    "image": "assets/img/profissionais/camila-rocha/projeto-7.webp"
+   }
+  ]
+ },
+ "rafael-almeida": {
+  "specialty": "Mobiliário, Interiores, Espaços gourmet",
+  "about": "O Rafael cuida da especificação de mobiliário solto, revestimentos e peças de destaque. Seu trabalho é ajudar o cliente a comprar melhor, escolhendo móveis duráveis e coerentes com o projeto.\n\nAtende salas, varandas e áreas gourmet, com consultoria pontual ou projeto completo de ambientes.",
+  "services": [
+   {
+    "title": "Especificação de mobiliário",
+    "note": "Seleção de móveis, medidas e fornecedores."
+   },
+   {
+    "title": "Consultoria de revestimentos",
+    "note": "Pisos, paredes e bancadas combinados."
+   },
+   {
+    "title": "Projeto de área gourmet",
+    "note": "Bancada, churrasqueira e mobiliário externo."
+   },
+   {
+    "title": "Projeto de sala e varanda",
+    "note": "Layout e peças para convivência."
+   },
+   {
+    "title": "Lista de compras assistida",
+    "note": "Orçamento e acompanhamento de entrega."
+   },
+   {
+    "title": "Consultoria online",
+    "note": "Orientação rápida por vídeo."
+   }
+  ],
+  "phone": "(91) 90000-0006",
+  "contactEmail": "contato.rafael-almeida@example.com",
+  "instagram": "@exemplo.rafaelalmeida",
+  "img": "assets/img/profissionais/rafael-almeida/avatar.webp",
+  "cover": "assets/img/profissionais/rafael-almeida/capa.webp",
+  "projects": [
+   {
+    "title": "Sala de estar essencial",
+    "category": "Interiores",
+    "year": "2026",
+    "description": "Paleta neutra, peças autorais e tapete de destaque.",
+    "shot": "sala",
+    "id": "PF-rafael-almeida-1",
+    "image": "assets/img/profissionais/rafael-almeida/projeto-1.webp"
+   },
+   {
+    "title": "Cadeira de madeira e tecido",
+    "category": "Mobiliário",
+    "year": "2025",
+    "description": "Estudo de conforto e acabamento para sala de jantar.",
+    "shot": "detalhe",
+    "id": "PF-rafael-almeida-2",
+    "image": "assets/img/profissionais/rafael-almeida/projeto-2.webp"
+   },
+   {
+    "title": "Mesa de jantar sob medida",
+    "category": "Mobiliário",
+    "year": "2025",
+    "description": "Tampo maciço e cadeiras confortáveis.",
+    "shot": "jantar",
+    "id": "PF-rafael-almeida-3",
+    "image": "assets/img/profissionais/rafael-almeida/projeto-3.webp"
+   },
+   {
+    "title": "Cozinha gourmet",
+    "category": "Interiores",
+    "year": "2024",
+    "description": "Ilha, bancada em pedra e iluminação funcional.",
+    "shot": "cozinha",
+    "id": "PF-rafael-almeida-4",
+    "image": "assets/img/profissionais/rafael-almeida/projeto-4.webp"
+   },
+   {
+    "title": "Varanda com deck",
+    "category": "Interiores",
+    "year": "2024",
+    "description": "Mobiliário externo resistente ao clima amazônico.",
+    "shot": "externa",
+    "id": "PF-rafael-almeida-5",
+    "image": "assets/img/profissionais/rafael-almeida/projeto-5.webp"
+   },
+   {
+    "title": "Showroom de mobiliário",
+    "category": "Comercial",
+    "year": "2025",
+    "description": "Disposição de peças e iluminação para loja de móveis.",
+    "shot": "comercial",
+    "id": "PF-rafael-almeida-6",
+    "image": "assets/img/profissionais/rafael-almeida/projeto-6.webp"
+   },
+   {
+    "title": "Detalhes em pedra natural",
+    "category": "Revestimentos",
+    "year": "2024",
+    "description": "Chapas de pedra clara para bancadas e paredes.",
+    "shot": "pedra",
+    "id": "PF-rafael-almeida-7",
+    "image": "assets/img/profissionais/rafael-almeida/projeto-7.webp"
+   }
+  ]
+ },
+ "juliana-prado": {
+  "specialty": "Interiores residenciais, Marcenaria, Paleta neutra",
+  "about": "A Juliana trabalha com paletas neutras e muita textura. Cada ambiente recebe marcenaria sob medida e iluminação acolhedora, para que a casa seja tranquila e funcione no dia a dia.\n\nO processo inclui moodboard, projeto 3D e detalhamento completo para a execução.",
+  "services": [
+   {
+    "title": "Interiores residenciais",
+    "note": "Projeto completo de apartamentos e casas."
+   },
+   {
+    "title": "Marcenaria sob medida",
+    "note": "Cozinhas, closets, estantes e painéis."
+   },
+   {
+    "title": "Projeto de iluminação",
+    "note": "Luz quente e indireta em todos os ambientes."
+   },
+   {
+    "title": "Moodboard e conceito",
+    "note": "Definição de estilo e materiais."
+   },
+   {
+    "title": "Projeto 3D",
+    "note": "Imagens realistas antes da obra."
+   },
+   {
+    "title": "Acompanhamento de obra",
+    "note": "Controle de qualidade na execução."
+   }
+  ],
+  "phone": "(91) 90000-0007",
+  "contactEmail": "contato.juliana-prado@example.com",
+  "instagram": "@exemplo.julianaprado",
+  "img": "assets/img/profissionais/juliana-prado/avatar.webp",
+  "cover": "assets/img/profissionais/juliana-prado/capa.webp",
+  "projects": [
+   {
+    "title": "Apartamento em tons neutros",
+    "category": "Residencial",
+    "year": "2026",
+    "description": "Paleta clara com madeira e linho.",
+    "shot": "sala",
+    "id": "PF-juliana-prado-1",
+    "image": "assets/img/profissionais/juliana-prado/projeto-1.webp"
+   },
+   {
+    "title": "Sala de jantar integrada",
+    "category": "Residencial",
+    "year": "2025",
+    "description": "Mesa de madeira e cadeiras estofadas.",
+    "shot": "jantar",
+    "id": "PF-juliana-prado-2",
+    "image": "assets/img/profissionais/juliana-prado/projeto-2.webp"
+   },
+   {
+    "title": "Cozinha sob medida",
+    "category": "Residencial",
+    "year": "2025",
+    "description": "Marcenaria até o teto e bancada contínua.",
+    "shot": "cozinha",
+    "id": "PF-juliana-prado-3",
+    "image": "assets/img/profissionais/juliana-prado/projeto-3.webp"
+   },
+   {
+    "title": "Suíte com closet",
+    "category": "Residencial",
+    "year": "2024",
+    "description": "Cabeceira ripada e iluminação indireta.",
+    "shot": "quarto",
+    "id": "PF-juliana-prado-4",
+    "image": "assets/img/profissionais/juliana-prado/projeto-4.webp"
+   },
+   {
+    "title": "Banheiro de pedra clara",
+    "category": "Residencial",
+    "year": "2024",
+    "description": "Revestimento natural e espelho redondo.",
+    "shot": "banheiro",
+    "id": "PF-juliana-prado-5",
+    "image": "assets/img/profissionais/juliana-prado/projeto-5.webp"
+   },
+   {
+    "title": "Casa de campo contemporânea",
+    "category": "Residencial",
+    "year": "2025",
+    "description": "Volumes simples e integração com o jardim.",
+    "shot": "fachada",
+    "id": "PF-juliana-prado-6",
+    "image": "assets/img/profissionais/juliana-prado/projeto-6.webp"
+   },
+   {
+    "title": "Estudo de texturas",
+    "category": "Detalhamento",
+    "year": "2024",
+    "description": "Madeira, tecido e pedra combinados.",
+    "shot": "detalhe",
+    "id": "PF-juliana-prado-7",
+    "image": "assets/img/profissionais/juliana-prado/projeto-7.webp"
+   }
+  ]
+ },
+ "bruno-carvalho": {
+  "specialty": "Projetos comerciais, Lojas e clínicas, Identidade de marca",
+  "about": "O Bruno projeta espaços comerciais pensando no fluxo de clientes e na identidade da marca. Lojas, escritórios e clínicas ganham layouts eficientes e ambientes que reforçam o posicionamento do negócio.\n\nTrabalha com cronogramas enxutos para que o espaço comece a operar o quanto antes.",
+  "services": [
+   {
+    "title": "Projeto de lojas",
+    "note": "Vitrine, expositores e fluxo de clientes."
+   },
+   {
+    "title": "Escritórios e coworking",
+    "note": "Layouts flexíveis e confortáveis."
+   },
+   {
+    "title": "Clínicas e consultórios",
+    "note": "Recepção, atendimento e fluxo de pacientes."
+   },
+   {
+    "title": "Identidade no ambiente",
+    "note": "Cores, materiais e comunicação visual."
+   },
+   {
+    "title": "Projeto executivo comercial",
+    "note": "Detalhamento para obra rápida."
+   },
+   {
+    "title": "Acompanhamento de obra",
+    "note": "Cumprimento de prazo e orçamento."
+   }
+  ],
+  "phone": "(91) 90000-0008",
+  "contactEmail": "contato.bruno-carvalho@example.com",
+  "instagram": "@exemplo.brunocarvalho",
+  "img": "assets/img/profissionais/bruno-carvalho/avatar.webp",
+  "cover": "assets/img/profissionais/bruno-carvalho/capa.webp",
+  "projects": [
+   {
+    "title": "Loja de acabamentos",
+    "category": "Comercial",
+    "year": "2026",
+    "description": "Showroom com amostras, bancadas e iluminação de destaque.",
+    "shot": "comercial",
+    "id": "PF-bruno-carvalho-1",
+    "image": "assets/img/profissionais/bruno-carvalho/projeto-1.webp"
+   },
+   {
+    "title": "Escritório de planta aberta",
+    "category": "Comercial",
+    "year": "2025",
+    "description": "Mesas compartilhadas e salas de reunião de vidro.",
+    "shot": "escritorio",
+    "id": "PF-bruno-carvalho-2",
+    "image": "assets/img/profissionais/bruno-carvalho/projeto-2.webp"
+   },
+   {
+    "title": "Fachada comercial",
+    "category": "Comercial",
+    "year": "2025",
+    "description": "Comunicação visual integrada à arquitetura.",
+    "shot": "fachada",
+    "id": "PF-bruno-carvalho-3",
+    "image": "assets/img/profissionais/bruno-carvalho/projeto-3.webp"
+   },
+   {
+    "title": "Clínica de bairro",
+    "category": "Comercial",
+    "year": "2024",
+    "description": "Recepção acolhedora e consultórios funcionais.",
+    "shot": "sala",
+    "id": "PF-bruno-carvalho-4",
+    "image": "assets/img/profissionais/bruno-carvalho/projeto-4.webp"
+   },
+   {
+    "title": "Sala de reunião executiva",
+    "category": "Comercial",
+    "year": "2024",
+    "description": "Mesa de madeira e iluminação de teto.",
+    "shot": "jantar",
+    "id": "PF-bruno-carvalho-5",
+    "image": "assets/img/profissionais/bruno-carvalho/projeto-5.webp"
+   },
+   {
+    "title": "Cafeteria de bairro",
+    "category": "Comercial",
+    "year": "2025",
+    "description": "Balcão, mesas e iluminação aconchegante.",
+    "shot": "cozinha",
+    "id": "PF-bruno-carvalho-6",
+    "image": "assets/img/profissionais/bruno-carvalho/projeto-6.webp"
+   },
+   {
+    "title": "Detalhes de materiais",
+    "category": "Detalhamento",
+    "year": "2024",
+    "description": "Pedras e madeiras para bancadas e balcões.",
+    "shot": "pedra",
+    "id": "PF-bruno-carvalho-7",
+    "image": "assets/img/profissionais/bruno-carvalho/projeto-7.webp"
+   }
+  ]
+ },
+ "fernanda-souza": {
+  "specialty": "Decoração, Styling, Ambientes de locação",
+  "about": "A Fernanda transforma apartamentos prontos em lares com personalidade. Seu foco é a decoração e o styling: objetos, tapetes, plantas e iluminação de apoio que dão alma ao ambiente.\n\nTambém prepara imóveis de locação por temporada, com decoração funcional, durável e fácil de manter.",
+  "services": [
+   {
+    "title": "Decoração completa",
+    "note": "Do mobiliário aos objetos, tudo coordenado."
+   },
+   {
+    "title": "Styling de ambientes",
+    "note": "Composição final para fotos e uso."
+   },
+   {
+    "title": "Decoração para locação",
+    "note": "Imóveis prontos para receber hóspedes."
+   },
+   {
+    "title": "Curadoria de objetos",
+    "note": "Seleção de peças decorativas e obras."
+   },
+   {
+    "title": "Compra assistida",
+    "note": "Lista, orçamento e acompanhamento."
+   },
+   {
+    "title": "Consultoria online",
+    "note": "Orientação por vídeo."
+   }
+  ],
+  "phone": "(91) 90000-0009",
+  "contactEmail": "contato.fernanda-souza@example.com",
+  "instagram": "@exemplo.fernandasouza",
+  "img": "assets/img/profissionais/fernanda-souza/avatar.webp",
+  "cover": "assets/img/profissionais/fernanda-souza/capa.webp",
+  "projects": [
+   {
+    "title": "Apartamento decorado",
+    "category": "Decoração",
+    "year": "2026",
+    "description": "Decoração coordenada em tons terrosos.",
+    "shot": "sala",
+    "id": "PF-fernanda-souza-1",
+    "image": "assets/img/profissionais/fernanda-souza/projeto-1.webp"
+   },
+   {
+    "title": "Mesa posta e jantar",
+    "category": "Decoração",
+    "year": "2026",
+    "description": "Styling de mesa com objetos e flores.",
+    "shot": "jantar",
+    "id": "PF-fernanda-souza-2",
+    "image": "assets/img/profissionais/fernanda-souza/projeto-2.webp"
+   },
+   {
+    "title": "Quarto para locação",
+    "category": "Decoração",
+    "year": "2025",
+    "description": "Ambiente aconchegante e fácil de manter.",
+    "shot": "quarto",
+    "id": "PF-fernanda-souza-3",
+    "image": "assets/img/profissionais/fernanda-souza/projeto-3.webp"
+   },
+   {
+    "title": "Cozinha com objetos",
+    "category": "Decoração",
+    "year": "2025",
+    "description": "Prateleiras abertas e peças de destaque.",
+    "shot": "cozinha",
+    "id": "PF-fernanda-souza-4",
+    "image": "assets/img/profissionais/fernanda-souza/projeto-4.webp"
+   },
+   {
+    "title": "Home office decorado",
+    "category": "Decoração",
+    "year": "2024",
+    "description": "Estantes, plantas e luz de apoio.",
+    "shot": "escritorio",
+    "id": "PF-fernanda-souza-5",
+    "image": "assets/img/profissionais/fernanda-souza/projeto-5.webp"
+   },
+   {
+    "title": "Varanda aconchegante",
+    "category": "Decoração",
+    "year": "2025",
+    "description": "Mobiliário externo e vasos.",
+    "shot": "externa",
+    "id": "PF-fernanda-souza-6",
+    "image": "assets/img/profissionais/fernanda-souza/projeto-6.webp"
+   },
+   {
+    "title": "Peças de destaque",
+    "category": "Objetos",
+    "year": "2024",
+    "description": "Cadeiras e objetos de autor.",
+    "shot": "detalhe",
+    "id": "PF-fernanda-souza-7",
+    "image": "assets/img/profissionais/fernanda-souza/projeto-7.webp"
+   }
+  ]
+ },
+ "thiago-moraes": {
+  "specialty": "Casas contemporâneas, Ventilação cruzada, Integração com paisagismo",
+  "about": "O Thiago projeta casas que respiram. Pátios internos, ventilação cruzada e integração com o paisagismo fazem parte de quase todos os seus projetos, sempre pensando no clima da região.\n\nO atendimento inclui estudo de implantação, projeto completo e consultoria durante a obra.",
+  "services": [
+   {
+    "title": "Casas contemporâneas",
+    "note": "Projeto arquitetônico completo."
+   },
+   {
+    "title": "Pátios e jardins internos",
+    "note": "Luz natural e ventilação para dentro da casa."
+   },
+   {
+    "title": "Estudo de implantação",
+    "note": "Melhor uso do terreno e da orientação solar."
+   },
+   {
+    "title": "Projeto executivo",
+    "note": "Detalhamento para obra."
+   },
+   {
+    "title": "Integração com paisagismo",
+    "note": "Trabalho conjunto com paisagistas."
+   },
+   {
+    "title": "Consultoria de obra",
+    "note": "Orientação técnica durante a execução."
+   }
+  ],
+  "phone": "(91) 90000-0010",
+  "contactEmail": "contato.thiago-moraes@example.com",
+  "instagram": "@exemplo.thiagomoraes",
+  "img": "assets/img/profissionais/thiago-moraes/avatar.webp",
+  "cover": "assets/img/profissionais/thiago-moraes/capa.webp",
+  "projects": [
+   {
+    "title": "Casa com piscina",
+    "category": "Residencial",
+    "year": "2026",
+    "description": "Volumes suspensos e piscina integrada à sala.",
+    "shot": "externa",
+    "id": "PF-thiago-moraes-1",
+    "image": "assets/img/profissionais/thiago-moraes/projeto-1.webp"
+   },
+   {
+    "title": "Residência de pedra e vidro",
+    "category": "Residencial",
+    "year": "2025",
+    "description": "Fachada com grandes aberturas e brise.",
+    "shot": "fachada",
+    "id": "PF-thiago-moraes-2",
+    "image": "assets/img/profissionais/thiago-moraes/projeto-2.webp"
+   },
+   {
+    "title": "Casa em lote estreito",
+    "category": "Residencial",
+    "year": "2025",
+    "description": "Pátio interno e circulação vertical iluminada.",
+    "shot": "fachada2",
+    "id": "PF-thiago-moraes-3",
+    "image": "assets/img/profissionais/thiago-moraes/projeto-3.webp"
+   },
+   {
+    "title": "Sala integrada ao jardim",
+    "category": "Residencial",
+    "year": "2024",
+    "description": "Panos de vidro e varanda contínua.",
+    "shot": "sala",
+    "id": "PF-thiago-moraes-4",
+    "image": "assets/img/profissionais/thiago-moraes/projeto-4.webp"
+   },
+   {
+    "title": "Cozinha aberta",
+    "category": "Residencial",
+    "year": "2024",
+    "description": "Integração com sala de jantar e varanda.",
+    "shot": "cozinha",
+    "id": "PF-thiago-moraes-5",
+    "image": "assets/img/profissionais/thiago-moraes/projeto-5.webp"
+   },
+   {
+    "title": "Sala de jantar com pé-direito duplo",
+    "category": "Residencial",
+    "year": "2025",
+    "description": "Luz natural e mesa de madeira.",
+    "shot": "jantar",
+    "id": "PF-thiago-moraes-6",
+    "image": "assets/img/profissionais/thiago-moraes/projeto-6.webp"
+   },
+   {
+    "title": "Detalhe de brise e madeira",
+    "category": "Detalhamento",
+    "year": "2024",
+    "description": "Estudo de sombreamento e acabamentos.",
+    "shot": "detalhe",
+    "id": "PF-thiago-moraes-7",
+    "image": "assets/img/profissionais/thiago-moraes/projeto-7.webp"
+   }
+  ]
+ },
+ "larissa-mendes": {
+  "specialty": "Paisagismo, Jardins tropicais, Varandas e áreas de lazer",
+  "about": "A Larissa desenha jardins tropicais pensados para o clima amazônico. Escolhe espécies que gostam de calor e chuva e que não dão trabalho para manter.\n\nProjeta jardins, varandas, quintais e áreas de lazer, com projeto de plantio, irrigação e iluminação.",
+  "services": [
+   {
+    "title": "Jardins residenciais",
+    "note": "Projeto de plantio e composição."
+   },
+   {
+    "title": "Varandas verdes",
+    "note": "Vasos, jardineiras e jardins verticais."
+   },
+   {
+    "title": "Áreas de lazer",
+    "note": "Deck, piscina e espaço gourmet integrados."
+   },
+   {
+    "title": "Projeto de irrigação",
+    "note": "Sistemas automáticos e econômicos."
+   },
+   {
+    "title": "Iluminação de jardim",
+    "note": "Luz cênica e segurança noturna."
+   },
+   {
+    "title": "Manutenção programada",
+    "note": "Orientação e plano de cuidados."
+   }
+  ],
+  "phone": "(91) 90000-0011",
+  "contactEmail": "contato.larissa-mendes@example.com",
+  "instagram": "@exemplo.larissamendes",
+  "img": "assets/img/profissionais/larissa-mendes/avatar.webp",
+  "cover": "assets/img/profissionais/larissa-mendes/capa.webp",
+  "projects": [
+   {
+    "title": "Jardim tropical residencial",
+    "category": "Paisagismo",
+    "year": "2026",
+    "description": "Espécies nativas e caminhos de pedra.",
+    "shot": "externa",
+    "id": "PF-larissa-mendes-1",
+    "image": "assets/img/profissionais/larissa-mendes/projeto-1.webp"
+   },
+   {
+    "title": "Piscina com paisagismo",
+    "category": "Paisagismo",
+    "year": "2025",
+    "description": "Deck de madeira e vegetação ao redor.",
+    "shot": "fachada",
+    "id": "PF-larissa-mendes-2",
+    "image": "assets/img/profissionais/larissa-mendes/projeto-2.webp"
+   },
+   {
+    "title": "Varanda gourmet verde",
+    "category": "Paisagismo",
+    "year": "2025",
+    "description": "Bancada, plantas e iluminação suave.",
+    "shot": "cozinha",
+    "id": "PF-larissa-mendes-3",
+    "image": "assets/img/profissionais/larissa-mendes/projeto-3.webp"
+   },
+   {
+    "title": "Jardim de entrada",
+    "category": "Paisagismo",
+    "year": "2024",
+    "description": "Canteiros esculturais e luz de destaque.",
+    "shot": "fachada2",
+    "id": "PF-larissa-mendes-4",
+    "image": "assets/img/profissionais/larissa-mendes/projeto-4.webp"
+   },
+   {
+    "title": "Sala integrada ao jardim",
+    "category": "Paisagismo",
+    "year": "2024",
+    "description": "Plantas de interior e jardim contínuo.",
+    "shot": "sala",
+    "id": "PF-larissa-mendes-5",
+    "image": "assets/img/profissionais/larissa-mendes/projeto-5.webp"
+   },
+   {
+    "title": "Pátio interno",
+    "category": "Paisagismo",
+    "year": "2025",
+    "description": "Jardim de inverno com luz zenital.",
+    "shot": "jantar",
+    "id": "PF-larissa-mendes-6",
+    "image": "assets/img/profissionais/larissa-mendes/projeto-6.webp"
+   },
+   {
+    "title": "Texturas do jardim",
+    "category": "Paisagismo",
+    "year": "2024",
+    "description": "Pedra, madeira e folhagens combinadas.",
+    "shot": "pedra",
+    "id": "PF-larissa-mendes-7",
+    "image": "assets/img/profissionais/larissa-mendes/projeto-7.webp"
+   }
+  ]
+ },
+ "gustavo-ribeiro": {
+  "specialty": "Reformas de apartamentos, Retrofit de instalações, Integração de ambientes",
+  "about": "O Gustavo reforma apartamentos de ponta a ponta: demolição, instalações novas, acabamentos e mobiliário. Especialista em retrofit de instalações elétricas e hidráulicas, entrega imóveis prontos para morar.\n\nTrabalha com cronograma transparente e relatórios de andamento.",
+  "services": [
+   {
+    "title": "Reforma completa de apartamentos",
+    "note": "Do projeto à entrega das chaves."
+   },
+   {
+    "title": "Retrofit de instalações",
+    "note": "Elétrica e hidráulica renovadas."
+   },
+   {
+    "title": "Integração de ambientes",
+    "note": "Novos fluxos e áreas sociais."
+   },
+   {
+    "title": "Projeto de marcenaria",
+    "note": "Armários e painéis planejados."
+   },
+   {
+    "title": "Gestão de obra",
+    "note": "Cronograma, compras e equipe."
+   },
+   {
+    "title": "Entrega e pós-obra",
+    "note": "Vistoria final e ajustes."
+   }
+  ],
+  "phone": "(91) 90000-0012",
+  "contactEmail": "contato.gustavo-ribeiro@example.com",
+  "instagram": "@exemplo.gustavoribeiro",
+  "img": "assets/img/profissionais/gustavo-ribeiro/avatar.webp",
+  "cover": "assets/img/profissionais/gustavo-ribeiro/capa.webp",
+  "projects": [
+   {
+    "title": "Apartamento reformado",
+    "category": "Reforma",
+    "year": "2026",
+    "description": "Plantas integradas e instalações renovadas.",
+    "shot": "sala",
+    "id": "PF-gustavo-ribeiro-1",
+    "image": "assets/img/profissionais/gustavo-ribeiro/projeto-1.webp"
+   },
+   {
+    "title": "Cozinha integrada à sala",
+    "category": "Reforma",
+    "year": "2025",
+    "description": "Ilha e bancada contínua.",
+    "shot": "cozinha",
+    "id": "PF-gustavo-ribeiro-2",
+    "image": "assets/img/profissionais/gustavo-ribeiro/projeto-2.webp"
+   },
+   {
+    "title": "Banheiro completo",
+    "category": "Reforma",
+    "year": "2025",
+    "description": "Nova distribuição e revestimentos.",
+    "shot": "banheiro",
+    "id": "PF-gustavo-ribeiro-3",
+    "image": "assets/img/profissionais/gustavo-ribeiro/projeto-3.webp"
+   },
+   {
+    "title": "Sala de jantar renovada",
+    "category": "Reforma",
+    "year": "2024",
+    "description": "Pintura, iluminação e mobiliário novos.",
+    "shot": "jantar",
+    "id": "PF-gustavo-ribeiro-4",
+    "image": "assets/img/profissionais/gustavo-ribeiro/projeto-4.webp"
+   },
+   {
+    "title": "Cobertura reformada",
+    "category": "Reforma",
+    "year": "2024",
+    "description": "Terraço com deck e vista aberta.",
+    "shot": "externa",
+    "id": "PF-gustavo-ribeiro-5",
+    "image": "assets/img/profissionais/gustavo-ribeiro/projeto-5.webp"
+   },
+   {
+    "title": "Escritório em casa",
+    "category": "Reforma",
+    "year": "2025",
+    "description": "Quarto convertido em ambiente de trabalho.",
+    "shot": "escritorio",
+    "id": "PF-gustavo-ribeiro-6",
+    "image": "assets/img/profissionais/gustavo-ribeiro/projeto-6.webp"
+   },
+   {
+    "title": "Revestimentos de pedra",
+    "category": "Reforma",
+    "year": "2024",
+    "description": "Seleção de pedras para bancadas e paredes.",
+    "shot": "pedra",
+    "id": "PF-gustavo-ribeiro-7",
+    "image": "assets/img/profissionais/gustavo-ribeiro/projeto-7.webp"
+   }
+  ]
+ },
+ "patricia-nogueira": {
+  "specialty": "Consultoria de interiores, Layout, Cores e mobiliário",
+  "about": "A Patrícia ajuda quem quer renovar a casa sem obra pesada. Em consultorias rápidas, revisa o layout, sugere cores e mobiliário e entrega um plano de ação claro para o cliente executar com calma.\n\nAtende presencialmente e online, com sessões de uma ou duas horas.",
+  "services": [
+   {
+    "title": "Consultoria de layout",
+    "note": "Reorganização de móveis e fluxos."
+   },
+   {
+    "title": "Consultoria de cores",
+    "note": "Paleta para paredes e tecidos."
+   },
+   {
+    "title": "Consultoria de mobiliário",
+    "note": "O que manter, trocar ou comprar."
+   },
+   {
+    "title": "Plano de ação",
+    "note": "Roteiro por etapas, com prioridades."
+   },
+   {
+    "title": "Visita técnica",
+    "note": "Avaliação do ambiente no local."
+   },
+   {
+    "title": "Atendimento online",
+    "note": "Sessões por vídeo com envio de fotos."
+   }
+  ],
+  "phone": "(91) 90000-0013",
+  "contactEmail": "contato.patricia-nogueira@example.com",
+  "instagram": "@exemplo.patricianogueira",
+  "img": "assets/img/profissionais/patricia-nogueira/avatar.webp",
+  "cover": "assets/img/profissionais/patricia-nogueira/capa.webp",
+  "projects": [
+   {
+    "title": "Sala renovada sem obra",
+    "category": "Consultoria",
+    "year": "2026",
+    "description": "Novo layout e cores com os móveis existentes.",
+    "shot": "sala",
+    "id": "PF-patricia-nogueira-1",
+    "image": "assets/img/profissionais/patricia-nogueira/projeto-1.webp"
+   },
+   {
+    "title": "Jantar reorganizado",
+    "category": "Consultoria",
+    "year": "2026",
+    "description": "Mesa, cadeiras e luz repensadas.",
+    "shot": "jantar",
+    "id": "PF-patricia-nogueira-2",
+    "image": "assets/img/profissionais/patricia-nogueira/projeto-2.webp"
+   },
+   {
+    "title": "Cozinha com pequenos ajustes",
+    "category": "Consultoria",
+    "year": "2025",
+    "description": "Troca de puxadores e iluminação de trabalho.",
+    "shot": "cozinha",
+    "id": "PF-patricia-nogueira-3",
+    "image": "assets/img/profissionais/patricia-nogueira/projeto-3.webp"
+   },
+   {
+    "title": "Quarto renovado",
+    "category": "Consultoria",
+    "year": "2025",
+    "description": "Roupa de cama, cortinas e luz indireta.",
+    "shot": "quarto",
+    "id": "PF-patricia-nogueira-4",
+    "image": "assets/img/profissionais/patricia-nogueira/projeto-4.webp"
+   },
+   {
+    "title": "Home office funcional",
+    "category": "Consultoria",
+    "year": "2024",
+    "description": "Mesa, estante e iluminação de tarefa.",
+    "shot": "escritorio",
+    "id": "PF-patricia-nogueira-5",
+    "image": "assets/img/profissionais/patricia-nogueira/projeto-5.webp"
+   },
+   {
+    "title": "Varanda reorganizada",
+    "category": "Consultoria",
+    "year": "2024",
+    "description": "Mobiliário e plantas em novo arranjo.",
+    "shot": "externa",
+    "id": "PF-patricia-nogueira-6",
+    "image": "assets/img/profissionais/patricia-nogueira/projeto-6.webp"
+   },
+   {
+    "title": "Peças-chave",
+    "category": "Consultoria",
+    "year": "2025",
+    "description": "Cadeiras e objetos que dão personalidade.",
+    "shot": "detalhe",
+    "id": "PF-patricia-nogueira-7",
+    "image": "assets/img/profissionais/patricia-nogueira/projeto-7.webp"
+   }
+  ]
+ },
+ "diego-santos": {
+  "specialty": "Cozinhas planejadas, Áreas gourmet, Iluminação funcional",
+  "about": "O Diego projeta cozinhas e áreas gourmet pensando em quem cozinha. Ilhas, bancadas em pedra e iluminação funcional compõem espaços bonitos e práticos.\n\nCuida de todo o projeto: layout, marcenaria, elétrica, hidráulica e especificação de equipamentos.",
+  "services": [
+   {
+    "title": "Cozinhas planejadas",
+    "note": "Layout, marcenaria e equipamentos."
+   },
+   {
+    "title": "Áreas gourmet",
+    "note": "Bancada, churrasqueira e convivência."
+   },
+   {
+    "title": "Ilhas e bancadas",
+    "note": "Pedras naturais e quartzo."
+   },
+   {
+    "title": "Iluminação de bancada",
+    "note": "Luz de trabalho e ambiente."
+   },
+   {
+    "title": "Projeto elétrico e hidráulico",
+    "note": "Pontos pensados para o uso."
+   },
+   {
+    "title": "Acompanhamento de instalação",
+    "note": "Conferência da marcenaria na obra."
+   }
+  ],
+  "phone": "(91) 90000-0014",
+  "contactEmail": "contato.diego-santos@example.com",
+  "instagram": "@exemplo.diegosantos",
+  "img": "assets/img/profissionais/diego-santos/avatar.webp",
+  "cover": "assets/img/profissionais/diego-santos/capa.webp",
+  "projects": [
+   {
+    "title": "Cozinha com ilha central",
+    "category": "Cozinhas",
+    "year": "2026",
+    "description": "Ilha em pedra escura e marcenaria em madeira.",
+    "shot": "cozinha",
+    "id": "PF-diego-santos-1",
+    "image": "assets/img/profissionais/diego-santos/projeto-1.webp"
+   },
+   {
+    "title": "Cozinha integrada à sala",
+    "category": "Cozinhas",
+    "year": "2025",
+    "description": "Bancada contínua e circulação livre.",
+    "shot": "sala",
+    "id": "PF-diego-santos-2",
+    "image": "assets/img/profissionais/diego-santos/projeto-2.webp"
+   },
+   {
+    "title": "Área gourmet com deck",
+    "category": "Áreas gourmet",
+    "year": "2025",
+    "description": "Churrasqueira, bancada e mobiliário externo.",
+    "shot": "externa",
+    "id": "PF-diego-santos-3",
+    "image": "assets/img/profissionais/diego-santos/projeto-3.webp"
+   },
+   {
+    "title": "Jantar ao lado da cozinha",
+    "category": "Cozinhas",
+    "year": "2024",
+    "description": "Mesa de madeira e pendentes de destaque.",
+    "shot": "jantar",
+    "id": "PF-diego-santos-4",
+    "image": "assets/img/profissionais/diego-santos/projeto-4.webp"
+   },
+   {
+    "title": "Cozinha de apartamento",
+    "category": "Cozinhas",
+    "year": "2024",
+    "description": "Compacta, funcional e iluminada.",
+    "shot": "cozinha2",
+    "id": "PF-diego-santos-5",
+    "image": "assets/img/profissionais/diego-santos/projeto-5.webp"
+   },
+   {
+    "title": "Cozinha comercial",
+    "category": "Comercial",
+    "year": "2025",
+    "description": "Bancadas em inox e fluxo para serviço.",
+    "shot": "comercial",
+    "id": "PF-diego-santos-6",
+    "image": "assets/img/profissionais/diego-santos/projeto-6.webp"
+   },
+   {
+    "title": "Bancada de pedra natural",
+    "category": "Detalhamento",
+    "year": "2024",
+    "description": "Seleção de chapas e acabamentos.",
+    "shot": "pedra",
+    "id": "PF-diego-santos-7",
+    "image": "assets/img/profissionais/diego-santos/projeto-7.webp"
+   }
+  ]
+ },
+ "beatriz-costa": {
+  "specialty": "Arquitetura de interiores, Marcenaria detalhada, Acompanhamento",
+  "about": "A Beatriz entrega interiores completos com detalhamento técnico preciso. Cada marcenaria é desenhada em detalhes para que a execução saia exatamente como projetada.\n\nAcompanha a obra e confere cada etapa, do contrapiso à instalação final.",
+  "services": [
+   {
+    "title": "Interiores completos",
+    "note": "Projeto de todos os ambientes."
+   },
+   {
+    "title": "Detalhamento de marcenaria",
+    "note": "Desenhos para a fábrica."
+   },
+   {
+    "title": "Especificação técnica",
+    "note": "Materiais e acabamentos documentados."
+   },
+   {
+    "title": "Projeto luminotécnico",
+    "note": "Pontos de luz e cenas."
+   },
+   {
+    "title": "Compatibilização",
+    "note": "Elétrica, hidráulica e ar-condicionado."
+   },
+   {
+    "title": "Acompanhamento de obra",
+    "note": "Visitas e conferência de etapas."
+   }
+  ],
+  "phone": "(91) 90000-0015",
+  "contactEmail": "contato.beatriz-costa@example.com",
+  "instagram": "@exemplo.beatrizcosta",
+  "img": "assets/img/profissionais/beatriz-costa/avatar.webp",
+  "cover": "assets/img/profissionais/beatriz-costa/capa.webp",
+  "projects": [
+   {
+    "title": "Apartamento completo",
+    "category": "Interiores",
+    "year": "2026",
+    "description": "Projeto integral com marcenaria em todos os ambientes.",
+    "shot": "sala",
+    "id": "PF-beatriz-costa-1",
+    "image": "assets/img/profissionais/beatriz-costa/projeto-1.webp"
+   },
+   {
+    "title": "Sala de jantar detalhada",
+    "category": "Interiores",
+    "year": "2025",
+    "description": "Painel de madeira e iluminação cênica.",
+    "shot": "jantar",
+    "id": "PF-beatriz-costa-2",
+    "image": "assets/img/profissionais/beatriz-costa/projeto-2.webp"
+   },
+   {
+    "title": "Cozinha com marcenaria técnica",
+    "category": "Interiores",
+    "year": "2025",
+    "description": "Gavetas, nichos e eletrodomésticos embutidos.",
+    "shot": "cozinha",
+    "id": "PF-beatriz-costa-3",
+    "image": "assets/img/profissionais/beatriz-costa/projeto-3.webp"
+   },
+   {
+    "title": "Suíte master",
+    "category": "Interiores",
+    "year": "2024",
+    "description": "Cabeceira ripada e closet integrado.",
+    "shot": "quarto",
+    "id": "PF-beatriz-costa-4",
+    "image": "assets/img/profissionais/beatriz-costa/projeto-4.webp"
+   },
+   {
+    "title": "Banheiro com nicho",
+    "category": "Interiores",
+    "year": "2024",
+    "description": "Detalhamento de revestimentos e metais.",
+    "shot": "banheiro",
+    "id": "PF-beatriz-costa-5",
+    "image": "assets/img/profissionais/beatriz-costa/projeto-5.webp"
+   },
+   {
+    "title": "Escritório corporativo",
+    "category": "Interiores",
+    "year": "2025",
+    "description": "Layout de trabalho e salas de reunião.",
+    "shot": "escritorio",
+    "id": "PF-beatriz-costa-6",
+    "image": "assets/img/profissionais/beatriz-costa/projeto-6.webp"
+   },
+   {
+    "title": "Detalhes de acabamento",
+    "category": "Detalhamento",
+    "year": "2024",
+    "description": "Madeira e tecido em peças autorais.",
+    "shot": "detalhe",
+    "id": "PF-beatriz-costa-7",
+    "image": "assets/img/profissionais/beatriz-costa/projeto-7.webp"
+   }
+  ]
+ },
+ "rodrigo-lima": {
+  "specialty": "Residencial e comercial, Custos e prazos, Compatibilização",
+  "about": "O Rodrigo projeta com os pés no chão: custos, prazos e compatibilização de projetos são acompanhados desde o primeiro estudo. Atende residências e pequenos espaços comerciais.\n\nO cliente recebe um cronograma e uma estimativa de custos antes de fechar o projeto executivo.",
+  "services": [
+   {
+    "title": "Projeto residencial",
+    "note": "Estudo, anteprojeto e executivo."
+   },
+   {
+    "title": "Projeto comercial",
+    "note": "Lojas e escritórios enxutos."
+   },
+   {
+    "title": "Estimativa de custos",
+    "note": "Orçamento de referência por etapa."
+   },
+   {
+    "title": "Cronograma de obra",
+    "note": "Prazos realistas e controle."
+   },
+   {
+    "title": "Compatibilização de projetos",
+    "note": "Arquitetura e complementares."
+   },
+   {
+    "title": "Acompanhamento de obra",
+    "note": "Visitas e relatórios."
+   }
+  ],
+  "phone": "(91) 90000-0016",
+  "contactEmail": "contato.rodrigo-lima@example.com",
+  "instagram": "@exemplo.rodrigolima",
+  "img": "assets/img/profissionais/rodrigo-lima/avatar.webp",
+  "cover": "assets/img/profissionais/rodrigo-lima/capa.webp",
+  "projects": [
+   {
+    "title": "Casa de dois pavimentos",
+    "category": "Residencial",
+    "year": "2026",
+    "description": "Projeto compacto com custo controlado.",
+    "shot": "fachada",
+    "id": "PF-rodrigo-lima-1",
+    "image": "assets/img/profissionais/rodrigo-lima/projeto-1.webp"
+   },
+   {
+    "title": "Residência com lazer",
+    "category": "Residencial",
+    "year": "2025",
+    "description": "Piscina e varanda integradas.",
+    "shot": "externa",
+    "id": "PF-rodrigo-lima-2",
+    "image": "assets/img/profissionais/rodrigo-lima/projeto-2.webp"
+   },
+   {
+    "title": "Sala e jantar conjugados",
+    "category": "Residencial",
+    "year": "2025",
+    "description": "Ambiente social em planta aberta.",
+    "shot": "jantar",
+    "id": "PF-rodrigo-lima-3",
+    "image": "assets/img/profissionais/rodrigo-lima/projeto-3.webp"
+   },
+   {
+    "title": "Cozinha econômica",
+    "category": "Residencial",
+    "year": "2024",
+    "description": "Marcenaria padronizada e bom aproveitamento.",
+    "shot": "cozinha",
+    "id": "PF-rodrigo-lima-4",
+    "image": "assets/img/profissionais/rodrigo-lima/projeto-4.webp"
+   },
+   {
+    "title": "Loja de bairro",
+    "category": "Comercial",
+    "year": "2024",
+    "description": "Layout eficiente e custo enxuto.",
+    "shot": "comercial",
+    "id": "PF-rodrigo-lima-5",
+    "image": "assets/img/profissionais/rodrigo-lima/projeto-5.webp"
+   },
+   {
+    "title": "Escritório de pequeno porte",
+    "category": "Comercial",
+    "year": "2025",
+    "description": "Planta flexível e iluminação natural.",
+    "shot": "escritorio",
+    "id": "PF-rodrigo-lima-6",
+    "image": "assets/img/profissionais/rodrigo-lima/projeto-6.webp"
+   },
+   {
+    "title": "Estudo de materiais",
+    "category": "Detalhamento",
+    "year": "2024",
+    "description": "Seleção custo-benefício de acabamentos.",
+    "shot": "pedra",
+    "id": "PF-rodrigo-lima-7",
+    "image": "assets/img/profissionais/rodrigo-lima/projeto-7.webp"
+   }
+  ]
+ },
+ "carolina-azevedo": {
+  "specialty": "Quartos infantis, Quartos de bebê, Ambientes lúdicos e seguros",
+  "about": "A Carolina projeta quartos infantis e de bebê seguros, lúdicos e que crescem junto com a criança. Móveis versáteis, cores suaves e iluminação aconchegante fazem parte de todos os projetos.\n\nTrabalha com marcenaria pensada para a segurança e para a rotina da família.",
+  "services": [
+   {
+    "title": "Quarto de bebê",
+    "note": "Berço, trocador e poltrona de amamentação."
+   },
+   {
+    "title": "Quarto infantil",
+    "note": "Cama, estudo e espaço para brincar."
+   },
+   {
+    "title": "Quarto que cresce",
+    "note": "Móveis que se adaptam às idades."
+   },
+   {
+    "title": "Marcenaria segura",
+    "note": "Cantos arredondados e materiais atóxicos."
+   },
+   {
+    "title": "Iluminação aconchegante",
+    "note": "Luz suave para dormir e brincar."
+   },
+   {
+    "title": "Decoração e styling",
+    "note": "Quadros, tapetes e objetos."
+   }
+  ],
+  "phone": "(91) 90000-0017",
+  "contactEmail": "contato.carolina-azevedo@example.com",
+  "instagram": "@exemplo.carolinaazevedo",
+  "img": "assets/img/profissionais/carolina-azevedo/avatar.webp",
+  "cover": "assets/img/profissionais/carolina-azevedo/capa.webp",
+  "projects": [
+   {
+    "title": "Quarto de bebê neutro",
+    "category": "Quartos",
+    "year": "2026",
+    "description": "Tons suaves e marcenaria segura.",
+    "shot": "quarto",
+    "id": "PF-carolina-azevedo-1",
+    "image": "assets/img/profissionais/carolina-azevedo/projeto-1.webp"
+   },
+   {
+    "title": "Quarto infantil colorido",
+    "category": "Quartos",
+    "year": "2025",
+    "description": "Cores vivas e cantinho de leitura.",
+    "shot": "sala",
+    "id": "PF-carolina-azevedo-2",
+    "image": "assets/img/profissionais/carolina-azevedo/projeto-2.webp"
+   },
+   {
+    "title": "Quarto compartilhado",
+    "category": "Quartos",
+    "year": "2025",
+    "description": "Beliches e estudo para dois irmãos.",
+    "shot": "jantar",
+    "id": "PF-carolina-azevedo-3",
+    "image": "assets/img/profissionais/carolina-azevedo/projeto-3.webp"
+   },
+   {
+    "title": "Brinquedoteca",
+    "category": "Quartos",
+    "year": "2024",
+    "description": "Espaço lúdico com nichos e tapete macio.",
+    "shot": "escritorio",
+    "id": "PF-carolina-azevedo-4",
+    "image": "assets/img/profissionais/carolina-azevedo/projeto-4.webp"
+   },
+   {
+    "title": "Banheiro infantil",
+    "category": "Quartos",
+    "year": "2024",
+    "description": "Revestimentos fáceis de limpar e cores suaves.",
+    "shot": "banheiro",
+    "id": "PF-carolina-azevedo-5",
+    "image": "assets/img/profissionais/carolina-azevedo/projeto-5.webp"
+   },
+   {
+    "title": "Varanda de brincar",
+    "category": "Quartos",
+    "year": "2025",
+    "description": "Deck e plantas em área protegida.",
+    "shot": "externa",
+    "id": "PF-carolina-azevedo-6",
+    "image": "assets/img/profissionais/carolina-azevedo/projeto-6.webp"
+   },
+   {
+    "title": "Detalhes de marcenaria",
+    "category": "Quartos",
+    "year": "2024",
+    "description": "Acabamentos arredondados e seguros.",
+    "shot": "detalhe",
+    "id": "PF-carolina-azevedo-7",
+    "image": "assets/img/profissionais/carolina-azevedo/projeto-7.webp"
+   }
+  ]
+ },
+ "marcelo-barros": {
+  "specialty": "Iluminação e luminotécnica, Automação, Eficiência energética",
+  "about": "O Marcelo desenha a luz de casas e lojas. Projetos com cenas, automação e eficiência energética fazem do ambiente algo vivo ao longo do dia.\n\nTrabalha em parceria com arquitetos e designers, entregando plantas de pontos e especificação de luminárias.",
+  "services": [
+   {
+    "title": "Projeto luminotécnico residencial",
+    "note": "Cenas e pontos para cada ambiente."
+   },
+   {
+    "title": "Projeto luminotécnico comercial",
+    "note": "Vitrines, balcões e circulação."
+   },
+   {
+    "title": "Automação de iluminação",
+    "note": "Controle por app e sensores."
+   },
+   {
+    "title": "Eficiência energética",
+    "note": "LED e redução de consumo."
+   },
+   {
+    "title": "Especificação de luminárias",
+    "note": "Lista técnica e orçamento."
+   },
+   {
+    "title": "Acompanhamento de instalação",
+    "note": "Ajuste de focos e cenas."
+   }
+  ],
+  "phone": "(91) 90000-0018",
+  "contactEmail": "contato.marcelo-barros@example.com",
+  "instagram": "@exemplo.marcelobarros",
+  "img": "assets/img/profissionais/marcelo-barros/avatar.webp",
+  "cover": "assets/img/profissionais/marcelo-barros/capa.webp",
+  "projects": [
+   {
+    "title": "Casa com iluminação cênica",
+    "category": "Iluminação",
+    "year": "2026",
+    "description": "Fachada e jardim iluminados ao anoitecer.",
+    "shot": "fachada",
+    "id": "PF-marcelo-barros-1",
+    "image": "assets/img/profissionais/marcelo-barros/projeto-1.webp"
+   },
+   {
+    "title": "Sala com cenas de luz",
+    "category": "Iluminação",
+    "year": "2025",
+    "description": "Cenas para receber, assistir TV e relaxar.",
+    "shot": "sala",
+    "id": "PF-marcelo-barros-2",
+    "image": "assets/img/profissionais/marcelo-barros/projeto-2.webp"
+   },
+   {
+    "title": "Jantar com pendentes",
+    "category": "Iluminação",
+    "year": "2025",
+    "description": "Pendentes dimerizáveis sobre a mesa.",
+    "shot": "jantar",
+    "id": "PF-marcelo-barros-3",
+    "image": "assets/img/profissionais/marcelo-barros/projeto-3.webp"
+   },
+   {
+    "title": "Cozinha com luz de trabalho",
+    "category": "Iluminação",
+    "year": "2024",
+    "description": "Fitas de LED e spots direcionados.",
+    "shot": "cozinha",
+    "id": "PF-marcelo-barros-4",
+    "image": "assets/img/profissionais/marcelo-barros/projeto-4.webp"
+   },
+   {
+    "title": "Banheiro com luz indireta",
+    "category": "Iluminação",
+    "year": "2024",
+    "description": "Espelho redondo com luz suave.",
+    "shot": "banheiro",
+    "id": "PF-marcelo-barros-5",
+    "image": "assets/img/profissionais/marcelo-barros/projeto-5.webp"
+   },
+   {
+    "title": "Showroom iluminado",
+    "category": "Iluminação",
+    "year": "2025",
+    "description": "Luz de destaque em expositores.",
+    "shot": "comercial",
+    "id": "PF-marcelo-barros-6",
+    "image": "assets/img/profissionais/marcelo-barros/projeto-6.webp"
+   },
+   {
+    "title": "Detalhe de luminária",
+    "category": "Iluminação",
+    "year": "2024",
+    "description": "Madeira e luz em peça de autor.",
+    "shot": "detalhe",
+    "id": "PF-marcelo-barros-7",
+    "image": "assets/img/profissionais/marcelo-barros/projeto-7.webp"
+   }
+  ]
+ },
+ "vanessa-pinto": {
+  "specialty": "Reformas e retrofit, Imóveis antigos, Memória do lugar",
+  "about": "A Vanessa restaura e moderniza imóveis antigos preservando a memória do lugar. Esquadrias, pisos e detalhes originais são recuperados sempre que possível e combinados com soluções contemporâneas.\n\nCuida de levantamento, projeto e acompanhamento de obra.",
+  "services": [
+   {
+    "title": "Retrofit de imóveis antigos",
+    "note": "Atualização preservando o caráter."
+   },
+   {
+    "title": "Restauro de esquadrias e pisos",
+    "note": "Recuperação de elementos originais."
+   },
+   {
+    "title": "Levantamento e diagnóstico",
+    "note": "Estado de conservação."
+   },
+   {
+    "title": "Projeto de reforma",
+    "note": "Novos usos e instalações."
+   },
+   {
+    "title": "Regularização",
+    "note": "Documentação e aprovações."
+   },
+   {
+    "title": "Acompanhamento de obra",
+    "note": "Cronograma e qualidade."
+   }
+  ],
+  "phone": "(91) 90000-0019",
+  "contactEmail": "contato.vanessa-pinto@example.com",
+  "instagram": "@exemplo.vanessapinto",
+  "img": "assets/img/profissionais/vanessa-pinto/avatar.webp",
+  "cover": "assets/img/profissionais/vanessa-pinto/capa.webp",
+  "projects": [
+   {
+    "title": "Casarão renovado",
+    "category": "Retrofit",
+    "year": "2026",
+    "description": "Fachada recuperada e interior atualizado.",
+    "shot": "fachada",
+    "id": "PF-vanessa-pinto-1",
+    "image": "assets/img/profissionais/vanessa-pinto/projeto-1.webp"
+   },
+   {
+    "title": "Sala com piso original",
+    "category": "Retrofit",
+    "year": "2025",
+    "description": "Piso restaurado e nova iluminação.",
+    "shot": "sala",
+    "id": "PF-vanessa-pinto-2",
+    "image": "assets/img/profissionais/vanessa-pinto/projeto-2.webp"
+   },
+   {
+    "title": "Cozinha em casa antiga",
+    "category": "Retrofit",
+    "year": "2025",
+    "description": "Marcenaria nova e azulejos preservados.",
+    "shot": "cozinha",
+    "id": "PF-vanessa-pinto-3",
+    "image": "assets/img/profissionais/vanessa-pinto/projeto-3.webp"
+   },
+   {
+    "title": "Banheiro retrofit",
+    "category": "Retrofit",
+    "year": "2024",
+    "description": "Instalações novas e revestimentos de época.",
+    "shot": "banheiro",
+    "id": "PF-vanessa-pinto-4",
+    "image": "assets/img/profissionais/vanessa-pinto/projeto-4.webp"
+   },
+   {
+    "title": "Sala de jantar restaurada",
+    "category": "Retrofit",
+    "year": "2024",
+    "description": "Mesa e luz contemporâneas em casa antiga.",
+    "shot": "jantar",
+    "id": "PF-vanessa-pinto-5",
+    "image": "assets/img/profissionais/vanessa-pinto/projeto-5.webp"
+   },
+   {
+    "title": "Quintal restaurado",
+    "category": "Retrofit",
+    "year": "2025",
+    "description": "Jardim e deck na área dos fundos.",
+    "shot": "externa",
+    "id": "PF-vanessa-pinto-6",
+    "image": "assets/img/profissionais/vanessa-pinto/projeto-6.webp"
+   },
+   {
+    "title": "Detalhes preservados",
+    "category": "Retrofit",
+    "year": "2024",
+    "description": "Madeira e pedra recuperadas.",
+    "shot": "pedra",
+    "id": "PF-vanessa-pinto-7",
+    "image": "assets/img/profissionais/vanessa-pinto/projeto-7.webp"
+   }
+  ]
+ }
+}

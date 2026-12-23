@@ -101,6 +101,8 @@ const SERVICE_ROWS = [
   { label: 'Consultoria Arquitetônica', icon: <LayersIcon />, note: 'Orientação pontual para o seu projeto.' },
 ];
 
+const SPECIALTY_ICONS = [<HomeIcon key="h" />, <SofaIcon key="s" />, <BuildingIcon key="b" />, <LayersIcon key="l" />, <BulbIcon key="u" />, <HardHatIcon key="c" />];
+
 const SERVICE_PHOTOS = ['05', '00', '07', '19', '15', '14', '08', '18', '03', '16', '01', '22', '09', '24', '11', '26', '02', '20', '12', '27', '06', '13', '17', '21', '04', '23'];
 
 const REFERENCE_PROJECTS = [
@@ -223,9 +225,11 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
 
   /* Projetos: fazem o papel dos produtos da loja */
   const featured = buildProjects(professional, data.portfolioProjects, 'featured');
+  const ownProjects = buildProjects(professional, data.portfolioProjects, 'full');
+  const hasOwnPortfolio = projectsOf(professional.id, data.portfolioProjects).length > 0;
   const allProjects: DisplayProject[] = [
-    ...buildProjects(professional, data.portfolioProjects, 'full'),
-    ...EXTRA_PROJECTS.map((item, index) => ({
+    ...ownProjects,
+    ...(hasOwnPortfolio ? [] : EXTRA_PROJECTS).map((item, index) => ({
       id: `EXTRA-${index + 1}`,
       title: item.title,
       category: 'Referência',
@@ -237,13 +241,28 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
   const projectItems: ServiceItem[] = allProjects.map((item) => ({ id: item.id, title: item.title, category: item.category, description: item.description, image: item.image }));
 
   /* Serviços: mesma grade em ritmo da loja */
-  const services: ServiceItem[] = [...SERVICE_ROWS, ...EXTRA_SERVICES].map((item, index) => ({
-    id: `srv-${index}`,
-    title: item.label,
-    category: serviceGroup(item.label),
-    description: item.note,
-    image: `assets/img/stitch/photo-${SERVICE_PHOTOS[index % SERVICE_PHOTOS.length]}.webp`,
-  }));
+  const ownServices = Array.isArray(professional.services) ? professional.services.filter((item) => item?.title) : [];
+  const services: ServiceItem[] = ownServices.length
+    ? ownServices.map((item, index) => ({
+        id: `srv-${index}`,
+        title: item.title,
+        category: serviceGroup(item.title),
+        description: item.note,
+        image: ownProjects.length ? ownProjects[index % ownProjects.length].image : professional.cover || professional.img,
+      }))
+    : [...SERVICE_ROWS, ...EXTRA_SERVICES].map((item, index) => ({
+        id: `srv-${index}`,
+        title: item.label,
+        category: serviceGroup(item.label),
+        description: item.note,
+        image: `assets/img/stitch/photo-${SERVICE_PHOTOS[index % SERVICE_PHOTOS.length]}.webp`,
+      }));
+  /* Especialidades: as do próprio perfil (texto "A, B, C"); sem elas, as seis de exemplo */
+  const specialties = professional.specialty.split(/\s*[,·]\s*/).map((item) => item.trim()).filter(Boolean);
+  const specialtyTiles = hasOwnPortfolio || ownServices.length
+    ? specialties.map((label, index) => ({ label, icon: SPECIALTY_ICONS[index % SPECIALTY_ICONS.length] }))
+    : SERVICE_ROWS.map(({ label, icon }) => ({ label, icon }));
+  const aboutParagraphs = (professional.about || professional.description).split(/\n+/).filter(Boolean);
   const serviceTypeOf = (item: ServiceItem) => item.category;
   /* Rota própria do serviço: /profissionais/:nome/produtos/:servico abre a página completa do serviço (link que pode ser copiado) */
   const routeService = itemParam ? services.find((item) => item.id === itemParam) : undefined;
@@ -265,7 +284,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
     img: professional.img,
     city: professional.place,
     status: 'Ativo no G+',
-    description: professional.description,
+    description: (professional.about || professional.description).replace(/\s*\n+\s*/g, ' '),
     score: professional.score,
   };
 
@@ -301,7 +320,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
                 <div className="gpa-about-copy">
                   
                   <h2 className="gpa-h2" id="gpa-about-title">Sobre o profissional</h2>
-                  <p className="gpa-about-text">{professional.description}</p>
+                  {aboutParagraphs.map((paragraph) => <p className="gpa-about-text" key={paragraph}>{paragraph}</p>)}
                   <ProfessionalSocials item={professional} />
                 </div>
                 <span className="gpa-about-divider" aria-hidden="true" />
@@ -309,8 +328,8 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
                   
                   <h3 className="gpa-services-title">Especialidades</h3>
                   <ul className="gpa-services-grid">
-                    {SERVICE_ROWS.map((tile, index) => (
-                      <li className="gpa-service-tile" key={tile.label} style={{ gridColumn: `span ${rowSpans(SERVICE_ROWS.length)[index]}` }}>
+                    {specialtyTiles.map((tile, index) => (
+                      <li className="gpa-service-tile" key={tile.label} style={{ gridColumn: `span ${rowSpans(specialtyTiles.length)[index]}` }}>
                         <span className="gpa-service-icon">{tile.icon}</span>
                         <span>{tile.label}</span>
                       </li>

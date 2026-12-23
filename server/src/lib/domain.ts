@@ -25,9 +25,13 @@ export async function storeCatalog(actor: Actor | null, slug: string, opts: List
 export async function professionalPortfolio(actor: Actor | null, slug: string, opts: ListOptions) {
   const professional = await getRecord(actor, 'professionals', slug);
   const limit = pageSize(opts);
-  const owner = await db.user.findFirst({ where: { professionalSlug: slug }, select: { id: true } });
-  if (!owner || !can(actor, 'read', 'portfolioProjects')) return { professional, items: [], total: 0, nextCursor: null, pageSize: limit };
-  const where: Prisma.RecordWhereInput = { collection: 'portfolioProjects', deletedAt: null, ownerId: owner.id };
+  const owners = await db.user.findMany({ where: { professionalSlug: slug }, select: { id: true } });
+  if (!owners.length || !can(actor, 'read', 'portfolioProjects')) return { professional, items: [], total: 0, nextCursor: null, pageSize: limit };
+  // projetos publicados por qualquer conta do perfil, ou marcados com o perfil (professionalId)
+  const where: Prisma.RecordWhereInput = {
+    collection: 'portfolioProjects', deletedAt: null,
+    OR: [{ ownerId: { in: owners.map((o) => o.id) } }, { data: { path: ['professionalId'], equals: slug } }],
+  };
   const total = await db.record.count({ where });
   const rows = await db.record.findMany({ where: { ...where, ...(opts.after ? { seq: { gt: opts.after } } : {}) }, orderBy: { seq: 'asc' }, take: limit + 1 });
   const more = rows.length > limit;

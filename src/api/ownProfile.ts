@@ -12,7 +12,7 @@ import { useSession } from './session';
 export type OwnProfessional = { slug: string; record: Record<string, any> };
 
 /** Campos que o arquiteto edita (os mesmos aceitos pelo servidor em server/src/lib/profile.ts). */
-export type ProfessionalPatch = Partial<Record<'name' | 'role' | 'specialty' | 'description' | 'place' | 'phone' | 'contactEmail' | 'instagram' | 'cau' | 'img' | 'cover', string>>;
+export type ProfessionalPatch = Partial<Record<'name' | 'role' | 'specialty' | 'description' | 'about' | 'place' | 'phone' | 'contactEmail' | 'instagram' | 'cau' | 'img' | 'cover', string>> & { services?: { title: string; note: string }[] };
 
 /** O perfil do arquiteto com conta real; `null` na demonstração, sem login ou para outros perfis. */
 export function useOwnProfessional(): OwnProfessional | null {

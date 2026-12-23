@@ -78,6 +78,10 @@ if [ "$SEED" = 1 ]; then
   fi
 fi
 
+# Conteudo completo dos 19 arquitetos (idempotente: so preenche o que ainda nao foi preenchido; nunca apaga nem sobrescreve edicao de ninguem)
+echo "Conteudo dos arquitetos..."
+docker compose exec -T api npm run seed:professionals --silent || echo "Aviso: o conteudo dos arquitetos nao foi aplicado (veja: docker compose logs api)."
+
 echo "Memoria depois:"; free -m | sed -n '1,3p'
 docker stats --no-stream --format '  {{.Name}}: {{.MemUsage}}' $(docker compose ps -q)
 echo

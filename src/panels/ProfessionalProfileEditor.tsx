@@ -15,11 +15,21 @@ import ImagePicker from './ImagePicker';
 import { PROFESSIONAL_ROLES, PROFESSIONAL_SPECIALTIES, UFS } from './onboardingConfig';
 import './profile-editor.css';
 
+/** Um serviço por linha: "Título — descrição curta" (o traço e a descrição são opcionais). */
+const servicesOf = (text: string): { title: string; note: string }[] =>
+  text.split('\n').map((line) => line.trim()).filter(Boolean).map((line) => {
+    const [title, ...rest] = line.split(/\s+[—–-]\s+/);
+    return { title: title.trim().slice(0, 80), note: rest.join(' — ').trim().slice(0, 200) };
+  });
+const servicesText = (list: unknown): string => (Array.isArray(list) ? list : []).map((item: { title?: string; note?: string }) => (item.note ? `${item.title} — ${item.note}` : item.title)).join('\n');
+
 const schema = z.object({
   name: z.string().trim().min(2, 'Informe o nome.').max(80, 'O nome passou de 80 caracteres.'),
   role: z.string().min(1, 'Escolha a formação.'),
   specialty: z.string().trim().min(2, 'Informe ao menos uma especialidade.').max(140, 'Passou de 140 caracteres.'),
   description: z.string().trim().min(40, 'O texto sobre você precisa ter pelo menos 40 caracteres.').max(600, 'O texto passou de 600 caracteres.'),
+  about: z.string().trim().max(1500, 'A história passou de 1500 caracteres.'),
+  servicesText: z.string().max(2400, 'A lista de serviços ficou longa demais.').refine((v) => servicesOf(v).length <= 12, 'No máximo 12 serviços.'),
   city: z.string().trim().min(2, 'Informe a cidade.').max(60),
   uf: z.string().min(2, 'Escolha o estado.'),
   phone: z.string().trim().refine((v) => v === '' || (v.replace(/\D/g, '').length >= 10 && v.replace(/\D/g, '').length <= 13), 'Informe o telefone com DDD.'),
@@ -44,6 +54,7 @@ export default function ProfessionalProfileEditor({ own }: { own: OwnProfessiona
   const [error, setError] = useState('');
   const defaults: Values = {
     name: record.name ?? '', role: record.role ?? PROFESSIONAL_ROLES[0], specialty: record.specialty ?? '', description: record.description ?? '',
+    about: record.about ?? '', servicesText: servicesText(record.services),
     ...splitPlace(record.place), phone: record.phone ?? '', contactEmail: record.contactEmail ?? '', instagram: record.instagram ?? '',
     cau: record.cau ?? '', img: record.img ?? '', cover: record.cover ?? '',
   };
@@ -62,6 +73,7 @@ export default function ProfessionalProfileEditor({ own }: { own: OwnProfessiona
     try {
       await saveOwnProfessional(own.slug, {
         name: values.name, role: values.role, specialty: parts(values.specialty).join(', '), description: values.description,
+        about: values.about, services: servicesOf(values.servicesText),
         place: `${values.city} · ${values.uf}`, phone: values.phone, contactEmail: values.contactEmail, instagram: values.instagram,
         cau: values.cau, img: values.img, cover: values.cover,
       });
@@ -112,6 +124,17 @@ export default function ProfessionalProfileEditor({ own }: { own: OwnProfessiona
           <Label htmlFor="pe-description">Sobre você</Label>
           <Textarea id="pe-description" rows={5} aria-invalid={errors.description ? true : undefined} {...register('description')} />
           {errors.description && <p className="form-help onb-error" role="alert">{errors.description.message}</p>}
+        </div>
+        <div className="pe-field is-wide">
+          <Label htmlFor="pe-about">Sua história e forma de trabalhar</Label>
+          <Textarea id="pe-about" rows={6} placeholder="Conte como você trabalha, o que valoriza e como é o atendimento." aria-invalid={errors.about ? true : undefined} {...register('about')} />
+          {errors.about && <p className="form-help onb-error" role="alert">{errors.about.message}</p>}
+        </div>
+        <div className="pe-field is-wide">
+          <Label htmlFor="pe-services">Serviços (um por linha)</Label>
+          <Textarea id="pe-services" rows={6} placeholder="Projeto de interiores — layout, materiais e iluminação" aria-invalid={errors.servicesText ? true : undefined} {...register('servicesText')} />
+          <p className="form-help">Use “Título — descrição curta”. Até 12 serviços; aparecem na aba Serviços do seu perfil.</p>
+          {errors.servicesText && <p className="form-help onb-error" role="alert">{errors.servicesText.message}</p>}
         </div>
         {field('city', 'Cidade', { half: true })}
         <div className="pe-field is-half">

@@ -29,6 +29,8 @@ export const PROFESSIONAL_EDITABLE = {
   role: plain('Formação', 2, 60), // o formulário oferece a lista, mas os perfis já cadastrados têm outros textos (ex.: "Arquiteta e urbanista")
   specialty: plain('Especialidades', 2, 140),
   description: plain('Sobre', 40, 600),
+  about: z.string().trim().max(1500, 'História: passou de 1500 caracteres.'),
+  services: z.array(z.object({ title: plain('Serviço', 2, 80), note: z.string().trim().max(200, 'Descrição do serviço: passou de 200 caracteres.') }).strict()).max(12, 'No máximo 12 serviços.'),
   place,
   phone,
   contactEmail: email,
