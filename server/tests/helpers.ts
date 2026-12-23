@@ -8,13 +8,13 @@ export async function actorByEmail(email: string, extra: Partial<Actor> = {}): P
 }
 
 /** Cria um usuário extra (sem senha) para testar isolamento entre pessoas do mesmo perfil. */
-export async function extraUser(email: string, role: Role, storeSlug: string | null = null): Promise<Actor> {
+export async function extraUser(email: string, role: Role, storeSlug: string | null = null, professionalSlug: string | null = null): Promise<Actor> {
   const u = await db.user.upsert({
     where: { email },
-    create: { id: `test-${email}`, email, name: email, role, storeSlug, status: 'ativo', emailVerified: true },
-    update: { role, storeSlug },
+    create: { id: `test-${email}`, email, name: email, role, storeSlug, professionalSlug, status: 'ativo', emailVerified: true },
+    update: { role, storeSlug, professionalSlug },
   });
-  return { id: u.id, role: u.role, name: u.name, email: u.email, storeSlug: u.storeSlug, professionalSlug: null, scopes: [], keyId: null, via: 'api' };
+  return { id: u.id, role: u.role, name: u.name, email: u.email, storeSlug: u.storeSlug, professionalSlug: u.professionalSlug, scopes: [], keyId: null, via: 'api' };
 }
 
 export function req(path: string, init: RequestInit & { key?: string } = {}): Request {

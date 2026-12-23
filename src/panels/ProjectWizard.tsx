@@ -60,7 +60,7 @@ export function submitProject(engine: Engine, draft: ProjectDraft, now = Date.no
   const id = `PRJ-${String(now).slice(-4)}`;
   const title = draft.name || 'Novo projeto';
   const detail = draft.description || draft.references;
-  state.projects.unshift({ id, name: title, type: draft.type || 'Projeto', date: new Date(now).toLocaleDateString('pt-BR'), status: 'Aguardando propostas', recipients: recipients.length, description: detail || 'Briefing enviado pelo Meu Projeto G+', professional: 'A definir' });
+  state.projects.unshift({ id, name: title, type: draft.type || 'Projeto', date: new Date(now).toLocaleDateString('pt-BR'), status: 'Aguardando propostas', recipients: recipients.length, description: detail || 'Briefing enviado pelo Meu Projeto G+', professional: 'A definir', location: draft.location || 'Belém · PA', budget: draft.budget || 'A definir', professionalIds: [...recipients] });
   recipients.forEach((professionalId, index) => {
     const professional = engine.professionals.find((item) => item.id === professionalId);
     state.opportunities.unshift({ id: `OP-${String(now + index).slice(-4)}`, title, client: 'Mariana Costa', location: draft.location || 'Belém · PA', budget: draft.budget || 'A definir', date: 'Agora', status: 'Nova', detail: detail || 'Solicitação enviada pelo Meu Projeto G+.', professional: professional?.name || 'Profissional', projectId: id, professionalId });

@@ -6,6 +6,7 @@ import { COLLECTIONS, isCollection } from '@/lib/collections';
 import { can, readFilter } from '@/lib/policy';
 import { ApiError, badRequest, forbidden, notFound } from '@/lib/errors';
 import { audit } from '@/lib/audit';
+import { afterCreate, afterUpdate } from '@/lib/flows';
 
 export const PAGE_SIZE = 18;
 export const MAX_PAGE_SIZE = 100;
@@ -111,6 +112,7 @@ export async function createRecord(actor: Actor, collection: string, body: unkno
     ? await db.record.update({ where: { id: existing.id }, data: { data: data as Prisma.InputJsonValue, ownerId: own.ownerId, storeSlug: own.storeSlug, deletedAt: null } })
     : await db.record.create({ data: { collection, key, data: data as Prisma.InputJsonValue, ownerId: own.ownerId, storeSlug: own.storeSlug } });
   await audit({ actor, action: 'create', collection, recordKey: key, summary: `Criou ${collection}/${key}` });
+  await afterCreate(actor, collection, saved);
   return toApi(saved);
 }
 
@@ -131,6 +133,7 @@ export async function updateRecord(actor: Actor, collection: string, key: string
     if (meta.storeSlug !== undefined) patch.storeSlug = meta.storeSlug;
   }
   const saved = await db.record.update({ where: { id: current.id }, data: patch });
+  await afterUpdate(actor, collection, current, saved);
   await audit({ actor, action: 'update', collection, recordKey: key, summary: `Alterou ${collection}/${key}`, meta: { campos: Object.keys(data) } });
   return toApi(saved);
 }

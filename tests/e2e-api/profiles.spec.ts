@@ -109,6 +109,55 @@ test('cliente cria um projeto pelo briefing da API e só ele o enxerga', async (
   await arq.close();
 });
 
+test('CRM de ponta a ponta: pedido do cliente vira lead da loja e projeto do cliente vira oportunidade do arquiteto, com a etapa voltando', async ({ browser }) => {
+  const origin = { Origin: 'http://localhost:3108' };
+  const client = await browser.newContext();
+  const clientPage = await client.newPage();
+  await login(clientPage, 'cliente@gplus.local');
+  await expect(clientPage).toHaveURL(/#\/cliente/);
+  const quote = await clientPage.request.post(`${API}/api/v1/quoteRequests`, { headers: origin, data: { id: 'ORC-E2E-1', store: 'bontempo', items: ['ST-001'], name: 'Mariana E2E', contact: 'mariana@exemplo.com', detail: 'Cadeira Aurora — pedido e2e' } });
+  expect(quote.status()).toBe(201);
+  const project = await clientPage.request.post(`${API}/api/v1/projects`, { headers: origin, data: { id: 'PRJ-E2E-1', name: 'Projeto CRM e2e', type: 'Interiores', status: 'Aguardando propostas', professionalIds: ['marina-cavalcante'] } });
+  expect(project.status()).toBe(201);
+
+  /* lojista: o lead aparece no CRM da tela, vindo do banco */
+  const shop = await browser.newContext();
+  const shopPage = await shop.newPage();
+  await login(shopPage, 'lojista@gplus.local');
+  await expect(shopPage).toHaveURL(/#\/lojista/);
+  await shopPage.goto('./#/lojista/leads');
+  const lead = shopPage.getByRole('heading', { name: 'Mariana E2E' });
+  await expect(shopPage.getByRole('heading', { name: 'Leads e CRM' })).toBeVisible();
+  for (let i = 0; i < 6 && !(await lead.isVisible()); i += 1) {
+    /* o banco recém-semeado ainda não separa "novo" de "carga inicial" (regra de 60 s): o lead pode estar atrás do "Ver mais" */
+    const more = shopPage.getByRole('button', { name: /Ver mais/ }).first();
+    if (!(await more.count())) break;
+    await more.click();
+  }
+  await expect(lead).toBeVisible();
+  await shop.close();
+
+  /* arquiteto: a oportunidade aparece no CRM de projetos e a etapa muda pela tela */
+  const arq = await browser.newContext();
+  const arqPage = await arq.newPage();
+  await login(arqPage, 'arquiteto@gplus.local');
+  await expect(arqPage).toHaveURL(/#\/profissional/);
+  await arqPage.goto('./#/profissional/crm');
+  await expect(arqPage.getByRole('heading', { name: 'Projeto CRM e2e' })).toBeVisible();
+  await arqPage.getByRole('combobox', { name: 'Etapa de Projeto CRM e2e' }).click();
+  await arqPage.getByRole('option', { name: 'Em conversa' }).click();
+  await expect
+    .poll(async () => {
+      const r = await clientPage.request.get(`${API}/api/v1/projects/PRJ-E2E-1`);
+      return (await r.json()).status;
+    }, { timeout: 15_000 })
+    .toBe('Em andamento');
+  const opp = await arqPage.request.get(`${API}/api/v1/opportunities/OP-PRJ-E2E-1-1`);
+  expect((await opp.json()).status).toBe('Em conversa');
+  await arq.close();
+  await client.close();
+});
+
 test('administração lê auditoria e contas; os outros perfis não', async ({ page }) => {
   await login(page, 'admin@gplus.local');
   await expect(page).toHaveURL(/#\/admin/);

@@ -17,7 +17,7 @@ export type RoleInfo = {
   nav: [label: string, url: string, icon: string, group?: string, count?: string | number][];
 };
 
-export type Project = { id: string; name: string; type: string; date: string; status: string; recipients: number; description: string; professional: string };
+export type Project = { id: string; name: string; type: string; date: string; status: string; recipients: number; description: string; professional: string; location?: string; budget?: string; professionalIds?: string[] };
 export type Opportunity = { id: string; title: string; client: string; location: string; budget: string; date: string; status: string; detail: string; professional?: string; projectId?: string; professionalId?: string };
 export type ProjectDraft = Partial<Record<'name' | 'type' | 'location' | 'stage' | 'description' | 'need' | 'budget' | 'deadline' | 'size' | 'references', string>> & { recipients?: string[]; consent?: boolean };
 
@@ -71,7 +71,7 @@ export type EngineState = {
   favorites: string[];
   consents: { shareBriefing: boolean; transactional: boolean; marketing: boolean };
   privacyRequests: { id: string; user: string; kind: string; date: string; status: string }[];
-  quoteRequests?: { id: string; store: string; items: string[] }[];
+  quoteRequests?: { id: string; store: string; items: string[]; name?: string; contact?: string; detail?: string; stage?: string }[];
   leads: { id: string; stage: string; name: string; detail: string; store: string; value: string }[];
   conversations?: Conversation[];
   selectedConversation?: number;

@@ -146,7 +146,7 @@ function Quotes({ engine }: { engine: Engine }) {
     quote.id,
     engine.storeName(quote.store),
     quote.items.map((id) => engine.productName(id)).join(', '),
-    <StatusChip status={engine.state.leads.find((lead) => lead.id === quote.id)?.stage || 'Novo contato'} />,
+    <StatusChip status={quote.stage || engine.state.leads.find((lead) => lead.id === quote.id)?.stage || 'Novo contato'} />,
   ]);
   return (
     <>

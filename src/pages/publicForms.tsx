@@ -48,8 +48,10 @@ export function registerQuote(engine: Engine, data: { name: string; contact: str
   stores.forEach((store, index) => {
     const own = items.filter((item) => item.store === store);
     const id = `ORC-${Date.now()}-${index}`;
-    state.quoteRequests.unshift({ id, store, items: own.map((item) => item.id), date: new Date().toLocaleDateString('pt-BR') });
-    state.leads.unshift({ id, name: data.name, contact: data.contact, detail: `${own.map((item) => item.name).join(', ')} — ${data.message}`, value: '—', stage: 'Novo contato', store });
+    const detail = `${own.map((item) => item.name).join(', ')} — ${data.message}`;
+    /* com a API ligada, o servidor cria o lead da loja a partir deste pedido (nome, contato e texto vão junto) */
+    state.quoteRequests.unshift({ id, store, items: own.map((item) => item.id), date: new Date().toLocaleDateString('pt-BR'), name: data.name, contact: data.contact, detail });
+    state.leads.unshift({ id, name: data.name, contact: data.contact, detail, value: '—', stage: 'Novo contato', store });
     engine.addAudit(`Solicitação ${id}`, 'Orçamentos');
   });
   state.quoteSelection = [];

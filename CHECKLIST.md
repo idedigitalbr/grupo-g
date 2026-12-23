@@ -371,3 +371,6 @@ Guia: [docs/IA-E-API.md](docs/IA-E-API.md). Código em server/cli/.
 - [✅] `server/AGENTS.md`, `server/llms.txt` e docs/IA-E-API.md (ChatGPT, Codex, Claude, scripts, regras de segurança das chaves)
 - [✅] Testes: servidor simulado, integração real com os 6 perfis (isolamento, escopos, revogação, auditoria cli e mcp, export e import, backup e restauração) e protocolo MCP
 - [ ] Falta (depende de decisão ou da VPS): testar o pacote ChatGPT de verdade (exige endereço público com https), publicar a CLI como pacote npm, editar perfil de uma conta pela CLI (a API ainda não tem PATCH em /admin/users)
+- [✅] CRM de ponta a ponta (23/12): pedido do cliente vira lead da loja, projeto do cliente vira oportunidade do arquiteto e a etapa volta; testado no navegador com a API (
+pm run test:e2e:api, 12 testes) e no servidor (server/tests/flows.test.ts)
+- [ ] CRM da administração (/admin/crm: segmentos, campanhas, importação) ainda é só tela demonstrativa; visitante sem login não consegue enviar pedido de orçamento ao banco
