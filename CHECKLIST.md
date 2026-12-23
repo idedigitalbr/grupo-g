@@ -420,3 +420,9 @@ ginx.conf, .env.example, deploy.sh (cria o .env com segredos aleatórios, sobe t
 ### Parceiro e colaborador: cadastro próprio (23/12/2026)
 - [✅] Tipos Parceiro e Colaborador no cadastro, passo a passo obrigatório (4 e 2 passos), cadastro "Em análise" e aprovação pela equipe G+ em `/painel/admin/aprovacoes`. Servidor trava quem espera aprovação; cada um edita só o próprio cadastro; autocadastro nunca vira admin. Migration `20261223200000` com backfill das contas existentes. Perfis de demonstração (`parceiro@`, `colaborador@`) completos e aprovados. Testes: servidor (`partner-employee.test.ts`), site (`PartnerOnboarding.test.tsx`) e navegador com API real (`partner-employee.spec.ts`). Detalhes em CONTEXTO.md.
 - [ ] Falta (cliente): regra real de elegibilidade do colaborador por empresa, categorias finais do Clube, e-mail de aviso na aprovação (hoje só notificação no painel).
+
+### Limite de visitantes e marcadores (23/12/2026)
+- [✅] Visitante sem login lendo: 300 por minuto por IP (antes 60); escrita anônima segue 60; login segue 3 a cada 10 s. Teste `rate-limit-http.test.ts`.
+- [✅] "A confirmar" some da tela pública (ficha, card, Instagram do arquiteto, categoria de filtro). CAU nunca aparece em tela pública.
+- [ ] Nota e avaliações dos cards: mantidas como estão por decisão do usuário (23/12).
+- [ ] `/llms.txt` na VPS: precisa de uma linha no Caddyfile (ver deploy/README.md); não feito para não mexer no Caddy compartilhado com a loja.

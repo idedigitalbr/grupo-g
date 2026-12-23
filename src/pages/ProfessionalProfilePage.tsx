@@ -280,7 +280,7 @@ export default function ProfessionalProfilePage({ ready }: { ready: boolean }) {
     name: professional.name,
     segment: professional.specialty,
     rep: professional.role,
-    instagram: professional.verified && professional.instagram ? professional.instagram : 'A confirmar',
+    instagram: professional.verified && professional.instagram ? professional.instagram : '',
     img: professional.img,
     city: professional.place,
     status: 'Ativo no G+',

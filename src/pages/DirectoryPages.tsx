@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { PanelRight } from 'lucide-react';
 import { reviewsLabel, storeRatingOf } from '../lib/storeRating';
+import { isPlaceholder } from '../lib/placeholder';
 import { appHref } from '@/lib/routes';
 import { isApiConfigured } from '../api/config';
 
@@ -172,7 +173,7 @@ function StoreCard({ item }: { item: StoreRecord }) {
   const badge = storeMonogram(item.name);
   const logo = (item as { logo?: string }).logo; /* logo enviado pela loja; sem ele fica o monograma */
   const category = storeCategoryOf(item.segment);
-  const segment = item.segment === 'A confirmar' ? 'Segmento a confirmar' : item.segment;
+  const segment = isPlaceholder(item.segment) ? '' : item.segment; /* sem segmento real, o card não mostra marcador */
   const tags = [category, 'Showroom', 'Atende arquitetos'].filter(Boolean);
   const rating = storeRatingOf(item.id);
   return (
@@ -335,9 +336,12 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
   /* Opções dos dropdowns e mega menus, com contadores reais do diretório */
   const placeOf = (item: StoreRecord | ProfessionalRecord) => isStore ? (item as StoreRecord).city : (item as ProfessionalRecord).place;
   const heroVariant = 'hero-dark';
+  /* "Segmento a confirmar" é um marcador interno: só aparece se ainda houver loja sem segmento. */
+  const visibleCategories = STORE_CATEGORIES.filter((category) => category !== UNSORTED_CATEGORY
+    || (isStore && source.some((item) => storeFilterCategoryOf((item as StoreRecord).segment) === UNSORTED_CATEGORY)));
   const categoryOptions: GSelectOption[] = [
     { value: '', label: 'Todas as categorias' },
-    ...STORE_CATEGORIES.map((category) => ({
+    ...visibleCategories.map((category) => ({
       value: category,
       label: category,
       icon: STORE_ICONS[category],
@@ -561,7 +565,7 @@ function DirectoryPage({ ready, kind }: { ready: boolean; kind: 'lojas' | 'profi
 
                     <div className="gpd-field-label">Categorias</div>
                     <div className="gpd-check-list">
-                      {STORE_CATEGORIES.map((category) => (
+                      {visibleCategories.map((category) => (
                         <label className="gpd-check" key={category}>
                           <Checkbox className="gpd-check-box" checked={categories.includes(category)} onCheckedChange={() => toggleCategory(category)} />
                           <span>{category}</span>

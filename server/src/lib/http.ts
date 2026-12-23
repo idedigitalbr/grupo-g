@@ -3,7 +3,17 @@ import { allowedOrigins, corsHeaders } from '@/lib/cors';
 import { ApiError } from '@/lib/errors';
 import { rateLimit } from '@/lib/ratelimit';
 
-export const LIMIT_PER_MINUTE = { actor: 300, anonymous: 60 };
+/* Por minuto. Visitante sem login só lendo (GET/HEAD) tem folga maior: numa demonstração, muita gente na mesma rede
+   (mesmo IP) navega no site público. Visitante que escreve (POST/PUT/PATCH/DELETE) segue no limite apertado.
+   O login tem limite próprio (3 tentativas a cada 10 s) e não passa por aqui. */
+export const LIMIT_PER_MINUTE = { actor: 300, anonymous: 300, anonymousWrite: 60 };
+
+/** Chave e teto do limite de uma requisição: logado por usuário/chave, visitante por IP (leitura e escrita em baldes separados). */
+export function rateLimitFor(actor: Pick<Actor, 'id' | 'keyId'> | null, method: string, ip: string): { key: string; limit: number } {
+  if (actor) return { key: `u:${actor.keyId ?? actor.id}`, limit: LIMIT_PER_MINUTE.actor };
+  const reading = method === 'GET' || method === 'HEAD';
+  return reading ? { key: `ip:${ip}`, limit: LIMIT_PER_MINUTE.anonymous } : { key: `ip-w:${ip}`, limit: LIMIT_PER_MINUTE.anonymousWrite };
+}
 
 type Ctx<P> = { params: Promise<P> };
 type Handler<P> = (args: { req: Request; actor: Actor | null; params: P; url: URL }) => Promise<unknown | Response>;
@@ -31,8 +41,8 @@ export function route<P = Record<string, never>>(handler: Handler<P>, options: {
       if (actor && !actor.keyId && mutating && origin && !allowedOrigins().includes(origin)) {
         return json({ error: { code: 'origem_nao_autorizada', message: 'Origem não autorizada para esta sessão.' } }, { status: 403 }, req);
       }
-      const who = actor ? `u:${actor.keyId ?? actor.id}` : `ip:${clientIp(req)}`;
-      const rl = rateLimit(who, actor ? LIMIT_PER_MINUTE.actor : LIMIT_PER_MINUTE.anonymous);
+      const { key, limit } = rateLimitFor(actor, req.method, clientIp(req));
+      const rl = rateLimit(key, limit);
       if (!rl.ok) {
         const wait = Math.ceil((rl.resetAt - Date.now()) / 1000);
         return json({ error: { code: 'limite_excedido', message: `Muitas requisições. Tente de novo em ${wait}s.` } }, { status: 429, headers: { 'Retry-After': String(wait) } }, req);

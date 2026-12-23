@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { assetUrl, useDemoData, type StoreRecord } from './useDemoData';
 import { Button } from '../components/ui/button';
 import { reviewsLabel, storeRatingOf } from '../lib/storeRating';
+import { isPlaceholder } from '../lib/placeholder';
 import './store-about.css';
 
 /* Aba "Sobre" da loja: história, números, missão, visão e valores, ficha cadastral e avaliações do Google.
@@ -256,7 +257,7 @@ export default function StoreAbout({ store, badge, segment, owner = 'loja' }: St
     ? store.gallery
     : ['assets/img/stitch/photo-19.webp', 'assets/img/stitch/photo-14.webp', 'assets/img/stitch/photo-18.webp'];
   const extra = (label: string, value: string | undefined, icon: ReactNode) => (!pro && value ? [{ label, value, icon }] : []);
-  const record = [
+  const rawRecord = [
     [
       { label: pro ? 'Especialidade' : 'Segmento', value: store.segment, icon: <LayersIcon /> },
       { label: 'Instagram', value: store.instagram, icon: <InstagramIcon /> },
@@ -273,6 +274,8 @@ export default function StoreAbout({ store, badge, segment, owner = 'loja' }: St
       ...extra('E-mail', store.contactEmail, <MailIcon />),
     ],
   ];
+  /* Campo vazio ou marcador ("A confirmar") não aparece na ficha pública. */
+  const record = rawRecord.map((column) => column.filter((item) => !isPlaceholder(item.value)));
 
   return (
     <section className="gps-tab-panel gsa" aria-labelledby="gps-sobre-heading">

@@ -13,6 +13,7 @@ import StoreServices, { ServiceChips, typeOf as serviceTypeOf } from './StoreSer
 import StoreCardModal, { type CardDetail } from './StoreCardModal';
 import { PanelRight } from 'lucide-react';
 import { reviewsLabel, storeRatingOf } from '../lib/storeRating';
+import { realText } from '../lib/placeholder';
 import { CouponTicket, COUPON_PAGE_SIZE } from '../components/CouponTicket';
 import './store-profile.css';
 import { Input } from '@/components/ui/input';
@@ -387,7 +388,7 @@ function StoreSidebar({ store }: { store: StoreRecord }) {
   const perks = (store.perks ?? []).filter((item) => item?.trim());
   const email = store.contactEmail?.trim();
   const hours = store.hours?.trim();
-  const instagram = store.instagram?.trim();
+  const instagram = realText(store.instagram);
 
   const handleSelectUnit = (unitId: string) => {
     setSelectedUnitId(unitId);
@@ -772,7 +773,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
 
   const live = isApiConfigured();
   const badge = storeBadge(store.name);
-  const displaySegment = store.segment && store.segment !== 'A confirmar' ? store.segment : 'Arquitetura e Construção';
+  const displaySegment = realText(store.segment) ?? 'Arquitetura e Construção';
   const storeProducts = data.products.filter((item) => item.store === store.id);
   const storeOwnServices = storeProducts.filter((item) => SERVICE_CATEGORIES.includes(item.category));
   const storeOwnProducts = storeProducts.filter((item) => !SERVICE_CATEGORIES.includes(item.category));
