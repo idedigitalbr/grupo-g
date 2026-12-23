@@ -2,6 +2,7 @@ import { useState, type FormEvent, type MouseEvent, type ReactNode } from 'react
 import { useNavigate } from 'react-router-dom';
 import { runAction, runForm } from './actions';
 import { modalConfig } from './modals';
+import { useLiveIdentity } from '@/api/identity';
 import Overlays, { type Overlay } from './Overlays';
 import '../components/coupon-validity.css';
 import type { Engine, Role } from './engine';
@@ -17,6 +18,7 @@ const COLLAPSE_KEY = 'gplus-sidebar-collapsed';
  * Os botões com `data-action` são tratados aqui (troca de perfil, avisos e menu no celular).
  */
 export default function DashboardShell({ engine, role, path, children }: { engine: Engine; role: Role; path: string; children: ReactNode }) {
+  const live = useLiveIdentity(); /* logado numa API de verdade: some o aviso de demonstração */
   const unread = engine.state.notifications.filter((item) => !item.read).length;
   const navigate = useNavigate();
   const [overlay, setOverlay] = useState<Overlay | null>(null);
@@ -60,7 +62,7 @@ export default function DashboardShell({ engine, role, path, children }: { engin
         <ShellHeader engine={engine} role={role} path={path} unread={unread} onNotifications={() => setOverlay({ name: 'notifications', id: '' })} onSwitchRole={() => setOverlay({ name: 'role-menu', id: '' })} />
         <main className="page-content" id="page-content">
           {children}
-          <div className="demo-disclaimer"><Icon engine={engine} name="info" className="w-3 h-3" /> Ambiente demonstrativo · Dados fictícios · Ações salvas somente neste navegador. Não há autenticação, API, e-mail, WhatsApp ou operação financeira real.</div>
+          {!live && <div className="demo-disclaimer"><Icon engine={engine} name="info" className="w-3 h-3" /> Ambiente demonstrativo · Dados fictícios · Ações salvas somente neste navegador. Não há autenticação, API, e-mail, WhatsApp ou operação financeira real.</div>}
         </main>
       </div>
     </div>

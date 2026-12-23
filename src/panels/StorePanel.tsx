@@ -19,6 +19,7 @@ import { ChartPanel } from './shared';
 import { Icon, Kpi, PageHeading, Panel, Pill, QuickLink, StatusChip, Table, Validity } from './ui';
 import { appHref } from '@/lib/routes';
 import { canSaveToDatabase, saveStoreProfile } from '@/api/storeApi';
+import { useLiveIdentity } from '@/api/identity';
 import { STORE_SEGMENTS } from './onboardingConfig';
 
 const activeStore = (engine: Engine): StoreRecord => engine.stores.find((store) => store.id === engine.state.activeStoreId) ?? engine.stores[0];
@@ -29,27 +30,41 @@ const action = (engine: Engine, name: string, label: string, icon = 'plus', vari
 
 function Home({ engine }: ScreenProps) {
   const store = activeStore(engine);
+  const live = useLiveIdentity(); /* logado numa API de verdade: só números reais, nada ilustrativo */
   const own = engine.state.leads.filter((lead) => lead.store === store.id);
+  const activeCampaigns = engine.state.campaigns.filter((item) => item.store === store.id && item.status === 'Ativa').length;
+  const publishedItems = engine.state.products.filter((item) => item.store === store.id && item.status === 'Publicado').length;
+  const activeCoupons = engine.state.coupons.filter((item) => item.store === store.id && item.status === 'Ativo').length;
   return (
     <>
-      <PageHeading title={`Olá, ${store.name}. Sua vitrine está em movimento.`} subtitle="Acompanhe contatos, campanhas, pontuação e desempenho da sua loja." action={<Button asChild><a href={appHref('/painel/lojista/vitrine')}>Atualizar vitrine <Icon engine={engine} name="arrow-up-right" /></a></Button>} />
-      <div className="store-context-strip"><div><span>LOJA ATIVA</span><strong>{store.name}</strong><small>{store.segment} · Representante: {store.rep}</small></div><a href={appHref('/painel/lojista/lojas')}>Trocar loja <Icon engine={engine} name="chevrons-up-down" /></a></div>
-      <div className="grid md:grid-cols-4 gap-4">
-        <Kpi engine={engine} label="Visualizações" value="1.284" delta="+12% no período" icon="eye" />
-        <Kpi engine={engine} label="Contatos recebidos" value={String(own.length)} delta="Leads demonstrativos" icon="users" tone="green" />
-        <Kpi engine={engine} label="Solicitações" value="24" delta="Novas oportunidades" icon="file-text" tone="yellow" />
-        <Kpi engine={engine} label="Campanhas ativas" value={String(engine.state.campaigns.filter((item) => item.store === store.id && item.status === 'Ativa').length)} delta="No ar nesta loja" icon="megaphone" tone="plum" />
-      </div>
+      <PageHeading title={live ? `Olá, ${store.name}.` : `Olá, ${store.name}. Sua vitrine está em movimento.`} subtitle="Acompanhe contatos, campanhas, pontuação e desempenho da sua loja." action={<Button asChild><a href={appHref('/painel/lojista/vitrine')}>Atualizar vitrine <Icon engine={engine} name="arrow-up-right" /></a></Button>} />
+      <div className="store-context-strip"><div><span>LOJA ATIVA</span><strong>{store.name}</strong><small>{store.segment} · Representante: {store.rep}</small></div>{!live && <a href={appHref('/painel/lojista/lojas')}>Trocar loja <Icon engine={engine} name="chevrons-up-down" /></a>}</div>
+      {live ? (
+        <div className="grid md:grid-cols-4 gap-4">
+          <Kpi engine={engine} label="Contatos recebidos" value={String(own.length)} delta="No CRM da loja" icon="users" tone="green" />
+          <Kpi engine={engine} label="Itens publicados" value={String(publishedItems)} delta="Na vitrine pública" icon="package" tone="yellow" />
+          <Kpi engine={engine} label="Campanhas ativas" value={String(activeCampaigns)} delta="No ar nesta loja" icon="megaphone" tone="plum" />
+          <Kpi engine={engine} label="Cupons ativos" value={String(activeCoupons)} delta="Disponíveis para uso" icon="ticket" />
+        </div>
+      ) : (
+        <div className="grid md:grid-cols-4 gap-4">
+          <Kpi engine={engine} label="Visualizações" value="1.284" delta="+12% no período" icon="eye" />
+          <Kpi engine={engine} label="Contatos recebidos" value={String(own.length)} delta="Leads demonstrativos" icon="users" tone="green" />
+          <Kpi engine={engine} label="Solicitações" value="24" delta="Novas oportunidades" icon="file-text" tone="yellow" />
+          <Kpi engine={engine} label="Campanhas ativas" value={String(activeCampaigns)} delta="No ar nesta loja" icon="megaphone" tone="plum" />
+        </div>
+      )}
       <div className="grid xl:grid-cols-[1.15fr_.85fr] gap-5 mt-5">
         <div className="space-y-5">
           <Panel title="Leads recentes" sub="Contatos e oportunidades vinculados à loja" action={<Button asChild variant="outline"><a href={appHref('/painel/lojista/leads')}>Abrir CRM</a></Button>}>
             <div className="activity-list">
-              {(own.length ? own : engine.state.leads).slice(0, 3).map((lead) => (
+              {(live || own.length ? own : engine.state.leads).slice(0, 3).map((lead) => (
                 <div className="activity-row" key={lead.id}><span className="activity-icon"><Icon engine={engine} name="user-round" /></span><div><strong>{lead.name}</strong><small>{lead.detail} · {lead.value}</small></div><StatusChip status={lead.stage} /></div>
               ))}
+              {live && !own.length && <p className="form-help">Nenhum contato ainda. Quando alguém pedir contato pela sua vitrine, ele aparece aqui.</p>}
             </div>
           </Panel>
-          <ChartPanel title="Desempenho da loja" sub="Visualizações, contatos e campanhas — dados ilustrativos" />
+          {!live && <ChartPanel title="Desempenho da loja" sub="Visualizações, contatos e campanhas — dados ilustrativos" />}
         </div>
         <div className="space-y-5">
           <Panel title="Ações da loja">
@@ -68,11 +83,15 @@ function Home({ engine }: ScreenProps) {
 }
 
 function Stores({ engine }: ScreenProps) {
-  const pager = useLoadMore(engine.stores);
+  const live = useLiveIdentity();
+  /* logado de verdade: o lojista só vê a própria loja (o vínculo vem da conta, não de um seletor de exemplo) */
+  const pager = useLoadMore(live ? engine.stores.filter((store) => store.id === engine.state.activeStoreId) : engine.stores);
   return (
     <>
       <PageHeading title="Minhas lojas" subtitle="Alterne o contexto de trabalho sem misturar vitrines, pontuações ou leads." />
-      <div className="store-context-strip"><div><span>REPRESENTAÇÃO MULTILOJA</span><strong>Paulo Lopes · exemplo de acesso</strong><small>O documento do cliente indica Paulo Lopes em Bontempo e Uniflex; Jogi Mutó em Belém Shopping Vidros, GlassSystem e Voraus Door.</small></div><Pill text="Vínculos demonstrativos" kind="info" /></div>
+      {live
+        ? <div className="store-context-strip"><div><span>SUA LOJA</span><strong>{live.name}</strong><small>A loja vinculada à sua conta. Para representar outras lojas, fale com a equipe G+.</small></div></div>
+        : <div className="store-context-strip"><div><span>REPRESENTAÇÃO MULTILOJA</span><strong>Paulo Lopes · exemplo de acesso</strong><small>O documento do cliente indica Paulo Lopes em Bontempo e Uniflex; Jogi Mutó em Belém Shopping Vidros, GlassSystem e Voraus Door.</small></div><Pill text="Vínculos demonstrativos" kind="info" /></div>}
       <div className="grid-cards-3">
         {pager.shown.map((store) => {
           const selected = store.id === engine.state.activeStoreId;

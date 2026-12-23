@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { setDemoRole, useDemoRole, type DemoRole } from './demoSession';
+import { signOut, useLiveIdentity } from '@/api/identity';
 import './header-panels.css';
 import { Button } from '@/components/ui/button';
 import { appHref, panelPath } from '@/lib/routes';
@@ -127,10 +128,13 @@ function Row({ href, icon, label, onClick }: { href: string; icon: IconName; lab
 
 export default function HeaderUserMenu() {
   const [open, setOpen] = useState(false);
-  const role = useDemoRole();
+  const demoRole = useDemoRole();
+  const live = useLiveIdentity(); /* conta de verdade (API ligada): nome e perfil são da pessoa logada */
+  const role = live ? live.panelRole : demoRole;
   const wrapRef = useRef<HTMLDivElement>(null);
   const close = () => setOpen(false);
-  const profile = role ? profiles[role] : null;
+  const base = role ? profiles[role] : null;
+  const profile = base && live ? { ...base, name: live.name, initials: live.initials, chips: [] } : base;
 
   useEffect(() => {
     if (!open) return undefined;
@@ -177,7 +181,7 @@ export default function HeaderUserMenu() {
         <div className="ghp-role">
           <Icon name={profile.icon} />
           <span aria-label={`Você entrou como ${profile.label}`}>Você entrou como <b>{profile.label}</b></span>
-          <Button variant="bare" type="button" className="ghp-switch" role="menuitem" data-action="role-menu" onClick={close}><Icon name="users" />Trocar perfil</Button>
+          {!live && <Button variant="bare" type="button" className="ghp-switch" role="menuitem" data-action="role-menu" onClick={close}><Icon name="users" />Trocar perfil</Button>}
         </div>
 
         <a className="ghp-panel-link" role="menuitem" href={appHref(panelPath(role as DemoRole))} onClick={close}>
@@ -186,15 +190,15 @@ export default function HeaderUserMenu() {
           <Icon name="external" />
         </a>
 
-        <div className="ghp-chips" aria-label="Seus selos">
+        {profile.chips.length > 0 && <div className="ghp-chips" aria-label="Seus selos">
           {profile.chips.map((chip) => <span key={chip.label} className={`ghp-chip${chip.gold ? ' ghp-chip-gold' : ''}`}><Icon name={chip.icon} />{chip.label}</span>)}
-        </div>
+        </div>}
 
         <div className="ghp-group">
           {profile.links.map((item) => <Row key={item.href} {...item} onClick={close} />)}
         </div>
 
-        <a className="ghp-logout" role="menuitem" href={appHref('/')} onClick={() => { setDemoRole(null); close(); }}><Icon name="logout" />Sair</a>
+        <a className="ghp-logout" role="menuitem" href={appHref('/')} onClick={(event) => { close(); if (live) { event.preventDefault(); void signOut(); } else setDemoRole(null); }}><Icon name="logout" />Sair</a>
       </> : <>
         <div className="ghp-identity">
           <span className="ghp-avatar ghp-avatar-guest" aria-hidden="true"><UserIcon /></span>

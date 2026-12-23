@@ -6,6 +6,7 @@ import { assetUrl } from '../pages/useDemoData';
 import { setDemoRole } from '../pages/demoSession';
 import { useTheme } from '@/lib/theme';
 import { appHref, panelPath } from '@/lib/routes';
+import { signOut, useLiveIdentity } from '@/api/identity';
 
 /** Itens "Minha conta" do menu da pessoa, por perfil (rotas que existem nos painéis). */
 const ACCOUNT: Record<Role, [label: string, suffix: string][]> = {
@@ -29,10 +30,12 @@ function Item({ href, onSelect, children, danger }: { href?: string; onSelect?: 
 
 /** Barra superior: busca, atalhos (tema, mensagens, avisos) e a conta da pessoa com menu suspenso. */
 export default function ShellHeader({ engine, role, path, unread, onNotifications, onSwitchRole }: { engine: Engine; role: Role; path: string; unread: number; onNotifications: () => void; onSwitchRole: () => void }) {
-  const info = engine.roleInfo[role];
+  const live = useLiveIdentity(); /* conta de verdade (API ligada): nome, e-mail e foto são da pessoa logada, não do exemplo */
+  const info = live ? { ...engine.roleInfo[role], name: live.name, initials: live.initials } : engine.roleInfo[role];
   const { theme, toggleTheme } = useTheme(path);
-  const photo = role === 'profissional' ? engine.professionals[0]?.img : undefined;
-  const email = engine.state.users.find((user) => user.name === info.name)?.email;
+  const ownProfile = live ? engine.professionals.find((item) => item.id === live.professionalSlug) : engine.professionals[0];
+  const photo = role === 'profissional' ? ownProfile?.img : undefined;
+  const email = live ? live.email : engine.state.users.find((user) => user.name === info.name)?.email;
   const avatar = (className: string) => (photo ? <img className={`${className} gs-photo`} src={assetUrl(photo)} alt="" /> : <span className={className}>{info.initials}</span>);
   const messages = MESSAGES[role];
   return (
@@ -53,7 +56,7 @@ export default function ShellHeader({ engine, role, path, unread, onNotification
           <DropdownMenu.Trigger asChild>
             <button type="button" className="gs-user" aria-label={`Conta de ${info.name}`}>
               {avatar('gs-avatar')}
-              <span className="gs-user-text"><strong>{info.name}</strong><small>Vendo como {info.label}</small></span>
+              <span className="gs-user-text"><strong>{info.name}</strong><small>{live ? info.label : `Vendo como ${info.label}`}</small></span>
               <ChevronDown size={18} aria-hidden="true" />
             </button>
           </DropdownMenu.Trigger>
@@ -64,13 +67,15 @@ export default function ShellHeader({ engine, role, path, unread, onNotification
                 <div><strong>{info.name}</strong>{email && <small>{email}</small>}<span className="gs-badge">{info.label}</span></div>
               </div>
               <DropdownMenu.Label className="gs-menu-label">Alternar área</DropdownMenu.Label>
-              <Item onSelect={onSwitchRole}><Repeat size={18} />Trocar de perfil</Item>
+              {!live && <Item onSelect={onSwitchRole}><Repeat size={18} />Trocar de perfil</Item>}
               <Item href={appHref(panelPath(role))}><LayoutDashboard size={18} />Visão geral do painel</Item>
               <DropdownMenu.Separator className="gs-menu-sep" />
               <DropdownMenu.Label className="gs-menu-label">Minha conta</DropdownMenu.Label>
               {ACCOUNT[role].map(([label, suffix]) => { const Glyph = ACCOUNT_ICONS[suffix] ?? Settings; return <Item key={suffix} href={appHref(panelPath(role) + suffix)}><Glyph size={18} />{label}</Item>; })}
               <DropdownMenu.Separator className="gs-menu-sep" />
-              <Item href={appHref('/')} danger onSelect={() => setDemoRole(null)}><LogOut size={18} />Sair da conta</Item>
+              {live
+                ? <Item danger onSelect={() => { void signOut(); }}><LogOut size={18} />Sair da conta</Item>
+                : <Item href={appHref('/')} danger onSelect={() => setDemoRole(null)}><LogOut size={18} />Sair da conta</Item>}
             </DropdownMenu.Content>
           </DropdownMenu.Portal>
         </DropdownMenu.Root>
