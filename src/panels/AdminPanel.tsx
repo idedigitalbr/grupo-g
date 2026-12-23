@@ -76,7 +76,7 @@ function Home({ engine }: ScreenProps) {
           <div className="admin-shortcuts">
             
             <div className="grid grid-cols-2 gap-2">
-              {[['banners', 'images', 'Banners'], ['jogo', 'trophy', 'Jogo G+'], ['crm', 'send', 'CRM'], ['governanca', 'scale', 'Rateio']].map(([path, icon, label]) => <a key={path} href={appHref(`/painel/admin/${path}`)}><Icon engine={engine} name={icon} />{label}</a>)}
+              {[['banners', 'images', 'Banners'], ['jogo', 'trophy', 'Jogo G+'], ['crm', 'send', 'Comunicação'], ['governanca', 'scale', 'Rateio']].map(([path, icon, label]) => <a key={path} href={appHref(`/painel/admin/${path}`)}><Icon engine={engine} name={icon} />{label}</a>)}
             </div>
           </div>
         </div>
@@ -342,7 +342,7 @@ function Communication({ engine }: ScreenProps) {
   const campaigns = state.crmCampaigns;
   return (
     <>
-      <PageHeading title="CRM e comunicação omnichannel" subtitle="Segmente a base e prepare comunicações com identidade consistente em todos os canais." action={primary(engine, 'crm-send', 'Preparar comunicação', 'send')} />
+      <PageHeading title="Comunicação omnichannel" subtitle="Segmente a base e prepare comunicações com identidade consistente em todos os canais." action={primary(engine, 'crm-send', 'Preparar comunicação', 'send')} />
       <div className="omni-banner">
         <div><h2>Uma só voz em todos os canais.</h2><p>Portal, app, Instagram, WhatsApp e e-mail usam o mesmo conteúdo-base, regras e informações da campanha.</p></div>
         <div className="omni-channels">{[['monitor', 'Portal'], ['instagram', 'Instagram'], ['message-circle', 'WhatsApp'], ['mail', 'E-mail']].map(([icon, label]) => <span key={label}><Icon engine={engine} name={icon} /> {label}</span>)}</div>

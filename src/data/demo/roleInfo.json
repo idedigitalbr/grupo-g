@@ -70,17 +70,18 @@
    [
     "Oportunidades",
     "/painel/profissional/oportunidades",
-    "inbox"
-   ],
-   [
-    "CRM de projetos",
-    "/painel/profissional/crm",
-    "kanban"
+    "inbox",
+    "COMERCIAL"
    ],
    [
     "Propostas",
     "/painel/profissional/propostas",
     "file-text"
+   ],
+   [
+    "Leads e CRM",
+    "/painel/profissional/crm",
+    "kanban"
    ],
    [
     "Meu portfólio",
@@ -180,7 +181,8 @@
    [
     "Campanhas",
     "/painel/lojista/campanhas",
-    "megaphone"
+    "megaphone",
+    "MARKETING"
    ],
    [
     "Cupons",
@@ -354,7 +356,7 @@
     "RELACIONAMENTO"
    ],
    [
-    "CRM e comunicação",
+    "Comunicação omnichannel",
     "/painel/admin/crm",
     "send"
    ],

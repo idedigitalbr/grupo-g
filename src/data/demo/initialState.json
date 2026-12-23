@@ -750,7 +750,8 @@
    "detail": "Cozinha planejada • Apartamento no Umarizal",
    "stage": "Novo contato",
    "value": "R$ 42.000",
-   "store": "bontempo"
+   "store": "bontempo",
+   "date": "Hoje"
   },
   {
    "id": "LD-093",
@@ -758,7 +759,8 @@
    "detail": "Painel ripado e closet • Residencial",
    "stage": "Em atendimento",
    "value": "R$ 26.800",
-   "store": "bontempo"
+   "store": "bontempo",
+   "date": "Hoje"
   },
   {
    "id": "LD-091",
@@ -766,7 +768,8 @@
    "detail": "Revestimentos • Apartamento",
    "stage": "Novo contato",
    "value": "R$ 18.500",
-   "store": "forma-home-boutique"
+   "store": "forma-home-boutique",
+   "date": "Ontem"
   },
   {
    "id": "LD-088",
@@ -774,7 +777,8 @@
    "detail": "Iluminação • Casa",
    "stage": "Em atendimento",
    "value": "R$ 9.800",
-   "store": "lighting"
+   "store": "lighting",
+   "date": "Ontem"
   },
   {
    "id": "LD-082",
@@ -782,7 +786,8 @@
    "detail": "Mobiliário • Sala de estar",
    "stage": "Proposta enviada",
    "value": "R$ 12.400",
-   "store": "breton"
+   "store": "breton",
+   "date": "22 dez."
   },
   {
    "id": "LD-079",
@@ -790,7 +795,8 @@
    "detail": "Metais • Banheiro",
    "stage": "Concluído",
    "value": "R$ 6.200",
-   "store": "actual-home"
+   "store": "actual-home",
+   "date": "21 dez."
   },
   {
    "id": "LD-078",
@@ -798,7 +804,8 @@
    "detail": "Cozinha planejada • Apartamento",
    "stage": "Novo contato",
    "value": "R$ 4.800",
-   "store": "bontempo"
+   "store": "bontempo",
+   "date": "21 dez."
   },
   {
    "id": "LD-077",
@@ -806,7 +813,8 @@
    "detail": "Painel ripado e closet • Residencial",
    "stage": "Em atendimento",
    "value": "R$ 6.800",
-   "store": "bontempo"
+   "store": "bontempo",
+   "date": "20 dez."
   },
   {
    "id": "LD-076",
@@ -814,7 +822,8 @@
    "detail": "Porcelanato • Sala e varanda",
    "stage": "Proposta enviada",
    "value": "R$ 8.800",
-   "store": "bontempo"
+   "store": "bontempo",
+   "date": "20 dez."
   },
   {
    "id": "LD-075",
@@ -822,7 +831,8 @@
    "detail": "Metais e louças • Banheiros",
    "stage": "Concluído",
    "value": "R$ 10.800",
-   "store": "bontempo"
+   "store": "bontempo",
+   "date": "19 dez."
   },
   {
    "id": "LD-074",
@@ -830,7 +840,8 @@
    "detail": "Iluminação • Loja comercial",
    "stage": "Novo contato",
    "value": "R$ 12.800",
-   "store": "bontempo"
+   "store": "bontempo",
+   "date": "19 dez."
   },
   {
    "id": "LD-073",
@@ -838,7 +849,8 @@
    "detail": "Marcenaria • Home office",
    "stage": "Em atendimento",
    "value": "R$ 14.800",
-   "store": "bontempo"
+   "store": "bontempo",
+   "date": "18 dez."
   },
   {
    "id": "LD-072",
@@ -846,7 +858,8 @@
    "detail": "Revestimentos • Fachada",
    "stage": "Proposta enviada",
    "value": "R$ 16.800",
-   "store": "bontempo"
+   "store": "bontempo",
+   "date": "17 dez."
   },
   {
    "id": "LD-071",
@@ -854,7 +867,8 @@
    "detail": "Pedras naturais • Bancada",
    "stage": "Concluído",
    "value": "R$ 18.800",
-   "store": "bontempo"
+   "store": "bontempo",
+   "date": "16 dez."
   },
   {
    "id": "LD-070",
@@ -862,7 +876,8 @@
    "detail": "Piso vinílico • Escritório",
    "stage": "Novo contato",
    "value": "R$ 20.800",
-   "store": "bontempo"
+   "store": "bontempo",
+   "date": "15 dez."
   },
   {
    "id": "LD-069",
@@ -870,7 +885,8 @@
    "detail": "Decoração • Cobertura",
    "stage": "Em atendimento",
    "value": "R$ 22.800",
-   "store": "bontempo"
+   "store": "bontempo",
+   "date": "14 dez."
   },
   {
    "id": "LD-068",
@@ -878,7 +894,8 @@
    "detail": "Cortinas • Quartos",
    "stage": "Proposta enviada",
    "value": "R$ 24.800",
-   "store": "bontempo"
+   "store": "bontempo",
+   "date": "12 dez."
   },
   {
    "id": "LD-067",
@@ -886,7 +903,8 @@
    "detail": "Deck • Área externa",
    "stage": "Concluído",
    "value": "R$ 26.800",
-   "store": "bontempo"
+   "store": "bontempo",
+   "date": "10 dez."
   },
   {
    "id": "LD-066",
@@ -894,7 +912,8 @@
    "detail": "Mobiliário • Sala de jantar",
    "stage": "Novo contato",
    "value": "R$ 28.800",
-   "store": "bontempo"
+   "store": "bontempo",
+   "date": "8 dez."
   },
   {
    "id": "LD-065",
@@ -902,7 +921,8 @@
    "detail": "Tintas • Reforma geral",
    "stage": "Em atendimento",
    "value": "R$ 30.800",
-   "store": "bontempo"
+   "store": "bontempo",
+   "date": "5 dez."
   }
  ],
  "campaigns": [

@@ -68,8 +68,8 @@ export function modalConfig(engine: Engine, name: string, id: string): ModalConf
     }
     case 'new-lead': return {
       title: 'Registrar contato', desc: 'Adicione um contato recebido fora do formulário público.',
-      fields: [required('name', 'Nome do contato'), required('detail', 'Interesse'), text('value', 'Valor estimado', { placeholder: 'R$ 0,00' }), select('stage', 'Etapa do CRM', ['Novo contato', 'Em atendimento', 'Proposta enviada', 'Concluído'])],
-      submit: (d) => { state.leads.unshift({ id: stamp('LD'), ...d, value: d.value || 'A definir', store: state.activeStoreId }); save(`Registrou lead ${d.name}`, 'CRM', 'Contato registrado no CRM.'); },
+      fields: [required('name', 'Nome do contato'), required('detail', 'Interesse'), text('value', 'Valor estimado', { placeholder: 'R$ 0,00' }), select('stage', 'Etapa do CRM', ['Novo contato', 'Em atendimento', 'Proposta enviada', 'Em negociação', 'Concluído'])],
+      submit: (d) => { state.leads.unshift({ id: stamp('LD'), ...d, value: d.value || 'A definir', date: 'Hoje', store: state.activeStoreId }); save(`Registrou lead ${d.name}`, 'CRM', 'Contato registrado no CRM.'); },
     };
     case 'new-proposal': return {
       title: 'Nova proposta', desc: 'Registre uma estimativa inicial vinculada a uma solicitação.',

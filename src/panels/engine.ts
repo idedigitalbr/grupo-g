@@ -72,7 +72,7 @@ export type EngineState = {
   consents: { shareBriefing: boolean; transactional: boolean; marketing: boolean };
   privacyRequests: { id: string; user: string; kind: string; date: string; status: string }[];
   quoteRequests?: { id: string; store: string; items: string[]; name?: string; contact?: string; detail?: string; stage?: string }[];
-  leads: { id: string; stage: string; name: string; detail: string; store: string; value: string }[];
+  leads: { id: string; stage: string; name: string; detail: string; store: string; value: string; date?: string }[];
   conversations?: Conversation[];
   selectedConversation?: number;
   messages: { id: string; from: string; to: string; text: string; date: string; mine: boolean }[];

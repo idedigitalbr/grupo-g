@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Button } from '@/components/ui/button';
-import GSelect from '../components/GSelect';
 import { LoadMoreButton, useLoadMore } from '../pages/LoadMore';
 import { assetUrl } from '../pages/useDemoData';
 import type { Engine, StoreRecord } from './engine';
-import CrmMoreFilters, { parseMoney, sortRows, type CrmSort } from './CrmFilters';
+import { parseMoney, sortRows, type CrmSort } from './CrmFilters';
+import { CrmBar, CrmHead } from './CrmLayout';
 import CrmCardDialog from './CrmCardDialog';
-import { AfterSalesPanel, ContactsPanel, CrmTabs, ReportsPanel, useCrmTab } from './CrmTabs';
+import { AfterSalesPanel, ContactsPanel, ReportsPanel, useCrmTab } from './CrmTabs';
 import KanbanBoard, { type KanbanTone } from './Kanban';
 import ProfileForm from './ProfileForm';
 import RolePanel, { type ScreenProps } from './RolePanel';
@@ -127,10 +127,11 @@ function Catalog({ engine }: ScreenProps) {
   );
 }
 
-const LEAD_STAGES = ['Novo contato', 'Em atendimento', 'Proposta enviada', 'Concluído'];
-
-const LEAD_TONES: Record<string, KanbanTone> = { 'Novo contato': 'blue', 'Em atendimento': 'amber', 'Proposta enviada': 'gold', 'Concluído': 'green' };
-const LEAD_NEXT: Record<string, string> = { 'Novo contato': 'Fazer o primeiro contato', 'Em atendimento': 'Enviar orçamento', 'Proposta enviada': 'Acompanhar o retorno', 'Concluído': 'Pedir avaliação' };
+const LEAD_STAGES = ['Novo contato', 'Em atendimento', 'Proposta enviada', 'Em negociação', 'Concluído'];
+const LEAD_TONES: Record<string, KanbanTone> = { 'Novo contato': 'blue', 'Em atendimento': 'rose', 'Proposta enviada': 'amber', 'Em negociação': 'purple', 'Concluído': 'green' };
+const LEAD_NEXT: Record<string, string> = { 'Novo contato': 'Fazer o primeiro contato', 'Em atendimento': 'Enviar orçamento', 'Proposta enviada': 'Acompanhar o retorno', 'Em negociação': 'Fechar condições', 'Concluído': 'Pedir avaliação' };
+/** Na tela, a última etapa chama "Fechado"; o dado salvo continua "Concluído". */
+const leadStageName = (stage: string) => (stage === 'Concluído' ? 'Fechado' : stage);
 const moneyOf = (value: string) => Number(value.replace(/[^\d,]/g, '').replace(',', '.')) || 0;
 const brl = (value: number) => value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
 
@@ -148,6 +149,7 @@ function Leads({ engine }: ScreenProps) {
   const total = (stage?: string) => mine.filter((lead) => !stage || lead.stage === stage).reduce((sum, lead) => sum + moneyOf(lead.value), 0);
   const open = mine.filter((lead) => lead.stage !== 'Concluído');
   const won = mine.filter((lead) => lead.stage === 'Concluído').length;
+  const asRow = (lead: (typeof mine)[number]) => ({ id: lead.id, name: lead.name, title: lead.detail, status: lead.stage, value: lead.value });
   const move = (id: string, stage: string) => {
     const lead = engine.state.leads.find((item) => item.id === id);
     if (!lead) return;
@@ -156,53 +158,50 @@ function Leads({ engine }: ScreenProps) {
     engine.commit();
     engine.toast('Etapa do lead atualizada.');
   };
+  const askReview = (row: { id: string; name: string }) => { engine.addAudit(`Pediu avaliação de ${row.id}`, 'CRM'); engine.toast(`Pedido de avaliação enviado a ${row.name}.`); };
+  const openLead = mine.find((item) => item.id === openId);
   return (
     <>
-      <PageHeading title="Leads e CRM" subtitle="Acompanhe contatos e oportunidades da sua loja em um fluxo simples." action={action(engine, 'new-lead', 'Registrar contato')} />
-      <div className="grid md:grid-cols-4 gap-4 mb-5">
-        <Kpi engine={engine} label="Leads abertos" value={String(open.length)} delta="Ainda em negociação" icon="users" />
-        <Kpi engine={engine} label="Valor no funil" value={brl(open.reduce((sum, lead) => sum + moneyOf(lead.value), 0))} delta="Soma dos leads abertos" icon="wallet" tone="yellow" />
-        <Kpi engine={engine} label="Fechados" value={brl(total('Concluído'))} delta={`${won} ${won === 1 ? 'lead concluído' : 'leads concluídos'}`} icon="trending-up" tone="green" />
-        <Kpi engine={engine} label="Taxa de fechamento" value={mine.length ? `${Math.round((won / mine.length) * 100)}%` : '—'} delta="Concluídos ÷ todos os leads" icon="chart-no-axes-combined" tone="plum" />
-      </div>
-      <CrmTabs engine={engine} tab={tab} onChange={setTab} />
-      {tab === 'contatos' && <ContactsPanel engine={engine} rows={mine.map((lead) => ({ id: lead.id, name: lead.name, title: lead.detail, status: lead.stage, value: lead.value }))} />}
-      {tab === 'posvenda' && <AfterSalesPanel engine={engine} rows={mine.filter((lead) => lead.stage === 'Concluído').map((lead) => ({ id: lead.id, name: lead.name, title: lead.detail, status: lead.stage, value: lead.value }))} onAsk={(row) => { engine.addAudit(`Pediu avaliação de ${row.id}`, 'CRM'); engine.toast(`Pedido de avaliação enviado a ${row.name}.`); }} />}
-      {tab === 'relatorios' && <ReportsPanel engine={engine} showValue rows={mine.map((lead) => ({ id: lead.id, name: lead.name, title: lead.detail, status: lead.stage, value: lead.value }))} stages={LEAD_STAGES} tones={LEAD_TONES} />}
-      {tab === 'funil' && <>
-      <div className="crm-filters">
-        <label><span>Buscar lead</span><span className="crm-search"><Icon engine={engine} name="search" /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Contato, número ou descrição" aria-label="Buscar lead" /></span></label>
-      </div>
-      <CrmMoreFilters stages={LEAD_STAGES} stage={stageFilter} onStage={setStageFilter} sort={sort} onSort={setSort} onlyPriced={onlyPriced} onOnlyPriced={setOnlyPriced} onClear={() => { setQuery(''); setStageFilter('Todas'); setSort('recentes'); setOnlyPriced(false); }} active={filtersActive} />
-      <div className="crm-frame">
-        <div className="crm-frame-head"><h2>Funil de leads<small>{leads.length} {leads.length === 1 ? 'lead' : 'leads'} · arraste os cards entre as etapas</small></h2></div>
-      <KanbanBoard
-        label="Funil de leads"
-        stages={LEAD_STAGES}
-        items={leads}
-        tones={LEAD_TONES}
-        onOpen={(lead) => setOpenId(lead.id)}
-        stageNote={(stage, column) => column.length ? `${brl(column.reduce((sum, lead) => sum + moneyOf(lead.value), 0))} ${stage === 'Concluído' ? 'fechados' : 'em negociação'}` : undefined}
-        stageOf={(lead) => lead.stage}
-        onMove={(lead, stage) => { move(lead.id, stage); }}
-        emptyText="Nenhum lead nesta etapa."
-        renderCard={(lead) => (
-          <>
-            <span className="eyebrow">{lead.id}</span><h3>{lead.name}</h3><p>{lead.detail}</p>
-            <div className="kb-meta"><span className="kb-price">{lead.value}</span></div>
-            <span className="kb-next">Próxima ação: <b>{LEAD_NEXT[lead.stage] ?? 'Atualizar etapa'}</b></span>
-            <div className="kb-card-foot" onPointerDown={(event) => event.stopPropagation()} onKeyDown={(event) => event.stopPropagation()}>
-              <GSelect ariaLabel={`Etapa de ${lead.name}`} value={lead.stage} options={LEAD_STAGES.map((item) => ({ value: item, label: item }))} onChange={(next) => move(lead.id, next)} />
-            </div>
-          </>
-        )}
+      <CrmHead
+        engine={engine}
+        title="Leads e CRM"
+        kpis={[
+          { label: 'Leads abertos', value: String(open.length), icon: 'users' },
+          { label: 'Valor no funil', value: brl(open.reduce((sum, lead) => sum + moneyOf(lead.value), 0)), icon: 'wallet' },
+          { label: 'Fechados', value: brl(total('Concluído')), icon: 'trending-up' },
+          { label: 'Taxa de fechamento', value: mine.length ? `${Math.round((won / mine.length) * 100)}%` : '—', icon: 'chart-no-axes-combined' },
+        ]}
+        action={action(engine, 'new-lead', 'Registrar contato')}
       />
-      </div>
-      </>}
-      {(() => {
-        const lead = mine.find((item) => item.id === openId);
-        return <CrmCardDialog engine={engine} card={lead ? { id: lead.id, kind: 'Loja', name: lead.name, title: lead.name, status: lead.stage, place: engine.storeName(lead.store), value: lead.value, when: '', detail: lead.detail } : null} stages={LEAD_STAGES} nextAction={LEAD_NEXT[lead?.stage ?? ''] ?? 'Atualizar etapa'} onMove={(card, stage) => { move(card.id, stage); }} onAskReview={(card) => { engine.addAudit(`Pediu avaliação de ${card.id}`, 'CRM'); engine.toast(`Pedido de avaliação enviado a ${card.name}.`); }} onClose={() => setOpenId(null)} />;
-      })()}
+      <CrmBar
+        engine={engine}
+        tab={tab}
+        onTab={setTab}
+        controls={{
+          placeholder: 'Contato, número ou descrição', query, onQuery: setQuery, stages: [{ value: 'Todas', label: 'Todas as etapas' }, ...LEAD_STAGES.map((item) => ({ value: item, label: leadStageName(item) }))], stage: stageFilter, onStage: setStageFilter,
+          sort, onSort: setSort, onlyPriced, onOnlyPriced: setOnlyPriced, onClear: () => { setQuery(''); setStageFilter('Todas'); setSort('recentes'); setOnlyPriced(false); }, active: filtersActive,
+        }}
+      />
+      {tab === 'contatos' && <ContactsPanel engine={engine} rows={mine.map(asRow)} />}
+      {tab === 'posvenda' && <AfterSalesPanel engine={engine} rows={mine.filter((lead) => lead.stage === 'Concluído').map(asRow)} onAsk={askReview} />}
+      {tab === 'relatorios' && <ReportsPanel engine={engine} showValue rows={mine.map(asRow)} stages={LEAD_STAGES} tones={LEAD_TONES} />}
+      {tab === 'funil' && (
+        <KanbanBoard
+          label="Funil de leads"
+          stages={LEAD_STAGES}
+          items={leads}
+          tones={LEAD_TONES}
+          stageLabel={leadStageName}
+          onOpen={(lead) => setOpenId(lead.id)}
+          stageNote={(_, column) => brl(column.reduce((sum, lead) => sum + moneyOf(lead.value), 0))}
+          stageOf={(lead) => lead.stage}
+          describe={(lead) => ({ name: lead.name, subtitle: lead.detail.split('•')[0].trim(), value: lead.value, date: lead.date ?? '', label: lead.name })}
+          onMove={(lead, stage) => { move(lead.id, stage); }}
+          emptyText="Nenhum lead nesta etapa."
+          renderAdd={() => <button type="button" className="kb-add" data-action="new-lead"><Icon engine={engine} name="plus" />Adicionar lead</button>}
+        />
+      )}
+      <CrmCardDialog engine={engine} card={openLead ? { id: openLead.id, kind: 'Loja', name: openLead.name, title: openLead.name, status: openLead.stage, place: engine.storeName(openLead.store), value: openLead.value, when: openLead.date ?? '', detail: openLead.detail } : null} stages={LEAD_STAGES} stageLabel={leadStageName} nextAction={LEAD_NEXT[openLead?.stage ?? ''] ?? 'Atualizar etapa'} onMove={(card, stage) => { move(card.id, stage); }} onAskReview={askReview} onClose={() => setOpenId(null)} />
       <div className="detail-side-note mt-5">Cada loja deve visualizar somente seus próprios leads, exceto representantes explicitamente vinculados a múltiplas lojas.</div>
     </>
   );

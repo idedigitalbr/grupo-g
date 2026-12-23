@@ -65,7 +65,7 @@ const profiles: Record<DemoRole, Profile> = {
     chips: [{ label: 'Arquiteto Diamante', icon: 'crown', gold: true }, { label: '9.210 pts', icon: 'star' }],
     links: [
       { label: 'Oportunidades', href: appHref('/painel/profissional/oportunidades'), icon: 'inbox' },
-      { label: 'CRM de projetos', href: appHref('/painel/profissional/crm'), icon: 'kanban' },
+      { label: 'Leads e CRM', href: appHref('/painel/profissional/crm'), icon: 'kanban' },
       { label: 'Meu portfólio', href: appHref('/painel/profissional/portfolio'), icon: 'images' },
       { label: 'Ranking e Jogo G+', href: appHref('/painel/profissional/ranking'), icon: 'trophy' },
       { label: 'Benefícios', href: appHref('/painel/profissional/beneficios'), icon: 'gift' },

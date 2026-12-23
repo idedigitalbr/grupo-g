@@ -126,7 +126,7 @@ test('CRM de ponta a ponta: pedido do cliente vira lead da loja e projeto do cli
   await login(shopPage, 'lojista@gplus.local');
   await expect(shopPage).toHaveURL(/\/painel\/lojista/);
   await shopPage.goto('./painel/lojista/leads');
-  const lead = shopPage.getByRole('heading', { name: 'Mariana E2E' });
+  const lead = shopPage.getByText('Mariana E2E', { exact: true }).first();
   await expect(shopPage.getByRole('heading', { name: 'Leads e CRM' })).toBeVisible();
   for (let i = 0; i < 6 && !(await lead.isVisible()); i += 1) {
     /* o banco recém-semeado ainda não separa "novo" de "carga inicial" (regra de 60 s): o lead pode estar atrás do "Ver mais" */
@@ -137,15 +137,15 @@ test('CRM de ponta a ponta: pedido do cliente vira lead da loja e projeto do cli
   await expect(lead).toBeVisible();
   await shop.close();
 
-  /* arquiteto: a oportunidade aparece no CRM de projetos e a etapa muda pela tela */
+  /* arquiteto: a oportunidade aparece em Leads e CRM e a etapa muda pelo menu do card */
   const arq = await browser.newContext();
   const arqPage = await arq.newPage();
   await login(arqPage, 'arquiteto@gplus.local');
   await expect(arqPage).toHaveURL(/\/painel\/profissional/);
   await arqPage.goto('./painel/profissional/crm');
-  await expect(arqPage.getByRole('heading', { name: 'Projeto CRM e2e' })).toBeVisible();
-  await arqPage.getByRole('combobox', { name: 'Etapa de Projeto CRM e2e' }).click();
-  await arqPage.getByRole('option', { name: 'Em conversa' }).click();
+  await expect(arqPage.getByText('Projeto CRM e2e', { exact: true }).first()).toBeVisible();
+  await arqPage.getByRole('button', { name: 'Ações de Projeto CRM e2e' }).click();
+  await arqPage.getByRole('menuitem', { name: 'Mover para Em conversa' }).click();
   await expect
     .poll(async () => {
       const r = await clientPage.request.get(`${API}/api/v1/projects/PRJ-E2E-1`);
