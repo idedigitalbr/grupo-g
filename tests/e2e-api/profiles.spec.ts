@@ -72,7 +72,7 @@ test('lojista registra um contato pela tela e ele vai para o banco com a loja ce
   await dialog.getByRole('textbox', { name: /Nome do contato/ }).fill('Contato e2e do lojista');
   await dialog.getByRole('textbox', { name: /Interesse/ }).fill('Teste de ponta a ponta');
   await dialog.getByRole('button', { name: 'Salvar' }).click();
-  await expect(page.getByRole('heading', { name: 'Contato e2e do lojista' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Contato e2e do lojista', exact: true })).toBeVisible();
 
   await expect
     .poll(async () => {
@@ -83,7 +83,7 @@ test('lojista registra um contato pela tela e ele vai para o banco com a loja ce
     .toBe('bontempo');
 
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'Contato e2e do lojista' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Contato e2e do lojista', exact: true })).toBeVisible();
 
   const other = await browser.newContext();
   const clientPage = await other.newPage();
