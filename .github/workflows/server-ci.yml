@@ -1,6 +1,6 @@
 name: Server CI
 
-# Valida a pasta server/ (API, login, banco, CLI). Não publica nada: o GitHub Pages continua só com o site.
+# Valida a pasta server/ (API, login, banco, CLI). Não publica nada (o GitHub Pages foi desligado em 23/12/2026).
 on:
   push:
     branches: [main]

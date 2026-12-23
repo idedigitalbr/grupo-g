@@ -41,11 +41,11 @@ Os exemplos ficam em `src/data/demo/` (JSON). O estado é guardado pelo Zustand 
 
 ## Publicação
 
-Push na `main` dispara `ci.yml` e `deploy-pages.yml` (lint, typecheck, testes unitários, testes de navegador e build). Se um passo falhar, o site não é atualizado.
+Push na `main` dispara `ci.yml` (lint, typecheck, testes unitários, testes de navegador e build) e, se mexer em `server/`, o `server-ci.yml`. Não há deploy automático: o GitHub Pages foi desligado em 23/12/2026 e o site vai para uma VPS.
 
 ## Backend (server/, só local por enquanto)
 
-Projeto à parte dentro do repositório (server/package.json próprio): Next.js 16 (rotas de API), Prisma 7, PostgreSQL 17 e Better Auth. O site da raiz não depende dele: sem VITE_API_URL roda a demonstração de sempre (é o que o GitHub Pages publica); com VITE_API_URL entra com login real e lê e grava no banco.
+Projeto à parte dentro do repositório (server/package.json próprio): Next.js 16 (rotas de API), Prisma 7, PostgreSQL 17 e Better Auth. O site da raiz não depende dele: sem VITE_API_URL roda a demonstração de sempre (é o modo que ia para o GitHub Pages, já desligado); com VITE_API_URL entra com login real e lê e grava no banco.
 
 | Pasta | Conteúdo |
 |---|---|

@@ -21,7 +21,7 @@ Comandos úteis:
 
 Na VPS (ou em um PC com Docker): `cp .env.example .env`, troque as senhas e a `BETTER_AUTH_SECRET`, depois `docker compose up -d --build`. O arquivo ainda não foi testado, por falta de Docker no PC de desenvolvimento.
 
-Plano completo e estado do trabalho: `docs/PLANO-STACK.md` (raiz do projeto). O site (Vite + GitHub Pages) continua na raiz e não depende desta pasta.
+Plano completo e estado do trabalho: `docs/PLANO-STACK.md` (raiz do projeto). O site (Vite; o GitHub Pages foi desligado em 23/12/2026) continua na raiz e não depende desta pasta.
 
 ## Site e API em domínios diferentes (VPS)
 

@@ -6,7 +6,7 @@ Ler nesta ordem: este arquivo, `CHECKLIST.md`, `DESIGN.md`, `ARCHITECTURE.md`.
 
 ## 0. Atenção antes de tudo
 
-1. **O site público está em dia (19/12).** CI e Deploy passaram no commit `cc70714` (12:57). Sempre conferir com `gh run list` depois do push. Ver seção 5.
+1. **GitHub Pages desligado (23/12).** O site não é mais publicado lá e o workflow `deploy-pages.yml` foi removido; o endereço antigo saiu do ar. Sobra o CI de testes (`ci.yml`) e o `server-ci.yml`. Conferir com `gh run list` depois do push. O próximo passo é preparar tudo para publicar em uma VPS (bloco "Preparar para a VPS" no fim deste arquivo). Onde o texto abaixo fala em "Deploy" ou "publicação no Pages", é histórico.
 2. Os cards da loja abrindo em modal já estão na `main` (ver seção 6).
 3. **Moldura e CRM dos painéis (23/12).** `DashboardShell` usa `ShellSidebar` (menu escuro com seções, recolhe em ícones, estado em `gplus-sidebar-collapsed`) e `ShellHeader` (busca, tema, avisos e menu da conta com Radix DropdownMenu), com estilos em `src/panels/shell.css`. Os kanbans (CRM do arquiteto/admin em `shared.tsx` e leads da loja em `StorePanel.tsx`) usam `Kanban.tsx` (@dnd-kit/core) e `kanban.css`; o select "Etapa de …" continua em cada card como alternativa. Referência de UX: CRM Bio (pipeline, leads), visto no Chrome do usuário em 23/12.
 3a. **CRM no menu (23/12).** Cada perfil com funil tem um único item "CRM" no grupo COMERCIAL: arquiteto `/painel/profissional/crm`, lojista `/painel/lojista/leads`, admin "Funil global" `/painel/admin/leads`. No arquiteto, "Oportunidades" e "Propostas" são abas da página (`?aba=oportunidades`, `?aba=propostas`; componentes em `ArchitectWork.tsx`); as rotas antigas `/painel/profissional/oportunidades` e `/propostas` redirecionam para elas. Campanhas e Cupons da loja ficam em MARKETING. No admin, `/painel/admin/crm` virou "Comunicação omnichannel". Os cards do funil movem por arrastar ou pelo menu "..." do card (não há mais select no card). **Quadro (23/12, `Kanban.tsx` + `kanbanConfig.ts`):** a coluna cresce para baixo com os cards e a página rola (sem barra dentro da coluna); a barra lateral (`.kb-hscroll`) fica fixa no rodapé da tela e acompanha o quadro. O topo da etapa tem recolher (ícone de painel, esquerda, só no hover da coluna), nome (clique duplo, F2 ou o lápis que flutua no canto do título ao passar o mouse nele renomeia) e `+` (novo card naquela etapa). Com o mouse parado ~1 s entre dois cards o espaço cresce (empurrando os vizinhos) com o esqueleto do card novo e "Adicionar novo" (`data-action` `new-lead` / `new-opportunity`, destino em `data-id` via `encodeAddTarget`); entre duas colunas a faixa se alarga com o esqueleto da etapa nova (no celular, o botão fica no fim do quadro). Nomes, etapas criadas, ordem e recolhidas ficam em `localStorage` (`gplus-kanban:<quadro>`); o dado do card segue com o nome original da etapa. Topo e filtros se reorganizam por container query (`.crm-cq`), com o menu aberto ou fechado.
@@ -21,7 +21,7 @@ Ler nesta ordem: este arquivo, `CHECKLIST.md`, `DESIGN.md`, `ARCHITECTURE.md`.
 - Stack: React 19, TypeScript, Vite, React Router (`BrowserRouter`, endereços sem `#`; painéis em `/painel/<perfil>`), Zustand, shadcn/ui, React Hook Form, Zod, Vitest, Playwright.
 - Repositório local: `D:\.GITHUB\grupo-g` (Windows).
 - Remoto: https://github.com/idedigitalbr/grupo-g (branch `main`, repositório **público**).
-- Site: https://idedigitalbr.github.io/grupo-g/ (publica sozinho a cada push na `main`, se os testes passarem).
+- Site: sem endereço público no momento (GitHub Pages desligado em 23/12). Vai para uma VPS; enquanto isso, só local.
 - **Animações aprovadas pelo usuário (22/12):** hover dourado dos cards, zoom do ícone e a chegada do topo do perfil. Não alterar sem pedido.
 - **Envio ao GitHub (22/12):** o usuário pediu o commit e o deploy; os 12 commits do dia foram enviados para a `main` depois de lint, typecheck, 112 testes unitários e 30 do Playwright passarem. Antes disso o trabalho do dia ficou só em localhost.
 - **Aba Sobre (22/12):** `StoreAbout.tsx` é um componente único da loja e do perfil do arquiteto (`owner="profissional"`). Tem 3 cards minimalistas e centralizados (ícone de vidro em cima, título só "Missão", "Visão" ou "Valores", texto leve de 13px, sem frase dourada no rodapé, foto do tema no topo: equipe projetando, casa ao entardecer, reunião de equipe) numa grade por container query, o carrossel de avaliações fica só ali (não vai para a Vitrine) e não há botão verde de orçamento (o pedido é o "Solicitar orçamento" da sidebar).
@@ -39,7 +39,7 @@ Ler nesta ordem: este arquivo, `CHECKLIST.md`, `DESIGN.md`, `ARCHITECTURE.md`.
 7. Fazer o óbvio sem perguntar. Pedido por print: resumir o que entendeu e já fazer. Os prints vêm do Canva, com anotações em post-it; a anotação é a instrução.
 8. **Conferir no navegador de verdade** antes de dizer que terminou.
 9. Português simples e direto.
-10. Depois do push, conferir se a publicação passou (`gh run list`). Hoje isso não foi conferido e o site ficou parado.
+10. Depois do push, conferir se o CI passou (`gh run list`). Não há mais deploy automático (Pages desligado em 23/12).
 
 ## 3. Padrões de design já definidos
 
@@ -91,7 +91,7 @@ Detalhes em `DESIGN.md`.
 | Conserto | `f48de47`: `auth.css` com título que quebra linha, cartões de perfil menores e `overflow-x: clip` no celular; `a11y.spec.ts` com `test.setTimeout(120_000)` e mensagem de estouro que aponta o elemento |
 | Depois disso | o commit `50a43b3` (cards da loja em modal) quebrou `react-pages.spec.ts:141`; o teste foi ajustado em `1411d79` e a publicação voltou a passar (19/12) |
 
-**Primeira tarefa de quem pegar:** `gh run list`. Se a publicação falhar, `gh run view --log-failed`.
+**Primeira tarefa de quem pegar:** `gh run list`. Se o CI falhar, `gh run view --log-failed`.
 
 ## 6. Cards da loja em modal (feito)
 
@@ -157,7 +157,7 @@ npm run lint
 npm run typecheck
 npm test
 npm run test:e2e
-gh run list        # a publicação passou?
+gh run list        # o CI passou?
 ```
 
 Material interno (só no PC, em `docs/`): `REGRAS-E-PREMISSAS.md`, `PENDENCIAS-PARA-VALIDACAO.md`, `MATRIZ-DE-ESCOPO.md`, `MAPA-DE-TELAS.md`.
@@ -211,7 +211,7 @@ pm test (banco descartável gplus_test).
 
 ## Fase 10: fechamento da stack (22/12/2026, só local)
 
-- **Estado:** fases 1 a 10 do docs/PLANO-STACK.md prontas e commitadas na main local. Tudo foi enviado ao GitHub em 22/12 (CI e Deploy verdes). O GitHub Pages continua publicando o site em modo demonstração, sem mudança.
+- **Estado:** fases 1 a 10 do docs/PLANO-STACK.md prontas e commitadas na main local. Tudo foi enviado ao GitHub em 22/12 (CI e Deploy verdes). O GitHub Pages foi desligado em 23/12; o site em modo demonstração vai para a VPS.
 - **Testes:** site 
 pm test (160) e 
 pm run test:e2e (30, modo demonstração); servidor cd server && npm test (146, banco descartável gplus_test); 
@@ -229,3 +229,11 @@ pm run test:e2e:api na raiz (11 testes de navegador com a API e o banco gplus_e2
 - **Links antigos:** `/#/lojista` (hash) e `/lojista/leads` (sem /painel) redirecionam para o endereço novo (`src/main.tsx` e `src/App.tsx`).
 - **GitHub Pages:** o build copia `index.html` para `404.html` (plugin em `vite.config.ts`), então abrir um endereço direto funciona. No Vite local, `/painel/...` sem `/grupo-g` é redirecionado.
 - **Prévias:** `/evolucao/<nome>` continua igual (não é painel). `/painel` sozinho leva ao painel de quem está logado.
+
+## Preparar para a VPS (23/12/2026)
+
+- **Pedido do usuário:** enviar tudo ao GitHub, desligar o GitHub Pages e deixar o repositório pronto para a etapa de VPS. Feito: main igual à origin/main, Pages desativado pela API (DELETE /repos/idedigitalbr/grupo-g/pages), deploy-pages.yml e DEPLOY-GITHUB-PAGES.md removidos. Lint, typecheck e 178 testes unitários passaram antes do push.
+- **O que já existe para a VPS:** server/Dockerfile (Next.js + prisma migrate deploy ao subir), server/docker-compose.yml (Postgres 17, Mailpit, web na 3100, volume de backups), server/.env.example e .env.example da raiz (VITE_API_URL), server/README.md com o passo a passo, backups (BACKUP_DIR) e os CIs ci.yml e server-ci.yml.
+- **O que falta:** (1) o Compose nunca foi testado, falta Docker no PC; (2) não há container nem servidor para o site Vite (hoje só 
+pm run build gera dist/); (3) não há proxy com HTTPS (Caddy ou Nginx) juntando site e /api; (4) o ite.config.ts fixa ase: '/grupo-g/' e copia 404.html para o Pages, e na VPS o site provavelmente vai na raiz do domínio (ajustar BASE, src/lib/routes.ts e os testes Playwright); (5) domínio e DNS, BETTER_AUTH_URL/CORS_ORIGINS e segredos de produção; (6) o CI não publica nada: falta decidir o jeito de entregar (SSH, imagem em registry ou pull na VPS).
+- **Branch local ase-5-api:** trabalho em andamento do servidor (rotas de domínio, admin audit/users, teste de contrato), marcado "não testado, não mesclar". Foi enviada ao GitHub só como backup; não entra na main sem revisão.

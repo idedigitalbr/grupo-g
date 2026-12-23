@@ -2,11 +2,11 @@
 
 Atualizado em 22/12/2026, conferido no código. Usar este arquivo para ir marcando o avanço. Para continuar o trabalho, ler antes o [CONTEXTO.md](CONTEXTO.md).
 
-> **Site em dia:** as mudanças de 22/12 (Especialidades, Sobre com Missão/Visão/Valores, cards do arquiteto, foto do sofá) foram enviadas à `main` em 22/12 e publicam sozinhas pelo CI e Deploy. Conferir com `gh run list`.
+> **GitHub Pages desligado (23/12):** o site deixou de ser publicado no GitHub Pages e o workflow de deploy foi removido. A `main` está em dia no GitHub (só o CI de testes roda a cada push). A próxima etapa é publicar em uma VPS (ver o bloco "Preparar para a VPS" no fim deste arquivo).
 
-- **Site online:** https://idedigitalbr.github.io/grupo-g/
+- **Site online:** nenhum por enquanto (o endereço antigo do GitHub Pages saiu do ar; o novo virá com a VPS)
 - **Local:** `npm run dev` e abrir http://localhost:5173/grupo-g/
-- Os links das rotas abrem o site online. Exemplos usados: loja `breton`, arquiteta `marina-cavalcante`, produto `ST-001`, dica `acabamentos`.
+- Os links das rotas abaixo abrem o site local (porta 5173; se o `npm run dev` estiver em outra porta, trocar o número). Exemplos usados: loja `breton`, arquiteta `marina-cavalcante`, produto `ST-001`, dica `acabamentos`.
 
 **Legenda:** ✅ concluído · ✔️ parcial · ⏳ aguardando cliente · [ ] não começou
 
@@ -19,7 +19,7 @@ Atualizado em 22/12/2026, conferido no código. Usar este arquivo para ir marcan
 | Endereços dos painéis | ✅ `/painel/<perfil>` (cliente, profissional, lojista, parceiro, colaborador, admin) e CRMs por baixo, sem `#`; links antigos redirecionam; `404.html` no Pages (22/12) |
 | CRM kanban e moldura dos painéis | ✅ 23/12 (colunas sem rolagem interna e barra lateral fixa no rodapé; "+" no topo da etapa; "Adicionar novo" entre cards e botão de criar etapa entre colunas (mouse parado ~1 s, com esqueleto); etapas renomeáveis, criáveis e recolhíveis, salvas no navegador; topo e filtros responsivos com o menu aberto ou fechado; layout do CRM igual ao alvo do cliente: título, indicadores compactos, barra de abas e filtros, colunas pastel com avatar; menu recolhido estilo ChatGPT; menu reorganizado: um único item "CRM" por perfil (arquiteto e lojista); no arquiteto, Oportunidades e Propostas viraram abas do CRM, ao lado de Funil, Contatos, Pós-venda e Relatórios): kanban com arrastar (@dnd-kit: mouse, dedo e teclado) no CRM do arquiteto, funil do admin e leads da loja; menu lateral escuro com seções e header com a conta da pessoa (referência: CRM Bio). Abas Funil, Contatos e Pós-venda (?aba=) prontas. Filtros (busca, etapa, ordem, só com valor) prontos. Ficha do card (clique ou botão de ampliar) e aba Relatórios prontas. Falta: abas separadas de Empresas e contatos com cadastro próprio |
 | Listas com 18 cards e "Ver mais" | ✅ públicas e dos painéis (19/12) |
-| Publicação do site | ✅ CI e Deploy verdes |
+| Publicação do site | ⏳ GitHub Pages desligado em 23/12; falta publicar na VPS |
 | Técnico | ✅ shadcn/ui, React Hook Form + Zod e auditoria de acessibilidade (inclui `/orcamento` e `/validar-cupom`) fechados em 19/12 |
 | Código antigo | ✅ limpeza de 19/12: arquivos, cópias e CSS do protótipo sem uso removidos (ver CHANGELOG) |
 | Stack com banco, API, CLI e IA (local, `server/`) | ✔️ em andamento desde 22/12: ver o bloco "Stack backend" no fim deste arquivo e `docs/PLANO-STACK.md` |
@@ -32,69 +32,69 @@ Atualizado em 22/12/2026, conferido no código. Usar este arquivo para ir marcan
 ### Telas públicas em React
 
 ### Início e institucionais
-- [✅] [`/`](https://idedigitalbr.github.io/grupo-g/) Home: vídeo de fundo, logo animada, "EM BREVE..."
-- [✅] [`/sobre`](https://idedigitalbr.github.io/grupo-g/sobre) Apresentação do ecossistema
-- [✅] [`/termos`](https://idedigitalbr.github.io/grupo-g/termos) Termos de uso
-- [✅] [`/privacidade`](https://idedigitalbr.github.io/grupo-g/privacidade) Privacidade e dados
-- [✅] [`/divulgue-sua-marca`](https://idedigitalbr.github.io/grupo-g/divulgue-sua-marca) Página da IDE Digital
-- [✅] [`/ajuda`](https://idedigitalbr.github.io/grupo-g/ajuda) Central de ajuda (FAQ)
-- [✅] [`/contatos`](https://idedigitalbr.github.io/grupo-g/contatos) Fale com a equipe
-- [✅] [`/entrar`](https://idedigitalbr.github.io/grupo-g/entrar) Login demonstrativo
-- [✅] [`/cadastro`](https://idedigitalbr.github.io/grupo-g/cadastro) Cadastro demonstrativo
+- [✅] [`/`](http://localhost:5173/grupo-g/) Home: vídeo de fundo, logo animada, "EM BREVE..."
+- [✅] [`/sobre`](http://localhost:5173/grupo-g/sobre) Apresentação do ecossistema
+- [✅] [`/termos`](http://localhost:5173/grupo-g/termos) Termos de uso
+- [✅] [`/privacidade`](http://localhost:5173/grupo-g/privacidade) Privacidade e dados
+- [✅] [`/divulgue-sua-marca`](http://localhost:5173/grupo-g/divulgue-sua-marca) Página da IDE Digital
+- [✅] [`/ajuda`](http://localhost:5173/grupo-g/ajuda) Central de ajuda (FAQ)
+- [✅] [`/contatos`](http://localhost:5173/grupo-g/contatos) Fale com a equipe
+- [✅] [`/entrar`](http://localhost:5173/grupo-g/entrar) Login demonstrativo
+- [✅] [`/cadastro`](http://localhost:5173/grupo-g/cadastro) Cadastro demonstrativo
 - [✅] Página 404
 
 ### Lojas
-- [✅] [`/lojas`](https://idedigitalbr.github.io/grupo-g/lojas) Diretório das 24 lojas, com busca e filtros
-- [✅] [`/lojas`](https://idedigitalbr.github.io/grupo-g/lojas) Banner de publicidade a cada 3 linhas (demonstração) em lojas, arquitetos, catálogo, benefícios, campanhas, agenda, Connect, dicas e nas subpáginas de lojas e arquitetos
-- [✅] [`/lojas/:loja`](https://idedigitalbr.github.io/grupo-g/lojas/breton) (vitrine) Página da loja no layout de referência: categorias, ajuda, tour em vídeo, seleção, serviços, materiais, cupom e cashback
-- [✅] [`/lojas/:loja`](https://idedigitalbr.github.io/grupo-g/lojas/breton) Barra lateral direita com botão: integrada ou flutuante (a escolha fica salva); engatada nos dois modos, só o miolo rola e "Solicitar orçamento" fica fixo embaixo (19/12)
-- [✅] [`/lojas`](https://idedigitalbr.github.io/grupo-g/lojas) e [`/profissionais`](https://idedigitalbr.github.io/grupo-g/profissionais) Barra de filtros com título fixo em cima, botão fixo embaixo e só o miolo rola (também no catálogo); botão para encostar ou soltar a barra; "Limpar tudo" só com filtro ativo
-- [✅] [`/lojas`](https://idedigitalbr.github.io/grupo-g/lojas) Card da loja com nota em estrela e total de avaliações (demonstrativo, igual ao da loja); ordenação "Mais populares (melhores avaliações)" em lojas e arquitetos
+- [✅] [`/lojas`](http://localhost:5173/grupo-g/lojas) Diretório das 24 lojas, com busca e filtros
+- [✅] [`/lojas`](http://localhost:5173/grupo-g/lojas) Banner de publicidade a cada 3 linhas (demonstração) em lojas, arquitetos, catálogo, benefícios, campanhas, agenda, Connect, dicas e nas subpáginas de lojas e arquitetos
+- [✅] [`/lojas/:loja`](http://localhost:5173/grupo-g/lojas/breton) (vitrine) Página da loja no layout de referência: categorias, ajuda, tour em vídeo, seleção, serviços, materiais, cupom e cashback
+- [✅] [`/lojas/:loja`](http://localhost:5173/grupo-g/lojas/breton) Barra lateral direita com botão: integrada ou flutuante (a escolha fica salva); engatada nos dois modos, só o miolo rola e "Solicitar orçamento" fica fixo embaixo (19/12)
+- [✅] [`/lojas`](http://localhost:5173/grupo-g/lojas) e [`/profissionais`](http://localhost:5173/grupo-g/profissionais) Barra de filtros com título fixo em cima, botão fixo embaixo e só o miolo rola (também no catálogo); botão para encostar ou soltar a barra; "Limpar tudo" só com filtro ativo
+- [✅] [`/lojas`](http://localhost:5173/grupo-g/lojas) Card da loja com nota em estrela e total de avaliações (demonstrativo, igual ao da loja); ordenação "Mais populares (melhores avaliações)" em lojas e arquitetos
 - [✅] Busca do header com o mesmo anel dourado arredondado da busca das listas
 - [✅] Fundo creme como cor oficial do site no modo claro
-- [✅] [`/lojas/:loja/produtos`](https://idedigitalbr.github.io/grupo-g/lojas/breton/produtos) Produtos e serviços da loja
-- [✅] [`/lojas/:loja/cupons`](https://idedigitalbr.github.io/grupo-g/lojas/breton/cupons) Cupons da loja (cashback fica para depois)
-- [✅] [`/lojas/:loja/dicas`](https://idedigitalbr.github.io/grupo-g/lojas/breton/dicas) Dicas da loja
-- [✅] [`/lojas/:loja/sobre`](https://idedigitalbr.github.io/grupo-g/lojas/breton/sobre) História, missão e valores
+- [✅] [`/lojas/:loja/produtos`](http://localhost:5173/grupo-g/lojas/breton/produtos) Produtos e serviços da loja
+- [✅] [`/lojas/:loja/cupons`](http://localhost:5173/grupo-g/lojas/breton/cupons) Cupons da loja (cashback fica para depois)
+- [✅] [`/lojas/:loja/dicas`](http://localhost:5173/grupo-g/lojas/breton/dicas) Dicas da loja
+- [✅] [`/lojas/:loja/sobre`](http://localhost:5173/grupo-g/lojas/breton/sobre) História, missão e valores
 
 ### Arquitetos / profissionais
-- [✅] [`/profissionais`](https://idedigitalbr.github.io/grupo-g/profissionais) Diretório com foto, busca e filtros
-- [✅] [`/profissionais/:nome`](https://idedigitalbr.github.io/grupo-g/profissionais/marina-cavalcante) (vitrine) Perfil público
-- [✅] [`/profissionais/:nome/projetos`](https://idedigitalbr.github.io/grupo-g/profissionais/marina-cavalcante/projetos) Projetos
-- [✅] [`/profissionais/:nome/produtos`](https://idedigitalbr.github.io/grupo-g/profissionais/marina-cavalcante/produtos) Serviços oferecidos
-- [✅] [`/profissionais/:nome/portfolio`](https://idedigitalbr.github.io/grupo-g/profissionais/marina-cavalcante/portfolio) Portfólio em galeria
-- [✅] [`/profissionais/:nome/dicas`](https://idedigitalbr.github.io/grupo-g/profissionais/marina-cavalcante/dicas) Dicas
-- [✅] [`/profissionais/:nome/sobre`](https://idedigitalbr.github.io/grupo-g/profissionais/marina-cavalcante/sobre) Sobre o profissional
-- [✔️] [`/profissionais/:nome`](https://idedigitalbr.github.io/grupo-g/profissionais/marina-cavalcante) Card do diretório sobe e vira o topo do perfil (falta ver a animação no navegador)
+- [✅] [`/profissionais`](http://localhost:5173/grupo-g/profissionais) Diretório com foto, busca e filtros
+- [✅] [`/profissionais/:nome`](http://localhost:5173/grupo-g/profissionais/marina-cavalcante) (vitrine) Perfil público
+- [✅] [`/profissionais/:nome/projetos`](http://localhost:5173/grupo-g/profissionais/marina-cavalcante/projetos) Projetos
+- [✅] [`/profissionais/:nome/produtos`](http://localhost:5173/grupo-g/profissionais/marina-cavalcante/produtos) Serviços oferecidos
+- [✅] [`/profissionais/:nome/portfolio`](http://localhost:5173/grupo-g/profissionais/marina-cavalcante/portfolio) Portfólio em galeria
+- [✅] [`/profissionais/:nome/dicas`](http://localhost:5173/grupo-g/profissionais/marina-cavalcante/dicas) Dicas
+- [✅] [`/profissionais/:nome/sobre`](http://localhost:5173/grupo-g/profissionais/marina-cavalcante/sobre) Sobre o profissional
+- [✔️] [`/profissionais/:nome`](http://localhost:5173/grupo-g/profissionais/marina-cavalcante) Card do diretório sobe e vira o topo do perfil (falta ver a animação no navegador)
 
 ### Catálogo e seleção
-- [✅] [`/catalogo`](https://idedigitalbr.github.io/grupo-g/catalogo) Catálogo com filtros e categorias
-- [✅] [`/produto/:id`](https://idedigitalbr.github.io/grupo-g/produto/ST-001) Galeria, descrição e seleção
-- [✅] [`/comparar`](https://idedigitalbr.github.io/grupo-g/comparar) Comparar até 4 soluções
-- [✅] [`/selecao`](https://idedigitalbr.github.io/grupo-g/selecao) Minha seleção, envio às lojas (sem pagamento)
-- [✅] [`/carrinho`](https://idedigitalbr.github.io/grupo-g/carrinho) e [`/checkout`](https://idedigitalbr.github.io/grupo-g/checkout) Atalhos que levam à seleção
+- [✅] [`/catalogo`](http://localhost:5173/grupo-g/catalogo) Catálogo com filtros e categorias
+- [✅] [`/produto/:id`](http://localhost:5173/grupo-g/produto/ST-001) Galeria, descrição e seleção
+- [✅] [`/comparar`](http://localhost:5173/grupo-g/comparar) Comparar até 4 soluções
+- [✅] [`/selecao`](http://localhost:5173/grupo-g/selecao) Minha seleção, envio às lojas (sem pagamento)
+- [✅] [`/carrinho`](http://localhost:5173/grupo-g/carrinho) e [`/checkout`](http://localhost:5173/grupo-g/checkout) Atalhos que levam à seleção
 
 ### Conteúdo e rede
-- [✅] [`/dicas`](https://idedigitalbr.github.io/grupo-g/dicas) e [`/dicas/:id`](https://idedigitalbr.github.io/grupo-g/dicas/acabamentos) Conteúdo editorial
-- [✅] [`/business`](https://idedigitalbr.github.io/grupo-g/business) Landing G+ Business
-- [✅] [`/campanhas`](https://idedigitalbr.github.io/grupo-g/campanhas) Campanhas das lojas
-- [✅] [`/beneficios`](https://idedigitalbr.github.io/grupo-g/beneficios) Clube de Parceiros
-- [✅] [`/eventos`](https://idedigitalbr.github.io/grupo-g/eventos) Agenda G+
-- [✅] [`/connect`](https://idedigitalbr.github.io/grupo-g/connect) G+ Connect
+- [✅] [`/dicas`](http://localhost:5173/grupo-g/dicas) e [`/dicas/:id`](http://localhost:5173/grupo-g/dicas/acabamentos) Conteúdo editorial
+- [✅] [`/business`](http://localhost:5173/grupo-g/business) Landing G+ Business
+- [✅] [`/campanhas`](http://localhost:5173/grupo-g/campanhas) Campanhas das lojas
+- [✅] [`/beneficios`](http://localhost:5173/grupo-g/beneficios) Clube de Parceiros
+- [✅] [`/eventos`](http://localhost:5173/grupo-g/eventos) Agenda G+
+- [✅] [`/connect`](http://localhost:5173/grupo-g/connect) G+ Connect
 - [✅] Tema claro/escuro com alternador no cabeçalho
-- [✅] [`/orcamento`](https://idedigitalbr.github.io/grupo-g/orcamento) Briefing do projeto (também em `/painel/cliente/projetos/novo`)
-- [✅] [`/validar-cupom`](https://idedigitalbr.github.io/grupo-g/validar-cupom) Validação de voucher pelo parceiro
+- [✅] [`/orcamento`](http://localhost:5173/grupo-g/orcamento) Briefing do projeto (também em `/painel/cliente/projetos/novo`)
+- [✅] [`/validar-cupom`](http://localhost:5173/grupo-g/validar-cupom) Validação de voucher pelo parceiro
 
 ### Listas com 18 cards e "Ver mais"
-- [✅] [Lojas](https://idedigitalbr.github.io/grupo-g/lojas), [profissionais](https://idedigitalbr.github.io/grupo-g/profissionais), [catálogo](https://idedigitalbr.github.io/grupo-g/catalogo) e [dicas](https://idedigitalbr.github.io/grupo-g/dicas)
-- [✅] [Campanhas](https://idedigitalbr.github.io/grupo-g/campanhas), [benefícios](https://idedigitalbr.github.io/grupo-g/beneficios) e [eventos](https://idedigitalbr.github.io/grupo-g/eventos)
-- [✅] Cupons da [loja](https://idedigitalbr.github.io/grupo-g/lojas/breton/cupons), com validade em destaque
+- [✅] [Lojas](http://localhost:5173/grupo-g/lojas), [profissionais](http://localhost:5173/grupo-g/profissionais), [catálogo](http://localhost:5173/grupo-g/catalogo) e [dicas](http://localhost:5173/grupo-g/dicas)
+- [✅] [Campanhas](http://localhost:5173/grupo-g/campanhas), [benefícios](http://localhost:5173/grupo-g/beneficios) e [eventos](http://localhost:5173/grupo-g/eventos)
+- [✅] Cupons da [loja](http://localhost:5173/grupo-g/lojas/breton/cupons), com validade em destaque
 - [✅] Cupons em formato de ticket (Ticket Gold com painel branco nos dois temas), em duas colunas, 8 de início + "Ver mais", na loja e no perfil do arquiteto; Cupom de Boas-Vindas e Cashback da Vitrine da loja usam o mesmo ticket (cupom antigo removido)
-- [✅] Perfil da [loja](https://idedigitalbr.github.io/grupo-g/lojas/breton): produtos, cupons, avaliações e dicas
-- [✅] Perfil do [arquiteto](https://idedigitalbr.github.io/grupo-g/profissionais/marina-cavalcante): projetos, portfólio e dicas
-- [✅] Cupons e [serviços](https://idedigitalbr.github.io/grupo-g/profissionais/marina-cavalcante/produtos) do arquiteto
+- [✅] Perfil da [loja](http://localhost:5173/grupo-g/lojas/breton): produtos, cupons, avaliações e dicas
+- [✅] Perfil do [arquiteto](http://localhost:5173/grupo-g/profissionais/marina-cavalcante): projetos, portfólio e dicas
+- [✅] Cupons e [serviços](http://localhost:5173/grupo-g/profissionais/marina-cavalcante/produtos) do arquiteto
 - [✅] Avaliações da loja; projetos, portfólio e dicas do arquiteto
-- [✅] Agenda do [G+ Connect](https://idedigitalbr.github.io/grupo-g/connect)
+- [✅] Agenda do [G+ Connect](http://localhost:5173/grupo-g/connect)
 - [✅] Painéis (19/12): listas curtas completadas para 18 ou mais registros de exemplo (projetos do cliente, oportunidades, propostas, leads, portfólio, benefícios de colaborador, banners, cupons, campanhas e produtos da loja, conteúdo, usuários, parceiros, pesquisas e auditoria). Tabelas longas usam `<Table paged>` (18 linhas + "Ver mais"). Dados em `initialState.json`; quem já tinha dados salvos recebe os novos por `moreListsSeed` em `demoStore.ts`
 - Fora dessa regra, por decisão: vitrine da loja e do arquiteto (layout fixo do print), carrossel de avaliações (6), missões, pontos e ranking (regras aguardam o cliente) e roadmap
 
@@ -121,7 +121,7 @@ Atualizado em 22/12/2026, conferido no código. Usar este arquivo para ir marcan
 ## 2. PAUSADO (continuar daqui)
 
 - [x] **Publicar o site:** feito, CI e Deploy verdes (19/12)
-- [✔️] Cards da [loja](https://idedigitalbr.github.io/grupo-g/lojas/breton) abrindo em modal (Seleção especial, materiais, produtos, serviços e dicas): **feito, testado no navegador (claro, escuro e celular) e enviado**. Página da loja liberada para o shadcn/ui
+- [✔️] Cards da [loja](http://localhost:5173/grupo-g/lojas/breton) abrindo em modal (Seleção especial, materiais, produtos, serviços e dicas): **feito, testado no navegador (claro, escuro e celular) e enviado**. Página da loja liberada para o shadcn/ui
 - [x] shadcn/ui completo (19/12): todos os `<button>` viraram `Button` (variante `bare` quando a tela dá o estilo), buscas viraram `Input`, opções redondas viraram `RadioGroup`, a barra do vídeo virou `Slider` e a lista simples do `GSelect` virou `Select` (o mega menu segue próprio, por ser o padrão de modal do projeto). Lint, typecheck, 106 testes e 30 testes de navegador passam; conferido no navegador
 - [x] Limpar o estilo antigo do topo do perfil do arquiteto (`professional-profile.css`): feito em 19/12, saíram o hero antigo, o retrato e as grades antigas de portfólio, serviços e dicas (cerca de 250 linhas sem uso, também em `theme.css` e `card-padding.css`)
 
@@ -141,95 +141,95 @@ Atualizado em 22/12/2026, conferido no código. Usar este arquivo para ir marcan
 Os painéis e as prévias abaixo já estão todos em React, como demonstração. O que falta é a parte de Produção.
 
 ### PAINEL DO CLIENTE (em React)
-- [✅] [`/painel/cliente`](https://idedigitalbr.github.io/grupo-g/painel/cliente) Visão geral
-- [✅] [`/painel/cliente/projetos`](https://idedigitalbr.github.io/grupo-g/painel/cliente/projetos) Lista de projetos
-- [✅] [`/painel/cliente/projetos/novo`](https://idedigitalbr.github.io/grupo-g/painel/cliente/projetos/novo) Meu Projeto G+ (briefing em 3 etapas)
+- [✅] [`/painel/cliente`](http://localhost:5173/grupo-g/painel/cliente) Visão geral
+- [✅] [`/painel/cliente/projetos`](http://localhost:5173/grupo-g/painel/cliente/projetos) Lista de projetos
+- [✅] [`/painel/cliente/projetos/novo`](http://localhost:5173/grupo-g/painel/cliente/projetos/novo) Meu Projeto G+ (briefing em 3 etapas)
 - [✅] `/painel/cliente/projetos/:id` Detalhe e linha do tempo
-- [✅] [`/painel/cliente/solicitacoes`](https://idedigitalbr.github.io/grupo-g/painel/cliente/solicitacoes) Solicitações e propostas
-- [✅] [`/painel/cliente/orcamentos`](https://idedigitalbr.github.io/grupo-g/painel/cliente/orcamentos) Acompanhamento da seleção enviada
-- [✅] [`/painel/cliente/mensagens`](https://idedigitalbr.github.io/grupo-g/painel/cliente/mensagens) Conversas
-- [✅] [`/painel/cliente/favoritos`](https://idedigitalbr.github.io/grupo-g/painel/cliente/favoritos) Lojas e profissionais salvos
-- [✅] [`/painel/cliente/beneficios`](https://idedigitalbr.github.io/grupo-g/painel/cliente/beneficios) Benefícios
-- [✅] [`/painel/cliente/perfil`](https://idedigitalbr.github.io/grupo-g/painel/cliente/perfil) Dados do cliente
-- [✅] [`/painel/cliente/privacidade`](https://idedigitalbr.github.io/grupo-g/painel/cliente/privacidade) Consentimentos (LGPD)
+- [✅] [`/painel/cliente/solicitacoes`](http://localhost:5173/grupo-g/painel/cliente/solicitacoes) Solicitações e propostas
+- [✅] [`/painel/cliente/orcamentos`](http://localhost:5173/grupo-g/painel/cliente/orcamentos) Acompanhamento da seleção enviada
+- [✅] [`/painel/cliente/mensagens`](http://localhost:5173/grupo-g/painel/cliente/mensagens) Conversas
+- [✅] [`/painel/cliente/favoritos`](http://localhost:5173/grupo-g/painel/cliente/favoritos) Lojas e profissionais salvos
+- [✅] [`/painel/cliente/beneficios`](http://localhost:5173/grupo-g/painel/cliente/beneficios) Benefícios
+- [✅] [`/painel/cliente/perfil`](http://localhost:5173/grupo-g/painel/cliente/perfil) Dados do cliente
+- [✅] [`/painel/cliente/privacidade`](http://localhost:5173/grupo-g/painel/cliente/privacidade) Consentimentos (LGPD)
 
 ### PAINEL DO ARQUITETO / PROFISSIONAL (em React)
-- [✅] [`/painel/profissional`](https://idedigitalbr.github.io/grupo-g/painel/profissional) Dashboard
-- [✅] [`/painel/profissional/crm?aba=oportunidades`](https://idedigitalbr.github.io/grupo-g/painel/profissional/crm?aba=oportunidades) (a rota antiga `/oportunidades` redireciona para cá) Aceitar ou recusar pedidos
-- [✅] [`/painel/profissional/crm?aba=propostas`](https://idedigitalbr.github.io/grupo-g/painel/profissional/crm?aba=propostas) (a rota antiga `/propostas` redireciona para cá) Propostas e valores
-- [✅] [`/painel/profissional/portfolio`](https://idedigitalbr.github.io/grupo-g/painel/profissional/portfolio) Editar portfólio
-- [✅] [`/painel/profissional/perfil`](https://idedigitalbr.github.io/grupo-g/painel/profissional/perfil) Dados e especialidades
-- [✅] [`/painel/profissional/mensagens`](https://idedigitalbr.github.io/grupo-g/painel/profissional/mensagens) Conversas com clientes
-- [✅] [`/painel/profissional/pontuacao`](https://idedigitalbr.github.io/grupo-g/painel/profissional/pontuacao) Pontos e comprovantes
-- [✅] [`/painel/profissional/jogo`](https://idedigitalbr.github.io/grupo-g/painel/profissional/jogo) Estrelas e missões
-- [✅] [`/painel/profissional/ranking`](https://idedigitalbr.github.io/grupo-g/painel/profissional/ranking) Top 10 bimestral
-- [✅] [`/painel/profissional/beneficios`](https://idedigitalbr.github.io/grupo-g/painel/profissional/beneficios) Clube de Parceiros por nível
-- [✅] [`/painel/profissional/cupom`](https://idedigitalbr.github.io/grupo-g/painel/profissional/cupom) Voucher de 15 minutos
-- [✅] [`/painel/profissional/eventos`](https://idedigitalbr.github.io/grupo-g/painel/profissional/eventos) RSVP e check-in
-- [✅] [`/painel/profissional/comunidade`](https://idedigitalbr.github.io/grupo-g/painel/profissional/comunidade) G+ Connect
-- [✅] [`/painel/profissional/pesquisas`](https://idedigitalbr.github.io/grupo-g/painel/profissional/pesquisas) NPS
-- [✅] [`/painel/profissional/selo`](https://idedigitalbr.github.io/grupo-g/painel/profissional/selo) Selo digital SVG
+- [✅] [`/painel/profissional`](http://localhost:5173/grupo-g/painel/profissional) Dashboard
+- [✅] [`/painel/profissional/crm?aba=oportunidades`](http://localhost:5173/grupo-g/painel/profissional/crm?aba=oportunidades) (a rota antiga `/oportunidades` redireciona para cá) Aceitar ou recusar pedidos
+- [✅] [`/painel/profissional/crm?aba=propostas`](http://localhost:5173/grupo-g/painel/profissional/crm?aba=propostas) (a rota antiga `/propostas` redireciona para cá) Propostas e valores
+- [✅] [`/painel/profissional/portfolio`](http://localhost:5173/grupo-g/painel/profissional/portfolio) Editar portfólio
+- [✅] [`/painel/profissional/perfil`](http://localhost:5173/grupo-g/painel/profissional/perfil) Dados e especialidades
+- [✅] [`/painel/profissional/mensagens`](http://localhost:5173/grupo-g/painel/profissional/mensagens) Conversas com clientes
+- [✅] [`/painel/profissional/pontuacao`](http://localhost:5173/grupo-g/painel/profissional/pontuacao) Pontos e comprovantes
+- [✅] [`/painel/profissional/jogo`](http://localhost:5173/grupo-g/painel/profissional/jogo) Estrelas e missões
+- [✅] [`/painel/profissional/ranking`](http://localhost:5173/grupo-g/painel/profissional/ranking) Top 10 bimestral
+- [✅] [`/painel/profissional/beneficios`](http://localhost:5173/grupo-g/painel/profissional/beneficios) Clube de Parceiros por nível
+- [✅] [`/painel/profissional/cupom`](http://localhost:5173/grupo-g/painel/profissional/cupom) Voucher de 15 minutos
+- [✅] [`/painel/profissional/eventos`](http://localhost:5173/grupo-g/painel/profissional/eventos) RSVP e check-in
+- [✅] [`/painel/profissional/comunidade`](http://localhost:5173/grupo-g/painel/profissional/comunidade) G+ Connect
+- [✅] [`/painel/profissional/pesquisas`](http://localhost:5173/grupo-g/painel/profissional/pesquisas) NPS
+- [✅] [`/painel/profissional/selo`](http://localhost:5173/grupo-g/painel/profissional/selo) Selo digital SVG
 
 ### PAINEL DO LOJISTA (em React)
-- [✅] [`/painel/lojista`](https://idedigitalbr.github.io/grupo-g/painel/lojista) Painel comercial
-- [✅] [`/painel/lojista/lojas`](https://idedigitalbr.github.io/grupo-g/painel/lojista/lojas) Trocar de loja (multi-loja)
-- [✅] [`/painel/lojista/vitrine`](https://idedigitalbr.github.io/grupo-g/painel/lojista/vitrine) Editar minissite
-- [✅] [`/painel/lojista/catalogo`](https://idedigitalbr.github.io/grupo-g/painel/lojista/catalogo) Produtos e serviços
-- [✅] [`/painel/lojista/leads`](https://idedigitalbr.github.io/grupo-g/painel/lojista/leads) CRM Kanban
-- [✅] [`/painel/lojista/campanhas`](https://idedigitalbr.github.io/grupo-g/painel/lojista/campanhas) Campanhas
-- [✅] [`/painel/lojista/cupons`](https://idedigitalbr.github.io/grupo-g/painel/lojista/cupons) Cupons e limites
-- [✅] [`/painel/lojista/pontuacao`](https://idedigitalbr.github.io/grupo-g/painel/lojista/pontuacao) Lançar pontos e comprovantes
-- [✅] [`/painel/lojista/equipe`](https://idedigitalbr.github.io/grupo-g/painel/lojista/equipe) Representantes e acessos
-- [✅] [`/painel/lojista/gamificacao`](https://idedigitalbr.github.io/grupo-g/painel/lojista/gamificacao) Participação da loja
-- [✅] [`/painel/lojista/indicadores`](https://idedigitalbr.github.io/grupo-g/painel/lojista/indicadores) Funil e indicadores
+- [✅] [`/painel/lojista`](http://localhost:5173/grupo-g/painel/lojista) Painel comercial
+- [✅] [`/painel/lojista/lojas`](http://localhost:5173/grupo-g/painel/lojista/lojas) Trocar de loja (multi-loja)
+- [✅] [`/painel/lojista/vitrine`](http://localhost:5173/grupo-g/painel/lojista/vitrine) Editar minissite
+- [✅] [`/painel/lojista/catalogo`](http://localhost:5173/grupo-g/painel/lojista/catalogo) Produtos e serviços
+- [✅] [`/painel/lojista/leads`](http://localhost:5173/grupo-g/painel/lojista/leads) CRM Kanban
+- [✅] [`/painel/lojista/campanhas`](http://localhost:5173/grupo-g/painel/lojista/campanhas) Campanhas
+- [✅] [`/painel/lojista/cupons`](http://localhost:5173/grupo-g/painel/lojista/cupons) Cupons e limites
+- [✅] [`/painel/lojista/pontuacao`](http://localhost:5173/grupo-g/painel/lojista/pontuacao) Lançar pontos e comprovantes
+- [✅] [`/painel/lojista/equipe`](http://localhost:5173/grupo-g/painel/lojista/equipe) Representantes e acessos
+- [✅] [`/painel/lojista/gamificacao`](http://localhost:5173/grupo-g/painel/lojista/gamificacao) Participação da loja
+- [✅] [`/painel/lojista/indicadores`](http://localhost:5173/grupo-g/painel/lojista/indicadores) Funil e indicadores
 
 ### PAINEL DO PARCEIRO (em React)
-- [✅] [`/painel/parceiro`](https://idedigitalbr.github.io/grupo-g/painel/parceiro) Dashboard
-- [✅] [`/painel/parceiro/beneficios`](https://idedigitalbr.github.io/grupo-g/painel/parceiro/beneficios) Vantagens oferecidas
-- [✅] [`/painel/parceiro/resgates`](https://idedigitalbr.github.io/grupo-g/painel/parceiro/resgates) Validar códigos
-- [✅] [`/painel/parceiro/relatorios`](https://idedigitalbr.github.io/grupo-g/painel/parceiro/relatorios) Relatórios de resgates
-- [✅] [`/painel/parceiro/perfil`](https://idedigitalbr.github.io/grupo-g/painel/parceiro/perfil) Dados do estabelecimento
+- [✅] [`/painel/parceiro`](http://localhost:5173/grupo-g/painel/parceiro) Dashboard
+- [✅] [`/painel/parceiro/beneficios`](http://localhost:5173/grupo-g/painel/parceiro/beneficios) Vantagens oferecidas
+- [✅] [`/painel/parceiro/resgates`](http://localhost:5173/grupo-g/painel/parceiro/resgates) Validar códigos
+- [✅] [`/painel/parceiro/relatorios`](http://localhost:5173/grupo-g/painel/parceiro/relatorios) Relatórios de resgates
+- [✅] [`/painel/parceiro/perfil`](http://localhost:5173/grupo-g/painel/parceiro/perfil) Dados do estabelecimento
 
 ### PAINEL DO COLABORADOR (em React)
-- [✅] [`/painel/colaborador`](https://idedigitalbr.github.io/grupo-g/painel/colaborador) Visão geral
-- [✅] [`/painel/colaborador/beneficios`](https://idedigitalbr.github.io/grupo-g/painel/colaborador/beneficios) Educação, saúde, gastronomia e serviços
-- [✅] [`/painel/colaborador/voucher`](https://idedigitalbr.github.io/grupo-g/painel/colaborador/voucher) Voucher temporário
-- [✅] [`/painel/colaborador/perfil`](https://idedigitalbr.github.io/grupo-g/painel/colaborador/perfil) Vínculo empresarial
+- [✅] [`/painel/colaborador`](http://localhost:5173/grupo-g/painel/colaborador) Visão geral
+- [✅] [`/painel/colaborador/beneficios`](http://localhost:5173/grupo-g/painel/colaborador/beneficios) Educação, saúde, gastronomia e serviços
+- [✅] [`/painel/colaborador/voucher`](http://localhost:5173/grupo-g/painel/colaborador/voucher) Voucher temporário
+- [✅] [`/painel/colaborador/perfil`](http://localhost:5173/grupo-g/painel/colaborador/perfil) Vínculo empresarial
 
 ### PAINEL ADMIN G+ (em React)
-- [✅] [`/painel/admin`](https://idedigitalbr.github.io/grupo-g/painel/admin) Dashboard
-- [✅] [`/painel/admin/usuarios`](https://idedigitalbr.github.io/grupo-g/painel/admin/usuarios) Usuários e acessos
-- [✅] [`/painel/admin/privacidade`](https://idedigitalbr.github.io/grupo-g/painel/admin/privacidade) Pedidos de titulares (LGPD)
-- [✅] [`/painel/admin/empresas`](https://idedigitalbr.github.io/grupo-g/painel/admin/empresas) As 24 lojas e grupos
-- [✅] [`/painel/admin/profissionais`](https://idedigitalbr.github.io/grupo-g/painel/admin/profissionais) Aprovar perfis
-- [✅] [`/painel/admin/banners`](https://idedigitalbr.github.io/grupo-g/painel/admin/banners) Banners da home
-- [✅] [`/painel/admin/conteudo`](https://idedigitalbr.github.io/grupo-g/painel/admin/conteudo) Conteúdo e moderação
-- [✅] [`/painel/admin/campanhas`](https://idedigitalbr.github.io/grupo-g/painel/admin/campanhas) Campanhas
-- [✅] [`/painel/admin/cupons`](https://idedigitalbr.github.io/grupo-g/painel/admin/cupons) Cupons e benefícios
-- [✅] [`/painel/admin/pontuacao`](https://idedigitalbr.github.io/grupo-g/painel/admin/pontuacao) Comprovantes e estornos
-- [✅] [`/painel/admin/jogo`](https://idedigitalbr.github.io/grupo-g/painel/admin/jogo) Missões, níveis e ranking
-- [✅] [`/painel/admin/eventos`](https://idedigitalbr.github.io/grupo-g/painel/admin/eventos) Eventos e check-in
-- [✅] [`/painel/admin/pesquisas`](https://idedigitalbr.github.io/grupo-g/painel/admin/pesquisas) Pesquisas e NPS
-- [✅] [`/painel/admin/parceiros`](https://idedigitalbr.github.io/grupo-g/painel/admin/parceiros) Parceiros externos
-- [✅] [`/painel/admin/colaboradores`](https://idedigitalbr.github.io/grupo-g/painel/admin/colaboradores) Regras de colaboradores
-- [✅] [`/painel/admin/crm`](https://idedigitalbr.github.io/grupo-g/painel/admin/crm) Segmentação e comunicação
-- [✅] [`/painel/admin/relatorios`](https://idedigitalbr.github.io/grupo-g/painel/admin/relatorios) Indicadores e exportação CSV
-- [✅] [`/painel/admin/migracao`](https://idedigitalbr.github.io/grupo-g/painel/admin/migracao) CRM legado
-- [✅] [`/painel/admin/governanca`](https://idedigitalbr.github.io/grupo-g/painel/admin/governanca) Rateio e premiações
-- [✅] [`/painel/admin/roadmap`](https://idedigitalbr.github.io/grupo-g/painel/admin/roadmap) MVP e 12 sprints
-- [✅] [`/painel/admin/monetizacao`](https://idedigitalbr.github.io/grupo-g/painel/admin/monetizacao) Modelo econômico
-- [✅] [`/painel/admin/auditoria`](https://idedigitalbr.github.io/grupo-g/painel/admin/auditoria) Histórico de ações
-- [✅] [`/painel/admin/configuracoes`](https://idedigitalbr.github.io/grupo-g/painel/admin/configuracoes) Configurações e reset da demo
+- [✅] [`/painel/admin`](http://localhost:5173/grupo-g/painel/admin) Dashboard
+- [✅] [`/painel/admin/usuarios`](http://localhost:5173/grupo-g/painel/admin/usuarios) Usuários e acessos
+- [✅] [`/painel/admin/privacidade`](http://localhost:5173/grupo-g/painel/admin/privacidade) Pedidos de titulares (LGPD)
+- [✅] [`/painel/admin/empresas`](http://localhost:5173/grupo-g/painel/admin/empresas) As 24 lojas e grupos
+- [✅] [`/painel/admin/profissionais`](http://localhost:5173/grupo-g/painel/admin/profissionais) Aprovar perfis
+- [✅] [`/painel/admin/banners`](http://localhost:5173/grupo-g/painel/admin/banners) Banners da home
+- [✅] [`/painel/admin/conteudo`](http://localhost:5173/grupo-g/painel/admin/conteudo) Conteúdo e moderação
+- [✅] [`/painel/admin/campanhas`](http://localhost:5173/grupo-g/painel/admin/campanhas) Campanhas
+- [✅] [`/painel/admin/cupons`](http://localhost:5173/grupo-g/painel/admin/cupons) Cupons e benefícios
+- [✅] [`/painel/admin/pontuacao`](http://localhost:5173/grupo-g/painel/admin/pontuacao) Comprovantes e estornos
+- [✅] [`/painel/admin/jogo`](http://localhost:5173/grupo-g/painel/admin/jogo) Missões, níveis e ranking
+- [✅] [`/painel/admin/eventos`](http://localhost:5173/grupo-g/painel/admin/eventos) Eventos e check-in
+- [✅] [`/painel/admin/pesquisas`](http://localhost:5173/grupo-g/painel/admin/pesquisas) Pesquisas e NPS
+- [✅] [`/painel/admin/parceiros`](http://localhost:5173/grupo-g/painel/admin/parceiros) Parceiros externos
+- [✅] [`/painel/admin/colaboradores`](http://localhost:5173/grupo-g/painel/admin/colaboradores) Regras de colaboradores
+- [✅] [`/painel/admin/crm`](http://localhost:5173/grupo-g/painel/admin/crm) Segmentação e comunicação
+- [✅] [`/painel/admin/relatorios`](http://localhost:5173/grupo-g/painel/admin/relatorios) Indicadores e exportação CSV
+- [✅] [`/painel/admin/migracao`](http://localhost:5173/grupo-g/painel/admin/migracao) CRM legado
+- [✅] [`/painel/admin/governanca`](http://localhost:5173/grupo-g/painel/admin/governanca) Rateio e premiações
+- [✅] [`/painel/admin/roadmap`](http://localhost:5173/grupo-g/painel/admin/roadmap) MVP e 12 sprints
+- [✅] [`/painel/admin/monetizacao`](http://localhost:5173/grupo-g/painel/admin/monetizacao) Modelo econômico
+- [✅] [`/painel/admin/auditoria`](http://localhost:5173/grupo-g/painel/admin/auditoria) Histórico de ações
+- [✅] [`/painel/admin/configuracoes`](http://localhost:5173/grupo-g/painel/admin/configuracoes) Configurações e reset da demo
 
 ### PRÉVIAS PÓS-LANÇAMENTO (em React)
-- [✅] [`/evolucao/ia-visual`](https://idedigitalbr.github.io/grupo-g/evolucao/ia-visual)
-- [✅] [`/evolucao/impacto`](https://idedigitalbr.github.io/grupo-g/evolucao/impacto)
-- [✅] [`/evolucao/revista`](https://idedigitalbr.github.io/grupo-g/evolucao/revista)
-- [✅] [`/evolucao/partner`](https://idedigitalbr.github.io/grupo-g/evolucao/partner)
-- [✅] [`/evolucao/automacoes`](https://idedigitalbr.github.io/grupo-g/evolucao/automacoes)
-- [✅] [`/evolucao/bi`](https://idedigitalbr.github.io/grupo-g/evolucao/bi)
-- [✅] [`/evolucao/cashback-chat`](https://idedigitalbr.github.io/grupo-g/evolucao/cashback-chat)
-- [✅] [`/evolucao/app`](https://idedigitalbr.github.io/grupo-g/evolucao/app)
+- [✅] [`/evolucao/ia-visual`](http://localhost:5173/grupo-g/evolucao/ia-visual)
+- [✅] [`/evolucao/impacto`](http://localhost:5173/grupo-g/evolucao/impacto)
+- [✅] [`/evolucao/revista`](http://localhost:5173/grupo-g/evolucao/revista)
+- [✅] [`/evolucao/partner`](http://localhost:5173/grupo-g/evolucao/partner)
+- [✅] [`/evolucao/automacoes`](http://localhost:5173/grupo-g/evolucao/automacoes)
+- [✅] [`/evolucao/bi`](http://localhost:5173/grupo-g/evolucao/bi)
+- [✅] [`/evolucao/cashback-chat`](http://localhost:5173/grupo-g/evolucao/cashback-chat)
+- [✅] [`/evolucao/app`](http://localhost:5173/grupo-g/evolucao/app)
 
 ### Técnico
 - [✅] Tudo em React, dados no Zustand e motor antigo removido
@@ -249,7 +249,7 @@ Os painéis e as prévias abaixo já estão todos em React, como demonstração.
 - [ ] Logs
 - [ ] Backups e recuperação
 - [⏳] Domínio próprio
-- [⏳] Hospedagem definitiva (hoje: GitHub Pages)
+- [⏳] Hospedagem definitiva (VPS; o GitHub Pages foi desligado em 23/12)
 
 ---
 
@@ -376,3 +376,16 @@ Guia: [docs/IA-E-API.md](docs/IA-E-API.md). Código em server/cli/.
 - [✅] CRM de ponta a ponta (23/12): pedido do cliente vira lead da loja, projeto do cliente vira oportunidade do arquiteto e a etapa volta; testado no navegador com a API (
 pm run test:e2e:api, 12 testes) e no servidor (server/tests/flows.test.ts)
 - [ ] CRM da administração (/admin/crm: segmentos, campanhas, importação) ainda é só tela demonstrativa; visitante sem login não consegue enviar pedido de orçamento ao banco
+
+---
+
+## PREPARAR PARA A VPS (23/12/2026)
+
+- [✅] Tudo do PC enviado ao GitHub (main em dia); GitHub Pages desligado e workflow de deploy removido
+- [✅] Já existe: server/Dockerfile, server/docker-compose.yml, .env.example (raiz e server), server/README.md (passo a passo), CI do site e do servidor
+- [ ] Testar o docker compose up de verdade (nunca rodou por falta de Docker no PC)
+- [ ] Container (ou arquivos estáticos) para servir o site Vite
+- [ ] Proxy com HTTPS (Caddy ou Nginx): site na raiz e a API em /api ou em subdomínio
+- [ ] Tirar o /grupo-g/ fixo (ite.config.ts, src/lib/routes.ts, testes) e trocar o 404.html do Pages por reescrita para index.html no servidor
+- [ ] Domínio, DNS, BETTER_AUTH_URL, CORS_ORIGINS e segredos de produção (fora do Git)
+- [ ] Definir a entrega (CI publica por SSH, imagem em registry ou pull na VPS) e o backup do banco fora da máquina
