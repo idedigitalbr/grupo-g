@@ -399,6 +399,31 @@ html[data-theme='dark'] .auth-live-error {
   text-align: center;
 }
 
+/* Entrada rápida de demonstração (só com VITE_DEMO_LOGIN=1) */
+.auth-demo-quick {
+  display: grid;
+  gap: 8px;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(229, 184, 66, .45);
+}
+
+.auth-demo-quick small {
+  font-size: 12px;
+  color: #746c61;
+  text-align: center;
+}
+
+.auth-demo-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.auth-demo-quick-grid button {
+  text-transform: capitalize;
+}
+
 .auth-offline {
   margin-top: 14px;
   padding: 10px 12px;

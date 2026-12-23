@@ -38,17 +38,49 @@ describe('AuthPage', () => {
     useSession.setState({ status: 'checking', user: null });
     renderPage();
 
-    await waitFor(() => expect(screen.getByLabelText('E-mail')).toBeEnabled());
+    await waitFor(() => expect(screen.getByLabelText('Usuário ou e-mail')).toBeEnabled());
     expect(screen.queryByText('Escolha com qual perfil entrar')).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /Entrar/ }));
-    expect(await screen.findByRole('alert')).toHaveTextContent('Digite um e-mail válido.');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Digite um usuário ou e-mail válido.');
 
-    fireEvent.change(screen.getByLabelText('E-mail'), { target: { value: 'cliente@gplus.local' } });
+    fireEvent.change(screen.getByLabelText('Usuário ou e-mail'), { target: { value: 'cliente@gplus.local' } });
     fireEvent.change(screen.getByLabelText('Senha'), { target: { value: 'errada123' } });
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Entrar/ })); });
     await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('E-mail ou senha incorretos.'));
   });
+
+  it('entra só com o usuário: "Lojista" vira lojista@gplus.local', async () => {
+    vi.stubEnv('VITE_API_URL', 'http://localhost:3105');
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(json({ error: { code: 'nao_autenticado', message: 'x' } }, 401))
+      .mockResolvedValueOnce(json({ code: 'INVALID_EMAIL_OR_PASSWORD', message: 'x' }, 401));
+    vi.stubGlobal('fetch', fetchMock);
+    useSession.setState({ status: 'checking', user: null });
+    renderPage();
+    await waitFor(() => expect(screen.getByLabelText('Usuário ou e-mail')).toBeEnabled());
+
+    fireEvent.change(screen.getByLabelText('Usuário ou e-mail'), { target: { value: ' Lojista ' } });
+    fireEvent.change(screen.getByLabelText('Senha'), { target: { value: 'errada123' } });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Entrar/ })); });
+    await waitFor(() => expect(screen.getByRole('alert')).toBeInTheDocument());
+    const sent = JSON.parse(String(fetchMock.mock.calls[1]?.[1]?.body ?? '{}')) as { email?: string };
+    expect(sent.email).toBe('lojista@gplus.local');
+  });
+
+  it('botões de entrada rápida só aparecem com VITE_DEMO_LOGIN=1', async () => {
+    vi.stubEnv('VITE_API_URL', 'http://localhost:3105');
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(json({ error: { code: 'nao_autenticado', message: 'x' } }, 401)));
+    useSession.setState({ status: 'checking', user: null });
+    renderPage();
+    await waitFor(() => expect(screen.getByLabelText('Usuário ou e-mail')).toBeEnabled());
+    expect(screen.queryByRole('button', { name: /Entrar como/ })).not.toBeInTheDocument();
+    cleanup();
+
+    vi.stubEnv('VITE_DEMO_LOGIN', '1');
+    useSession.setState({ status: 'checking', user: null });
+    renderPage();
+    await waitFor(() => expect(screen.getAllByRole('button', { name: /Entrar como/ })).toHaveLength(6));  });
 
   it('cadastro exige senha de 8 caracteres e não oferece escolher perfil', async () => {
     vi.stubEnv('VITE_API_URL', 'http://localhost:3105');

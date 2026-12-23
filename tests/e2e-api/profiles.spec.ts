@@ -18,7 +18,7 @@ const PROFILES = [
 
 async function login(page: Page, email: string) {
   await page.goto('./entrar');
-  await page.getByPlaceholder('voce@email.com').fill(email);
+  await page.getByLabel('Usuário ou e-mail').fill(email);
   await page.getByPlaceholder('Sua senha').fill(PASSWORD);
   await page.getByRole('button', { name: /Entrar/ }).click();
 }
@@ -56,7 +56,7 @@ test('visitante sem login: painel manda para a tela de entrar e a API recusa dad
 
 test('senha errada não entra', async ({ page }) => {
   await page.goto('./entrar');
-  await page.getByPlaceholder('voce@email.com').fill('lojista@gplus.local');
+  await page.getByLabel('Usuário ou e-mail').fill('lojista@gplus.local');
   await page.getByPlaceholder('Sua senha').fill('senha-errada-123');
   await page.getByRole('button', { name: /Entrar/ }).click();
   await expect(page).toHaveURL(/\/entrar/);

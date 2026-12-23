@@ -5,6 +5,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { z } from 'zod';
 import { ApiError, ApiUnavailableError, isLiveMode, panelRouteFor, useSession, type ApiRole } from '../api';
+import { DEMO_PASSWORD, isDemoLoginEnabled, toLoginEmail } from '../api/loginIdentifier';
 import GSelect from '../components/GSelect';
 import './auth.css';
 import { appHref, panelPath, type PanelRole } from '@/lib/routes';
@@ -15,8 +16,13 @@ const ROLE_LABEL: Record<ApiRole, string> = {
   CLIENTE: 'Cliente', ARQUITETO: 'Arquiteto', LOJISTA: 'Lojista', PARCEIRO: 'Parceiro', COLABORADOR: 'Colaborador', ADMIN: 'Administração',
 };
 
+const DEMO_USERS = [
+  { user: 'cliente', label: 'cliente' }, { user: 'arquiteto', label: 'arquiteto' }, { user: 'lojista', label: 'lojista' },
+  { user: 'parceiro', label: 'parceiro' }, { user: 'colaborador', label: 'colaborador' }, { user: 'admin', label: 'admin' },
+];
+
 const loginSchema = z.object({
-  email: z.string().trim().pipe(z.email('Digite um e-mail válido.')),
+  email: z.string().trim().pipe(z.email('Digite um usuário ou e-mail válido.')),
   password: z.string().min(1, 'Digite sua senha.'),
 });
 const registerSchema = loginSchema.extend({
@@ -42,14 +48,18 @@ function LiveAuth({ register }: { register: boolean }) {
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const data = Object.fromEntries(new FormData(event.currentTarget)) as Record<string, string>;
+    /* No login, "lojista" vira "lojista@gplus.local"; no cadastro o e-mail é sempre completo. */
+    if (!register) data.email = toLoginEmail(data.email ?? '');
     const parsed = (register ? registerSchema : loginSchema).safeParse(data);
     if (!parsed.success) { setError(parsed.error.issues[0]?.message ?? 'Confira os campos.'); return; }
+    await enter(register ? () => signUp(data.name, data.email, data.password) : () => login(data.email, data.password));
+  };
+
+  const enter = async (action: () => Promise<{ role: ApiRole }>) => {
     setError('');
     setBusy(true);
     try {
-      const me = register
-        ? await signUp(data.name, data.email, data.password)
-        : await login(data.email, data.password);
+      const me = await action();
       navigate(panelRouteFor(me.role));
     } catch (failure) {
       if (failure instanceof ApiUnavailableError) setError('Não foi possível falar com o servidor agora.');
@@ -62,11 +72,19 @@ function LiveAuth({ register }: { register: boolean }) {
   return <form className="auth-live" onSubmit={(event) => void submit(event)} noValidate>
     <fieldset disabled={busy || status === 'checking'}>
       {register && <div><Label htmlFor="auth-name">Nome completo</Label><Input id="auth-name" name="name" autoComplete="name" placeholder="Seu nome" /></div>}
-      <div><Label htmlFor="auth-email">E-mail</Label><Input id="auth-email" name="email" type="email" autoComplete="email" placeholder="voce@email.com" /></div>
+      {register
+        ? <div><Label htmlFor="auth-email">E-mail</Label><Input id="auth-email" name="email" type="email" autoComplete="email" placeholder="voce@email.com" /></div>
+        : <div><Label htmlFor="auth-email">Usuário ou e-mail</Label><Input id="auth-email" name="email" type="text" autoComplete="username" autoCapitalize="none" spellCheck={false} placeholder="Seu usuário ou voce@email.com" /></div>}
       <div><Label htmlFor="auth-password">Senha</Label><Input id="auth-password" name="password" type="password" autoComplete={register ? 'new-password' : 'current-password'} placeholder={register ? 'Mínimo de 8 caracteres' : 'Sua senha'} /></div>
       {error && <p className="auth-live-error" role="alert">{error}</p>}
       <Button className="w-full" type="submit">{busy ? 'Aguarde…' : register ? 'Criar conta' : 'Entrar'} ↗</Button>
       {register && <p className="auth-live-note">O cadastro cria uma conta de Cliente. Perfis de arquiteto, lojista, parceiro e colaborador são liberados pela equipe G+.</p>}
+      {!register && isDemoLoginEnabled() && <div className="auth-demo-quick">
+        <small>Demonstração: entrar com um clique</small>
+        <div className="auth-demo-quick-grid">
+          {DEMO_USERS.map((item) => <Button key={item.user} type="button" variant="outline" onClick={() => void enter(() => login(toLoginEmail(item.user), DEMO_PASSWORD))}>Entrar como {item.label}</Button>)}
+        </div>
+      </div>}
     </fieldset>
   </form>;
 }
