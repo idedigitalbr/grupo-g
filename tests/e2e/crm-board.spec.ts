@@ -72,6 +72,8 @@ test('renomear, criar e arrastar para etapas fica salvo', async ({ page }) => {
   await expect(created).toBeVisible();
 
   await page.mouse.move(5, 5);
+  await page.locator('.kb-board').evaluate((el) => { el.scrollLeft = 0; });
+  await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForTimeout(700);
   const card = page.locator('.kb-card').first();
   const from = await card.boundingBox();
