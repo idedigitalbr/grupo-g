@@ -1,6 +1,6 @@
 /* Moldura dos painéis: menu lateral escuro com seções e barra superior com a conta da pessoa (Premium Gold). */
-.dashboard-shell{--gs-side:278px;grid-template-columns:var(--gs-side) minmax(0,1fr);transition:grid-template-columns .22s ease}
-.dashboard-shell.is-collapsed{--gs-side:84px}
+.dashboard-shell.gs-shell{--gs-side:278px;display:grid;grid-template-columns:var(--gs-side) minmax(0,1fr);transition:grid-template-columns .22s ease}
+.dashboard-shell.gs-shell.is-collapsed{--gs-side:84px}
 
 .sidebar.gs-sidebar{padding:0;background:#0B0A08;border-right:1px solid var(--outline-dark);overflow-x:hidden}
 .gs-brand,.gs-bottom{flex:none}
@@ -72,8 +72,8 @@
 .gs-menu-sep{height:1px;margin:8px 0;background:#EFE6D3}
 
 @media (max-width:900px){
-  .dashboard-shell,.dashboard-shell.is-collapsed{grid-template-columns:minmax(0,1fr)}
-  .sidebar.gs-sidebar{width:min(300px,86vw);left:calc(-1 * min(300px,86vw) - 20px)}
+  .dashboard-shell.gs-shell,.dashboard-shell.gs-shell.is-collapsed{display:block}
+  .sidebar.gs-sidebar{position:fixed;top:0;height:100dvh;width:min(300px,86vw);left:calc(-1 * min(300px,86vw) - 20px);transition:left .25s;box-shadow:12px 0 40px rgba(0,0,0,.25)}
   .sidebar.gs-sidebar.open{left:0}
   .gs-collapse{display:none}
   .is-collapsed .gs-word{display:grid}

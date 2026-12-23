@@ -54,7 +54,7 @@ export default function DashboardShell({ engine, role, path, children }: { engin
   };
   return (
     <div className="react-panel-host" onClick={onClick} onSubmit={onSubmit} onInput={onSearch}>
-    <div className={`dashboard-shell${collapsed ? ' is-collapsed' : ''}`}>
+    <div className={`dashboard-shell gs-shell${collapsed ? ' is-collapsed' : ''}`}>
       <ShellSidebar engine={engine} role={role} path={path} open={menuOpen} collapsed={collapsed} onToggleCollapsed={toggleCollapsed} />
       <div className="dashboard-main">
         <ShellHeader engine={engine} role={role} path={path} unread={unread} onNotifications={() => setOverlay({ name: 'notifications', id: '' })} onSwitchRole={() => setOverlay({ name: 'role-menu', id: '' })} />
