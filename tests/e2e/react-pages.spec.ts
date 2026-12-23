@@ -602,7 +602,9 @@ test('página da loja segue o layout da vitrine do print em desktop e celular', 
   await expect(sidebar.getByRole('heading', { name: 'Lojas mais perto de você', level: 2 })).toBeVisible();
   await sidebar.getByRole('button', { name: /Ananindeua – Centro/i }).click();
   await expect(sidebar.locator('.gps-unit-active')).toContainText('Ananindeua – Centro');
-  await expect(sidebar.getByRole('heading', { name: 'Loja Verificada', level: 3 })).toBeVisible();
+  // Sem API (modo demonstração) nenhuma loja tem conta real: nada de selo nem do card "Loja Verificada"
+  await expect(sidebar.getByRole('heading', { name: 'Loja Verificada', level: 3 })).toHaveCount(0);
+  await expect(page.getByTestId('verified-seal')).toHaveCount(0);
 
   // Imagens carregadas e zero overflow no desktop
   await expect.poll(async () => page.evaluate(() => {
