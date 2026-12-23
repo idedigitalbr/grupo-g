@@ -28,9 +28,20 @@ Senha padrão `GPlus@Demo2026` (ou o valor de `DEMO_PASSWORD` no `.env`).
 - Memória: `docker stats --no-stream`
 
 ## Backup do banco
+Backup automático diário (pg_dump formato custom, com rotação):
 ```bash
-docker compose exec -T db pg_dump -U gplus gplus | gzip > gplus-$(date +%F).sql.gz
+cd /opt/grupo-g/deploy
+sudo ./install-backup-cron.sh          # instala /etc/cron.d/grupo-g-backup (03:30 da VPS; outro horário: ./install-backup-cron.sh 04:15)
+./backup-db.sh                         # roda agora: grava /opt/grupo-g/backups/db/gplus-AAAAMMDD-HHMMSSZ.dump (+ .sha256) e mantém os 7 mais novos
+./restore-test.sh                      # prova que o dump mais novo restaura: carrega num banco temporário (gplus_restore_test), compara contagens e apaga
+sudo ./install-backup-cron.sh --remove # desliga a rotina
 ```
+- `BACKUP_DB_DIR` (pasta, padrão `/opt/grupo-g/backups/db`) e `BACKUP_DB_KEEP` (quantos manter, padrão 7) mudam o padrão; o log fica em `/var/log/grupo-g-backup.log`.
+- O dump inclui todas as tabelas, inclusive `upload` (imagens de logo e fotos). Nenhum segredo é gravado nem lido pelos scripts (o `pg_dump` roda dentro do container do banco).
+- Restaurar de verdade (só com o site parado ou em horário de baixo uso): `docker compose exec -T db pg_restore -U gplus -d gplus --clean --if-exists --no-owner --single-transaction < gplus-XXXX.dump`.
+- Os scripts só usam o projeto Compose `gplus`; não tocam na loja nem em `/opt/comercial-do-norte`.
+- Os dumps ficam na própria VPS. Cópia para fora da máquina continua pendente.
+- Dump manual rápido (SQL texto): `docker compose exec -T db pg_dump -U gplus gplus | gzip > gplus-$(date +%F).sql.gz`
 
 
 ## Em produção hoje: VPS Comercial do Norte (23/12/2026)
@@ -41,5 +52,5 @@ docker compose exec -T db pg_dump -U gplus gplus | gzip > gplus-$(date +%F).sql.
 - **Atualizar (depois de mudar o código):** enviar o código para `/opt/grupo-g` (`git archive HEAD` e `scp`, ou `git pull` se a VPS tiver acesso ao GitHub) e rodar `cd /opt/grupo-g/deploy && ./deploy.sh` (sem argumentos, reaproveita o `.env`).
 - **Contas de demonstração:** `cliente@`, `arquiteto@`, `lojista@`, `parceiro@`, `colaborador@` e `admin@` + `gplus.local`. A senha é uma só para as seis, provisória, definida pelo responsável (`DEMO_PASSWORD` no `.env` da VPS); trocar antes de abrir ao público. Para trocar nas contas já criadas: rodar um script no container da API que atualize `account.password` com `(await auth.$context).password.hash(...)`.
 - **Limite de login:** 3 tentativas a cada 10 segundos por endereço; acima disso a API responde 429.
-- **Backups:** o volume `gplus_backups` guarda os backups feitos pela API; o dump manual está na seção "Backup do banco" acima. Falta rotina automática fora da VPS.
+- **Backups:** o volume `gplus_backups` guarda os backups feitos pela API; o dump manual está na seção "Backup do banco" acima. A rotina diária de dump do banco está na seção "Backup do banco" (a ativar com `install-backup-cron.sh`); falta ainda a cópia para fora da VPS.
 - **Contas do diretório (24 lojas e 19 arquitetos):** `docker compose exec -T -e SEED_DEMO=1 api npm run seed:accounts` cria (sem duplicar) um usuário por loja (`lojaactualhome`) e por arquiteto (`marinacavalcante`), com a senha `DEMO_PASSWORD`. A senha das contas já existentes não muda; para trocar, veja o item da senha acima.

@@ -261,3 +261,6 @@ ext build e o Postgres competiriam com os outros sites. Aguardando os dados de u
 - **Testes:** server/tests/onboarding.test.ts (11), src/panels/OnboardingModal.test.tsx, src/pages/AuthPage.test.tsx e 	ests/e2e-api/onboarding.spec.ts (4, navegador com API: E2E_API e E2E_SITE permitem apontar para um servidor já ligado).
 - **Limite:** o perfil do arquiteto criado por aqui começa com nota   e 0 projetos (a nota ainda é demonstrativa). Parceiro e colaborador ainda não têm cadastro próprio.
 - **Tema padrão (23/12):** lojas (diretório e página da loja) abrem sempre no modo claro; arquitetos (diretório e perfil) e a home abrem sempre no escuro. O botão do tema só vale na seção e na visita atual (memória, sem localStorage; src/lib/theme.ts).
+=======
+
+- **Backup (23/12):** o JSON do servidor inclui `upload` (imagens); na VPS há dump diário do Postgres via `deploy/backup-db.sh` + `install-backup-cron.sh` (7 mantidos) e `restore-test.sh`. Ver `deploy/README.md`. Falta ativar na VPS e copiar para fora dela.

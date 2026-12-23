@@ -6,8 +6,8 @@ import { audit } from '@/lib/audit';
 
 /*
  * Imagens enviadas pelas pessoas (logo da loja, fotos, foto de perfil).
- * Ficam na tabela `upload` do banco (sem pasta extra na VPS; o backup completo pg_dump leva junto, o
- * instantâneo JSON de `backup.ts` ainda NÃO inclui esta tabela) e saem em
+ * Ficam na tabela `upload` do banco (sem pasta extra na VPS; tanto o pg_dump quanto o instantâneo
+ * JSON de `backup.ts` levam e restauram esta tabela) e saem em
  * GET /api/v1/files/<id>, público e com cache longo (o id é aleatório e nunca é reaproveitado).
  */
 

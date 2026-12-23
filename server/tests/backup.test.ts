@@ -25,6 +25,7 @@ async function digest(): Promise<string> {
     /* `lastUsedAt` muda sozinho a cada chamada com chave, por isso não entra na comparação */
     apiKey: await db.apiKey.findMany({ orderBy: { id: 'asc' }, omit: { lastUsedAt: true } }),
     record: await db.record.findMany({ orderBy: { seq: 'asc' } }),
+    upload: await db.upload.findMany({ orderBy: { id: 'asc' } }),
   };
   return createHash('sha256').update(JSON.stringify(data)).digest('hex');
 }
@@ -95,6 +96,52 @@ describe('backup com manifesto e checksum', () => {
     rmSync(file);
     expect(() => verifyBackup(m.id)).toThrowError(/não está na pasta/);
     expect(() => verifyBackup('naoexiste12345')).toThrowError(/não encontrado/);
+  });
+});
+
+describe('imagens (tabela upload) no backup', () => {
+  const png = (n: number) => Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.from(Array.from({ length: 2000 }, (_, i) => (i * 7 + n) % 256))]);
+  const ids = ['5b'.repeat(16), '6c'.repeat(16)];
+  afterAll(() => db.upload.deleteMany({ where: { id: { in: [...ids, '7d'.repeat(16)] } } }));
+
+  it('entra no backup JSON, volta byte a byte e o que veio depois do backup some', async () => {
+    const bytes = [png(1), png(2)];
+    await db.upload.deleteMany({ where: { id: { in: ids } } });
+    for (const [i, id] of ids.entries()) await db.upload.create({ data: { id, ownerId: null, mime: 'image/png', size: bytes[i].length, data: bytes[i] } });
+    const m = await createBackup({ kind: 'json' });
+    expect(m.counts.upload).toBe(await db.upload.count());
+    expect(m.counts.upload).toBeGreaterThanOrEqual(2);
+
+    await db.upload.delete({ where: { id: ids[0] } });
+    await db.upload.update({ where: { id: ids[1] }, data: { data: png(9) } });
+    await db.upload.create({ data: { id: '7d'.repeat(16), mime: 'image/png', size: 10, data: png(3).subarray(0, 10) } });
+
+    await restoreBackup(m.id, { confirm: restoreConfirmation(m.id) });
+    expect(await db.upload.count()).toBe(m.counts.upload);
+    for (const [i, id] of ids.entries()) {
+      const row = await db.upload.findUniqueOrThrow({ where: { id } });
+      expect(Buffer.compare(Buffer.from(row.data), bytes[i])).toBe(0);
+      expect(row).toMatchObject({ mime: 'image/png', size: bytes[i].length });
+    }
+    expect(await db.upload.findUnique({ where: { id: '7d'.repeat(16) } })).toBeNull();
+  });
+
+  it('backup antigo, sem imagens, restaura sem apagar as imagens atuais', async () => {
+    const { gunzipSync, gzipSync } = await import('node:zlib');
+    const m = await createBackup({ kind: 'json' });
+    const file = join(dir, m.file);
+    const snap = JSON.parse(gunzipSync(readFileSync(file)).toString('utf8'));
+    delete snap.tables.upload;
+    const bytes = gzipSync(Buffer.from(JSON.stringify(snap)));
+    writeFileSync(file, bytes);
+    const { upload: _omit, ...counts } = m.counts;
+    void _omit;
+    writeFileSync(join(dir, `${m.file}.manifest.json`), JSON.stringify({ ...m, counts, sizeBytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') }));
+    const before = await db.upload.count();
+    expect(before).toBeGreaterThanOrEqual(2);
+    const r = await restoreBackup(m.id, { confirm: restoreConfirmation(m.id) });
+    expect(r.restored).toBe(true);
+    expect(await db.upload.count()).toBe(before);
   });
 });
 

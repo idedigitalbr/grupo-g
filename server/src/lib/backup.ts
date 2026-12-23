@@ -24,8 +24,10 @@ export const BACKUP_FORMAT = 1;
 
 export type BackupKind = 'json' | 'pg_dump';
 export type BackupOrigin = 'manual' | 'automatico' | 'seguranca';
-export type TableName = 'user' | 'account' | 'apiKey' | 'record' | 'auditLog';
+export type TableName = 'user' | 'account' | 'apiKey' | 'record' | 'auditLog' | 'upload';
 export type Counts = Record<TableName, number>;
+/** Manifestos antigos (antes das imagens) não têm a contagem de `upload`. */
+type ManifestCounts = Omit<Counts, 'upload'> & { upload?: number };
 
 export type BackupManifest = {
   format: number;
@@ -37,7 +39,7 @@ export type BackupManifest = {
   sizeBytes: number;
   sha256: string;
   schemaVersion: string;
-  counts: Counts;
+  counts: ManifestCounts;
   note: string | null;
 };
 
@@ -52,10 +54,11 @@ const TABLES: { name: TableName; dates: string[] }[] = [
   { name: 'apiKey', dates: ['createdAt', 'expiresAt', 'lastUsedAt', 'revokedAt'] },
   { name: 'record', dates: ['createdAt', 'updatedAt', 'deletedAt'] },
   { name: 'auditLog', dates: ['at'] },
+  { name: 'upload', dates: ['createdAt'] },
 ];
 
 /** Tabelas trocadas por inteiro na restauração. A auditoria nunca é apagada (só recebe o que faltar). */
-const REPLACED: TableName[] = ['user', 'account', 'apiKey', 'record'];
+const REPLACED: TableName[] = ['user', 'account', 'apiKey', 'record', 'upload'];
 
 const INSERT_BATCH = 1000;
 
@@ -94,13 +97,13 @@ function exclusive<T>(fn: () => Promise<T>): Promise<T> {
 
 /* ---------- esquema e contagens ---------- */
 
-type Client = Pick<Prisma.TransactionClient, 'user' | 'account' | 'apiKey' | 'record' | 'auditLog'>;
+type Client = Pick<Prisma.TransactionClient, 'user' | 'account' | 'apiKey' | 'record' | 'auditLog' | 'upload'>;
 
 export async function currentCounts(client: Client = db): Promise<Counts> {
-  const [user, account, apiKey, record, auditLog] = await Promise.all([
-    client.user.count(), client.account.count(), client.apiKey.count(), client.record.count(), client.auditLog.count(),
+  const [user, account, apiKey, record, auditLog, upload] = await Promise.all([
+    client.user.count(), client.account.count(), client.apiKey.count(), client.record.count(), client.auditLog.count(), client.upload.count(),
   ]);
-  return { user, account, apiKey, record, auditLog };
+  return { user, account, apiKey, record, auditLog, upload };
 }
 
 /** Última migração aplicada ao banco (identifica a versão do esquema). */
@@ -140,20 +143,23 @@ function pgArgs(): { args: string[]; env: NodeJS.ProcessEnv } {
 
 /* ---------- criar backup ---------- */
 
-type Snapshot = { format: number; createdAt: string; tables: Record<TableName, Record<string, unknown>[]> };
+/** `upload` pode faltar em backups feitos antes das imagens existirem. Nele, `data` (bytes) vai em base64. */
+type Snapshot = { format: number; createdAt: string; tables: Partial<Record<TableName, Record<string, unknown>[]>> & Record<Exclude<TableName, 'upload'>, Record<string, unknown>[]> };
 
 async function takeSnapshot(): Promise<Snapshot> {
   /* leitura consistente: tudo no mesmo instante, mesmo que o site esteja gravando */
   return db.$transaction(
     async (tx) => {
-      const [user, account, apiKey, record, auditLog] = await Promise.all([
+      const [user, account, apiKey, record, auditLog, uploads] = await Promise.all([
         tx.user.findMany({ orderBy: { id: 'asc' } }),
         tx.account.findMany({ orderBy: { id: 'asc' } }),
         tx.apiKey.findMany({ orderBy: { id: 'asc' } }),
         tx.record.findMany({ orderBy: { seq: 'asc' } }),
         tx.auditLog.findMany({ orderBy: { id: 'asc' } }),
+        tx.upload.findMany({ orderBy: { id: 'asc' } }),
       ]);
-      return { format: BACKUP_FORMAT, createdAt: new Date().toISOString(), tables: { user, account, apiKey, record, auditLog } as Snapshot['tables'] };
+      const upload = uploads.map((u) => ({ ...u, data: Buffer.from(u.data).toString('base64') }));
+      return { format: BACKUP_FORMAT, createdAt: new Date().toISOString(), tables: { user, account, apiKey, record, auditLog, upload } as Snapshot['tables'] };
     },
     { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead, timeout: 120_000, maxWait: 30_000 },
   );
@@ -181,7 +187,7 @@ async function createBackupNow(options: CreateOptions): Promise<BackupManifest> 
   try {
     if (kind === 'json') {
       const snap = await takeSnapshot();
-      counts = Object.fromEntries(TABLES.map((t) => [t.name, snap.tables[t.name].length])) as Counts;
+      counts = Object.fromEntries(TABLES.map((t) => [t.name, snap.tables[t.name]?.length ?? 0])) as Counts;
       writeFileSync(tmp, gzipSync(Buffer.from(JSON.stringify(snap), 'utf8'), { level: 9 }));
     } else {
       counts = await currentCounts();
@@ -296,7 +302,7 @@ export type RestoreResult = {
   schemaVersion: string;
   safetyBackupId: string | null;
   before: Counts;
-  expected: Counts;
+  expected: ManifestCounts;
   after: Counts | null;
 };
 
@@ -309,8 +315,16 @@ function parseSnapshot(bytes: Buffer, manifest: BackupManifest): Snapshot {
   }
   for (const t of TABLES) {
     const rows = snap.tables?.[t.name];
+    /* backups antigos não têm as imagens: a restauração deixa a tabela `upload` como está */
+    if (t.name === 'upload' && rows === undefined && manifest.counts.upload === undefined) continue;
     if (!Array.isArray(rows)) throw new ApiError(409, 'backup_ilegivel', `Falta a tabela ${t.name} no backup.`);
     if (rows.length !== manifest.counts[t.name]) throw new ApiError(409, 'contagem_invalida', `A contagem de ${t.name} no arquivo (${rows.length}) não bate com o manifesto (${manifest.counts[t.name]}).`);
+    if (t.name === 'upload') {
+      for (const row of rows) {
+        if (typeof row.data !== 'string') throw new ApiError(409, 'backup_ilegivel', 'Imagem sem conteúdo no backup.');
+        row.data = Buffer.from(row.data, 'base64');
+      }
+    }
     for (const row of rows) {
       for (const f of t.dates) {
         const v = row[f];
@@ -359,7 +373,7 @@ async function restoreBackupNow(idOrManifestPath: string, options: RestoreOption
     if (r.status !== 0) throw new ApiError(500, 'pg_restore_falhou', `pg_restore falhou (nada foi alterado): ${(r.stderr || r.stdout || '').trim().slice(0, 300)}`);
     const after = await currentCounts();
     for (const name of Object.keys(manifest.counts) as TableName[]) {
-      if (after[name] !== manifest.counts[name]) throw new ApiError(500, 'contagem_divergente', `Depois do pg_restore, ${name} tem ${after[name]} registros e o manifesto previa ${manifest.counts[name]}. Restaure a cópia de segurança ${safety.id}.`);
+      if (manifest.counts[name] !== undefined && after[name] !== manifest.counts[name]) throw new ApiError(500, 'contagem_divergente', `Depois do pg_restore, ${name} tem ${after[name]} registros e o manifesto previa ${manifest.counts[name]}. Restaure a cópia de segurança ${safety.id}.`);
     }
   }
 
@@ -374,6 +388,7 @@ async function restoreBackupNow(idOrManifestPath: string, options: RestoreOption
 
 async function restoreJson(snap: Snapshot, manifest: BackupManifest): Promise<void> {
   const t = snap.tables;
+  const uploads = t.upload; // ausente em backup antigo: as imagens atuais ficam como estão
   const asInput = <T>(rows: Record<string, unknown>[]) => rows as unknown as T[];
   await db.$transaction(
     async (tx) => {
@@ -382,6 +397,7 @@ async function restoreJson(snap: Snapshot, manifest: BackupManifest): Promise<vo
       const kept = new Set(t.user.map((u) => String(u.id)));
 
       await tx.record.deleteMany();
+      if (uploads) await tx.upload.deleteMany();
       await tx.apiKey.deleteMany();
       await tx.account.deleteMany();
       await tx.user.deleteMany(); // apaga as sessões em cascata; elas voltam logo abaixo
@@ -390,6 +406,7 @@ async function restoreJson(snap: Snapshot, manifest: BackupManifest): Promise<vo
       await insertAll(asInput<Prisma.AccountCreateManyInput>(t.account), (data) => tx.account.createMany({ data }));
       await insertAll(asInput<Prisma.ApiKeyCreateManyInput>(t.apiKey), (data) => tx.apiKey.createMany({ data }));
       await insertAll(asInput<Prisma.RecordCreateManyInput>(t.record), (data) => tx.record.createMany({ data }));
+      if (uploads) await insertAll(asInput<Prisma.UploadCreateManyInput>(uploads), (data) => tx.upload.createMany({ data }));
       const logs = asInput<Prisma.AuditLogCreateManyInput>(t.auditLog.map((r) => ({ ...r, meta: r.meta ?? Prisma.DbNull })));
       await insertAll(logs, (data) => tx.auditLog.createMany({ data, skipDuplicates: true }));
       const alive = sessions.filter((s) => kept.has(s.userId));
@@ -400,6 +417,7 @@ async function restoreJson(snap: Snapshot, manifest: BackupManifest): Promise<vo
 
       const now = await currentCounts(tx);
       for (const name of REPLACED) {
+        if (manifest.counts[name] === undefined) continue;
         if (now[name] !== manifest.counts[name]) throw new ApiError(500, 'contagem_divergente', `Depois de restaurar, ${name} tem ${now[name]} registros e o manifesto previa ${manifest.counts[name]}. Nada foi alterado.`);
       }
       if (now.auditLog < manifest.counts.auditLog) throw new ApiError(500, 'contagem_divergente', 'A auditoria ficou com menos registros do que o backup. Nada foi alterado.');
