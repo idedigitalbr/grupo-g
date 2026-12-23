@@ -7,7 +7,7 @@ import { assetUrl } from '../pages/useDemoData';
 import type { Engine, StoreRecord } from './engine';
 import CrmMoreFilters, { parseMoney, sortRows, type CrmSort } from './CrmFilters';
 import CrmCardDialog from './CrmCardDialog';
-import { AfterSalesPanel, ContactsPanel, CrmTabs, useCrmTab } from './CrmTabs';
+import { AfterSalesPanel, ContactsPanel, CrmTabs, ReportsPanel, useCrmTab } from './CrmTabs';
 import KanbanBoard, { type KanbanTone } from './Kanban';
 import ProfileForm from './ProfileForm';
 import RolePanel, { type ScreenProps } from './RolePanel';
@@ -168,6 +168,7 @@ function Leads({ engine }: ScreenProps) {
       <CrmTabs engine={engine} tab={tab} onChange={setTab} />
       {tab === 'contatos' && <ContactsPanel engine={engine} rows={mine.map((lead) => ({ id: lead.id, name: lead.name, title: lead.detail, status: lead.stage, value: lead.value }))} />}
       {tab === 'posvenda' && <AfterSalesPanel engine={engine} rows={mine.filter((lead) => lead.stage === 'Concluído').map((lead) => ({ id: lead.id, name: lead.name, title: lead.detail, status: lead.stage, value: lead.value }))} onAsk={(row) => { engine.addAudit(`Pediu avaliação de ${row.id}`, 'CRM'); engine.toast(`Pedido de avaliação enviado a ${row.name}.`); }} />}
+      {tab === 'relatorios' && <ReportsPanel engine={engine} showValue rows={mine.map((lead) => ({ id: lead.id, name: lead.name, title: lead.detail, status: lead.stage, value: lead.value }))} stages={LEAD_STAGES} tones={LEAD_TONES} />}
       {tab === 'funil' && <>
       <div className="crm-filters">
         <label><span>Buscar lead</span><span className="crm-search"><Icon engine={engine} name="search" /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Contato, número ou descrição" aria-label="Buscar lead" /></span></label>

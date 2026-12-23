@@ -5,7 +5,7 @@ import { LoadMoreButton, useLoadMore } from '../pages/LoadMore';
 import type { Engine, Opportunity } from './engine';
 import CrmMoreFilters, { parseMoney, sortRows, type CrmSort } from './CrmFilters';
 import CrmCardDialog from './CrmCardDialog';
-import { AfterSalesPanel, ContactsPanel, CrmTabs, useCrmTab } from './CrmTabs';
+import { AfterSalesPanel, ContactsPanel, CrmTabs, ReportsPanel, useCrmTab } from './CrmTabs';
 import KanbanBoard, { type KanbanTone } from './Kanban';
 import { Icon, Kpi, PageHeading, Panel, StatusChip, Table } from './ui';
 import { appHref } from '@/lib/routes';
@@ -104,6 +104,7 @@ export function Crm({ engine, role }: { engine: Engine; role: 'admin' | 'profiss
       <CrmTabs engine={engine} tab={tab} onChange={setTab} />
       {tab === 'contatos' && <ContactsPanel engine={engine} rows={all} />}
       {tab === 'posvenda' && <AfterSalesPanel engine={engine} rows={all.filter((row) => row.status === 'Concluída')} onAsk={(row) => { engine.addAudit(`Pediu avaliação de ${row.id}`, 'CRM'); engine.toast(`Pedido de avaliação enviado a ${row.name}.`); }} />}
+      {tab === 'relatorios' && <ReportsPanel engine={engine} rows={all} stages={CRM_STAGES} tones={STAGE_TONES} lost="Recusada" />}
       {tab === 'funil' && <>
       <div className="crm-filters">
         <label><span>Buscar oportunidade</span><span className="crm-search"><Icon engine={engine} name="search" /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Número, cliente ou projeto" aria-label="Buscar oportunidade" /></span></label>
