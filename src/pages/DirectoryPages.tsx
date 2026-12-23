@@ -169,6 +169,7 @@ function storeMonogram(name: string): { initials: string; sub: string } {
 function StoreCard({ item }: { item: StoreRecord }) {
   const confirmed = item.verified === true; /* conta real no banco (selo calculado pelo servidor) */
   const badge = storeMonogram(item.name);
+  const logo = (item as { logo?: string }).logo; /* logo enviado pela loja; sem ele fica o monograma */
   const category = storeCategoryOf(item.segment);
   const segment = item.segment === 'A confirmar' ? 'Segmento a confirmar' : item.segment;
   const tags = [category, 'Showroom', 'Atende arquitetos'].filter(Boolean);
@@ -179,7 +180,7 @@ function StoreCard({ item }: { item: StoreRecord }) {
         <img src={assetUrl(item.img)} alt={`Ambiente da loja ${item.name}`} loading="lazy" />
         <div className="gpd-store-head">
           <span className="gpd-store-logo" aria-hidden="true">
-            <b>{badge.initials}</b><i /><small>{badge.sub}</small>
+            {logo ? <img className="gpd-store-logo-img" src={assetUrl(logo)} alt="" loading="lazy" /> : <><b>{badge.initials}</b><i /><small>{badge.sub}</small></>}
           </span>
           <div className="gpd-store-id">
             <h3>{item.name}</h3>

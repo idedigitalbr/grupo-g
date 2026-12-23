@@ -798,6 +798,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
   };
 
   const heroRating = storeRatingOf(store.id);
+  const storeLogo = (store as { logo?: string }).logo; /* logo enviado pela loja; sem ele fica o monograma */
   const tabHref = (slug: StoreTab) => (slug === 'vitrine' ? appHref(`/lojas/${store.id}`) : appHref(`/lojas/${store.id}/${slug}`));
 
   return (
@@ -833,9 +834,11 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
           <div className="gps-container gps-hero-inner">
             <div className="gps-hero-identity">
               <div className="gps-store-badge" aria-hidden="true">
-                <span className="gps-store-badge-mono">{badge.initials}</span>
-                <span className="gps-store-badge-bar" />
-                <span className="gps-store-badge-sub">{badge.sub}</span>
+                {storeLogo ? <img className="gps-store-badge-img" src={assetUrl(storeLogo)} alt="" /> : <>
+                  <span className="gps-store-badge-mono">{badge.initials}</span>
+                  <span className="gps-store-badge-bar" />
+                  <span className="gps-store-badge-sub">{badge.sub}</span>
+                </>}
               </div>
 
               <div>

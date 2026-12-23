@@ -374,3 +374,5 @@ html body .gpd-card.gpd-pro-card .gpd-pro-btn {
     width: 100%;
   }
 }
+
+.gpd-store-logo-img { width: 100%; height: 100%; object-fit: contain; padding: 6px; border-radius: 12px; }

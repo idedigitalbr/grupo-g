@@ -58,7 +58,7 @@ const text = (label: string, min: number, max: number) =>
   z.string({ error: `Preencha ${label}.` }).trim().min(min, min <= 1 ? `Preencha ${label}.` : `${label[0].toUpperCase()}${label.slice(1)} precisa ter pelo menos ${min} caracteres.`).max(max, `${label[0].toUpperCase()}${label.slice(1)} passou de ${max} caracteres.`);
 
 /** Foto enviada pelo site (data URL pequena), endereço https ou caminho do próprio site. Nada de javascript: nem outros esquemas. */
-const IMAGE_RE = /^(data:image\/(png|jpe?g|webp);base64,[A-Za-z0-9+/=]+|https:\/\/[^\s"'<>]+|\/[\w./-]+)$/;
+const IMAGE_RE = /^(data:image\/(png|jpe?g|webp);base64,[A-Za-z0-9+/=]+|https:\/\/[^\s"'<>]+|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/[^\s"'<>]*|\/[\w./-]+)$/;
 const image = (label: string) => z.string({ error: `Envie ${label}.` }).trim().max(180_000, `${label[0].toUpperCase()}${label.slice(1)} está grande demais.`).regex(IMAGE_RE, `Envie ${label} em PNG, JPG ou WebP.`);
 
 const phone = z.string({ error: 'Informe um telefone ou WhatsApp.' }).trim().refine((v) => { const n = v.replace(/\D/g, ''); return n.length >= 10 && n.length <= 13; }, 'Informe o telefone com DDD.');
@@ -81,6 +81,24 @@ export const storeInput = z.object({
   logo: image('o logo da loja'),
   img: image('a foto da loja'),
 }).strict();
+
+/**
+ * O que o lojista pode alterar na PRÓPRIA loja depois do cadastro (painel "Minha vitrine"). Qualquer outro campo
+ * (nota, pontos, status, vínculo) é recusado: quem manda neles é a equipe G+.
+ */
+export const storeEditInput = z.object({
+  name: text('o nome da loja', 2, 80),
+  segment: z.enum(STORE_SEGMENTS, { error: 'Escolha a categoria da loja.' }),
+  description: text('o texto sobre a loja', 40, 600),
+  rep: text('o nome do responsável', 2, 80),
+  phone,
+  contactEmail: optionalEmail,
+  instagram,
+  address: text('o endereço', 5, 160),
+  city: text('a cidade', 2, 80),
+  logo: image('o logo da loja'),
+  img: image('a foto da loja'),
+}).partial().strict();
 
 export const professionalInput = z.object({
   name: text('o nome', 2, 80),

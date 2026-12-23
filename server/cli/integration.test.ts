@@ -252,7 +252,7 @@ describe('servidor MCP com as rotas reais', () => {
     expect(denied.content[0].text).toContain('sem_permissao');
     const deniedWrite = await call('cliente', 'gplus_create', { collection: 'stores', record: { id: 'loja-ia', name: 'Loja da IA' } });
     expect(deniedWrite.isError).toBe(true);
-    expect((await call('lojista', 'gplus_update', { collection: 'stores', id: 'bontempo', fields: { tagline: 'Pela IA' } })).isError).toBe(false);
+    expect((await call('lojista', 'gplus_update', { collection: 'stores', id: 'bontempo', fields: { instagram: '@pela_ia' } })).isError).toBe(false);
     expect((await call('lojista', 'gplus_update', { collection: 'stores', id: 'breton', fields: { tagline: 'Pela IA' } })).isError).toBe(true);
     const created = await call('admin', 'gplus_create', { collection: 'banners', record: { id: 'BAN-IA', title: 'Pela IA' } });
     expect(created.isError).toBe(false);

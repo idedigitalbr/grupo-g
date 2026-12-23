@@ -148,6 +148,9 @@ export async function hydrate({ fresh }: { fresh: boolean }): Promise<void> {
     const base = fresh || !sameUser ? upgradeDemoData(null) : store.data;
     const { data, baseline: next } = applySnapshot(base, response.collections);
     baseline = next;
+    /* quem tem loja (lojista) trabalha sempre na própria loja: o painel não pode abrir a loja de exemplo */
+    const ownStore = useSession.getState().user?.storeSlug;
+    if (ownStore) data.activeStoreId = ownStore;
     safeLocalStorage.setItem(LAST_USER_KEY, userId ?? 'anonimo');
     store.hydrate(data);
     setStatus({ state: 'idle', error: null });
@@ -188,7 +191,7 @@ export function startDataSync() {
   useSession.subscribe((state, previous) => {
     if (previous.status === 'authenticated' && state.status === 'anonymous') resetAfterLogout();
     if (!isLiveMode(state.status)) return;
-    if (state.status !== previous.status || state.user?.id !== previous.user?.id) void hydrate({ fresh: false });
+    if (state.status !== previous.status || state.user?.id !== previous.user?.id || state.user?.storeSlug !== previous.user?.storeSlug) void hydrate({ fresh: false });
   });
 
   const wake = () => {

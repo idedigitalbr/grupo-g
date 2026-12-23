@@ -63,7 +63,7 @@ describe('isolamento entre lojas', () => {
     expect(alheio).toBeTruthy();
     expect(await status(updateRecord(lojista, 'products', alheio!.id, { name: 'trocado' }))).toBe(403);
     expect(await status(updateRecord(lojista, 'stores', 'breton', { name: 'trocado' }))).toBe(403);
-    expect(await status(updateRecord(lojista, 'stores', 'bontempo', { description: 'Texto novo' }))).toBe(200);
+    expect(await status(updateRecord(lojista, 'stores', 'bontempo', { description: 'Texto novo da loja, com mais de quarenta caracteres para passar na validação.' }))).toBe(200);
   });
   it('produto criado por lojista nasce na loja dele, mesmo que o corpo diga outra', async () => {
     const r = await createRecord(lojista, 'products', { name: 'Poltrona', store: 'breton' });

@@ -15,6 +15,8 @@ import RolePanel, { type ScreenProps } from './RolePanel';
 import { ChartPanel } from './shared';
 import { Icon, Kpi, PageHeading, Panel, Pill, QuickLink, StatusChip, Table, Validity } from './ui';
 import { appHref } from '@/lib/routes';
+import { canSaveToDatabase, saveStoreProfile } from '@/api/storeApi';
+import { STORE_SEGMENTS } from './onboardingConfig';
 
 const activeStore = (engine: Engine): StoreRecord => engine.stores.find((store) => store.id === engine.state.activeStoreId) ?? engine.stores[0];
 
@@ -87,8 +89,23 @@ function Stores({ engine }: ScreenProps) {
 
 function Window({ engine }: ScreenProps) {
   const store = activeStore(engine);
-  const save = (data: Record<string, string>) => {
-    engine.state.storeOverrides = { ...engine.state.storeOverrides, [store.id]: { name: data.name, segment: data.segment, rep: data.rep, instagram: data.instagram, city: data.city, description: data.description, img: data.image || store.img } };
+  const current = store as unknown as Record<string, string | undefined>;
+  const live = canSaveToDatabase();
+  const save = async (data: Record<string, string>) => {
+    if (live) {
+      /* online: grava no banco só o que mudou (o servidor valida de novo e recusa o que não é do lojista) */
+      const changed = Object.fromEntries(Object.entries(data).filter(([key, value]) => value !== (current[key] ?? '') && (value !== '' || key === 'instagram' || key === 'contactEmail')));
+      if (!Object.keys(changed).length) { engine.toast('Nada mudou para salvar.'); return; }
+      try {
+        await saveStoreProfile(store.id, changed);
+        engine.addAudit(`Atualizou vitrine de ${data.name}`, 'Vitrine');
+        engine.toast('Vitrine salva. Ela já aparece para quem visita a loja.');
+      } catch (failure) {
+        engine.toast(failure instanceof Error ? failure.message : 'Não foi possível salvar a vitrine.', 'error');
+      }
+      return;
+    }
+    engine.state.storeOverrides = { ...engine.state.storeOverrides, [store.id]: { name: data.name, segment: data.segment, rep: data.rep, instagram: data.instagram, city: data.city, description: data.description, img: data.img || store.img, logo: data.logo || current.logo || '' } };
     engine.addAudit(`Atualizou vitrine de ${data.name}`, 'Vitrine');
     engine.commit();
     engine.toast('Vitrine atualizada neste navegador.');
@@ -97,14 +114,18 @@ function Window({ engine }: ScreenProps) {
     <>
       <PageHeading title="Minha vitrine" subtitle="Edite a apresentação pública da loja associada." action={action(engine, 'open-store-public', 'Ver vitrine pública', 'external-link', 'outline', store.id)} />
       <div className="grid xl:grid-cols-[1fr_.7fr] gap-5">
-        <ProfileForm key={`${store.id}-${store.name}-${store.img}`} engine={engine} type="store-profile" submitLabel="Salvar alterações" onSave={save} fields={[
+        <ProfileForm key={`${store.id}-${store.name}-${store.img}-${current.logo ?? ''}-${store.description}`} engine={engine} type="store-profile" submitLabel="Salvar alterações" onSave={save} fields={[
           { name: 'name', label: 'Nome público', value: store.name, required: true },
-          { name: 'segment', label: 'Segmento', value: store.segment, options: [...new Set(engine.stores.map((item) => item.segment))] },
-          { name: 'rep', label: 'Representante', value: store.rep },
+          { name: 'segment', label: 'Categoria', value: store.segment, options: live ? [...new Set([...STORE_SEGMENTS, store.segment])] : [...new Set(engine.stores.map((item) => item.segment))] },
+          { name: 'description', label: 'Sobre a loja', type: 'textarea', value: store.description, help: live ? 'Aparece na aba Sobre da sua vitrine. Mínimo de 40 caracteres.' : undefined },
+          { name: 'rep', label: 'Responsável', value: store.rep },
+          { name: 'phone', label: 'Telefone ou WhatsApp', type: 'tel', value: current.phone ?? '', placeholder: '(91) 90000-0000' },
+          { name: 'contactEmail', label: 'E-mail de contato', type: 'email', value: current.contactEmail ?? '' },
           { name: 'instagram', label: 'Instagram', value: store.instagram },
+          { name: 'address', label: 'Endereço', value: current.address ?? '', placeholder: 'Rua, número e bairro' },
           { name: 'city', label: 'Cidade', value: store.city },
-          { name: 'description', label: 'Apresentação', type: 'textarea', value: store.description },
-          { name: 'image', label: 'URL da imagem de capa', value: store.img },
+          { name: 'logo', label: 'Logo da loja', type: 'image', imageKind: 'logo', value: current.logo ?? '', help: 'PNG, JPG ou WebP. Fundo claro funciona melhor.' },
+          { name: 'img', label: 'Foto da loja', type: 'image', imageKind: 'photo', value: store.img, help: 'Fachada ou ambiente. Imagem horizontal fica melhor.' },
         ]} />
         <div className="space-y-5">
           <div className="store-live-preview"><img src={assetUrl(store.img)} alt="" /><div><span className="eyebrow">PRÉVIA DA VITRINE</span><h3>{store.name}</h3><p>{store.segment} · {store.city}</p></div></div>

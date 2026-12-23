@@ -7,6 +7,7 @@ import { can, readFilter } from '@/lib/policy';
 import { ApiError, badRequest, forbidden, notFound } from '@/lib/errors';
 import { audit } from '@/lib/audit';
 import { afterCreate, afterUpdate } from '@/lib/flows';
+import { storeEditInput } from '@/lib/onboarding';
 
 export const PAGE_SIZE = 18;
 export const MAX_PAGE_SIZE = 100;
@@ -133,9 +134,18 @@ export async function updateRecord(actor: Actor, collection: string, key: string
   const current = await find(collection, key);
   if (!current || !can(actor, 'read', collection, current)) throw notFound();
   if (!can(actor, 'update', collection, current)) throw forbidden();
-  const { data, meta } = parseBody(body);
+  const parsedBody = parseBody(body);
+  const { meta } = parsedBody;
+  let data = parsedBody.data;
   if (actor.role === 'ADMIN') await assertOwnerExists(meta.ownerId);
   const base = (current.data && typeof current.data === 'object' && !Array.isArray(current.data) ? current.data : {}) as Record<string, unknown>;
+  if (actor.role === 'LOJISTA' && collection === 'stores') {
+    /* o lojista só altera campos de apresentação da própria loja, sempre por mesclagem (nota, pontos e status são da equipe G+) */
+    const edit = storeEditInput.safeParse(data);
+    if (!edit.success) throw badRequest(edit.error.issues[0]?.message ?? 'Confira os dados da loja.', edit.error.issues);
+    data = edit.data;
+    mode = 'merge';
+  }
   const next = mode === 'merge' ? { ...base, ...data } : data;
   const storeField = COLLECTIONS[collection].storeField;
   if (actor.role !== 'ADMIN' && storeField && current.storeSlug) next[storeField] = current.storeSlug; // ninguém muda a loja do registro

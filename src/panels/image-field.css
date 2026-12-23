@@ -1,0 +1,13 @@
+/* Campo de imagem dos formulários dos painéis (prévia + botão) */
+.img-field-row { display: flex; align-items: center; gap: 14px; margin-top: 6px; }
+.img-field-preview {
+  display: grid; place-items: center; flex: none; overflow: hidden;
+  width: 120px; height: 84px; border-radius: 12px;
+  border: 1px dashed rgba(229, 184, 66, 0.55); background: rgba(229, 184, 66, 0.08); color: #b98f1f;
+}
+.img-field--logo .img-field-preview { width: 84px; background: #fff; }
+.img-field-preview.has-image { border-style: solid; }
+.img-field-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.img-field--logo .img-field-preview img { object-fit: contain; padding: 6px; }
+.img-field-actions { min-width: 0; display: grid; gap: 6px; justify-items: start; }
+.img-field-file { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none; }

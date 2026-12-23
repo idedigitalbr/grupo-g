@@ -9,13 +9,16 @@ import { z } from 'zod';
 import { Checkbox } from '@/components/ui/checkbox';
 import GSelect from '../components/GSelect';
 import type { Engine } from './engine';
+import ImageUploadField from './ImageUploadField';
 
 export type ProfileField = {
   name: string;
   label: string;
   value?: string;
   placeholder?: string;
-  type?: 'text' | 'email' | 'tel' | 'textarea' | 'number' | 'date' | 'url' | 'checks';
+  type?: 'text' | 'email' | 'tel' | 'textarea' | 'number' | 'date' | 'url' | 'checks' | 'image';
+  /** No tipo image: logo (quadrado, fundo claro) ou foto (horizontal). */
+  imageKind?: 'logo' | 'photo';
   /** Opções já marcadas, no tipo `checks`. */
   values?: string[];
   help?: string;
@@ -75,6 +78,13 @@ export default function ProfileForm({ engine, type, fields, submitLabel, onSave,
                 </div>
               )} />
             </fieldset>
+          );
+        }
+        if (field.type === 'image') {
+          return (
+            <Controller key={field.name} control={control} name={field.name} render={({ field: image }) => (
+              <ImageUploadField id={id} label={field.label} required={field.required} kind={field.imageKind} help={field.help} value={String(image.value ?? '')} onChange={image.onChange} error={error} />
+            )} />
           );
         }
         return (

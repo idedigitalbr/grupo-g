@@ -57,14 +57,14 @@ export function modalConfig(engine: Engine, name: string, id: string): ModalConf
     };
     case 'new-product': return {
       title: 'Adicionar item ao catálogo', desc: 'Cadastre produtos, serviços e soluções para a vitrine da loja.',
-      fields: [required('name', 'Nome do item'), select('category', 'Categoria', PRODUCT_CATEGORIES), area('description', 'Descrição breve'), text('tags', 'Tags / segmentos'), select('status', 'Status', ['Em revisão', 'Publicado', 'Rascunho'])],
+      fields: [required('name', 'Nome do item'), select('category', 'Categoria', PRODUCT_CATEGORIES), area('description', 'Descrição breve'), text('tags', 'Tags / segmentos'), { name: 'img', label: 'Foto do item', type: 'image', imageKind: 'photo', value: '', help: 'Aparece no catálogo e na vitrine da loja.' }, select('status', 'Status', ['Em revisão', 'Publicado', 'Rascunho'], 'Publicado')],
       submit: (d) => { state.products.unshift({ id: stamp('SKU'), ...d, store: state.activeStoreId }); save(`Cadastrou item ${d.name}`, 'Catálogo', 'Item adicionado ao catálogo.'); },
     };
     case 'edit-product': {
       const item = find(state.products);
       return item ? {
         title: 'Editar item do catálogo', desc: 'Atualize as informações deste item.',
-        fields: [required('name', 'Nome do item', { value: item.name }), select('category', 'Categoria', PRODUCT_CATEGORIES, item.category), area('description', 'Descrição', item.description), text('tags', 'Tags / segmentos', { value: item.tags ?? '' }), select('status', 'Status', ['Em revisão', 'Publicado', 'Rascunho'], item.status)],
+        fields: [required('name', 'Nome do item', { value: item.name }), select('category', 'Categoria', PRODUCT_CATEGORIES, item.category), area('description', 'Descrição', item.description), text('tags', 'Tags / segmentos', { value: item.tags ?? '' }), { name: 'img', label: 'Foto do item', type: 'image', imageKind: 'photo', value: item.img ?? '', help: 'Aparece no catálogo e na vitrine da loja.' }, select('status', 'Status', ['Em revisão', 'Publicado', 'Rascunho'], item.status)],
         submit: (d) => { Object.assign(item, d); save(`Atualizou item ${item.id}`, 'Catálogo', 'Item atualizado.'); },
       } : null;
     }
