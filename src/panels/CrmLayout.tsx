@@ -12,6 +12,7 @@ import { Icon } from './ui';
 export function CrmHead({ engine, title, kpis, action }: { engine: Engine; title: string; kpis: { label: string; value: string; icon: string }[]; action?: ReactNode }) {
   return (
     <>
+      <div className="crm-cq">
       <div className="crm-head">
         <h1>{title}</h1>
         <div className="crm-kpis" role="list" aria-label="Indicadores">
@@ -23,6 +24,7 @@ export function CrmHead({ engine, title, kpis, action }: { engine: Engine; title
           ))}
         </div>
         {action && <div className="crm-head-action">{action}</div>}
+      </div>
       </div>
       <h2 className="sr-only">Conteúdo da página</h2>
     </>
@@ -43,7 +45,8 @@ export type CrmControls = {
 /** Barra com as abas em pílula e, no funil, busca, etapa, ordem e "Mais filtros". */
 export function CrmBar({ engine, tab, onTab, controls, allowed }: { engine: Engine; tab: CrmTabId; onTab: (tab: CrmTabId) => void; controls?: CrmControls; allowed?: CrmTabId[] }) {
   return (
-    <div className="crm-bar">
+    <div className="crm-cq">
+    <div className={`crm-bar${(allowed?.length ?? 4) > 4 ? ' is-many' : ''}`}>
       <CrmTabs engine={engine} tab={tab} onChange={onTab} allowed={allowed} />
       {tab === 'funil' && controls && (
         <div className="crm-controls">
@@ -69,6 +72,7 @@ export function CrmBar({ engine, tab, onTab, controls, allowed }: { engine: Engi
           </Popover.Root>
         </div>
       )}
+    </div>
     </div>
   );
 }

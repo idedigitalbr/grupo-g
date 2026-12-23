@@ -1,5 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- registros de demonstração, sem esquema fixo até o backend existir */
 import { done, stamp, today } from './actions';
+import { CRM_STAGES, LEAD_STAGES, leadBoardId, leadStageName, opportunityBoardId, stageChoices } from './crmStages';
+import { decodeAddTarget, insertAfter } from './kanbanConfig';
 import type { Engine } from './engine';
 import type { ProfileField } from './ProfileForm';
 
@@ -66,11 +68,26 @@ export function modalConfig(engine: Engine, name: string, id: string): ModalConf
         submit: (d) => { Object.assign(item, d); save(`Atualizou item ${item.id}`, 'Catálogo', 'Item atualizado.'); },
       } : null;
     }
-    case 'new-lead': return {
-      title: 'Registrar contato', desc: 'Adicione um contato recebido fora do formulário público.',
-      fields: [required('name', 'Nome do contato'), required('detail', 'Interesse'), text('value', 'Valor estimado', { placeholder: 'R$ 0,00' }), select('stage', 'Etapa do CRM', ['Novo contato', 'Em atendimento', 'Proposta enviada', 'Em negociação', 'Concluído'])],
-      submit: (d) => { state.leads.unshift({ id: stamp('LD'), ...d, value: d.value || 'A definir', date: 'Hoje', store: state.activeStoreId }); save(`Registrou lead ${d.name}`, 'CRM', 'Contato registrado no CRM.'); },
-    };
+    case 'new-lead': {
+      const target = decodeAddTarget(id);
+      const { stages, labels } = stageChoices(leadBoardId(state.activeStoreId), LEAD_STAGES, leadStageName);
+      const first = stages.includes(target.stage) ? target.stage : stages[0];
+      return {
+        title: 'Registrar contato', desc: target.stage ? `Adicione um contato em "${labels[first]}".` : 'Adicione um contato recebido fora do formulário público.',
+        fields: [required('name', 'Nome do contato'), required('detail', 'Interesse'), text('value', 'Valor estimado', { placeholder: 'R$ 0,00' }), { ...select('stage', 'Etapa do CRM', stages, first), optionLabels: labels }],
+        submit: (d) => { insertAfter(state.leads, { id: stamp('LD'), ...d, value: d.value || 'A definir', date: 'Hoje', store: state.activeStoreId }, target.after); save(`Registrou lead ${d.name}`, 'CRM', 'Contato registrado no CRM.'); },
+      };
+    }
+    case 'new-opportunity': {
+      const target = decodeAddTarget(id);
+      const { stages, labels } = stageChoices(opportunityBoardId('profissional'), CRM_STAGES);
+      const first = stages.includes(target.stage) ? target.stage : stages[0];
+      return {
+        title: 'Registrar oportunidade', desc: target.stage ? `Adicione uma oportunidade em "${labels[first]}".` : 'Registre uma oportunidade que chegou fora da plataforma.',
+        fields: [required('client', 'Nome do contato'), required('title', 'Projeto'), text('location', 'Local'), text('budget', 'Valor estimado', { placeholder: 'R$ 0,00' }), { ...select('status', 'Etapa do CRM', stages, first), optionLabels: labels }],
+        submit: (d) => { insertAfter(state.opportunities, { id: stamp('OP'), client: d.client, title: d.title, location: d.location || '—', budget: d.budget || 'A definir', date: 'Hoje', status: d.status, detail: 'Oportunidade registrada manualmente.' }, target.after); save(`Registrou oportunidade ${d.title}`, 'CRM', 'Oportunidade registrada no CRM.'); },
+      };
+    }
     case 'new-proposal': return {
       title: 'Nova proposta', desc: 'Registre uma estimativa inicial vinculada a uma solicitação.',
       fields: [required('project', 'Projeto'), required('client', 'Cliente'), required('value', 'Valor estimado', { placeholder: 'R$ 0,00' }), text('validity', 'Validade', { placeholder: 'Ex.: 15 dias' }), area('notes', 'Observações')],

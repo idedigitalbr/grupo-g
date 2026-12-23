@@ -7,7 +7,8 @@ import { CrmBar, CrmHead } from './CrmLayout';
 import CrmCardDialog from './CrmCardDialog';
 import { OpportunitiesTab, ProposalsTab } from './ArchitectWork';
 import { AfterSalesPanel, ARCHITECT_TABS, BASE_TABS, ContactsPanel, ReportsPanel, useCrmTab } from './CrmTabs';
-import KanbanBoard, { type KanbanTone } from './Kanban';
+import KanbanBoard, { useKanbanBoard } from './Kanban';
+import { CRM_STAGES, STAGE_TONES, opportunityBoardId } from './crmStages';
 import { Icon, Panel, StatusChip, Table } from './ui';
 
 /* Blocos usados por mais de um painel. */
@@ -30,7 +31,6 @@ export function Progress({ value, max, color = 'plum' }: { value: number; max: n
   return <div className="progress-track"><span className={`progress-fill progress-${color}`} style={{ width: `${percent}%` }} /></div>;
 }
 
-const CRM_STAGES = ['Nova', 'Em conversa', 'Proposta enviada', 'Concluída', 'Recusada'];
 const LEAD_STATUS: Record<string, string> = { 'Novo contato': 'Nova', 'Em atendimento': 'Em conversa', 'Em negociação': 'Proposta enviada', 'Concluído': 'Concluída' };
 
 /** Muda a etapa de uma oportunidade e reflete no projeto do cliente. */
@@ -44,7 +44,6 @@ export function moveOpportunity(engine: Engine, id: string, status: string) {
 }
 
 const NEXT_ACTION: Record<string, string> = { Nova: 'Responder o briefing', 'Em conversa': 'Enviar a proposta', 'Proposta enviada': 'Acompanhar o retorno', Concluída: 'Pedir avaliação', Recusada: 'Registrar o motivo' };
-const STAGE_TONES: Record<string, KanbanTone> = { Nova: 'blue', 'Em conversa': 'rose', 'Proposta enviada': 'amber', Concluída: 'green', Recusada: 'purple' };
 /** "Hoje, 10:42" vira "Hoje"; "15 dez, 2026" vira "15 dez". */
 export const shortDate = (value: string) => (value ? value.split(',')[0].trim() : '');
 
@@ -54,6 +53,7 @@ export function Crm({ engine, role }: { engine: Engine; role: 'admin' | 'profiss
   const admin = role === 'admin';
   const tabs = admin ? BASE_TABS : ARCHITECT_TABS;
   const [tab, setTab] = useCrmTab(tabs);
+  const board = useKanbanBoard(opportunityBoardId(role), CRM_STAGES, { tones: STAGE_TONES });
   const [query, setQuery] = useState('');
   const [kind, setKind] = useState('Todos');
   const [stageFilter, setStageFilter] = useState('Todas');
@@ -91,7 +91,7 @@ export function Crm({ engine, role }: { engine: Engine; role: 'admin' | 'profiss
     engine.state.pgCrmMode = { ...engine.state.pgCrmMode, [role]: next };
     engine.commit();
   };
-  const stageOptions = [{ value: 'Todas', label: 'Todas as etapas' }, ...CRM_STAGES.map((item) => ({ value: item, label: item }))];
+  const stageOptions = [{ value: 'Todas', label: 'Todas as etapas' }, ...board.stages.map((item) => ({ value: item, label: board.label(item) }))];
   const openRow = all.find((row) => row.id === openId) ?? null;
   const askReview = (row: { id: string; name: string }) => { engine.addAudit(`Pediu avaliação de ${row.id}`, 'CRM'); engine.toast(`Pedido de avaliação enviado a ${row.name}.`); };
   return (
@@ -119,21 +119,21 @@ export function Crm({ engine, role }: { engine: Engine; role: 'admin' | 'profiss
       />
       {tab === 'oportunidades' && <OpportunitiesTab engine={engine} />}
       {tab === 'propostas' && <ProposalsTab engine={engine} />}
-      {tab === 'contatos' && <ContactsPanel engine={engine} rows={all} />}
-      {tab === 'posvenda' && <AfterSalesPanel engine={engine} rows={all.filter((row) => row.status === 'Concluída')} onAsk={askReview} />}
-      {tab === 'relatorios' && <ReportsPanel engine={engine} rows={all} stages={CRM_STAGES} tones={STAGE_TONES} lost="Recusada" />}
+      {tab === 'contatos' && <ContactsPanel engine={engine} rows={all.map((row) => ({ ...row, status: board.label(row.status) }))} />}
+      {tab === 'posvenda' && <AfterSalesPanel engine={engine} rows={all.filter((row) => row.status === 'Concluída').map((row) => ({ ...row, status: board.label(row.status) }))} onAsk={askReview} />}
+      {tab === 'relatorios' && <ReportsPanel engine={engine} rows={all} stages={board.stages} tones={Object.fromEntries(board.stages.map((stage) => [stage, board.tone(stage)]))} label={board.label} won="Concluída" lost="Recusada" />}
       {tab === 'funil' && (mode === 'kanban' ? (
         <KanbanBoard
           label="Funil de oportunidades"
-          stages={CRM_STAGES}
-          tones={STAGE_TONES}
+          board={board}
           onOpen={(row) => setOpenId(row.id)}
           items={rows}
           stageOf={(row) => row.status}
           describe={(row) => ({ name: row.name, subtitle: row.title, value: row.value || 'A definir', date: shortDate(row.when), label: row.title })}
           onMove={(row, stage) => moveRow(row, stage)}
           onRefuse={(reason) => engine.toast(reason, 'error')}
-          renderAdd={!admin ? () => <button type="button" className="kb-add" data-action="new-proposal"><Icon engine={engine} name="plus" />Nova proposta</button> : undefined}
+          addAction={admin ? undefined : 'new-opportunity'}
+          insertBetween={sort === 'recentes'}
         />
       ) : (
         <Panel title="Oportunidades" sub="Lista consolidada">
@@ -141,8 +141,7 @@ export function Crm({ engine, role }: { engine: Engine; role: 'admin' | 'profiss
           {list.hasMore && <LoadMoreButton onClick={list.more} />}
         </Panel>
       ))}
-      <CrmCardDialog engine={engine} card={openRow} stages={CRM_STAGES} nextAction={NEXT_ACTION[openRow?.status ?? ''] ?? 'Atualizar etapa'} onMove={moveRow} onAskReview={askReview} onClose={() => setOpenId(null)} />
-      <div className="detail-side-note mt-5">Contratos e vendas são negociados diretamente entre as partes. Estados e relatórios são demonstrativos.</div>
+      <CrmCardDialog engine={engine} card={openRow} stages={board.stages} stageLabel={board.label} nextAction={NEXT_ACTION[openRow?.status ?? ''] ?? 'Atualizar etapa'} onMove={moveRow} onAskReview={askReview} onClose={() => setOpenId(null)} />
     </>
   );
 }

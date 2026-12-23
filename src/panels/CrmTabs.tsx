@@ -69,13 +69,13 @@ const brl = (value: number) => value.toLocaleString('pt-BR', { style: 'currency'
  * Relatórios do funil: quantos estão em cada etapa e quantos chegaram até ela ou além.
  * `lost` é a etapa de perda (fora da conta de avanço); `showValue` soma os valores quando eles são exatos (leads da loja).
  */
-export function ReportsPanel({ engine, rows, stages, tones, lost, showValue }: { engine: Engine; rows: CrmContactRow[]; stages: readonly string[]; tones: Record<string, KanbanTone>; lost?: string; showValue?: boolean }) {
+export function ReportsPanel({ engine, rows, stages, tones, lost, showValue, label = (stage) => stage, won: wonStage }: { engine: Engine; rows: CrmContactRow[]; stages: readonly string[]; tones: Record<string, KanbanTone>; lost?: string; showValue?: boolean; label?: (stage: string) => string; won?: string }) {
   if (!rows.length) return <EmptyState engine={engine} title="Ainda não há dados para o relatório" copy="Assim que as oportunidades entrarem no funil, os números aparecem aqui." />;
   const flow = stages.filter((stage) => stage !== lost);
   const total = rows.length;
   const max = Math.max(1, ...stages.map((stage) => rows.filter((row) => row.status === stage).length));
   const reached = (index: number) => rows.filter((row) => flow.indexOf(row.status) >= index).length;
-  const last = flow[flow.length - 1];
+  const last = wonStage ?? flow[flow.length - 1];
   const won = rows.filter((row) => row.status === last).length;
   const lostCount = lost ? rows.filter((row) => row.status === lost).length : 0;
   return (
@@ -86,7 +86,7 @@ export function ReportsPanel({ engine, rows, stages, tones, lost, showValue }: {
             const items = rows.filter((row) => row.status === stage);
             return (
               <div className={`crm-bar-row tone-${tones[stage] ?? 'blue'}`} key={stage}>
-                <span className="crm-bar-label">{stage}</span>
+                <span className="crm-bar-label">{label(stage)}</span>
                 <span className="crm-bar-track"><span className="crm-bar-fill" style={{ width: `${(items.length / max) * 100}%` }} /></span>
                 <strong>{items.length}</strong>
                 {showValue && <small>{brl(items.reduce((sum, row) => sum + parseMoney(row.value), 0))}</small>}
@@ -98,7 +98,7 @@ export function ReportsPanel({ engine, rows, stages, tones, lost, showValue }: {
       <Panel title="Avanço no funil" sub="Quantos chegaram a cada etapa ou além">
         <div className="crm-steps">
           {flow.map((stage, index) => (
-            <div key={stage}><span>{stage}</span><strong>{Math.round((reached(index) / total) * 100)}%</strong><small>{reached(index)} de {total}</small></div>
+            <div key={stage}><span>{label(stage)}</span><strong>{Math.round((reached(index) / total) * 100)}%</strong><small>{reached(index)} de {total}</small></div>
           ))}
         </div>
         <p className="crm-note">{lost ? `${won} concluída(s) e ${lostCount} recusada(s). ` : `${won} concluído(s). `}Taxa de conclusão sobre tudo que entrou: {Math.round((won / total) * 100)}%.</p>

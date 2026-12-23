@@ -20,6 +20,8 @@ export type ProfileField = {
   values?: string[];
   help?: string;
   options?: string[];
+  /** Nome mostrado de cada opção, quando diferente do valor salvo. */
+  optionLabels?: Record<string, string>;
   required?: boolean;
 };
 
@@ -79,7 +81,7 @@ export default function ProfileForm({ engine, type, fields, submitLabel, onSave,
           <div key={field.name}>
             <Label htmlFor={id}>{field.label}{field.required ? ' *' : ''}</Label>
             {field.options ? (
-              <Controller control={control} name={field.name} render={({ field: control_ }) => <GSelect id={id} value={String(control_.value)} onChange={control_.onChange} options={field.options!.map((item) => ({ value: item, label: item }))} />} />
+              <Controller control={control} name={field.name} render={({ field: control_ }) => <GSelect id={id} value={String(control_.value)} onChange={control_.onChange} options={field.options!.map((item) => ({ value: item, label: field.optionLabels?.[item] ?? item }))} />} />
             ) : field.type === 'textarea' ? (
               <Textarea id={id} rows={4} placeholder={field.placeholder} {...register(field.name)} />
             ) : (
