@@ -121,3 +121,6 @@ html[data-theme='dark'] .crm-pop{background:#171410;border-color:#3A3328;color:#
 .crm-card-actions{display:flex;align-items:flex-end;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid #EFE6D3}
 .crm-card-actions label{flex:1;min-width:0}
 .crm-card-actions label>span{display:block;font-size:12px;font-weight:700;color:var(--on-surface-muted);margin-bottom:6px}
+
+.crm-tab-intro{margin:0 0 16px;font-size:14px;color:var(--on-surface-muted)}
+.crm-tab-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:6px}

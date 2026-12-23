@@ -41,10 +41,10 @@ export type CrmControls = {
 };
 
 /** Barra com as abas em pílula e, no funil, busca, etapa, ordem e "Mais filtros". */
-export function CrmBar({ engine, tab, onTab, controls }: { engine: Engine; tab: CrmTabId; onTab: (tab: CrmTabId) => void; controls?: CrmControls }) {
+export function CrmBar({ engine, tab, onTab, controls, allowed }: { engine: Engine; tab: CrmTabId; onTab: (tab: CrmTabId) => void; controls?: CrmControls; allowed?: CrmTabId[] }) {
   return (
     <div className="crm-bar">
-      <CrmTabs engine={engine} tab={tab} onChange={onTab} />
+      <CrmTabs engine={engine} tab={tab} onChange={onTab} allowed={allowed} />
       {tab === 'funil' && controls && (
         <div className="crm-controls">
           <label className="crm-search"><Icon engine={engine} name="search" /><input value={controls.query} onChange={(event) => controls.onQuery(event.target.value)} placeholder={controls.placeholder} aria-label={controls.placeholder} /></label>

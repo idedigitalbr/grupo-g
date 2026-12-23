@@ -12,14 +12,15 @@ import ProfileForm from './ProfileForm';
 import RolePanel, { type ScreenProps } from './RolePanel';
 import { ChartPanel, Crm, Progress } from './shared';
 import { EmptyState, Icon, Kpi, PageHeading, Panel, Pill, QuickLink, StatusChip, Table } from './ui';
-import { appHref } from '@/lib/routes';
+import { Navigate } from 'react-router-dom';
+import { appHref, panelPath } from '@/lib/routes';
 
 const ME = 'Marina Cavalcante';
 
 function Home({ engine }: ScreenProps) {
   return (
     <>
-      <PageHeading title="Olá, Marina. Vamos movimentar sua rede?" subtitle="Acompanhe oportunidades, reputação, pontos e relacionamento G+." action={<Button asChild><a href={appHref('/painel/profissional/oportunidades')}>Ver oportunidades <Icon engine={engine} name="arrow-up-right" /></a></Button>} />
+      <PageHeading title="Olá, Marina. Vamos movimentar sua rede?" subtitle="Acompanhe oportunidades, reputação, pontos e relacionamento G+." action={<Button asChild><a href={appHref('/painel/profissional/crm?aba=oportunidades')}>Ver oportunidades <Icon engine={engine} name="arrow-up-right" /></a></Button>} />
       <div className="grid md:grid-cols-4 gap-4">
         <Kpi engine={engine} label="Novas oportunidades" value="08" delta="3 recebidas hoje" icon="inbox" />
         <Kpi engine={engine} label="Em negociação" value="05" delta="Projetos em andamento" icon="messages-square" tone="green" />
@@ -28,7 +29,7 @@ function Home({ engine }: ScreenProps) {
       </div>
       <div className="grid xl:grid-cols-[1.15fr_.85fr] gap-5 mt-5">
         <div className="space-y-5">
-          <Panel title="Oportunidades recentes" sub="Pedidos que podem combinar com seu perfil" action={<Button asChild variant="outline"><a href={appHref('/painel/profissional/oportunidades')}>Ver todas</a></Button>}>
+          <Panel title="Oportunidades recentes" sub="Pedidos que podem combinar com seu perfil" action={<Button asChild variant="outline"><a href={appHref('/painel/profissional/crm?aba=oportunidades')}>Ver todas</a></Button>}>
             <div className="opportunity-list">
               {engine.state.opportunities.slice(0, 3).map((item) => (
                 <div className="opportunity-row" key={item.id}>
@@ -57,55 +58,6 @@ function Home({ engine }: ScreenProps) {
           </Panel>
         </div>
       </div>
-    </>
-  );
-}
-
-function Opportunities({ engine }: ScreenProps) {
-  const pager = useLoadMore(engine.state.opportunities);
-  return (
-    <>
-      <PageHeading title="Oportunidades" subtitle="Pedidos recebidos de clientes que buscam profissionais para seus projetos." />
-      <div className="space-y-4">
-        {pager.shown.map((item) => (
-          <article className="panel opportunity-card card-glow" key={item.id}>
-            <div className="opportunity-symbol"><Icon engine={engine} name="briefcase-business" /></div>
-            <div className="flex-1 min-w-0">
-              <div className="flex flex-wrap gap-2 items-center"><span className="eyebrow">{item.id}</span><StatusChip status={item.status} /></div>
-              <h3>{item.title}</h3><p>{item.detail}</p>
-              <div className="opportunity-meta"><span><Icon engine={engine} name="user-round" /> {item.client}</span><span><Icon engine={engine} name="map-pin" /> {item.location}</span><span><Icon engine={engine} name="wallet" /> {item.budget}</span></div>
-            </div>
-            <div className="opportunity-actions">
-              {item.status === 'Nova' ? (
-                <>
-                  <Button type="button" data-action="accept-opportunity" data-id={item.id}>Aceitar</Button>
-                  <Button type="button" variant="outline" data-action="decline-opportunity" data-id={item.id}>Recusar</Button>
-                </>
-              ) : <Button asChild variant="outline"><a href={appHref('/painel/profissional/propostas')}>Acompanhar <Icon engine={engine} name="arrow-up-right" /></a></Button>}
-            </div>
-          </article>
-        ))}
-      </div>
-      {pager.hasMore && <LoadMoreButton onClick={pager.more} />}
-    </>
-  );
-}
-
-function Proposals({ engine }: ScreenProps) {
-  const list = engine.state.proposals ?? [];
-  const total = (statuses: string[]) => String(list.filter((item) => statuses.includes(item.status)).length).padStart(2, '0');
-  return (
-    <>
-      <PageHeading title="Propostas" subtitle="Organize estimativas e acompanhe o retorno dos clientes." action={<Button type="button" data-action="new-proposal">Nova proposta <Icon engine={engine} name="plus" /></Button>} />
-      <div className="grid md:grid-cols-3 gap-4 mb-5">
-        <Kpi engine={engine} label="Enviadas" value={String(list.length).padStart(2, '0')} delta="1 visualizada · período atual" icon="file-text" />
-        <Kpi engine={engine} label="Em análise" value={total(['Pendente', 'Em conversa', 'Enviada', 'Em análise'])} delta="Aguardando retorno" icon="clock" tone="yellow" />
-        <Kpi engine={engine} label="Aceitas" value={total(['Concluído', 'Aceita', 'Aprovada'])} delta="Neste mês" icon="check-circle-2" tone="green" />
-      </div>
-      <div className="panel">
-        <Table paged headers={['Projeto', 'Cliente', 'Valor estimado', 'Atualizada em', 'Status']} rows={list.map((item) => [item.project, item.client, <strong>{item.value}</strong>, item.date || item.validity || 'Hoje', <StatusChip status={item.status} />])} />
-      </div>
-      <div className="detail-side-note mt-5">Valores são estimativas demonstrativas. A proposta é enviada diretamente entre profissional e cliente; o G+ não processa pagamento.</div>
     </>
   );
 }
@@ -474,8 +426,8 @@ function Profile({ engine }: ScreenProps) {
 }
 
 const screens = {
-  oportunidades: Opportunities,
-  propostas: Proposals,
+  oportunidades: () => <Navigate to={`${panelPath('profissional', 'crm')}?aba=oportunidades`} replace />,
+  propostas: () => <Navigate to={`${panelPath('profissional', 'crm')}?aba=propostas`} replace />,
   portfolio: Portfolio,
   pontuacao: Points,
   jogo: Game,

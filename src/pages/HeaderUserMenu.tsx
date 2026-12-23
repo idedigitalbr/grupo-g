@@ -64,8 +64,8 @@ const profiles: Record<DemoRole, Profile> = {
     panel: 'Painel do arquiteto', panelCopy: 'Oportunidades, CRM e portfólio',
     chips: [{ label: 'Arquiteto Diamante', icon: 'crown', gold: true }, { label: '9.210 pts', icon: 'star' }],
     links: [
-      { label: 'Oportunidades', href: appHref('/painel/profissional/oportunidades'), icon: 'inbox' },
-      { label: 'Leads e CRM', href: appHref('/painel/profissional/crm'), icon: 'kanban' },
+      { label: 'Oportunidades', href: appHref('/painel/profissional/crm?aba=oportunidades'), icon: 'inbox' },
+      { label: 'CRM', href: appHref('/painel/profissional/crm'), icon: 'kanban' },
       { label: 'Meu portfólio', href: appHref('/painel/profissional/portfolio'), icon: 'images' },
       { label: 'Ranking e Jogo G+', href: appHref('/painel/profissional/ranking'), icon: 'trophy' },
       { label: 'Benefícios', href: appHref('/painel/profissional/beneficios'), icon: 'gift' },
@@ -78,7 +78,7 @@ const profiles: Record<DemoRole, Profile> = {
     links: [
       { label: 'Minha vitrine', href: appHref('/painel/lojista/vitrine'), icon: 'store' },
       { label: 'Catálogo', href: appHref('/painel/lojista/catalogo'), icon: 'package' },
-      { label: 'Leads e CRM', href: appHref('/painel/lojista/leads'), icon: 'kanban' },
+      { label: 'CRM', href: appHref('/painel/lojista/leads'), icon: 'kanban' },
       { label: 'Campanhas', href: appHref('/painel/lojista/campanhas'), icon: 'megaphone' },
       { label: 'Equipe e acessos', href: appHref('/painel/lojista/equipe'), icon: 'users' },
     ],

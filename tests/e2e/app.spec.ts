@@ -41,7 +41,7 @@ test('links antigos continuam funcionando: /#/lojista e /lojista/leads levam a /
 
 test('o menu lateral do painel usa endereços /painel/<perfil>/...', async ({ page }) => {
   await page.goto('./painel/lojista');
-  const link = page.locator('.gs-nav a', { hasText: 'Leads' }).first();
+  const link = page.locator('.gs-nav a', { hasText: 'CRM' }).first();
   await expect(link).toHaveAttribute('href', '/grupo-g/painel/lojista/leads');
   await link.click();
   await expect(page).toHaveURL(/\/grupo-g\/painel\/lojista\/leads$/);

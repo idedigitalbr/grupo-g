@@ -5,10 +5,10 @@ import type { Engine, Opportunity } from './engine';
 import { parseMoney, sortRows, type CrmSort } from './CrmFilters';
 import { CrmBar, CrmHead } from './CrmLayout';
 import CrmCardDialog from './CrmCardDialog';
-import { AfterSalesPanel, ContactsPanel, ReportsPanel, useCrmTab } from './CrmTabs';
+import { OpportunitiesTab, ProposalsTab } from './ArchitectWork';
+import { AfterSalesPanel, ARCHITECT_TABS, BASE_TABS, ContactsPanel, ReportsPanel, useCrmTab } from './CrmTabs';
 import KanbanBoard, { type KanbanTone } from './Kanban';
 import { Icon, Panel, StatusChip, Table } from './ui';
-import { appHref } from '@/lib/routes';
 
 /* Blocos usados por mais de um painel. */
 
@@ -52,7 +52,8 @@ type CrmRow = { id: string; name: string; title: string; status: string; kind: s
 
 export function Crm({ engine, role }: { engine: Engine; role: 'admin' | 'profissional' }) {
   const admin = role === 'admin';
-  const [tab, setTab] = useCrmTab();
+  const tabs = admin ? BASE_TABS : ARCHITECT_TABS;
+  const [tab, setTab] = useCrmTab(tabs);
   const [query, setQuery] = useState('');
   const [kind, setKind] = useState('Todos');
   const [stageFilter, setStageFilter] = useState('Todas');
@@ -97,24 +98,27 @@ export function Crm({ engine, role }: { engine: Engine; role: 'admin' | 'profiss
     <>
       <CrmHead
         engine={engine}
-        title={admin ? 'Funil global' : 'Leads e CRM'}
+        title={admin ? 'Funil global' : 'CRM'}
         kpis={[
           { label: 'Oportunidades', value: String(all.length), icon: 'inbox' },
           { label: 'Em conversa', value: count('Em conversa'), icon: 'message-circle' },
           { label: 'Com proposta', value: count('Proposta enviada'), icon: 'file-text' },
           { label: 'Taxa de conclusão', value: rate, icon: 'trending-up' },
         ]}
-        action={admin ? <Button type="button" variant="outline" data-action="export-leads">Exportar leads</Button> : <Button asChild><a href={appHref('/painel/profissional/propostas')}>Nova proposta <Icon engine={engine} name="plus" /></a></Button>}
+        action={admin ? <Button type="button" variant="outline" data-action="export-leads">Exportar leads</Button> : <Button type="button" data-action="new-proposal">Nova proposta <Icon engine={engine} name="plus" /></Button>}
       />
       <CrmBar
         engine={engine}
         tab={tab}
         onTab={setTab}
+        allowed={tabs}
         controls={{
           placeholder: 'Número, cliente ou projeto', query, onQuery: setQuery, stages: stageOptions, stage: stageFilter, onStage: setStageFilter, sort, onSort: setSort, onlyPriced, onOnlyPriced: setOnlyPriced,
           origin: admin ? { value: kind, onChange: setKind, options: ['Todos', 'Projeto', 'Loja'] } : undefined, view: { value: mode, onChange: setMode }, onClear: clearFilters, active: filtersActive,
         }}
       />
+      {tab === 'oportunidades' && <OpportunitiesTab engine={engine} />}
+      {tab === 'propostas' && <ProposalsTab engine={engine} />}
       {tab === 'contatos' && <ContactsPanel engine={engine} rows={all} />}
       {tab === 'posvenda' && <AfterSalesPanel engine={engine} rows={all.filter((row) => row.status === 'Concluída')} onAsk={askReview} />}
       {tab === 'relatorios' && <ReportsPanel engine={engine} rows={all} stages={CRM_STAGES} tones={STAGE_TONES} lost="Recusada" />}
@@ -129,7 +133,7 @@ export function Crm({ engine, role }: { engine: Engine; role: 'admin' | 'profiss
           describe={(row) => ({ name: row.name, subtitle: row.title, value: row.value || 'A definir', date: shortDate(row.when), label: row.title })}
           onMove={(row, stage) => moveRow(row, stage)}
           onRefuse={(reason) => engine.toast(reason, 'error')}
-          renderAdd={!admin ? () => <a className="kb-add" href={appHref('/painel/profissional/propostas')}><Icon engine={engine} name="plus" />Nova proposta</a> : undefined}
+          renderAdd={!admin ? () => <button type="button" className="kb-add" data-action="new-proposal"><Icon engine={engine} name="plus" />Nova proposta</button> : undefined}
         />
       ) : (
         <Panel title="Oportunidades" sub="Lista consolidada">

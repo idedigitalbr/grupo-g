@@ -68,20 +68,10 @@
     "INÍCIO"
    ],
    [
-    "Oportunidades",
-    "/painel/profissional/oportunidades",
-    "inbox",
-    "COMERCIAL"
-   ],
-   [
-    "Propostas",
-    "/painel/profissional/propostas",
-    "file-text"
-   ],
-   [
-    "Leads e CRM",
+    "CRM",
     "/painel/profissional/crm",
-    "kanban"
+    "kanban",
+    "COMERCIAL"
    ],
    [
     "Meu portfólio",
@@ -173,7 +163,7 @@
     "package"
    ],
    [
-    "Leads e CRM",
+    "CRM",
     "/painel/lojista/leads",
     "kanban",
     "COMERCIAL"

@@ -164,7 +164,7 @@ function Leads({ engine }: ScreenProps) {
     <>
       <CrmHead
         engine={engine}
-        title="Leads e CRM"
+        title="CRM"
         kpis={[
           { label: 'Leads abertos', value: String(open.length), icon: 'users' },
           { label: 'Valor no funil', value: brl(open.reduce((sum, lead) => sum + moneyOf(lead.value), 0)), icon: 'wallet' },

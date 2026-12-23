@@ -6,25 +6,31 @@ import type { KanbanTone } from './Kanban';
 import { EmptyState, Icon, Panel, StatusChip, Table } from './ui';
 
 /** Abas do CRM (jeito da referência): Funil, Contatos e Pós-venda. A aba escolhida fica no endereço (?aba=). */
-export type CrmTabId = 'funil' | 'contatos' | 'posvenda' | 'relatorios';
+export type CrmTabId = 'funil' | 'oportunidades' | 'propostas' | 'contatos' | 'posvenda' | 'relatorios';
 const TABS: { id: CrmTabId; label: string; icon: string }[] = [
   { id: 'funil', label: 'Funil', icon: 'kanban' },
+  { id: 'oportunidades', label: 'Oportunidades', icon: 'inbox' },
+  { id: 'propostas', label: 'Propostas', icon: 'file-text' },
   { id: 'contatos', label: 'Contatos', icon: 'users' },
   { id: 'posvenda', label: 'Pós-venda', icon: 'smile' },
   { id: 'relatorios', label: 'Relatórios', icon: 'chart-no-axes-combined' },
 ];
 
-export function useCrmTab(): [CrmTabId, (tab: CrmTabId) => void] {
+/** Abas de cada página de CRM. Só o arquiteto tem Oportunidades e Propostas. */
+export const BASE_TABS: CrmTabId[] = ['funil', 'contatos', 'posvenda', 'relatorios'];
+export const ARCHITECT_TABS: CrmTabId[] = ['funil', 'oportunidades', 'propostas', 'contatos', 'posvenda', 'relatorios'];
+
+export function useCrmTab(allowed: CrmTabId[] = BASE_TABS): [CrmTabId, (tab: CrmTabId) => void] {
   const [params, setParams] = useSearchParams();
   const raw = params.get('aba');
-  const tab = TABS.some((item) => item.id === raw) ? (raw as CrmTabId) : 'funil';
+  const tab = allowed.some((id) => id === raw) ? (raw as CrmTabId) : 'funil';
   return [tab, (next) => setParams(next === 'funil' ? {} : { aba: next }, { replace: true })];
 }
 
-export function CrmTabs({ engine, tab, onChange }: { engine: Engine; tab: CrmTabId; onChange: (tab: CrmTabId) => void }) {
+export function CrmTabs({ engine, tab, onChange, allowed = BASE_TABS }: { engine: Engine; tab: CrmTabId; onChange: (tab: CrmTabId) => void; allowed?: CrmTabId[] }) {
   return (
     <div className="crm-tabs" role="tablist" aria-label="Áreas do CRM">
-      {TABS.map((item) => (
+      {TABS.filter((item) => allowed.includes(item.id)).map((item) => (
         <button key={item.id} type="button" role="tab" aria-selected={tab === item.id} className={tab === item.id ? 'is-active' : ''} onClick={() => onChange(item.id)}>
           <Icon engine={engine} name={item.icon} />{item.label}
         </button>

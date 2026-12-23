@@ -17,7 +17,7 @@ Atualizado em 22/12/2026, conferido no código. Usar este arquivo para ir marcan
 | Telas públicas | ✅ todas em React |
 | Painéis e prévias | ✅ os 6 painéis e as prévias `/evolucao` em React com shadcn/ui, rotas no React Router (motor antigo já removido) |
 | Endereços dos painéis | ✅ `/painel/<perfil>` (cliente, profissional, lojista, parceiro, colaborador, admin) e CRMs por baixo, sem `#`; links antigos redirecionam; `404.html` no Pages (22/12) |
-| CRM kanban e moldura dos painéis | ✅ 23/12 (layout do CRM igual ao alvo do cliente: título, indicadores compactos, barra de abas e filtros, colunas pastel com avatar; menu recolhido estilo ChatGPT; menu reorganizado: Oportunidades e Propostas ficam em COMERCIAL e "Leads e CRM" é só o funil, contatos, pós-venda e relatórios): kanban com arrastar (@dnd-kit: mouse, dedo e teclado) no CRM do arquiteto, funil do admin e leads da loja; menu lateral escuro com seções e header com a conta da pessoa (referência: CRM Bio). Abas Funil, Contatos e Pós-venda (?aba=) prontas. Filtros (busca, etapa, ordem, só com valor) prontos. Ficha do card (clique ou botão de ampliar) e aba Relatórios prontas. Falta: abas separadas de Empresas e contatos com cadastro próprio |
+| CRM kanban e moldura dos painéis | ✅ 23/12 (layout do CRM igual ao alvo do cliente: título, indicadores compactos, barra de abas e filtros, colunas pastel com avatar; menu recolhido estilo ChatGPT; menu reorganizado: um único item "CRM" por perfil (arquiteto e lojista); no arquiteto, Oportunidades e Propostas viraram abas do CRM, ao lado de Funil, Contatos, Pós-venda e Relatórios): kanban com arrastar (@dnd-kit: mouse, dedo e teclado) no CRM do arquiteto, funil do admin e leads da loja; menu lateral escuro com seções e header com a conta da pessoa (referência: CRM Bio). Abas Funil, Contatos e Pós-venda (?aba=) prontas. Filtros (busca, etapa, ordem, só com valor) prontos. Ficha do card (clique ou botão de ampliar) e aba Relatórios prontas. Falta: abas separadas de Empresas e contatos com cadastro próprio |
 | Listas com 18 cards e "Ver mais" | ✅ públicas e dos painéis (19/12) |
 | Publicação do site | ✅ CI e Deploy verdes |
 | Técnico | ✅ shadcn/ui, React Hook Form + Zod e auditoria de acessibilidade (inclui `/orcamento` e `/validar-cupom`) fechados em 19/12 |
@@ -155,8 +155,8 @@ Os painéis e as prévias abaixo já estão todos em React, como demonstração.
 
 ### PAINEL DO ARQUITETO / PROFISSIONAL (em React)
 - [✅] [`/painel/profissional`](https://idedigitalbr.github.io/grupo-g/painel/profissional) Dashboard
-- [✅] [`/painel/profissional/oportunidades`](https://idedigitalbr.github.io/grupo-g/painel/profissional/oportunidades) Aceitar ou recusar pedidos
-- [✅] [`/painel/profissional/propostas`](https://idedigitalbr.github.io/grupo-g/painel/profissional/propostas) Propostas e valores
+- [✅] [`/painel/profissional/crm?aba=oportunidades`](https://idedigitalbr.github.io/grupo-g/painel/profissional/crm?aba=oportunidades) (a rota antiga `/oportunidades` redireciona para cá) Aceitar ou recusar pedidos
+- [✅] [`/painel/profissional/crm?aba=propostas`](https://idedigitalbr.github.io/grupo-g/painel/profissional/crm?aba=propostas) (a rota antiga `/propostas` redireciona para cá) Propostas e valores
 - [✅] [`/painel/profissional/portfolio`](https://idedigitalbr.github.io/grupo-g/painel/profissional/portfolio) Editar portfólio
 - [✅] [`/painel/profissional/perfil`](https://idedigitalbr.github.io/grupo-g/painel/profissional/perfil) Dados e especialidades
 - [✅] [`/painel/profissional/mensagens`](https://idedigitalbr.github.io/grupo-g/painel/profissional/mensagens) Conversas com clientes

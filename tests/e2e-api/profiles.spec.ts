@@ -127,7 +127,7 @@ test('CRM de ponta a ponta: pedido do cliente vira lead da loja e projeto do cli
   await expect(shopPage).toHaveURL(/\/painel\/lojista/);
   await shopPage.goto('./painel/lojista/leads');
   const lead = shopPage.getByText('Mariana E2E', { exact: true }).first();
-  await expect(shopPage.getByRole('heading', { name: 'Leads e CRM' })).toBeVisible();
+  await expect(shopPage.getByRole('heading', { name: 'CRM' })).toBeVisible();
   for (let i = 0; i < 6 && !(await lead.isVisible()); i += 1) {
     /* o banco recém-semeado ainda não separa "novo" de "carga inicial" (regra de 60 s): o lead pode estar atrás do "Ver mais" */
     const more = shopPage.getByRole('button', { name: /Ver mais/ }).first();
@@ -137,7 +137,7 @@ test('CRM de ponta a ponta: pedido do cliente vira lead da loja e projeto do cli
   await expect(lead).toBeVisible();
   await shop.close();
 
-  /* arquiteto: a oportunidade aparece em Leads e CRM e a etapa muda pelo menu do card */
+  /* arquiteto: a oportunidade aparece em CRM e a etapa muda pelo menu do card */
   const arq = await browser.newContext();
   const arqPage = await arq.newPage();
   await login(arqPage, 'arquiteto@gplus.local');

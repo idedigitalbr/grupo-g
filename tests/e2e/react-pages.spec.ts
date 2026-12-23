@@ -428,8 +428,18 @@ test('paineis internos rodam dentro do React e navegam na SPA', async ({ page })
   await expect.poll(() => panelLogo.evaluate((el: HTMLImageElement) => el.naturalWidth), { timeout: 10000 }).toBe(595);
 });
 
+test('rotas antigas de oportunidades e propostas levam às abas do CRM do arquiteto', async ({ page }) => {
+  await page.goto('./painel/profissional/oportunidades');
+  await expect(page).toHaveURL(/\/painel\/profissional\/crm\?aba=oportunidades$/);
+  await expect(page.getByRole('tab', { name: 'Oportunidades', selected: true })).toBeVisible();
+  await page.goto('./painel/profissional/propostas');
+  await expect(page).toHaveURL(/\/painel\/profissional\/crm\?aba=propostas$/);
+  await expect(page.getByRole('tab', { name: 'Propostas', selected: true })).toBeVisible();
+  await expect(page.locator('.sidebar a', { hasText: 'Oportunidades' })).toHaveCount(0);
+});
+
 test('sub-rotas dos paineis renderizam dentro do React em cada perfil', async ({ page }) => {
-  const deepRoutes = ['/painel/cliente/projetos', '/painel/profissional/oportunidades', '/painel/lojista/campanhas', '/painel/parceiro/resgates', '/painel/colaborador/beneficios', '/painel/admin/cupons'];
+  const deepRoutes = ['/painel/cliente/projetos', '/painel/profissional/crm', '/painel/lojista/campanhas', '/painel/parceiro/resgates', '/painel/colaborador/beneficios', '/painel/admin/cupons'];
   const pageErrors: string[] = [];
   page.on('pageerror', (error) => pageErrors.push(`${page.url()}: ${error.message}`));
 
