@@ -170,3 +170,19 @@ model Upload {
   @@index([ownerId])
   @@map("upload")
 }
+/// Acesso da administração ao painel de outra pessoa ("entrar como"). O cookie guarda só um segredo; aqui fica o hash.
+/// Só vale junto da sessão da administração que o criou (sessionId) e some quando ela sai ou quando passa o prazo.
+model Impersonation {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  adminId   String
+  targetId  String
+  sessionId String
+  createdAt DateTime  @default(now())
+  expiresAt DateTime
+  endedAt   DateTime?
+
+  @@index([adminId])
+  @@index([targetId])
+  @@map("impersonation")
+}

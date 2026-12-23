@@ -25,6 +25,10 @@ interface SessionState {
   /** Pergunta de novo quem sou eu (usado ao concluir o cadastro). */
   refreshUser: () => Promise<ApiMe>;
   logout: () => Promise<void>;
+  /** Só administração: entra no painel de outra pessoa (o servidor decide e registra na auditoria). */
+  startImpersonation: (userId: string) => Promise<ApiMe>;
+  /** Volta para a conta da administração. */
+  stopImpersonation: () => Promise<ApiMe>;
 }
 
 const initialStatus = (): SessionStatus => (isApiConfigured() ? 'checking' : 'demo');
@@ -33,6 +37,14 @@ let inflight: Promise<void> | null = null;
 const beforeLogout = new Set<() => Promise<void>>();
 /** A sincronização registra aqui o envio final antes de sair da conta. */
 export const onBeforeLogout = (run: () => Promise<void>) => { beforeLogout.add(run); return () => { beforeLogout.delete(run); }; };
+
+/** Envia o que ficou pendente antes de trocar de pessoa ou sair (no máximo 3 segundos), para nada ir parar na conta errada. */
+async function flushPending() {
+  await Promise.race([
+    Promise.allSettled([...beforeLogout].map((run) => run())),
+    new Promise((resolve) => setTimeout(resolve, 3000)),
+  ]);
+}
 
 async function fetchMe(): Promise<ApiMe> {
   return apiFetch<ApiMe>('/api/v1/me');
@@ -107,10 +119,7 @@ export const useSession = create<SessionState>()((set, get) => ({
 
   logout: async () => {
     /* deixa a sincronização enviar o que faltar antes de sair (no máximo 3 segundos) */
-    await Promise.race([
-      Promise.allSettled([...beforeLogout].map((run) => run())),
-      new Promise((resolve) => setTimeout(resolve, 3000)),
-    ]);
+    await flushPending();
     try {
       await apiFetch('/api/auth/sign-out', { method: 'POST', body: {} });
     } catch {
@@ -118,7 +127,40 @@ export const useSession = create<SessionState>()((set, get) => ({
     }
     set({ status: isApiConfigured() ? 'anonymous' : 'demo', user: null });
   },
+
+  startImpersonation: async (userId) => {
+    await flushPending();
+    await apiFetch('/api/v1/admin/impersonate', { method: 'POST', body: { userId } });
+    const user = await fetchMe();
+    set({ user });
+    return user;
+  },
+
+  stopImpersonation: async () => {
+    await flushPending();
+    await apiFetch('/api/v1/admin/impersonate/stop', { method: 'POST', body: {} });
+    const user = await fetchMe();
+    set({ user });
+    return user;
+  },
 }));
+
+/**
+ * Quem pode trocar de perfil: só a administração.
+ *  - `live`: administração de verdade (API ligada) escolhe uma pessoa real e entra no painel dela;
+ *  - `demo`: sem API, só o perfil admin da demonstração vê o seletor de perfis de exemplo;
+ *  - `back`: a administração já está no painel de outra pessoa e pode voltar;
+ *  - `null`: ninguém mais vê esta opção.
+ */
+export type SwitchMode = 'live' | 'demo' | 'back' | null;
+export function switchModeFor(status: SessionStatus, user: ApiMe | null, demoRole: string | null): SwitchMode {
+  if (status === 'authenticated' && user) {
+    if (user.impersonatedBy) return 'back';
+    return user.role === 'ADMIN' ? 'live' : null;
+  }
+  if (!isLiveMode(status) && status !== 'checking') return demoRole === 'admin' ? 'demo' : null;
+  return null;
+}
 
 /** A API está ligada e respondendo? Se não, tudo continua nos dados de demonstração. */
 export const isLiveMode = (status: SessionStatus): boolean => status === 'anonymous' || status === 'authenticated';

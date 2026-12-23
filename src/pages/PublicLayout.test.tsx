@@ -82,10 +82,21 @@ describe('PublicLayout', () => {
     expect(within(menu).getByLabelText('Você entrou como Lojista')).toBeInTheDocument();
     expect(within(menu).getByRole('menuitem', { name: /Painel da loja/ })).toHaveAttribute('href', appHref('/painel/lojista'));
     expect(within(menu).getByRole('menuitem', { name: 'CRM' })).toHaveAttribute('href', appHref('/painel/lojista/leads'));
-    expect(within(menu).getByRole('menuitem', { name: 'Trocar perfil' })).toHaveAttribute('data-action', 'role-menu');
+    /* "Trocar perfil" é só da administração: o lojista não vê o item */
+    expect(within(menu).queryByRole('menuitem', { name: 'Trocar perfil' })).not.toBeInTheDocument();
 
     fireEvent.click(within(menu).getByRole('menuitem', { name: 'Sair' }));
     expect(localStorage.getItem('gplus:demo-role')).toBeNull();
+  });
+
+  it('só o perfil de administração vê "Trocar perfil" (na demonstração abre os perfis de exemplo)', () => {
+    localStorage.setItem('gplus:demo-role', 'admin');
+    renderLayout();
+
+    fireEvent.click(screen.getByRole('button', { name: /Minha conta/ }));
+    const menu = screen.getByRole('menu', { name: 'Menu da conta' });
+    expect(within(menu).getByRole('menuitem', { name: 'Trocar perfil' })).toHaveAttribute('data-action', 'role-menu');
+    localStorage.removeItem('gplus:demo-role');
   });
 
   it('abre e fecha o menu móvel', () => {

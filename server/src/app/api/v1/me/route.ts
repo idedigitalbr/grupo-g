@@ -16,6 +16,8 @@ export const GET = route(async ({ actor }) => {
     storeSlug: actor.storeSlug,
     professionalSlug: actor.professionalSlug,
     via: actor.via,
+    /** Quem está logado de verdade quando a administração vê o painel desta pessoa; senão null. */
+    impersonatedBy: actor.impersonatedBy ? { id: actor.impersonatedBy.id, name: actor.impersonatedBy.name, email: actor.impersonatedBy.email } : null,
     scopes: actor.scopes,
     onboarding: onboardingState(actor),
     collections: Object.fromEntries(

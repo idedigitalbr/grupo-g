@@ -11,6 +11,8 @@ export interface ApiMe {
   professionalSlug: string | null;
   via: 'site' | 'api' | 'cli' | 'mcp' | 'sistema';
   scopes: string[];
+  /** Preenchido quando a administração vê o painel desta pessoa: quem está logado de verdade. */
+  impersonatedBy?: { id: string; name: string; email: string } | null;
   /** Cadastro obrigatório do primeiro acesso (arquiteto sem perfil, lojista sem loja). */
   onboarding?: { required: boolean; type: 'ARQUITETO' | 'LOJISTA' | null };
   collections: Record<string, { label: string; create: boolean; update: boolean; delete: boolean }>;
@@ -27,3 +29,24 @@ export const PANEL_ROUTE: Record<ApiRole, string> = {
 };
 
 export const panelRouteFor = (role: ApiRole | undefined | null): string => (role ? PANEL_ROUTE[role] ?? '/painel/cliente' : '/painel/cliente');
+
+/** Conta devolvida pela lista da administração (GET /api/v1/admin/users). */
+export interface ApiAccount {
+  id: string;
+  name: string;
+  email: string;
+  role: ApiRole;
+  status: string;
+  storeSlug: string | null;
+  professionalSlug: string | null;
+}
+
+/** Nome de cada perfil para mostrar na tela. */
+export const ROLE_LABEL: Record<ApiRole, string> = {
+  CLIENTE: 'Cliente',
+  ARQUITETO: 'Arquiteto',
+  LOJISTA: 'Lojista',
+  PARCEIRO: 'Parceiro',
+  COLABORADOR: 'Colaborador',
+  ADMIN: 'Administração',
+};

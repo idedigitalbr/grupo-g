@@ -276,3 +276,10 @@ ole do login continua sem entrada pública. chooseAccountType (server/src/lib/on
 - **Testes:** `server/tests/professional-profile.test.ts` (isolamento entre arquitetas, campos protegidos, imagens perigosas, portfólio) e `src/api/ownProfile.test.ts`. Conferido no navegador com API local (login, salvar, ver no diretório e no perfil público, publicar projeto com foto).
 - **Fora do escopo:** `prepareImage.test.ts` falha 3 testes neste ambiente de nuvem (jsdom sem `Blob.stream`), antes e depois desta mudança. Contas do diretório que não têm o perfil como dona não editam os projetos de exemplo da Marina (recebem recusa do servidor).
 
+
+## Trocar de perfil (superadmin) — 23/12
+- "Trocar de perfil" aparece só para a administração (`switchModeFor` em `src/api/session.ts`): `live` (API ligada, admin real), `demo` (sem API, só o perfil admin de exemplo), `back` (já está no painel de outra pessoa) e `null` (todos os outros: o item some, no painel e no menu do site).
+- A administração escolhe o tipo, busca pessoas reais (`GET /api/v1/admin/users?role=&q=&status=ativo`) e entra com `POST /api/v1/admin/impersonate {userId}`. Volta com `POST /api/v1/admin/impersonate/stop`. Quem decide é o servidor (`server/src/lib/impersonation.ts`, `resolveActor` em `actor.ts`).
+- Como é seguro: cookie `gplus_imp` (httpOnly) guarda só um segredo; o hash fica na tabela `impersonation`, presa ao usuário e à sessão da administração, com prazo de 2 h. A sessão da administração nunca é trocada. Não entra como outra administração, como si mesma, nem em conta inativa; sem chave de acesso; sem criar chaves nem escolher tipo de conta durante o acesso; o ator é a pessoa vista (sem poder de admin).
+- Auditoria: `impersonate.start` e `impersonate.stop` (quem, quem foi visto, quando) e toda ação feita no meio leva "feito pela administração" no resumo e `meta.impersonatedBy`.
+- Telas: `ImpersonateDialog`, `ImpersonationBanner` (montados no `App.tsx`), `impersonateStore.ts`, `impersonate.css`.

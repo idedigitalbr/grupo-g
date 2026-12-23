@@ -1,9 +1,12 @@
 import { DropdownMenu } from 'radix-ui';
-import { BadgeCheck, Bell, Menu, ChevronDown, Gift, LayoutDashboard, LogOut, MessageCircle, Moon, Repeat, Search, Settings, ShieldCheck, Star, Store, Sun, User, Users, type LucideIcon } from 'lucide-react';
+import { ArrowLeftRight, BadgeCheck, Bell, Menu, ChevronDown, Gift, LayoutDashboard, LogOut, MessageCircle, Moon, Repeat, Search, Settings, ShieldCheck, Star, Store, Sun, User, Users, type LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { Engine, Role } from './engine';
 import { assetUrl } from '../pages/useDemoData';
-import { setDemoRole } from '../pages/demoSession';
+import { setDemoRole, useDemoRole } from '../pages/demoSession';
+import { switchModeFor, useSession } from '@/api';
+import { useImpersonateDialog } from './impersonateStore';
+import { useNavigate } from 'react-router-dom';
 import { useTheme } from '@/lib/theme';
 import { appHref, panelPath } from '@/lib/routes';
 import { signOut, useLiveIdentity } from '@/api/identity';
@@ -32,6 +35,14 @@ function Item({ href, onSelect, children, danger }: { href?: string; onSelect?: 
 export default function ShellHeader({ engine, role, path, unread, onNotifications, onSwitchRole }: { engine: Engine; role: Role; path: string; unread: number; onNotifications: () => void; onSwitchRole: () => void }) {
   const live = useLiveIdentity(); /* conta de verdade (API ligada): nome, e-mail e foto são da pessoa logada, não do exemplo */
   const info = live ? { ...engine.roleInfo[role], name: live.name, initials: live.initials } : engine.roleInfo[role];
+  /* "Trocar de perfil" é só da administração; os demais perfis nem veem o item. */
+  const status = useSession((state) => state.status);
+  const sessionUser = useSession((state) => state.user);
+  const stopImpersonation = useSession((state) => state.stopImpersonation);
+  const demoRole = useDemoRole();
+  const openImpersonate = useImpersonateDialog((state) => state.show);
+  const navigate = useNavigate();
+  const switchMode = switchModeFor(status, sessionUser, demoRole);
   const { theme, toggleTheme } = useTheme(path);
   const ownProfile = live ? engine.professionals.find((item) => item.id === live.professionalSlug) : engine.professionals[0];
   const photo = role === 'profissional' ? ownProfile?.img : undefined;
@@ -66,8 +77,10 @@ export default function ShellHeader({ engine, role, path, unread, onNotification
                 {avatar('gs-avatar gs-avatar-lg')}
                 <div><strong>{info.name}</strong>{email && <small>{email}</small>}<span className="gs-badge">{info.label}</span></div>
               </div>
-              <DropdownMenu.Label className="gs-menu-label">Alternar área</DropdownMenu.Label>
-              {!live && <Item onSelect={onSwitchRole}><Repeat size={18} />Trocar de perfil</Item>}
+              {switchMode && <DropdownMenu.Label className="gs-menu-label">Alternar área</DropdownMenu.Label>}
+              {switchMode === 'live' && <Item onSelect={openImpersonate}><Repeat size={18} />Trocar de perfil</Item>}
+              {switchMode === 'demo' && <Item onSelect={onSwitchRole}><Repeat size={18} />Trocar de perfil</Item>}
+              {switchMode === 'back' && <Item onSelect={() => { void stopImpersonation().then(() => navigate('/painel/admin')).catch(() => undefined); }}><ArrowLeftRight size={18} />Voltar ao admin</Item>}
               <Item href={appHref(panelPath(role))}><LayoutDashboard size={18} />Visão geral do painel</Item>
               <DropdownMenu.Separator className="gs-menu-sep" />
               <DropdownMenu.Label className="gs-menu-label">Minha conta</DropdownMenu.Label>

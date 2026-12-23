@@ -22,6 +22,7 @@ export const GET = route(async ({ actor }) => ({ items: await listApiKeys(requir
  */
 export const POST = route(async ({ req, actor }) => {
   const me = requireActor(actor);
+  if (me.impersonatedBy) throw new ApiError(403, 'sem_permissao', 'Chaves de acesso não são criadas enquanto a administração vê o painel de outra pessoa.');
   if (me.keyId) throw new ApiError(403, 'sem_permissao', 'Chaves de acesso não criam outras chaves. Entre pelo site para criar uma.');
   const parsed = createSchema.safeParse(await readJson(req));
   if (!parsed.success) throw badRequest('Corpo inválido.', parsed.error.issues);

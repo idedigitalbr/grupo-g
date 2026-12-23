@@ -57,6 +57,7 @@ const adminQuery = z.object({
   actorId: z.string().max(80).optional(),
   role: z.enum(['CLIENTE', 'ARQUITETO', 'LOJISTA', 'PARCEIRO', 'COLABORADOR', 'ADMIN']).optional(),
   status: z.string().max(40).optional(),
+  q: z.string().trim().max(80).optional(),
 });
 
 function parseAdminQuery(url: URL) {
@@ -83,12 +84,16 @@ export async function adminAudit(actor: Actor | null, url: URL) {
   return { items: page, total, nextCursor: more ? page[page.length - 1].id : null, pageSize: limit };
 }
 
-/** Cadastro de contas (sem senha e sem dados de sessão). */
+/** Cadastro de contas (sem senha e sem dados de sessão). Filtros: role, status e q (busca por nome ou e-mail). */
 export async function adminUsers(actor: Actor | null, url: URL) {
   requireAdmin(actor, 'users');
   const q = parseAdminQuery(url);
   const limit = pageSize(q);
-  const where: Prisma.UserWhereInput = { ...(q.role ? { role: q.role } : {}), ...(q.status ? { status: q.status } : {}) };
+  const where: Prisma.UserWhereInput = {
+    ...(q.role ? { role: q.role } : {}),
+    ...(q.status ? { status: q.status } : {}),
+    ...(q.q ? { OR: [{ name: { contains: q.q, mode: 'insensitive' } }, { email: { contains: q.q, mode: 'insensitive' } }] } : {}),
+  };
   const total = await db.user.count({ where });
   const rows = await db.user.findMany({
     where,

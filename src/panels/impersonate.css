@@ -1,0 +1,37 @@
+/* "Trocar de perfil" da administração: janela de escolha e faixa fixa enquanto vê o painel de outra pessoa (Premium Gold). */
+.imp-card{max-width:min(94vw,640px)}
+.imp-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.imp-type,.imp-person{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border-radius:16px;border:1px solid var(--outline-hairline,#E6DCC6);background:#fff;text-align:left;cursor:pointer;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.imp-type:hover,.imp-person:hover:not(:disabled){transform:translateY(-1px);border-color:var(--primary,#E5B842);box-shadow:0 10px 26px rgba(14,13,11,.1)}
+.imp-type:focus-visible,.imp-person:focus-visible{outline:2px solid var(--primary,#E5B842);outline-offset:2px}
+.imp-type strong,.imp-person strong{display:block;font-size:15px;color:#2A251D}
+.imp-type small,.imp-person small{display:block;font-size:12px;color:#7A6F5C;margin-top:3px}
+.imp-icon,.imp-avatar{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:12px;background:#FBF3DF;color:#8B6A18;font-weight:800;font-size:14px}
+.imp-avatar{border-radius:50%}
+.imp-bar{display:flex;gap:10px;align-items:center;margin-top:18px}
+.imp-search{display:flex;align-items:center;gap:8px;flex:1;min-width:0;padding:0 12px;border:1px solid var(--outline-hairline,#E6DCC6);border-radius:12px;background:#fff;color:#7A6F5C}
+.imp-search input{border:0;outline:0;background:transparent;width:100%;min-height:42px;font-size:14px;color:#2A251D}
+.imp-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;max-height:min(52vh,420px);overflow:auto}
+.imp-info{flex:1;min-width:0}
+.imp-info strong,.imp-info small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.imp-person:disabled{opacity:.6;cursor:progress}
+.imp-go{flex:none;font-size:13px;font-weight:700;color:#8B6A18}
+.imp-empty{margin:18px 0 4px;font-size:13px;color:#7A6F5C;text-align:center}
+.imp-error{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:#FDECEA;color:#9B2C1F;font-size:13px}
+.imp-more{width:100%;margin-top:12px}
+
+.imp-banner{position:sticky;top:0;z-index:2000;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 20px;background:#0B0A08;color:#F5EBD3;border-bottom:2px solid var(--primary,#E5B842);font-size:14px}
+.imp-banner svg{color:var(--primary,#E5B842);flex:none}
+.imp-banner-text{flex:1;min-width:200px}
+.imp-banner-text strong{color:#fff}
+.imp-banner-text em{font-style:normal;color:#CFC6B6}
+.imp-banner-text small{color:#A89F8E;font-size:12px}
+.imp-banner-error{color:#FFB4A8;font-size:12px}
+.imp-banner-btn{flex:none;min-height:36px;padding:0 16px;border-radius:999px;border:0;background:var(--primary,#E5B842);color:#1A1712;font-weight:800;font-size:13px;cursor:pointer;transition:filter .18s}
+.imp-banner-btn:hover:not(:disabled){filter:brightness(1.08)}
+.imp-banner-btn:disabled{opacity:.6;cursor:progress}
+@media (max-width:560px){.imp-types{grid-template-columns:1fr}.imp-bar{flex-direction:column;align-items:stretch}}
+
+html.is-impersonating{--imp-h:49px}
+html.is-impersonating .sidebar{top:var(--imp-h);height:calc(100vh - var(--imp-h));min-height:0}
+html.is-impersonating .topbar,html.is-impersonating .public-header{top:var(--imp-h)}

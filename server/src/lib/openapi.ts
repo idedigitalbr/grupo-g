@@ -130,8 +130,22 @@ export function buildOpenApi(baseUrl = process.env.BETTER_AUTH_URL ?? 'http://lo
             { name: 'after', in: 'query', schema: { type: 'string' } },
             { name: 'role', in: 'query', schema: { type: 'string', enum: [...ROLES] } },
             { name: 'status', in: 'query', schema: { type: 'string' } },
+            { name: 'q', in: 'query', description: 'Busca por nome ou e-mail', schema: { type: 'string' } },
           ],
           responses: { '200': ok({ type: 'object', properties: { items: { type: 'array', items: { type: 'object' } }, total: { type: 'integer' }, nextCursor: { type: ['string', 'null'] }, pageSize: { type: 'integer' } } }), '401': errorResponses['401'], '403': errorResponses['403'] },
+        },
+      },
+      '/api/v1/admin/impersonate': {
+        post: {
+          tags: ['Administração'], operationId: 'adminImpersonate', summary: 'Administração entra no painel de outra pessoa (só pela sessão do site; auditado; nunca outra administração)',
+          requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', required: ['userId'], additionalProperties: false, properties: { userId: { type: 'string' } } } } } },
+          responses: { '200': ok({ type: 'object' }, 'Cookie gplus_imp definido'), '400': errorResponses['403'], '401': errorResponses['401'], '403': errorResponses['403'], '404': errorResponses['404'] },
+        },
+      },
+      '/api/v1/admin/impersonate/stop': {
+        post: {
+          tags: ['Administração'], operationId: 'adminImpersonateStop', summary: 'Voltar para a própria conta da administração (auditado)',
+          responses: { '200': ok({ type: 'object' }), '400': errorResponses['403'], '401': errorResponses['401'] },
         },
       },
       '/api/v1/admin/users/{id}': {

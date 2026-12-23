@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { setDemoRole, useDemoRole, type DemoRole } from './demoSession';
 import { signOut, useLiveIdentity } from '@/api/identity';
+import { switchModeFor, useSession } from '@/api';
+import { useImpersonateDialog } from '@/panels/impersonateStore';
 import './header-panels.css';
 import { Button } from '@/components/ui/button';
 import { appHref, panelPath } from '@/lib/routes';
@@ -131,6 +133,12 @@ export default function HeaderUserMenu() {
   const demoRole = useDemoRole();
   const live = useLiveIdentity(); /* conta de verdade (API ligada): nome e perfil são da pessoa logada */
   const role = live ? live.panelRole : demoRole;
+  const status = useSession((state) => state.status);
+  const sessionUser = useSession((state) => state.user);
+  const stopImpersonation = useSession((state) => state.stopImpersonation);
+  const openImpersonate = useImpersonateDialog((state) => state.show);
+  /* "Trocar perfil" só aparece para a administração */
+  const switchMode = switchModeFor(status, sessionUser, demoRole);
   const wrapRef = useRef<HTMLDivElement>(null);
   const close = () => setOpen(false);
   const base = role ? profiles[role] : null;
@@ -181,7 +189,9 @@ export default function HeaderUserMenu() {
         <div className="ghp-role">
           <Icon name={profile.icon} />
           <span aria-label={`Você entrou como ${profile.label}`}>Você entrou como <b>{profile.label}</b></span>
-          {!live && <Button variant="bare" type="button" className="ghp-switch" role="menuitem" data-action="role-menu" onClick={close}><Icon name="users" />Trocar perfil</Button>}
+          {switchMode === 'demo' && <Button variant="bare" type="button" className="ghp-switch" role="menuitem" data-action="role-menu" onClick={close}><Icon name="users" />Trocar perfil</Button>}
+          {switchMode === 'live' && <Button variant="bare" type="button" className="ghp-switch" role="menuitem" onClick={() => { close(); openImpersonate(); }}><Icon name="users" />Trocar perfil</Button>}
+          {switchMode === 'back' && <Button variant="bare" type="button" className="ghp-switch" role="menuitem" onClick={() => { close(); void stopImpersonation().then(() => { window.location.assign(appHref('/painel/admin')); }).catch(() => undefined); }}><Icon name="users" />Voltar ao admin</Button>}
         </div>
 
         <a className="ghp-panel-link" role="menuitem" href={appHref(panelPath(role as DemoRole))} onClick={close}>

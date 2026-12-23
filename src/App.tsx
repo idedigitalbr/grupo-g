@@ -27,6 +27,8 @@ import './pages/theme.css';
 import { BASE, PANEL_ROLES, panelPath, routeFromLegacyHash, stripBase, type PanelRole } from '@/lib/routes';
 import { panelRouteFor, useSession } from './api';
 import { rememberRoleFromPath, useDemoRole } from './pages/demoSession';
+import ImpersonationBanner from './panels/ImpersonationBanner';
+import ImpersonateDialog from './panels/ImpersonateDialog';
 
 /** Rota do app (sem o prefixo do site) para onde um link aponta; null se o link vai para fora do app. */
 function routeOfLink(link: HTMLAnchorElement): string | null {
@@ -109,6 +111,8 @@ function AppRoutes() {
     <>
       <div id="toast-root" role="status" aria-live="polite" />
       <PublicActions />
+      <ImpersonationBanner />
+      <ImpersonateDialog />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/sobre" element={<AboutPage />} />

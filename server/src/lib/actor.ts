@@ -1,6 +1,7 @@
 import { db } from '@/lib/db';
 import { auth } from '@/lib/auth';
 import { KEY_PREFIX, hashKey } from '@/lib/apikeys';
+import { IMPERSONATION_COOKIE, hashImpersonationToken, readCookie } from '@/lib/impersonation';
 import type { Role } from '@/generated/prisma/client';
 
 export type Via = 'site' | 'api' | 'cli' | 'mcp' | 'sistema';
@@ -17,6 +18,8 @@ export type Actor = {
   scopes: string[];
   keyId: string | null;
   via: Via;
+  /** Preenchido quando a administração está vendo o painel desta pessoa ("entrar como"). Em quem está logado de verdade. */
+  impersonatedBy?: { id: string; name: string; email: string; sessionId: string; impersonationId: string } | null;
 };
 
 export class AuthError extends Error {
@@ -25,7 +28,7 @@ export class AuthError extends Error {
   }
 }
 
-function toActor(user: { id: string; role: Role; name: string; email: string; storeSlug: string | null; professionalSlug: string | null }, extra: Pick<Actor, 'scopes' | 'keyId' | 'via'>): Actor {
+function toActor(user: { id: string; role: Role; name: string; email: string; storeSlug: string | null; professionalSlug: string | null }, extra: Pick<Actor, 'scopes' | 'keyId' | 'via'> & Partial<Pick<Actor, 'impersonatedBy'>>): Actor {
   return { id: user.id, role: user.role, name: user.name, email: user.email, storeSlug: user.storeSlug, professionalSlug: user.professionalSlug, ...extra };
 }
 
@@ -48,7 +51,22 @@ export async function resolveActor(req: Request): Promise<Actor | null> {
   if (!session) return null;
   const user = await db.user.findUnique({ where: { id: session.user.id } });
   if (!user || user.status !== 'ativo') return null;
-  return toActor(user, { scopes: [], keyId: null, via: 'site' });
+  const own = toActor(user, { scopes: [], keyId: null, via: 'site' });
+  return (await impersonatedActor(req, user, session.session.id)) ?? own;
+}
+
+/**
+ * "Entrar como": só vale para uma administração ativa, com a mesma sessão que iniciou o acesso, dentro do prazo,
+ * e só para uma conta ativa que não seja administração. Qualquer falha cai no ator da própria administração (nunca escala).
+ */
+async function impersonatedActor(req: Request, admin: { id: string; role: Role; name: string; email: string }, sessionId: string): Promise<Actor | null> {
+  const token = readCookie(req.headers.get('cookie'), IMPERSONATION_COOKIE);
+  if (!token || admin.role !== 'ADMIN') return null;
+  const row = await db.impersonation.findUnique({ where: { tokenHash: hashImpersonationToken(token) } });
+  if (!row || row.endedAt || row.expiresAt.getTime() < Date.now() || row.adminId !== admin.id || row.sessionId !== sessionId) return null;
+  const target = await db.user.findUnique({ where: { id: row.targetId } });
+  if (!target || target.status !== 'ativo' || target.role === 'ADMIN' || target.id === admin.id) return null;
+  return toActor(target, { scopes: [], keyId: null, via: 'site', impersonatedBy: { id: admin.id, name: admin.name, email: admin.email, sessionId, impersonationId: row.id } });
 }
 
 export function requireActor(actor: Actor | null): Actor {
