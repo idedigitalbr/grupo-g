@@ -12,16 +12,9 @@ export function toLoginEmail(raw: string): string {
   return `${value.toLowerCase()}@${DEMO_EMAIL_DOMAIN}`;
 }
 
-interface DemoEnv { VITE_DEMO_LOGIN?: string; VITE_DEMO_PASSWORD?: string }
-const demoEnv = (): DemoEnv => import.meta.env as DemoEnv;
-
 /**
- * Entrada rápida de demonstração: só existe se o site foi construído com VITE_DEMO_LOGIN=1
- * e VITE_DEMO_PASSWORD (a senha das contas de demonstração). A senha nunca fica no repositório.
+ * Atalhos de perfil na tela de entrar (modo teste): ligados por padrão.
+ * Para esconder quando o site for para o público, construir com VITE_DEMO_PROFILES=0.
  */
-export function demoLogin(): { password: string } | null {
-  const env = demoEnv();
-  const password = String(env.VITE_DEMO_PASSWORD ?? '');
-  if (String(env.VITE_DEMO_LOGIN ?? '').trim() !== '1' || !password) return null;
-  return { password };
-}
+export const showProfileShortcuts = (): boolean =>
+  String((import.meta.env as { VITE_DEMO_PROFILES?: string }).VITE_DEMO_PROFILES ?? '').trim() !== '0';

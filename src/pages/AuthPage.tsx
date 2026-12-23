@@ -1,11 +1,12 @@
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { useEffect, useState, type FormEvent } from 'react';
+import { DraftingCompass, Handshake, ShieldCheck, Store, User, Users, type LucideIcon } from 'lucide-react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { z } from 'zod';
 import { ApiError, ApiUnavailableError, isLiveMode, panelRouteFor, useSession, type ApiRole } from '../api';
-import { demoLogin, toLoginEmail } from '../api/loginIdentifier';
+import { showProfileShortcuts, toLoginEmail } from '../api/loginIdentifier';
 import GSelect from '../components/GSelect';
 import './auth.css';
 import { appHref, panelPath, type PanelRole } from '@/lib/routes';
@@ -16,9 +17,14 @@ const ROLE_LABEL: Record<ApiRole, string> = {
   CLIENTE: 'Cliente', ARQUITETO: 'Arquiteto', LOJISTA: 'Lojista', PARCEIRO: 'Parceiro', COLABORADOR: 'Colaborador', ADMIN: 'Administração',
 };
 
-const DEMO_USERS = [
-  { user: 'cliente', label: 'cliente' }, { user: 'arquiteto', label: 'arquiteto' }, { user: 'lojista', label: 'lojista' },
-  { user: 'parceiro', label: 'parceiro' }, { user: 'colaborador', label: 'colaborador' }, { user: 'admin', label: 'admin' },
+/* Atalhos do modo teste: cada perfil preenche o usuário com o próprio nome. A senha nunca vem do código. */
+const SHORTCUT_PROFILES: { user: string; label: string; Icon: LucideIcon }[] = [
+  { user: 'cliente', label: 'Cliente', Icon: User },
+  { user: 'arquiteto', label: 'Arquiteto', Icon: DraftingCompass },
+  { user: 'lojista', label: 'Lojista', Icon: Store },
+  { user: 'parceiro', label: 'Parceiro', Icon: Handshake },
+  { user: 'colaborador', label: 'Colaborador', Icon: Users },
+  { user: 'admin', label: 'Admin', Icon: ShieldCheck },
 ];
 
 const loginSchema = z.object({
@@ -36,7 +42,19 @@ function LiveAuth({ register }: { register: boolean }) {
   const { status, user, login, register: signUp, logout } = useSession();
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const demo = demoLogin();
+  const [picked, setPicked] = useState('');
+  const formRef = useRef<HTMLFormElement>(null);
+
+  /* Atalho de perfil: escreve o nome do perfil no campo de usuário e leva o foco para a senha. */
+  const pickProfile = (name: string) => {
+    const form = formRef.current;
+    if (!form) return;
+    const field = form.elements.namedItem('email') as HTMLInputElement | null;
+    if (field) field.value = name;
+    setPicked(name);
+    setError('');
+    (form.elements.namedItem('password') as HTMLInputElement | null)?.focus();
+  };
 
   if (status === 'authenticated' && user) {
     return <div className="auth-live auth-live-done">
@@ -70,8 +88,20 @@ function LiveAuth({ register }: { register: boolean }) {
     }
   };
 
-  return <form className="auth-live" onSubmit={(event) => void submit(event)} noValidate>
+  return <form ref={formRef} className="auth-live" onSubmit={(event) => void submit(event)} noValidate>
     <fieldset disabled={busy || status === 'checking'}>
+      {!register && showProfileShortcuts() && <div className="auth-shortcuts" role="group" aria-label="Atalhos de perfil (modo teste)">
+        <small>Modo teste: toque no perfil para preencher o usuário</small>
+        <div className="auth-shortcuts-row">
+          {SHORTCUT_PROFILES.map(({ user: name, label, Icon }) => <button
+            key={name}
+            type="button"
+            className="auth-shortcut"
+            aria-pressed={picked === name}
+            onClick={() => pickProfile(name)}
+          ><Icon aria-hidden="true" size={20} strokeWidth={1.75} /><span>{label}</span></button>)}
+        </div>
+      </div>}
       {register && <div><Label htmlFor="auth-name">Nome completo</Label><Input id="auth-name" name="name" autoComplete="name" placeholder="Seu nome" /></div>}
       {register
         ? <div><Label htmlFor="auth-email">E-mail</Label><Input id="auth-email" name="email" type="email" autoComplete="email" placeholder="voce@email.com" /></div>
@@ -80,12 +110,6 @@ function LiveAuth({ register }: { register: boolean }) {
       {error && <p className="auth-live-error" role="alert">{error}</p>}
       <Button className="w-full" type="submit">{busy ? 'Aguarde…' : register ? 'Criar conta' : 'Entrar'} ↗</Button>
       {register && <p className="auth-live-note">O cadastro cria uma conta de Cliente. Perfis de arquiteto, lojista, parceiro e colaborador são liberados pela equipe G+.</p>}
-      {!register && demo && <div className="auth-demo-quick">
-        <small>Demonstração: entrar com um clique</small>
-        <div className="auth-demo-quick-grid">
-          {DEMO_USERS.map((item) => <Button key={item.user} type="button" variant="outline" onClick={() => void enter(() => login(toLoginEmail(item.user), demo.password))}>Entrar como {item.label}</Button>)}
-        </div>
-      </div>}
     </fieldset>
   </form>;
 }

@@ -399,29 +399,65 @@ html[data-theme='dark'] .auth-live-error {
   text-align: center;
 }
 
-/* Entrada rápida de demonstração (só com VITE_DEMO_LOGIN=1) */
-.auth-demo-quick {
+/* Atalhos de perfil do modo teste (escondidos com VITE_DEMO_PROFILES=0) */
+.auth-shortcuts {
   display: grid;
   gap: 8px;
-  margin-top: 4px;
-  padding-top: 12px;
-  border-top: 1px dashed rgba(229, 184, 66, .45);
+  padding-bottom: 12px;
+  border-bottom: 1px dashed rgba(229, 184, 66, .45);
 }
 
-.auth-demo-quick small {
+.auth-shortcuts small {
   font-size: 12px;
   color: #746c61;
   text-align: center;
 }
 
-.auth-demo-quick-grid {
+.auth-shortcuts-row {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
 
-.auth-demo-quick-grid button {
-  text-transform: capitalize;
+.auth-shortcut {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-height: 62px;
+  padding: 8px 4px;
+  border: 1px solid rgba(229, 184, 66, .4);
+  border-radius: 14px;
+  background: var(--auth-card, #fffdf7);
+  color: var(--auth-ink, #1d1424);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.auth-shortcut svg { color: #c9a13b; }
+
+.auth-shortcut:hover,
+.auth-shortcut:focus-visible {
+  transform: translateY(-2px);
+  border-color: #e5b842;
+  box-shadow: 0 8px 22px rgba(229, 184, 66, .3);
+  outline: none;
+}
+
+.auth-shortcut:focus-visible { box-shadow: 0 0 0 2px #e5b842; }
+
+.auth-shortcut[aria-pressed='true'] {
+  border-color: #c9a13b;
+  background: linear-gradient(135deg, #f3d27a, #c9a13b);
+  color: #1d1424;
+}
+
+.auth-shortcut[aria-pressed='true'] svg { color: #1d1424; }
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-shortcut { transition: none; }
+  .auth-shortcut:hover { transform: none; }
 }
 
 .auth-offline {

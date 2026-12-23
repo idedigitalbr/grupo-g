@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+﻿import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useSession } from '../api';
@@ -68,21 +68,29 @@ describe('AuthPage', () => {
     expect(sent.email).toBe('lojista@gplus.local');
   });
 
-  it('botões de entrada rápida só aparecem com VITE_DEMO_LOGIN=1', async () => {
+  it('atalhos de perfil escrevem o usuário, levam o foco para a senha e podem ser escondidos', async () => {
     vi.stubEnv('VITE_API_URL', 'http://localhost:3105');
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(json({ error: { code: 'nao_autenticado', message: 'x' } }, 401)));
     useSession.setState({ status: 'checking', user: null });
     renderPage();
     await waitFor(() => expect(screen.getByLabelText('Usuário ou e-mail')).toBeEnabled());
-    expect(screen.queryByRole('button', { name: /Entrar como/ })).not.toBeInTheDocument();
-    cleanup();
+    expect(screen.getAllByRole('button', { name: /^(Cliente|Arquiteto|Lojista|Parceiro|Colaborador|Admin)$/ })).toHaveLength(6);
 
-    vi.stubEnv('VITE_DEMO_LOGIN', '1');
-    vi.stubEnv('VITE_DEMO_PASSWORD', 'senha-de-teste');
+    fireEvent.click(screen.getByRole('button', { name: 'Lojista' }));
+    expect(screen.getByLabelText('Usuário ou e-mail')).toHaveValue('lojista');
+    expect(screen.getByLabelText('Senha')).toHaveFocus();
+    expect(screen.getByRole('button', { name: 'Lojista' })).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('atalhos de perfil somem com VITE_DEMO_PROFILES=0', async () => {
+    vi.stubEnv('VITE_API_URL', 'http://localhost:3105');
+    vi.stubEnv('VITE_DEMO_PROFILES', '0');
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(json({ error: { code: 'nao_autenticado', message: 'x' } }, 401)));
     useSession.setState({ status: 'checking', user: null });
     renderPage();
-    await waitFor(() => expect(screen.getAllByRole('button', { name: /Entrar como/ })).toHaveLength(6));  });
-
+    await waitFor(() => expect(screen.getByLabelText('Usuário ou e-mail')).toBeEnabled());
+    expect(screen.queryByRole('button', { name: 'Lojista' })).not.toBeInTheDocument();
+  });
   it('cadastro exige senha de 8 caracteres e não oferece escolher perfil', async () => {
     vi.stubEnv('VITE_API_URL', 'http://localhost:3105');
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(json({ error: { code: 'nao_autenticado', message: 'x' } }, 401)));
