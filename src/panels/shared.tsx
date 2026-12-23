@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import GSelect from '../components/GSelect';
 import { LoadMoreButton, useLoadMore } from '../pages/LoadMore';
 import type { Engine, Opportunity } from './engine';
+import { AfterSalesPanel, ContactsPanel, CrmTabs, useCrmTab } from './CrmTabs';
 import KanbanBoard, { type KanbanTone } from './Kanban';
 import { Icon, Kpi, PageHeading, Panel, StatusChip, Table } from './ui';
 import { appHref } from '@/lib/routes';
@@ -47,6 +48,7 @@ type CrmRow = { id: string; name: string; title: string; status: string; kind: s
 
 export function Crm({ engine, role }: { engine: Engine; role: 'admin' | 'profissional' }) {
   const admin = role === 'admin';
+  const [tab, setTab] = useCrmTab();
   const [query, setQuery] = useState('');
   const [kind, setKind] = useState('Todos');
   const projects: CrmRow[] = engine.state.opportunities.map((item) => ({ id: item.id, name: item.client, title: item.title, status: item.status, kind: 'Projeto', place: item.location, value: item.budget, when: item.date }));
@@ -90,6 +92,10 @@ export function Crm({ engine, role }: { engine: Engine; role: 'admin' | 'profiss
         <Kpi engine={engine} label="Com proposta" value={count('Proposta enviada')} delta="Propostas enviadas no funil" icon="file-text" />
         <Kpi engine={engine} label="Taxa de conclusão" value={rate} delta="Concluídas ÷ (concluídas + recusadas)" icon="trending-up" tone="green" />
       </div>
+      <CrmTabs engine={engine} tab={tab} onChange={setTab} />
+      {tab === 'contatos' && <ContactsPanel engine={engine} rows={all} />}
+      {tab === 'posvenda' && <AfterSalesPanel engine={engine} rows={all.filter((row) => row.status === 'Concluída')} onAsk={(row) => { engine.addAudit(`Pediu avaliação de ${row.id}`, 'CRM'); engine.toast(`Pedido de avaliação enviado a ${row.name}.`); }} />}
+      {tab === 'funil' && <>
       <div className="crm-filters">
         <label><span>Buscar oportunidade</span><span className="crm-search"><Icon engine={engine} name="search" /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Número, cliente ou projeto" aria-label="Buscar oportunidade" /></span></label>
         {admin && <label><span>Origem</span><GSelect ariaLabel="Origem" value={kind} options={['Todos', 'Projeto', 'Loja'].map((item) => ({ value: item, label: item === 'Todos' ? 'Todas' : item }))} onChange={setKind} /></label>}
@@ -133,6 +139,7 @@ export function Crm({ engine, role }: { engine: Engine; role: 'admin' | 'profiss
         </Panel>
       )}
       </div>
+      </>}
       <div className="detail-side-note mt-5">Contratos e vendas são negociados diretamente entre as partes. Estados e relatórios são demonstrativos.</div>
     </>
   );

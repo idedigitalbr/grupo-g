@@ -63,3 +63,12 @@ html[data-theme='dark'] .kb-empty{border-color:#3A3328;color:#9E9586}
 .kb-meta svg{flex:none;color:#A8996F}
 .kb-price{font-size:15px;font-weight:800;color:var(--on-surface)}
 @media (max-width:900px){.crm-filters{grid-template-columns:1fr}}
+
+.crm-tabs{display:flex;gap:6px;padding:6px;margin-bottom:18px;overflow-x:auto;background:rgba(255,255,255,.7);border:1px solid rgba(117,87,13,.14);border-radius:16px}
+.crm-tabs button{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:0;border-radius:11px;background:transparent;font-size:14px;font-weight:600;color:var(--on-surface-muted);white-space:nowrap;transition:background .16s,color .16s}
+.crm-tabs button:hover{background:#FBF3DF;color:var(--on-surface)}
+.crm-tabs button.is-active{background:var(--secondary);color:#fff;box-shadow:0 4px 12px rgba(14,13,11,.18)}
+.crm-tabs button.is-active .pg-icon{color:var(--primary)}
+html[data-theme='dark'] .crm-tabs{background:rgba(255,255,255,.04);border-color:#2C2720}
+html[data-theme='dark'] .crm-tabs button.is-active{background:var(--primary);color:var(--secondary)}
+html[data-theme='dark'] .crm-tabs button.is-active .pg-icon{color:var(--secondary)}

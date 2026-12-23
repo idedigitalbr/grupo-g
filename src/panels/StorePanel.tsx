@@ -5,6 +5,7 @@ import GSelect from '../components/GSelect';
 import { LoadMoreButton, useLoadMore } from '../pages/LoadMore';
 import { assetUrl } from '../pages/useDemoData';
 import type { Engine, StoreRecord } from './engine';
+import { AfterSalesPanel, ContactsPanel, CrmTabs, useCrmTab } from './CrmTabs';
 import KanbanBoard, { type KanbanTone } from './Kanban';
 import ProfileForm from './ProfileForm';
 import RolePanel, { type ScreenProps } from './RolePanel';
@@ -132,6 +133,7 @@ const moneyOf = (value: string) => Number(value.replace(/[^\d,]/g, '').replace('
 const brl = (value: number) => value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
 
 function Leads({ engine }: ScreenProps) {
+  const [tab, setTab] = useCrmTab();
   const [query, setQuery] = useState('');
   const mine = engine.state.leads.filter((lead) => lead.store === engine.state.activeStoreId);
   const needle = query.trim().toLowerCase();
@@ -156,6 +158,10 @@ function Leads({ engine }: ScreenProps) {
         <Kpi engine={engine} label="Fechados" value={brl(total('Concluído'))} delta={`${won} ${won === 1 ? 'lead concluído' : 'leads concluídos'}`} icon="trending-up" tone="green" />
         <Kpi engine={engine} label="Taxa de fechamento" value={mine.length ? `${Math.round((won / mine.length) * 100)}%` : '—'} delta="Concluídos ÷ todos os leads" icon="chart-no-axes-combined" tone="plum" />
       </div>
+      <CrmTabs engine={engine} tab={tab} onChange={setTab} />
+      {tab === 'contatos' && <ContactsPanel engine={engine} rows={mine.map((lead) => ({ id: lead.id, name: lead.name, title: lead.detail, status: lead.stage, value: lead.value }))} />}
+      {tab === 'posvenda' && <AfterSalesPanel engine={engine} rows={mine.filter((lead) => lead.stage === 'Concluído').map((lead) => ({ id: lead.id, name: lead.name, title: lead.detail, status: lead.stage, value: lead.value }))} onAsk={(row) => { engine.addAudit(`Pediu avaliação de ${row.id}`, 'CRM'); engine.toast(`Pedido de avaliação enviado a ${row.name}.`); }} />}
+      {tab === 'funil' && <>
       <div className="crm-filters">
         <label><span>Buscar lead</span><span className="crm-search"><Icon engine={engine} name="search" /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Contato, número ou descrição" aria-label="Buscar lead" /></span></label>
       </div>
@@ -182,6 +188,7 @@ function Leads({ engine }: ScreenProps) {
         )}
       />
       </div>
+      </>}
       <div className="detail-side-note mt-5">Cada loja deve visualizar somente seus próprios leads, exceto representantes explicitamente vinculados a múltiplas lojas.</div>
     </>
   );

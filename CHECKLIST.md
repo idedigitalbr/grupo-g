@@ -17,7 +17,7 @@ Atualizado em 22/12/2026, conferido no código. Usar este arquivo para ir marcan
 | Telas públicas | ✅ todas em React |
 | Painéis e prévias | ✅ os 6 painéis e as prévias `/evolucao` em React com shadcn/ui, rotas no React Router (motor antigo já removido) |
 | Endereços dos painéis | ✅ `/painel/<perfil>` (cliente, profissional, lojista, parceiro, colaborador, admin) e CRMs por baixo, sem `#`; links antigos redirecionam; `404.html` no Pages (22/12) |
-| CRM kanban e moldura dos painéis | ✅ 23/12: kanban com arrastar (@dnd-kit: mouse, dedo e teclado) no CRM do arquiteto, funil do admin e leads da loja; menu lateral escuro com seções e header com a conta da pessoa (referência: CRM Bio). Falta: abas Leads/Pós-venda separadas, filtros avançados e ficha do card |
+| CRM kanban e moldura dos painéis | ✅ 23/12: kanban com arrastar (@dnd-kit: mouse, dedo e teclado) no CRM do arquiteto, funil do admin e leads da loja; menu lateral escuro com seções e header com a conta da pessoa (referência: CRM Bio). Abas Funil, Contatos e Pós-venda (?aba=) prontas. Falta: filtros avançados, ficha do card e relatórios |
 | Listas com 18 cards e "Ver mais" | ✅ públicas e dos painéis (19/12) |
 | Publicação do site | ✅ CI e Deploy verdes |
 | Técnico | ✅ shadcn/ui, React Hook Form + Zod e auditoria de acessibilidade (inclui `/orcamento` e `/validar-cupom`) fechados em 19/12 |
