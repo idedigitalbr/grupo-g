@@ -409,3 +409,8 @@ ginx.conf, .env.example, deploy.sh (cria o .env com segredos aleatórios, sobe t
 
 - [✅] 23/12 Backup: o instantâneo JSON do servidor (`server/src/lib/backup.ts`) agora inclui a tabela `upload` (imagens em base64) e restaura byte a byte; backups antigos sem imagens continuam restaurando sem apagar as imagens atuais; testes novos em `server/tests/backup.test.ts`.
 - [✅] 23/12 Backup automático do Postgres na VPS: `deploy/backup-db.sh` (pg_dump custom, confere com pg_restore, mantém 7), `deploy/restore-test.sh` (restaura num banco temporário e compara contagens) e `deploy/install-backup-cron.sh` (cron diário 03:30). Testado local com Postgres 16; **falta ativar na VPS** (`sudo ./install-backup-cron.sh`) e a cópia para fora da VPS.
+
+
+### Deploy automático na VPS (23/12/2026)
+- [✅] `.github/workflows/deploy-vps.yml`: publica a `main` na VPS depois do CI verde (site e servidor), um deploy por vez, com dump do banco antes e checagem de saúde no fim. Chave dedicada (Secret `DEPLOY_SSH_KEY`).
+- [ ] Falta: backup copiado para fora da VPS, trocar a senha SSH do usuário `dev`, notificação quando um deploy falhar.

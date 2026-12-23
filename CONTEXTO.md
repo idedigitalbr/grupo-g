@@ -283,3 +283,7 @@ ole do login continua sem entrada pública. chooseAccountType (server/src/lib/on
 - Como é seguro: cookie `gplus_imp` (httpOnly) guarda só um segredo; o hash fica na tabela `impersonation`, presa ao usuário e à sessão da administração, com prazo de 2 h. A sessão da administração nunca é trocada. Não entra como outra administração, como si mesma, nem em conta inativa; sem chave de acesso; sem criar chaves nem escolher tipo de conta durante o acesso; o ator é a pessoa vista (sem poder de admin).
 - Auditoria: `impersonate.start` e `impersonate.stop` (quem, quem foi visto, quando) e toda ação feita no meio leva "feito pela administração" no resumo e `meta.impersonatedBy`.
 - Telas: `ImpersonateDialog`, `ImpersonationBanner` (montados no `App.tsx`), `impersonateStore.ts`, `impersonate.css`.
+
+
+## Deploy automático na VPS (23/12/2026)
+- Push na `main` → CI verde (site e servidor) → workflow `Deploy VPS` publica sozinho na VPS do G+ (dump do banco, `deploy.sh`, checagem de saúde). Chave SSH dedicada: privada só no Secret `DEPLOY_SSH_KEY`, pública presa ao script `~/gplus-ci/entry.sh` (sem shell). Repositório público: só roda para push na `main` do próprio repositório. Passo a passo e como trocar a chave: `deploy/README.md`.

@@ -1,0 +1,105 @@
+name: Deploy VPS
+
+# Publica o G+ na VPS sozinho, mas SO depois que o CI do site (CI) e o do servidor (Server CI)
+# passaram na main. Um deploy por vez (os pushes em bloco entram em fila). Detalhes: deploy/README.md.
+#
+# Seguranca (o repositorio e publico): so roda para um push na propria main deste repositorio
+# (nunca para PR nem para fork) e o Secret DEPLOY_SSH_KEY so abre o script de entrada da VPS.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: deploy-vps
+  cancel-in-progress: false
+
+env:
+  VPS_HOST: 189.12.124.12
+  # impressao digital publica do servidor (confere antes de enviar qualquer coisa)
+  VPS_HOST_FINGERPRINT: SHA256:R6VVR6wxyMCAkY6pj8YAt7tH5zvgaofok62vZ5Luu0I
+  SITE_URL: https://grupog.appide.site
+
+jobs:
+  deploy:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Definir o commit a publicar
+        id: sha
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_run" ]; then
+            echo "sha=${{ github.event.workflow_run.head_sha }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "sha=${{ github.sha }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Conferir o CI do servidor (Server CI) deste commit
+        if: github.event_name == 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # o Server CI so roda quando muda server/**; se rodou, precisa estar verde
+          for i in $(seq 1 40); do
+            runs="$(gh api "repos/${{ github.repository }}/actions/runs?head_sha=${{ steps.sha.outputs.sha }}&per_page=50" \
+              --jq '[.workflow_runs[] | select(.name=="Server CI")] | sort_by(.created_at) | last | [.status, .conclusion] | @tsv')"
+            status="$(printf '%s' "$runs" | cut -f1)"; conclusion="$(printf '%s' "$runs" | cut -f2)"
+            if [ -z "$status" ] || [ "$status" = "null" ]; then echo "Server CI nao rodou neste commit (nada em server/ mudou): ok."; exit 0; fi
+            if [ "$status" = "completed" ]; then
+              [ "$conclusion" = "success" ] && { echo "Server CI verde."; exit 0; }
+              echo "::error::Server CI terminou com '$conclusion'. Deploy cancelado."; exit 1
+            fi
+            echo "Server CI ainda rodando ($status)..."; sleep 15
+          done
+          echo "::error::Server CI nao terminou a tempo. Deploy cancelado."; exit 1
+
+      - name: Baixar o codigo do commit
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ steps.sha.outputs.sha }}
+
+      - name: Preparar o SSH (chave de deploy so em memoria do job)
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          [ -n "$DEPLOY_SSH_KEY" ] || { echo "::error::Falta o Secret DEPLOY_SSH_KEY (Settings > Secrets and variables > Actions)."; exit 1; }
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key; chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -t ed25519 "$VPS_HOST" > ~/.ssh/known_hosts 2>/dev/null
+          got="$(ssh-keygen -lf ~/.ssh/known_hosts | awk '{print $2}')"
+          if [ "$got" != "$VPS_HOST_FINGERPRINT" ]; then echo "::error::Impressao digital do servidor mudou ($got). Deploy cancelado."; exit 1; fi
+
+      - name: Enviar o codigo e publicar (backup do banco, deploy, subir containers)
+        run: |
+          git archive --format=tar HEAD | ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes -o ServerAliveInterval=30 "dev@$VPS_HOST" deploy
+
+      - name: Verificar a saude do site no ar
+        run: |
+          for i in $(seq 1 12); do
+            body="$(curl -fsS -m 20 "$SITE_URL/api/saude" || true)"
+            if printf '%s' "$body" | grep -q '"ok":true' && printf '%s' "$body" | grep -q '"banco":true'; then
+              echo "API e banco saudaveis: $body"
+              code="$(curl -s -o /dev/null -m 20 -w '%{http_code}' "$SITE_URL/")"
+              [ "$code" = 200 ] && { echo "Site abre (200). Deploy do commit ${{ steps.sha.outputs.sha }} concluido."; exit 0; }
+            fi
+            sleep 10
+          done
+          echo "::error::Depois do deploy o site/API nao ficou saudavel. Veja /opt/grupo-g/ci-deploy.log na VPS e use o restore (deploy/README.md) se precisar."
+          exit 1
+
+      - name: Apagar a chave do job
+        if: always()
+        run: rm -f ~/.ssh/deploy_key

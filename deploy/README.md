@@ -54,3 +54,11 @@ sudo ./install-backup-cron.sh --remove # desliga a rotina
 - **Limite de login:** 3 tentativas a cada 10 segundos por endereço; acima disso a API responde 429.
 - **Backups:** o volume `gplus_backups` guarda os backups feitos pela API; o dump manual está na seção "Backup do banco" acima. A rotina diária de dump do banco está na seção "Backup do banco" (a ativar com `install-backup-cron.sh`); falta ainda a cópia para fora da VPS.
 - **Contas do diretório (24 lojas e 19 arquitetos):** `docker compose exec -T -e SEED_DEMO=1 api npm run seed:accounts` cria (sem duplicar) um usuário por loja (`lojaactualhome`) e por arquiteto (`marinacavalcante`), com a senha `DEMO_PASSWORD`. A senha das contas já existentes não muda; para trocar, veja o item da senha acima.
+
+
+## Deploy automático (GitHub Actions → VPS)
+- **Quando roda:** a cada push na `main`, **depois** que o CI do site (`CI`) e, se rodou, o `Server CI` terminam verdes (`.github/workflows/deploy-vps.yml`). Um deploy por vez; pushes em bloco entram em fila. Também dá para rodar à mão em Actions → "Deploy VPS" → Run workflow.
+- **O que faz:** baixa o commit, confere a impressão digital do servidor, envia o código (`git archive`) por SSH e a VPS executa `~/gplus-ci/entry.sh`: dump do banco (`backup-db.sh`, se falhar não publica), copia o código por cima (nunca toca em `.env`, backups nem volumes) e roda `deploy.sh`. No fim o job confere `/api/saude` (API + banco) e a home; se falhar, o job fica vermelho com a mensagem. O log fica em `/opt/grupo-g/ci-deploy.log`.
+- **Segurança:** chave SSH dedicada. A privada só existe no Secret `DEPLOY_SSH_KEY` do GitHub. A pública está em `~dev/.ssh/authorized_keys` com `restrict,command="/home/dev/gplus-ci/entry.sh"`: a chave não abre shell nem roda outro comando, só esse script (que fica fora do repositório). O repositório é público: o workflow só roda para push na própria `main` (nunca PR nem fork).
+- **Trocar a chave:** gerar outra com `ssh-keygen -t ed25519`, trocar a linha `gplus-ci-deploy` no `authorized_keys` e atualizar o Secret (`gh secret set DEPLOY_SSH_KEY`). Para desligar: apagar a linha do `authorized_keys` ou o workflow.
+- **Se um deploy quebrar:** o dump de antes está em `/opt/grupo-g/backups/db`; restaurar com `pg_restore` (veja `restore-test.sh` como exemplo) e conferir `docker compose logs api`.
