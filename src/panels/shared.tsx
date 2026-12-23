@@ -4,6 +4,7 @@ import GSelect from '../components/GSelect';
 import { LoadMoreButton, useLoadMore } from '../pages/LoadMore';
 import type { Engine, Opportunity } from './engine';
 import CrmMoreFilters, { parseMoney, sortRows, type CrmSort } from './CrmFilters';
+import CrmCardDialog from './CrmCardDialog';
 import { AfterSalesPanel, ContactsPanel, CrmTabs, useCrmTab } from './CrmTabs';
 import KanbanBoard, { type KanbanTone } from './Kanban';
 import { Icon, Kpi, PageHeading, Panel, StatusChip, Table } from './ui';
@@ -45,7 +46,7 @@ export function moveOpportunity(engine: Engine, id: string, status: string) {
 const NEXT_ACTION: Record<string, string> = { Nova: 'Responder o briefing', 'Em conversa': 'Enviar a proposta', 'Proposta enviada': 'Acompanhar o retorno', Concluída: 'Pedir avaliação', Recusada: 'Registrar o motivo' };
 const STAGE_TONES: Record<string, KanbanTone> = { Nova: 'blue', 'Em conversa': 'amber', 'Proposta enviada': 'gold', Concluída: 'green', Recusada: 'red' };
 
-type CrmRow = { id: string; name: string; title: string; status: string; kind: string; place: string; value: string; when: string };
+type CrmRow = { id: string; name: string; title: string; status: string; kind: string; place: string; value: string; when: string; detail: string };
 
 export function Crm({ engine, role }: { engine: Engine; role: 'admin' | 'profissional' }) {
   const admin = role === 'admin';
@@ -55,9 +56,10 @@ export function Crm({ engine, role }: { engine: Engine; role: 'admin' | 'profiss
   const [stageFilter, setStageFilter] = useState('Todas');
   const [sort, setSort] = useState<CrmSort>('recentes');
   const [onlyPriced, setOnlyPriced] = useState(false);
-  const projects: CrmRow[] = engine.state.opportunities.map((item) => ({ id: item.id, name: item.client, title: item.title, status: item.status, kind: 'Projeto', place: item.location, value: item.budget, when: item.date }));
+  const [openId, setOpenId] = useState<string | null>(null);
+  const projects: CrmRow[] = engine.state.opportunities.map((item) => ({ id: item.id, name: item.client, title: item.title, status: item.status, kind: 'Projeto', place: item.location, value: item.budget, when: item.date, detail: item.detail }));
   const all: CrmRow[] = admin
-    ? [...projects, ...engine.state.leads.map((lead) => ({ id: lead.id, name: lead.name, title: lead.detail, status: LEAD_STATUS[lead.stage] || lead.stage, kind: 'Loja', place: engine.storeName(lead.store), value: lead.value, when: '' }))]
+    ? [...projects, ...engine.state.leads.map((lead) => ({ id: lead.id, name: lead.name, title: lead.detail, status: LEAD_STATUS[lead.stage] || lead.stage, kind: 'Loja', place: engine.storeName(lead.store), value: lead.value, when: '', detail: lead.detail }))]
     : projects;
   const needle = query.trim().toLowerCase();
   const stageActive = stageFilter !== 'Todas';
@@ -121,6 +123,7 @@ export function Crm({ engine, role }: { engine: Engine; role: 'admin' | 'profiss
           label="Funil de oportunidades"
           stages={CRM_STAGES}
           tones={STAGE_TONES}
+          onOpen={(row) => setOpenId(row.id)}
           items={rows}
           stageOf={(row) => row.status}
           onMove={(row, stage) => moveRow(row, stage)}
@@ -148,6 +151,7 @@ export function Crm({ engine, role }: { engine: Engine; role: 'admin' | 'profiss
       )}
       </div>
       </>}
+      <CrmCardDialog engine={engine} card={all.find((row) => row.id === openId) ?? null} stages={CRM_STAGES} nextAction={NEXT_ACTION[all.find((row) => row.id === openId)?.status ?? ''] ?? 'Atualizar etapa'} onMove={moveRow} onAskReview={(row) => { engine.addAudit(`Pediu avaliação de ${row.id}`, 'CRM'); engine.toast(`Pedido de avaliação enviado a ${row.name}.`); }} onClose={() => setOpenId(null)} />
       <div className="detail-side-note mt-5">Contratos e vendas são negociados diretamente entre as partes. Estados e relatórios são demonstrativos.</div>
     </>
   );

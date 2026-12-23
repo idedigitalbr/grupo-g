@@ -82,3 +82,23 @@ html[data-theme='dark'] .crm-tabs button.is-active .pg-icon{color:var(--secondar
 .crm-check{display:flex;align-items:center;gap:8px;height:44px;font-size:14px}
 @media (max-width:900px){.crm-more-body{grid-template-columns:1fr}}
 .crm-search input:focus-visible,.gs-search input:focus-visible{outline:0!important;box-shadow:none!important}
+
+.kb-open{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:28px;height:28px;border-radius:9px;border:0;background:#F6F1E4;color:#7A6A44;opacity:0;transition:opacity .15s,background .15s}
+.kb-card:hover .kb-open,.kb-open:focus-visible{opacity:1}
+.kb-open:hover{background:var(--primary);color:var(--secondary)}
+@media (hover:none){.kb-open{opacity:1}}
+.kb-card:has(.kb-open) h3{padding-right:26px}
+.kb-card-foot{cursor:default}
+.crm-card-modal{max-width:560px}
+.crm-card-sub{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--on-surface-muted)}
+.crm-card-detail{margin:14px 0 0;font-size:14px;line-height:1.6;color:var(--on-surface)}
+.crm-card-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;margin:18px 0;padding:16px;border-radius:14px;background:#FBF6EA}
+.crm-card-facts dt{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--on-surface-muted)}
+.crm-card-facts dd{margin:3px 0 0;font-size:14px;font-weight:600;color:var(--on-surface);overflow-wrap:anywhere}
+.crm-card-h{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--on-surface-muted);margin:0 0 12px}
+.crm-card-actions{display:flex;align-items:flex-end;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid #EFE6D3}
+.crm-card-actions label{flex:1;min-width:0}
+.crm-card-actions label>span{display:block;font-size:12px;font-weight:700;color:var(--on-surface-muted);margin-bottom:6px}
+.crm-card-modal{position:relative}
+.crm-card-modal .modal-close{position:absolute;top:16px;right:16px;float:none}
+.crm-card-modal .eyebrow{display:block;padding-right:44px}

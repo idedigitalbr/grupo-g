@@ -6,6 +6,7 @@ import { LoadMoreButton, useLoadMore } from '../pages/LoadMore';
 import { assetUrl } from '../pages/useDemoData';
 import type { Engine, StoreRecord } from './engine';
 import CrmMoreFilters, { parseMoney, sortRows, type CrmSort } from './CrmFilters';
+import CrmCardDialog from './CrmCardDialog';
 import { AfterSalesPanel, ContactsPanel, CrmTabs, useCrmTab } from './CrmTabs';
 import KanbanBoard, { type KanbanTone } from './Kanban';
 import ProfileForm from './ProfileForm';
@@ -139,6 +140,7 @@ function Leads({ engine }: ScreenProps) {
   const [stageFilter, setStageFilter] = useState('Todas');
   const [sort, setSort] = useState<CrmSort>('recentes');
   const [onlyPriced, setOnlyPriced] = useState(false);
+  const [openId, setOpenId] = useState<string | null>(null);
   const mine = engine.state.leads.filter((lead) => lead.store === engine.state.activeStoreId);
   const needle = query.trim().toLowerCase();
   const filtersActive = stageFilter !== 'Todas' || sort !== 'recentes' || onlyPriced || needle !== '';
@@ -178,6 +180,7 @@ function Leads({ engine }: ScreenProps) {
         stages={LEAD_STAGES}
         items={leads}
         tones={LEAD_TONES}
+        onOpen={(lead) => setOpenId(lead.id)}
         stageNote={(stage, column) => column.length ? `${brl(column.reduce((sum, lead) => sum + moneyOf(lead.value), 0))} ${stage === 'Concluído' ? 'fechados' : 'em negociação'}` : undefined}
         stageOf={(lead) => lead.stage}
         onMove={(lead, stage) => { move(lead.id, stage); }}
@@ -195,6 +198,10 @@ function Leads({ engine }: ScreenProps) {
       />
       </div>
       </>}
+      {(() => {
+        const lead = mine.find((item) => item.id === openId);
+        return <CrmCardDialog engine={engine} card={lead ? { id: lead.id, kind: 'Loja', name: lead.name, title: lead.name, status: lead.stage, place: engine.storeName(lead.store), value: lead.value, when: '', detail: lead.detail } : null} stages={LEAD_STAGES} nextAction={LEAD_NEXT[lead?.stage ?? ''] ?? 'Atualizar etapa'} onMove={(card, stage) => { move(card.id, stage); }} onAskReview={(card) => { engine.addAudit(`Pediu avaliação de ${card.id}`, 'CRM'); engine.toast(`Pedido de avaliação enviado a ${card.name}.`); }} onClose={() => setOpenId(null)} />;
+      })()}
       <div className="detail-side-note mt-5">Cada loja deve visualizar somente seus próprios leads, exceto representantes explicitamente vinculados a múltiplas lojas.</div>
     </>
   );

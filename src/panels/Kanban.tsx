@@ -1,7 +1,7 @@
 import './kanban.css';
 import { useState, type ReactNode } from 'react';
 import { DndContext, DragOverlay, KeyboardSensor, MouseSensor, TouchSensor, pointerWithin, rectIntersection, useDraggable, useDroppable, useSensor, useSensors, type CollisionDetection, type DragEndEvent, type DragStartEvent } from '@dnd-kit/core';
-import { ChevronLeft, GripVertical } from 'lucide-react';
+import { ChevronLeft, GripVertical, Maximize2 } from 'lucide-react';
 
 /**
  * Quadro kanban reutilizável (CRM do arquiteto, funil do admin e leads da loja).
@@ -23,6 +23,8 @@ export type KanbanProps<T extends KanbanItem> = {
   tones?: Record<string, KanbanTone>;
   /** Linha de resumo abaixo do nome da etapa (ex.: valor somado). */
   stageNote?: (stage: string, items: T[]) => ReactNode;
+  /** Abre a ficha do card (clique no card ou no botão de ampliar). */
+  onOpen?: (item: T) => void;
 };
 
 export type KanbanTone = 'blue' | 'amber' | 'gold' | 'green' | 'red';
@@ -33,12 +35,13 @@ const collision: CollisionDetection = (args) => {
   return within.length ? within : rectIntersection(args);
 };
 
-function Card<T extends KanbanItem>({ item, render, label }: { item: T; render: (item: T) => ReactNode; label: string }) {
+function Card<T extends KanbanItem>({ item, render, label, onOpen }: { item: T; render: (item: T) => ReactNode; label: string; onOpen?: (item: T) => void }) {
   const { attributes, listeners, setNodeRef, isDragging } = useDraggable({ id: item.id });
   return (
-    <article ref={setNodeRef} className={`kb-card${isDragging ? ' is-dragging' : ''}`} {...attributes} {...listeners} aria-roledescription="item arrastável" aria-label={label}>
+    <article ref={setNodeRef} className={`kb-card${isDragging ? ' is-dragging' : ''}`} {...attributes} {...listeners} aria-roledescription="item arrastável" aria-label={label} onClick={onOpen ? () => onOpen(item) : undefined}>
       <GripVertical className="kb-grip" aria-hidden="true" />
       <div className="kb-card-body">{render(item)}</div>
+      {onOpen && <button type="button" className="kb-open" aria-label={`Abrir ficha de ${item.id}`} onPointerDown={(event) => event.stopPropagation()} onKeyDown={(event) => event.stopPropagation()} onClick={(event) => { event.stopPropagation(); onOpen(item); }}><Maximize2 size={14} aria-hidden="true" /></button>}
     </article>
   );
 }
@@ -62,7 +65,7 @@ function Column({ stage, tone, count, note, empty, folded, onToggle, children }:
   );
 }
 
-export default function KanbanBoard<T extends KanbanItem>({ stages, items, stageOf, renderCard, onMove, onRefuse, emptyText = 'Solte um card aqui', label, tones, stageNote }: KanbanProps<T>) {
+export default function KanbanBoard<T extends KanbanItem>({ stages, items, stageOf, renderCard, onMove, onRefuse, emptyText = 'Solte um card aqui', label, tones, stageNote, onOpen }: KanbanProps<T>) {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [folded, setFolded] = useState<Record<string, boolean>>({});
   const sensors = useSensors(
@@ -87,7 +90,7 @@ export default function KanbanBoard<T extends KanbanItem>({ stages, items, stage
           const column = items.filter((item) => stageOf(item) === stage);
           return (
             <Column key={stage} stage={stage} tone={tones?.[stage] ?? DEFAULT_TONES[index % DEFAULT_TONES.length]} count={column.length} note={stageNote?.(stage, column)} empty={emptyText} folded={Boolean(folded[stage])} onToggle={() => setFolded((value) => ({ ...value, [stage]: !value[stage] }))}>
-              {column.map((item) => <Card key={item.id} item={item} render={renderCard} label={`${label}: ${item.id}`} />)}
+              {column.map((item) => <Card key={item.id} item={item} render={renderCard} onOpen={onOpen} label={`${label}: ${item.id}`} />)}
             </Column>
           );
         })}
