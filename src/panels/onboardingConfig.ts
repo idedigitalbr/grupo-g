@@ -5,11 +5,14 @@ import type { ImageKind } from '../lib/prepareImage';
  * Cadastro obrigatório do primeiro acesso (arquiteto e lojista).
  * As listas e as regras espelham o servidor (server/src/lib/onboarding.ts), que valida de novo e é quem manda.
  */
-export type OnboardingType = 'ARQUITETO' | 'LOJISTA';
+export type OnboardingType = 'ARQUITETO' | 'LOJISTA' | 'PARCEIRO' | 'COLABORADOR';
 
 export const STORE_SEGMENTS = ['Móveis e planejados', 'Revestimentos', 'Pedras e mármores', 'Decoração', 'Iluminação', 'Vidros e esquadrias', 'Construção', 'Paisagismo'];
 export const PROFESSIONAL_ROLES = ['Arquiteto(a) e urbanista', 'Designer de interiores', 'Paisagista', 'Engenheiro(a) civil', 'Designer de mobiliário', 'Técnico(a) em edificações'];
 export const PROFESSIONAL_SPECIALTIES = ['Residencial', 'Comercial', 'Interiores', 'Reforma e retrofit', 'Paisagismo', 'Iluminação e luminotécnica', 'Consultoria'];
+export const PARTNER_CATEGORIES = ['Gastronomia', 'Cafeteria', 'Bem-estar e academia', 'Saúde', 'Beleza', 'Educação', 'Serviços', 'Floricultura', 'Coworking', 'Lazer', 'Turismo', 'Hospedagem', 'Fotografia', 'Arte e cultura', 'Automotivo'];
+export const OFFER_MONTHS = ['3', '6', '12'];
+export const OFFER_MONTHS_LABEL: Record<string, string> = { '3': '3 meses', '6': '6 meses', '12': '12 meses' };
 export const REGISTRY_TYPES = ['CAU', 'CREA', 'CFT', 'Outro'];
 export const UFS = ['AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO'];
 
@@ -20,6 +23,8 @@ export type FieldDef = {
   placeholder?: string;
   help?: string;
   options?: string[];
+  /** Nome mostrado de cada opção, quando diferente do valor enviado. */
+  optionLabels?: Record<string, string>;
   optional?: boolean;
   /** Ocupa só metade da linha (duas colunas). */
   half?: boolean;
@@ -66,9 +71,93 @@ export const professionalSchema = z.object({
   cover: required('a foto de capa'),
 });
 
-export const SCHEMAS = { LOJISTA: storeSchema, ARQUITETO: professionalSchema } as const;
+const requiredEmail = z.string().trim().regex(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'Informe um e-mail válido.');
+
+export const partnerSchema = z.object({
+  name: required('o nome do estabelecimento').min(2, 'O nome precisa de pelo menos 2 letras.').max(80),
+  category: choose('a categoria', PARTNER_CATEGORIES),
+  description: long('o texto sobre o estabelecimento'),
+  rep: required('o nome do responsável').min(2).max(80),
+  phone,
+  contactEmail: email,
+  instagram,
+  address: required('o endereço').min(5, 'Informe o endereço completo.').max(160),
+  city: required('a cidade'),
+  uf: choose('o estado', UFS),
+  logo: required('o logo'),
+  img: required('a foto do estabelecimento'),
+  offerName: required('o nome da vantagem').min(3, 'O nome da vantagem precisa de pelo menos 3 letras.').max(80),
+  offerRule: required('a regra de uso').min(20, 'Explique a regra em pelo menos 20 caracteres.').max(300, 'No máximo 300 caracteres.'),
+  offerMonths: choose('por quanto tempo a vantagem vale', OFFER_MONTHS),
+});
+
+export const employeeSchema = z.object({
+  name: required('o seu nome completo').min(2, 'O nome precisa de pelo menos 2 letras.').max(80),
+  company: required('a empresa vinculada').min(2, 'Informe a empresa.').max(80),
+  jobTitle: required('o cargo ou setor').min(2, 'Informe o cargo ou setor.').max(60),
+  corporateEmail: requiredEmail,
+  phone,
+  employeeId: z.string().trim().max(30, 'No máximo 30 caracteres.'),
+});
+
+export const SCHEMAS = { LOJISTA: storeSchema, ARQUITETO: professionalSchema, PARCEIRO: partnerSchema, COLABORADOR: employeeSchema } as const;
 
 export const STEPS: Record<OnboardingType, StepDef[]> = {
+  PARCEIRO: [
+    {
+      id: 'estabelecimento', title: 'Seu estabelecimento', hint: 'Como a sua empresa aparece no Clube de Parceiros G+.',
+      fields: [
+        { name: 'name', label: 'Nome do estabelecimento', type: 'text', placeholder: 'Ex.: Café Aurora' },
+        { name: 'category', label: 'Categoria', type: 'select', options: PARTNER_CATEGORIES, placeholder: 'Escolha a categoria' },
+        { name: 'description', label: 'Sobre o estabelecimento', type: 'textarea', placeholder: 'Conte o que oferece, há quanto tempo atua e o que o torna especial.', help: 'Mínimo de 40 caracteres.' },
+      ],
+    },
+    {
+      id: 'contato', title: 'Contato e endereço', hint: 'Como a equipe G+ e os participantes encontram você.',
+      fields: [
+        { name: 'rep', label: 'Responsável', type: 'text', placeholder: 'Nome de quem cuida da parceria', half: true },
+        { name: 'phone', label: 'Telefone ou WhatsApp', type: 'tel', placeholder: '(91) 90000-0000', half: true },
+        { name: 'contactEmail', label: 'E-mail de contato', type: 'email', placeholder: 'contato@seuestabelecimento.com.br', optional: true, half: true },
+        { name: 'instagram', label: 'Instagram', type: 'text', placeholder: '@seuestabelecimento', optional: true, half: true },
+        { name: 'address', label: 'Endereço', type: 'text', placeholder: 'Rua, número e bairro' },
+        { name: 'city', label: 'Cidade', type: 'text', placeholder: 'Belém', half: true },
+        { name: 'uf', label: 'Estado', type: 'select', options: UFS, placeholder: 'UF', half: true },
+      ],
+    },
+    {
+      id: 'imagens', title: 'Logo e foto', hint: 'As imagens do seu cartão no Clube.',
+      fields: [
+        { name: 'logo', label: 'Logo', type: 'image', imageKind: 'logo', help: 'PNG, JPG ou WebP. Fundo claro funciona melhor.' },
+        { name: 'img', label: 'Foto do estabelecimento', type: 'image', imageKind: 'photo', help: 'Fachada ou ambiente. Imagem horizontal fica melhor.' },
+      ],
+    },
+    {
+      id: 'vantagem', title: 'Sua vantagem', hint: 'O que você oferece aos participantes. Depois da aprovação, ela entra no Clube.',
+      fields: [
+        { name: 'offerName', label: 'Nome da vantagem', type: 'text', placeholder: 'Ex.: Café cortesia' },
+        { name: 'offerRule', label: 'Regra de uso', type: 'textarea', placeholder: 'Ex.: Um café coado por visita, mediante apresentação do código ativo.', help: 'Explique em poucas palavras como e quando a vantagem vale.' },
+        { name: 'offerMonths', label: 'Validade da vantagem', type: 'select', options: OFFER_MONTHS, optionLabels: OFFER_MONTHS_LABEL, placeholder: 'Por quanto tempo vale' },
+      ],
+    },
+  ],
+  COLABORADOR: [
+    {
+      id: 'voce', title: 'Você e a empresa', hint: 'Quem você é e onde trabalha.',
+      fields: [
+        { name: 'name', label: 'Nome completo', type: 'text', placeholder: 'Como aparece no seu cadastro' },
+        { name: 'company', label: 'Empresa vinculada', type: 'text', placeholder: 'Nome da empresa participante' },
+        { name: 'jobTitle', label: 'Cargo ou setor', type: 'text', placeholder: 'Ex.: Atendimento' },
+      ],
+    },
+    {
+      id: 'contato', title: 'Contato e vínculo', hint: 'A equipe G+ usa estes dados para confirmar o seu vínculo.',
+      fields: [
+        { name: 'corporateEmail', label: 'E-mail corporativo', type: 'email', placeholder: 'nome@empresa.com.br' },
+        { name: 'phone', label: 'Telefone ou WhatsApp', type: 'tel', placeholder: '(91) 90000-0000', half: true },
+        { name: 'employeeId', label: 'Matrícula', type: 'text', placeholder: 'Identificador interno', optional: true, half: true },
+      ],
+    },
+  ],
   LOJISTA: [
     {
       id: 'loja', title: 'Sua loja', hint: 'Como a loja aparece para arquitetos e clientes.',
@@ -131,6 +220,8 @@ export const STEPS: Record<OnboardingType, StepDef[]> = {
 };
 
 export const COPY: Record<OnboardingType, { title: string; subtitle: string; review: string }> = {
+  PARCEIRO: { title: 'Cadastre o seu estabelecimento', subtitle: 'Faltam poucos passos. Depois de enviar, a equipe G+ analisa o cadastro e libera o seu painel de parceiro.', review: 'Confira os dados do estabelecimento' },
+  COLABORADOR: { title: 'Peça o seu acesso de colaborador', subtitle: 'Faltam poucos passos. Depois de enviar, a equipe G+ confere o seu vínculo e libera os benefícios.', review: 'Confira os seus dados' },
   LOJISTA: { title: 'Complete o cadastro da sua loja', subtitle: 'Faltam poucos passos para liberar o seu painel. Ao concluir, a loja entra na vitrine com o selo Verificado.', review: 'Confira os dados da loja' },
   ARQUITETO: { title: 'Complete o seu perfil profissional', subtitle: 'Faltam poucos passos para liberar o seu painel. Ao concluir, o perfil entra na vitrine com o selo Verificado.', review: 'Confira os dados do perfil' },
 };
@@ -139,6 +230,6 @@ export const COPY: Record<OnboardingType, { title: string; subtitle: string; rev
 export function emptyValues(type: OnboardingType, userName: string): Record<string, string> {
   const names = STEPS[type].flatMap((step) => step.fields.map((field) => field.name));
   const base = Object.fromEntries(names.map((name) => [name, '']));
-  if (type === 'ARQUITETO') base.name = userName;
+  if (type === 'ARQUITETO' || type === 'COLABORADOR') base.name = userName;
   return base;
 }

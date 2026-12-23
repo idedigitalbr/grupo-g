@@ -66,6 +66,13 @@ function ImageField({ field, value, error, onChange, onBusy }: { field: FieldDef
   </div>;
 }
 
+const DONE_TEXT: Record<OnboardingType, string> = {
+  LOJISTA: 'Sua loja já está na vitrine com o selo Verificado.',
+  ARQUITETO: 'Seu perfil já está na vitrine com o selo Verificado.',
+  PARCEIRO: 'A equipe G+ vai analisar o cadastro do seu estabelecimento. Quando for aprovado, o painel de parceiro abre e a sua vantagem entra no Clube.',
+  COLABORADOR: 'A equipe G+ vai conferir o seu vínculo com a empresa. Quando for aprovado, os benefícios para colaboradores são liberados.',
+};
+
 /** Janela de passo a passo do primeiro acesso. Não fecha: o painel só abre depois de concluir. */
 export default function OnboardingModal({ type }: { type: OnboardingType }) {
   const user = useSession((state) => state.user);
@@ -76,6 +83,8 @@ export default function OnboardingModal({ type }: { type: OnboardingType }) {
   const steps = STEPS[type];
   const last = steps.length; // o passo "Revisão" vem depois dos campos
   const copy = COPY[type];
+  /* parceiro e colaborador esperam a aprovação da equipe G+ */
+  const review = type === 'PARCEIRO' || type === 'COLABORADOR';
 
   const draft = useMemo(() => loadDraft(userId), [userId]);
   const [step, setStep] = useState(Math.min(draft?.step ?? 0, last));
@@ -130,7 +139,7 @@ export default function OnboardingModal({ type }: { type: OnboardingType }) {
 
   const label = (field: FieldDef) => {
     const value = String(getValues(field.name) ?? '');
-    return field.type === 'image' ? (value ? 'Enviada' : '—') : value || '—';
+    return field.type === 'image' ? (value ? 'Enviada' : '—') : (field.optionLabels?.[value] ?? value) || '—';
   };
 
   const renderField = (field: FieldDef) => {
@@ -142,7 +151,7 @@ export default function OnboardingModal({ type }: { type: OnboardingType }) {
     } else if (field.type === 'select') {
       node = <>
         <Label htmlFor={id}>{field.label}{field.optional ? '' : ' *'}</Label>
-        <Controller control={control} name={field.name} render={({ field: bound }) => <GSelect id={id} ariaLabel={field.label} value={String(bound.value ?? '')} onChange={(next) => { bound.onChange(next); void trigger(field.name); }} options={[{ value: '', label: field.placeholder ?? 'Escolha' }, ...(field.options ?? []).map((item) => ({ value: item, label: item }))]} />} />
+        <Controller control={control} name={field.name} render={({ field: bound }) => <GSelect id={id} ariaLabel={field.label} value={String(bound.value ?? '')} onChange={(next) => { bound.onChange(next); void trigger(field.name); }} options={[{ value: '', label: field.placeholder ?? 'Escolha' }, ...(field.options ?? []).map((item) => ({ value: item, label: field.optionLabels?.[item] ?? item }))]} />} />
         {error_ && <p className="form-help onb-error" role="alert">{error_}</p>}
       </>;
     } else {
@@ -172,9 +181,9 @@ export default function OnboardingModal({ type }: { type: OnboardingType }) {
         {state === 'done' ? (
           <div className="onb-done" data-testid="onboarding-done">
             <span className="onb-done-icon" aria-hidden="true"><Check size={30} strokeWidth={2.2} /></span>
-            <DialogTitle className="onb-title">Cadastro concluído!</DialogTitle>
-            <DialogDescription id="onb-sub" className="onb-sub">{type === 'LOJISTA' ? 'Sua loja já está na vitrine com o selo Verificado.' : 'Seu perfil já está na vitrine com o selo Verificado.'}</DialogDescription>
-            <Button type="button" className="onb-primary" onClick={() => void refreshUser()}>Ir para o meu painel ↗</Button>
+            <DialogTitle className="onb-title">{review ? 'Cadastro enviado!' : 'Cadastro concluído!'}</DialogTitle>
+            <DialogDescription id="onb-sub" className="onb-sub">{DONE_TEXT[type]}</DialogDescription>
+            <Button type="button" className="onb-primary" onClick={() => void refreshUser()}>{review ? 'Ver a situação do cadastro ↗' : 'Ir para o meu painel ↗'}</Button>
           </div>
         ) : <>
           <header className="onb-head">
@@ -224,7 +233,7 @@ export default function OnboardingModal({ type }: { type: OnboardingType }) {
               {step > 0 && <Button type="button" variant="outline" disabled={state === 'sending'} onClick={() => setStep(step - 1)}>Voltar</Button>}
               {step < last
                 ? <Button type="button" className="onb-primary" disabled={uploading > 0} onClick={() => void next()}>{uploading > 0 ? 'Enviando imagem…' : 'Continuar →'}</Button>
-                : <Button type="button" className="onb-primary" disabled={state === 'sending' || uploading > 0} onClick={() => void finish()}>{state === 'sending' ? 'Enviando…' : 'Concluir cadastro ↗'}</Button>}
+                : <Button type="button" className="onb-primary" disabled={state === 'sending' || uploading > 0} onClick={() => void finish()}>{state === 'sending' ? 'Enviando…' : review ? 'Enviar cadastro ↗' : 'Concluir cadastro ↗'}</Button>}
             </div>
           </footer>
         </>}

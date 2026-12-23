@@ -13,6 +13,7 @@ import DashboardShell from './DashboardShell';
 import { useEngine, type Engine } from './engine';
 import ProfileForm from './ProfileForm';
 import RolePanel, { type ScreenProps } from './RolePanel';
+import Approvals from './AdminApprovals';
 import { ChartPanel, Crm } from './shared';
 import { EmptyState, Icon, Kpi, PageHeading, Panel, Pill, StatusChip, Table, Validity } from './ui';
 import { appHref } from '@/lib/routes';
@@ -630,7 +631,7 @@ function Support({ engine }: ScreenProps) {
 
 const screens = {
   leads: ({ engine }: ScreenProps) => <Crm engine={engine} role="admin" />,
-  suporte: Support, privacidade: Privacy, usuarios: Users, empresas: Companies, profissionais: Professionals, conteudo: Content, roadmap: Roadmap,
+  suporte: Support, privacidade: Privacy, usuarios: Users, aprovacoes: Approvals, empresas: Companies, profissionais: Professionals, conteudo: Content, roadmap: Roadmap,
   monetizacao: Monetization, banners: Banners, campanhas: Campaigns, cupons: Coupons, pontuacao: Points, jogo: Game, eventos: Events, pesquisas: Surveys,
   colaboradores: Employees, parceiros: Partners, crm: Communication, relatorios: Reports, migracao: Migration, governanca: Governance, auditoria: Audit, configuracoes: Settings,
 };

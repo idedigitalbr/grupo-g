@@ -2,6 +2,7 @@ import type { Prisma } from '@/generated/prisma/client';
 import { scopeAllows } from '@/lib/apikeys';
 import { COLLECTIONS, isCollection, type Action, type Rule } from '@/lib/collections';
 import type { Actor } from '@/lib/actor';
+import { PENDING_ALLOWED } from '@/lib/approval';
 
 type RecordOwnership = { ownerId: string | null; storeSlug: string | null; key?: string; data?: unknown };
 
@@ -28,6 +29,14 @@ function matches(rule: Rule, actor: Actor, rec: RecordOwnership | null, collecti
 }
 
 /**
+ * Parceiro ou colaborador cujo cadastro ainda não foi aprovado (em análise, recusado, suspenso ou sem cadastro):
+ * só usa o próprio cadastro e as coleções pessoais. `approval` ausente = ator montado à mão (testes, scripts).
+ */
+function awaitingApproval(actor: Actor, collection: string): boolean {
+  return actor.approval !== undefined && !actor.approval?.approved && (actor.role === 'PARCEIRO' || actor.role === 'COLABORADOR') && !PENDING_ALLOWED.has(collection);
+}
+
+/**
  * Única função de autorização da plataforma: pode(ator, ação, coleção, registro).
  * `actor === null` é visitante sem login (só lê coleções públicas).
  */
@@ -38,6 +47,7 @@ export function can(actor: Actor | null, action: Action, collection: string, rec
   if (action === 'read' && def.read === 'public') return true;
   if (!actor) return false;
   if (actor.role === 'ADMIN') return true;
+  if (awaitingApproval(actor, collection)) return false;
   const rules = action === 'read' ? (def.read === 'public' ? [] : def.read) : def[action];
   const rule = ruleFor(rules, actor);
   return !!rule && matches(rule, actor, record, collection);
@@ -51,6 +61,7 @@ export function readFilter(actor: Actor | null, collection: string): Prisma.Reco
   if (def.read === 'public') return {};
   if (!actor) return null;
   if (actor.role === 'ADMIN') return {};
+  if (awaitingApproval(actor, collection)) return null;
   const rule = ruleFor(def.read, actor);
   if (!rule) return null;
   const own: Prisma.RecordWhereInput = collection === 'portfolioProjects' && actor.professionalSlug

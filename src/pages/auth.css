@@ -419,6 +419,11 @@ html[data-theme='dark'] .auth-live-error {
   gap: 8px;
 }
 
+/* Cadastro: cinco tipos em duas linhas (3 + 2), a segunda linha centralizada */
+.auth-shortcuts-row.is-signup { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.auth-shortcuts-row.is-signup > .auth-shortcut { grid-column: span 2; }
+.auth-shortcuts-row.is-signup > .auth-shortcut:nth-child(4) { grid-column: 2 / span 2; }
+
 .auth-shortcut {
   display: grid;
   justify-items: center;

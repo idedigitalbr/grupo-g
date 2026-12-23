@@ -45,9 +45,9 @@ describe('escolha do tipo de conta', () => {
     expect((await db.user.findUniqueOrThrow({ where: { email: actor.email } })).role).toBe('LOJISTA');
   });
 
-  it('nunca aceita administração, colaborador, parceiro nem cliente por esta rota', async () => {
+  it('nunca aceita administração nem cliente por esta rota (parceiro e colaborador só em maiúsculas exatas)', async () => {
     const actor = await newClient('tentando-admin@gplus.local');
-    for (const type of ['ADMIN', 'COLABORADOR', 'PARCEIRO', 'CLIENTE', 'admin', '']) {
+    for (const type of ['ADMIN', 'CLIENTE', 'admin', 'parceiro', 'colaborador', '']) {
       await expect(chooseAccountType(actor, { type })).rejects.toMatchObject({ status: 400 });
     }
     await expect(chooseAccountType(actor, { type: 'LOJISTA', role: 'ADMIN' })).rejects.toMatchObject({ status: 400 });
@@ -125,9 +125,12 @@ describe('cadastro obrigatório', () => {
     expect((await db.user.findUniqueOrThrow({ where: { email: actor.email } })).storeSlug).toBeNull();
   });
 
-  it('cliente, parceiro, colaborador e admin não têm cadastro de perfil', async () => {
-    for (const email of ['cliente@gplus.local', 'parceiro@gplus.local', 'colaborador@gplus.local', 'admin@gplus.local']) {
+  it('cliente e admin não têm cadastro de perfil; parceiro e colaborador de demonstração já concluíram', async () => {
+    for (const email of ['cliente@gplus.local', 'admin@gplus.local']) {
       await expect(completeOnboarding(await actorByEmail(email), storeBody())).rejects.toMatchObject({ status: 403 });
+    }
+    for (const email of ['parceiro@gplus.local', 'colaborador@gplus.local']) {
+      await expect(completeOnboarding(await actorByEmail(email), storeBody())).rejects.toMatchObject({ status: 409 });
     }
   });
 });

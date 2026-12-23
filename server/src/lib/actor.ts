@@ -3,6 +3,7 @@ import { auth } from '@/lib/auth';
 import { KEY_PREFIX, hashKey } from '@/lib/apikeys';
 import { IMPERSONATION_COOKIE, hashImpersonationToken, readCookie } from '@/lib/impersonation';
 import type { Role } from '@/generated/prisma/client';
+import { approvalOf, type ApprovalInfo } from '@/lib/approval';
 
 export type Via = 'site' | 'api' | 'cli' | 'mcp' | 'sistema';
 
@@ -14,6 +15,11 @@ export type Actor = {
   email: string;
   storeSlug: string | null;
   professionalSlug: string | null;
+  /** parceiro: cadastro do estabelecimento; colaborador: cadastro e vínculo (coleções partners e employees) */
+  partnerSlug?: string | null;
+  employeeSlug?: string | null;
+  /** Parceiro e colaborador: situação do cadastro na aprovação da equipe G+. Ausente nos demais papéis. */
+  approval?: ApprovalInfo | null;
   /** vazio = tudo o que o perfil pode */
   scopes: string[];
   keyId: string | null;
@@ -28,12 +34,19 @@ export class AuthError extends Error {
   }
 }
 
-function toActor(user: { id: string; role: Role; name: string; email: string; storeSlug: string | null; professionalSlug: string | null }, extra: Pick<Actor, 'scopes' | 'keyId' | 'via'> & Partial<Pick<Actor, 'impersonatedBy'>>): Actor {
-  return { id: user.id, role: user.role, name: user.name, email: user.email, storeSlug: user.storeSlug, professionalSlug: user.professionalSlug, ...extra };
+function toActor(user: { id: string; role: Role; name: string; email: string; storeSlug: string | null; professionalSlug: string | null; partnerSlug: string | null; employeeSlug: string | null }, extra: Pick<Actor, 'scopes' | 'keyId' | 'via'> & Partial<Pick<Actor, 'impersonatedBy'>>): Actor {
+  return { id: user.id, role: user.role, name: user.name, email: user.email, storeSlug: user.storeSlug, professionalSlug: user.professionalSlug, partnerSlug: user.partnerSlug, employeeSlug: user.employeeSlug, ...extra };
 }
 
 /** Resolve o ator por chave de acesso (`Authorization: Bearer gplus_...`) ou por sessão (cookie). */
 export async function resolveActor(req: Request): Promise<Actor | null> {
+  const actor = await resolveBaseActor(req);
+  /* parceiro e colaborador: a situação da aprovação vem do cadastro, a cada chamada (aprovar ou recusar vale na hora) */
+  if (actor && (actor.role === 'PARCEIRO' || actor.role === 'COLABORADOR')) actor.approval = await approvalOf(actor);
+  return actor;
+}
+
+async function resolveBaseActor(req: Request): Promise<Actor | null> {
   const header = req.headers.get('authorization') ?? '';
   const bearer = /^Bearer\s+(\S+)$/i.exec(header)?.[1];
   if (bearer) {

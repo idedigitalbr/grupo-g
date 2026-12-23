@@ -146,10 +146,10 @@ test('cliente: cria a conta e entra direto no painel, sem passo a passo', async 
   expect(me.onboarding).toEqual({ required: false, type: null });
 });
 
-test('segurança: ninguém vira administração, colaborador ou parceiro pelo cadastro', async ({ page }) => {
+test('segurança: ninguém vira administração pelo cadastro', async ({ page }) => {
   await signUp(page, 'Cliente', unique('seg-e2e'), 'Pessoa Curiosa');
   await expect(page).toHaveURL(/\/painel\/cliente/);
-  for (const type of ['ADMIN', 'COLABORADOR', 'PARCEIRO']) {
+  for (const type of ['ADMIN', 'admin', 'parceiro']) {
     const res = await page.request.post(`${API}/api/v1/me/account-type`, { data: { type }, headers: { Origin: SITE } });
     expect(res.status(), type).toBe(400);
   }

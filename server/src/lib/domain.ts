@@ -104,7 +104,7 @@ export async function adminUsers(actor: Actor | null, url: URL) {
     orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
     take: limit + 1,
     ...(q.after ? { cursor: { id: q.after }, skip: 1 } : {}),
-    select: { id: true, name: true, email: true, role: true, status: true, storeSlug: true, professionalSlug: true, createdAt: true },
+    select: { id: true, name: true, email: true, role: true, status: true, storeSlug: true, professionalSlug: true, partnerSlug: true, employeeSlug: true, createdAt: true },
   });
   const more = rows.length > limit;
   const page = more ? rows.slice(0, limit) : rows;
@@ -119,6 +119,8 @@ const userPatch = z
     status: z.enum(STATUS_VALUES).optional(),
     storeSlug: z.string().min(1).max(80).nullable().optional(),
     professionalSlug: z.string().min(1).max(80).nullable().optional(),
+    partnerSlug: z.string().min(1).max(80).nullable().optional(),
+    employeeSlug: z.string().min(1).max(80).nullable().optional(),
   })
   .strict();
 
@@ -131,7 +133,7 @@ export async function adminUpdateUser(actor: Actor | null, id: string, body: unk
   if (!actor) throw unauthenticated();
   if (actor.role !== 'ADMIN' || !scopeAllows(actor.scopes, 'users', 'update')) throw forbidden('Só a administração altera contas.');
   const parsed = userPatch.safeParse(body);
-  if (!parsed.success) throw badRequest('Envie role, status, storeSlug ou professionalSlug válidos.', parsed.error.issues);
+  if (!parsed.success) throw badRequest('Envie role, status, storeSlug, professionalSlug, partnerSlug ou employeeSlug válidos.', parsed.error.issues);
   const patch = parsed.data;
   if (!Object.keys(patch).length) throw badRequest('Nada para alterar.');
   const current = await db.user.findUnique({ where: { id } });
@@ -140,10 +142,12 @@ export async function adminUpdateUser(actor: Actor | null, id: string, body: unk
     throw forbidden('A administração não pode rebaixar nem suspender a própria conta.');
   }
   if (patch.storeSlug && !(await db.record.findUnique({ where: { collection_key: { collection: 'stores', key: patch.storeSlug } } }))) throw badRequest('Loja não encontrada.');
+  if (patch.partnerSlug && !(await db.record.findUnique({ where: { collection_key: { collection: 'partners', key: patch.partnerSlug } } }))) throw badRequest('Parceiro não encontrado.');
+  if (patch.employeeSlug && !(await db.record.findUnique({ where: { collection_key: { collection: 'employees', key: patch.employeeSlug } } }))) throw badRequest('Cadastro de colaborador não encontrado.');
   const updated = await db.user.update({
     where: { id },
     data: patch,
-    select: { id: true, name: true, email: true, role: true, status: true, storeSlug: true, professionalSlug: true, createdAt: true },
+    select: { id: true, name: true, email: true, role: true, status: true, storeSlug: true, professionalSlug: true, partnerSlug: true, employeeSlug: true, createdAt: true },
   });
   if (patch.status && patch.status !== 'ativo') await db.session.deleteMany({ where: { userId: id } });
   await audit({ actor, action: 'user.update', summary: `Alterou a conta ${updated.email}`, meta: { userId: id, de: { role: current.role, status: current.status }, para: patch } });

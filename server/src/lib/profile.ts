@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import type { Actor } from '@/lib/actor';
 import { badRequest } from '@/lib/errors';
-import { UFS } from '@/lib/onboarding';
+import { OFFER_MONTHS, PARTNER_CATEGORIES, UFS } from '@/lib/onboarding';
 
 /*
  * Edição do perfil público pelo próprio dono (arquiteto).
@@ -40,6 +40,34 @@ export const PROFESSIONAL_EDITABLE = {
   cover: image('Capa'),
 } as const;
 
+/** Campos que o parceiro pode editar no cadastro do próprio estabelecimento. A situação (status), os números e a origem são da equipe G+. */
+export const PARTNER_EDITABLE = {
+  name: plain('Nome', 2, 80),
+  category: z.enum(PARTNER_CATEGORIES, { error: 'Categoria: escolha uma da lista.' }),
+  description: plain('Sobre', 40, 600),
+  rep: plain('Responsável', 2, 80),
+  phone,
+  contactEmail: email,
+  instagram,
+  address: plain('Endereço', 5, 160),
+  place,
+  logo: image('Logo'),
+  img: image('Foto'),
+  offerName: plain('Vantagem', 3, 80),
+  offerRule: plain('Regra da vantagem', 20, 300),
+  offerMonths: z.enum(OFFER_MONTHS, { error: 'Validade: escolha 3, 6 ou 12 meses.' }),
+} as const;
+
+/** Campos que o colaborador pode editar no próprio cadastro. O vínculo aprovado (status) é da equipe G+. */
+export const EMPLOYEE_EDITABLE = {
+  name: plain('Nome', 2, 80),
+  company: plain('Empresa', 2, 80),
+  jobTitle: plain('Cargo ou setor', 2, 60),
+  corporateEmail: z.string().trim().max(120).regex(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'E-mail inválido.'),
+  phone,
+  employeeId: z.string().trim().max(30, 'Matrícula: passou de 30 caracteres.'),
+} as const;
+
 const professionalPatch = z.object(PROFESSIONAL_EDITABLE).partial().strict();
 
 /** Projeto do portfólio: o dono é o arquiteto que criou; o vínculo com o perfil é gravado pelo servidor. */
@@ -66,6 +94,16 @@ export function sanitizeOwnerWrite(actor: Actor, collection: string, data: Data,
   if (actor.role === 'ADMIN') return null;
   if (collection === 'professionals') {
     const parsed = professionalPatch.safeParse(data);
+    if (!parsed.success) throw badRequest(firstMessage(parsed.error), parsed.error.issues);
+    return parsed.data;
+  }
+  if (collection === 'partners' && actor.role === 'PARCEIRO') {
+    const parsed = z.object(PARTNER_EDITABLE).partial().strict().safeParse(data);
+    if (!parsed.success) throw badRequest(firstMessage(parsed.error), parsed.error.issues);
+    return parsed.data;
+  }
+  if (collection === 'employees' && actor.role === 'COLABORADOR') {
+    const parsed = z.object(EMPLOYEE_EDITABLE).partial().strict().safeParse(data);
     if (!parsed.success) throw badRequest(firstMessage(parsed.error), parsed.error.issues);
     return parsed.data;
   }

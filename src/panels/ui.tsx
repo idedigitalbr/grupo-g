@@ -55,7 +55,7 @@ const STATUS_KINDS: Record<string, string[]> = {
   success: ['Ativa', 'Ativo', 'Aprovado', 'Aprovada', 'Confirmada', 'Publicado', 'Concluído', 'Validado', 'Inscrições abertas'],
   warning: ['Nova', 'Pendente', 'Em análise', 'Em revisão', 'Aguardando envio'],
   info: ['Agendada', 'Enviada', 'Em andamento', 'Em atendimento', 'Em conversa', 'Proposta enviada'],
-  danger: ['Recusada', 'Inativa', 'Encerrada'],
+  danger: ['Recusada', 'Recusado', 'Suspenso', 'Inativa', 'Encerrada'],
 };
 
 export function statusKind(status: string): string {

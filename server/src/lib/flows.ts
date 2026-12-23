@@ -26,6 +26,7 @@ export async function afterCreate(actor: Actor, collection: string, record: DbRe
 export async function afterUpdate(actor: Actor, collection: string, before: DbRecord, after: DbRecord): Promise<void> {
   if (collection === 'leads') await mirrorLeadStage(before, after);
   if (collection === 'opportunities') await mirrorOpportunityStatus(actor, before, after);
+  if ((collection === 'partners' || collection === 'employees') && actor.role === 'ADMIN') await onApprovalDecision(actor, collection, before, after);
 }
 
 async function deliverQuoteToStore(actor: Actor, quote: DbRecord): Promise<void> {
@@ -104,4 +105,60 @@ async function mirrorOpportunityStatus(actor: Actor, before: DbRecord, after: Db
   const chosen = asData(project.data).professionalIds;
   if (!Array.isArray(chosen) || !chosen.includes(actor.professionalSlug)) return;
   await db.record.update({ where: { id: project.id }, data: { data: { ...asData(project.data), status: mapped } as Prisma.InputJsonValue } });
+}
+
+/** Data de hoje mais N meses, no formato das vantagens do site (dd/mm/aaaa). */
+function validityFromNow(months: number): string {
+  const d = new Date();
+  d.setUTCMonth(d.getUTCMonth() + months);
+  return `${String(d.getUTCDate()).padStart(2, '0')}/${String(d.getUTCMonth() + 1).padStart(2, '0')}/${d.getUTCFullYear()}`;
+}
+
+/**
+ * A administração mudou a situação do cadastro de um parceiro ou colaborador (aprovar, recusar ou suspender):
+ *  - avisa a pessoa (notificação no painel dela);
+ *  - parceiro aprovado ganha a primeira vantagem do Clube, a que ele descreveu no cadastro (só uma vez, em `BEN-<cadastro>`).
+ * Só a administração chega aqui: o dono não consegue mudar o próprio status (profile.ts).
+ */
+async function onApprovalDecision(actor: Actor, collection: 'partners' | 'employees', before: DbRecord, after: DbRecord): Promise<void> {
+  const data = asData(after.data);
+  const status = typeof data.status === 'string' ? data.status : '';
+  if (!status || status === asData(before.data).status || !after.ownerId) return;
+  const what = collection === 'partners' ? 'cadastro de parceiro' : 'pedido de acesso de colaborador';
+  const detail: Record<string, string> = {
+    Ativo: 'Seu estabelecimento foi aprovado. Já dá para cadastrar e gerenciar as vantagens do Clube.',
+    Aprovado: 'Seu acesso foi aprovado. Os benefícios para colaboradores já estão liberados.',
+    Recusado: `A equipe G+ não aprovou o seu ${what}. Fale com a equipe para entender o motivo ou corrigir os dados.`,
+    Suspenso: `O seu ${what} foi suspenso pela equipe G+. Fale com a equipe para reativar.`,
+    'Em análise': `O seu ${what} voltou para análise da equipe G+.`,
+  };
+  const title = status === 'Ativo' || status === 'Aprovado' ? 'Cadastro aprovado' : status === 'Em análise' ? 'Cadastro em análise' : status === 'Recusado' ? 'Cadastro não aprovado' : 'Cadastro suspenso';
+  const noteKey = `NT-${after.key}-${status}`.slice(0, 120);
+  await db.record.upsert({
+    where: { collection_key: { collection: 'notifications', key: noteKey } },
+    create: { collection: 'notifications', key: noteKey, ownerId: after.ownerId, data: { id: noteKey, title, detail: detail[status] ?? `Situação do cadastro: ${status}.`, date: 'Agora', read: false } as Prisma.InputJsonValue },
+    update: { data: { id: noteKey, title, detail: detail[status] ?? `Situação do cadastro: ${status}.`, date: 'Agora', read: false } as Prisma.InputJsonValue, deletedAt: null },
+  });
+  await audit({ actor, action: 'approval.decision', collection, recordKey: after.key, summary: `Marcou ${collection}/${after.key} como ${status}`, meta: { de: asData(before.data).status ?? null, para: status } });
+
+  if (collection === 'partners' && status === 'Ativo') {
+    const name = text(data.offerName, 80);
+    const rule = text(data.offerRule, 300);
+    if (!name || !rule) return;
+    const key = `BEN-${after.key}`.slice(0, 120);
+    const exists = await db.record.findUnique({ where: { collection_key: { collection: 'benefits', key } }, select: { id: true, deletedAt: true } });
+    if (exists && !exists.deletedAt) return;
+    const months = Number.parseInt(text(data.offerMonths, 3), 10);
+    const benefit: Data = {
+      id: key, name, partner: text(data.name, 80), category: text(data.category, 40) || 'Serviços', stars: 1, rule,
+      validity: validityFromNow([3, 6, 12].includes(months) ? months : 12), img: text(data.img, 180_000), limit: 1,
+    };
+    await db.record.upsert({
+      where: { collection_key: { collection: 'benefits', key } },
+      create: { collection: 'benefits', key, ownerId: after.ownerId, data: benefit as Prisma.InputJsonValue },
+      update: { data: benefit as Prisma.InputJsonValue, ownerId: after.ownerId, deletedAt: null },
+    });
+    await db.record.update({ where: { id: after.id }, data: { data: { ...data, benefits: 1 } as Prisma.InputJsonValue } });
+    await audit({ actor, action: 'flow.partner_first_benefit', collection: 'benefits', recordKey: key, summary: `Primeira vantagem do parceiro ${after.key} publicada` });
+  }
 }

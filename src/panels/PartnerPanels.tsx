@@ -12,6 +12,9 @@ import ProfileForm from './ProfileForm';
 import RolePanel, { type ScreenProps } from './RolePanel';
 import { EmptyState, Icon, Kpi, PageHeading, Panel, Pill, QuickLink, StatusChip, Table, Validity } from './ui';
 import { appHref } from '@/lib/routes';
+import { useOwnRegistration, saveOwnRegistration, type OwnRegistration } from '@/api/ownRegistration';
+import { OFFER_MONTHS, OFFER_MONTHS_LABEL, PARTNER_CATEGORIES } from './onboardingConfig';
+import type { Engine } from './engine';
 
 /* ---------------- Parceiro ---------------- */
 
@@ -96,16 +99,57 @@ function Reports({ engine }: ScreenProps) {
   );
 }
 
+/** Salva só o que mudou no cadastro próprio (o servidor valida de novo e recusa o que não é do dono). */
+async function saveChanged(engine: Engine, reg: OwnRegistration, data: Record<string, string>, optional: string[], label: string) {
+  const current = reg.record ?? {};
+  const changed = Object.fromEntries(Object.entries(data).filter(([key, value]) => value !== String(current[key] ?? '') && (value !== '' || optional.includes(key))));
+  if (!Object.keys(changed).length) { engine.toast('Nada mudou para salvar.'); return; }
+  try {
+    await saveOwnRegistration(reg.collection, reg.slug, changed);
+    reg.reload();
+    engine.addAudit(`Atualizou ${label}`, 'Perfil e configurações');
+    engine.toast('Cadastro salvo no banco.');
+  } catch (failure) {
+    engine.toast(failure instanceof Error ? failure.message : 'Não foi possível salvar.', 'error');
+  }
+}
+
 function PartnerProfile({ engine }: ScreenProps) {
+  const reg = useOwnRegistration('partners');
+  if (!reg.slug) {
+    return (
+      <>
+        <PageHeading title="Perfil do parceiro" subtitle="Atualize os dados de identificação e contato do estabelecimento." />
+        <ProfileForm engine={engine} type="partner-profile" submitLabel="Salvar perfil" className="max-w-2xl" fields={[
+          { name: 'name', label: 'Nome do estabelecimento', value: 'Parceiro Exemplo', required: true },
+          { name: 'category', label: 'Categoria', value: 'Cafeteria' },
+          { name: 'address', label: 'Endereço', value: 'A confirmar' },
+          { name: 'contact', label: 'Contato responsável' },
+          { name: 'whatsapp', label: 'WhatsApp', type: 'tel', placeholder: '(91) 99999-9999' },
+        ]} />
+      </>
+    );
+  }
+  if (reg.loading || !reg.record) return <p role="status">{reg.error || 'Carregando o cadastro…'}</p>;
+  const r = reg.record as Record<string, string>;
   return (
     <>
-      <PageHeading title="Perfil do parceiro" subtitle="Atualize os dados de identificação e contato do estabelecimento." />
-      <ProfileForm engine={engine} type="partner-profile" submitLabel="Salvar perfil" className="max-w-2xl" fields={[
-        { name: 'name', label: 'Nome do estabelecimento', value: 'Parceiro Exemplo', required: true },
-        { name: 'category', label: 'Categoria', value: 'Cafeteria' },
-        { name: 'address', label: 'Endereço', value: 'A confirmar' },
-        { name: 'contact', label: 'Contato responsável' },
-        { name: 'whatsapp', label: 'WhatsApp', type: 'tel', placeholder: '(91) 99999-9999' },
+      <PageHeading title="Perfil do parceiro" subtitle="Atualize os dados do estabelecimento e a vantagem que ele oferece." action={<StatusChip status={r.status ?? 'Em análise'} />} />
+      <ProfileForm key={`${reg.slug}-${(r._meta as unknown as { updatedAt?: string } | undefined)?.updatedAt ?? ''}`} engine={engine} type="partner-profile" submitLabel="Salvar alterações" className="max-w-2xl" onSave={(data) => saveChanged(engine, reg, data, ['contactEmail', 'instagram'], `cadastro de ${r.name}`)} fields={[
+        { name: 'name', label: 'Nome do estabelecimento', value: r.name, required: true },
+        { name: 'category', label: 'Categoria', value: r.category, options: [...new Set([...PARTNER_CATEGORIES, r.category].filter(Boolean))] },
+        { name: 'description', label: 'Sobre o estabelecimento', type: 'textarea', value: r.description ?? '', help: 'Mínimo de 40 caracteres.' },
+        { name: 'rep', label: 'Responsável', value: r.rep ?? '' },
+        { name: 'phone', label: 'Telefone ou WhatsApp', type: 'tel', value: r.phone ?? '', placeholder: '(91) 90000-0000' },
+        { name: 'contactEmail', label: 'E-mail de contato', type: 'email', value: r.contactEmail ?? '' },
+        { name: 'instagram', label: 'Instagram', value: r.instagram ?? '' },
+        { name: 'address', label: 'Endereço', value: r.address ?? '', placeholder: 'Rua, número e bairro' },
+        { name: 'place', label: 'Cidade e estado', value: r.place ?? '', placeholder: 'Belém · PA', help: 'No formato Cidade · UF.' },
+        { name: 'logo', label: 'Logo', type: 'image', imageKind: 'logo', value: r.logo ?? '', help: 'PNG, JPG ou WebP. Fundo claro funciona melhor.' },
+        { name: 'img', label: 'Foto do estabelecimento', type: 'image', imageKind: 'photo', value: r.img ?? '', help: 'Fachada ou ambiente. Imagem horizontal fica melhor.' },
+        { name: 'offerName', label: 'Vantagem oferecida', value: r.offerName ?? '' },
+        { name: 'offerRule', label: 'Regra de uso da vantagem', type: 'textarea', value: r.offerRule ?? '' },
+        { name: 'offerMonths', label: 'Validade da vantagem', value: r.offerMonths ?? '12', options: OFFER_MONTHS, optionLabels: OFFER_MONTHS_LABEL },
       ]} />
     </>
   );
@@ -199,14 +243,32 @@ function Voucher({ engine }: ScreenProps) {
 }
 
 function EmployeeProfile({ engine }: ScreenProps) {
+  const reg = useOwnRegistration('employees');
+  if (!reg.slug) {
+    return (
+      <>
+        <PageHeading title="Meu cadastro de colaborador" subtitle="Atualize seus dados e confirme a empresa vinculada." />
+        <ProfileForm engine={engine} type="employee-profile" submitLabel="Salvar cadastro" className="max-w-2xl" fields={[
+          { name: 'name', label: 'Nome completo', value: 'Colaborador Exemplo', required: true },
+          { name: 'email', label: 'E-mail corporativo', type: 'email', placeholder: 'nome@empresa.com', required: true },
+          { name: 'company', label: 'Empresa vinculada', value: 'A confirmar' },
+          { name: 'employeeId', label: 'Matrícula / identificador', placeholder: 'Identificador interno' },
+        ]} />
+      </>
+    );
+  }
+  if (reg.loading || !reg.record) return <p role="status">{reg.error || 'Carregando o cadastro…'}</p>;
+  const r = reg.record as Record<string, string>;
   return (
     <>
-      <PageHeading title="Meu cadastro de colaborador" subtitle="Atualize seus dados e confirme a empresa vinculada." />
-      <ProfileForm engine={engine} type="employee-profile" submitLabel="Salvar cadastro" className="max-w-2xl" fields={[
-        { name: 'name', label: 'Nome completo', value: 'Colaborador Exemplo', required: true },
-        { name: 'email', label: 'E-mail corporativo', type: 'email', placeholder: 'nome@empresa.com', required: true },
-        { name: 'company', label: 'Empresa vinculada', value: 'A confirmar' },
-        { name: 'employeeId', label: 'Matrícula / identificador', placeholder: 'Identificador interno' },
+      <PageHeading title="Meu cadastro de colaborador" subtitle="Atualize seus dados. A equipe G+ confere o vínculo com a empresa." action={<StatusChip status={r.status ?? 'Em análise'} />} />
+      <ProfileForm key={`${reg.slug}-${(r._meta as unknown as { updatedAt?: string } | undefined)?.updatedAt ?? ''}`} engine={engine} type="employee-profile" submitLabel="Salvar cadastro" className="max-w-2xl" onSave={(data) => saveChanged(engine, reg, data, ['employeeId'], `cadastro de ${r.name}`)} fields={[
+        { name: 'name', label: 'Nome completo', value: r.name, required: true },
+        { name: 'company', label: 'Empresa vinculada', value: r.company ?? '', required: true },
+        { name: 'jobTitle', label: 'Cargo ou setor', value: r.jobTitle ?? '' },
+        { name: 'corporateEmail', label: 'E-mail corporativo', type: 'email', value: r.corporateEmail ?? '', required: true },
+        { name: 'phone', label: 'Telefone ou WhatsApp', type: 'tel', value: r.phone ?? '', placeholder: '(91) 90000-0000' },
+        { name: 'employeeId', label: 'Matrícula / identificador', value: r.employeeId ?? '', placeholder: 'Identificador interno' },
       ]} />
     </>
   );

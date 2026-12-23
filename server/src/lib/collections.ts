@@ -100,7 +100,9 @@ export const COLLECTIONS: Record<string, CollectionDef> = {
 
   /* só administração */
   users: { label: 'Usuários (cadastro de demonstração)', read: adminOnly, create: adminOnly, update: adminOnly, delete: adminOnly },
-  partners: { label: 'Parceiros', read: adminOnly, create: adminOnly, update: adminOnly, delete: adminOnly },
+  /* cadastro do parceiro e do colaborador: criado pelo servidor no passo a passo do primeiro acesso; o dono lê e corrige só o que é de apresentação (profile.ts); a situação (status) é só da administração */
+  partners: { label: 'Parceiros', read: own(P), create: adminOnly, update: own(P), delete: adminOnly },
+  employees: { label: 'Colaboradores (cadastro e vínculo)', read: own(K), create: adminOnly, update: own(K), delete: adminOnly },
   surveys: { label: 'Pesquisas', read: adminOnly, create: adminOnly, update: adminOnly, delete: adminOnly },
   audit: { label: 'Auditoria (lista de demonstração)', read: adminOnly, create: adminOnly, update: adminOnly, delete: adminOnly },
 };

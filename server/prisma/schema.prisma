@@ -31,6 +31,8 @@ model User {
   status           String    @default("ativo")
   storeSlug        String? // lojista: loja a que pertence
   professionalSlug String? // arquiteto: perfil público
+  partnerSlug      String? // parceiro: cadastro do estabelecimento (coleção partners)
+  employeeSlug     String? // colaborador: cadastro e vínculo (coleção employees)
   createdAt        DateTime  @default(now())
   updatedAt        DateTime  @updatedAt
   sessions         Session[]

@@ -15,6 +15,10 @@ export const GET = route(async ({ actor }) => {
     role: actor.role,
     storeSlug: actor.storeSlug,
     professionalSlug: actor.professionalSlug,
+    partnerSlug: actor.partnerSlug ?? null,
+    employeeSlug: actor.employeeSlug ?? null,
+    /** Parceiro e colaborador: situação do cadastro na aprovação da equipe G+ (`approved` libera o painel). */
+    approval: actor.approval ?? null,
     via: actor.via,
     /** Quem está logado de verdade quando a administração vê o painel desta pessoa; senão null. */
     impersonatedBy: actor.impersonatedBy ? { id: actor.impersonatedBy.id, name: actor.impersonatedBy.name, email: actor.impersonatedBy.email } : null,

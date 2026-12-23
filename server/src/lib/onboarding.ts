@@ -4,47 +4,57 @@ import { db } from '@/lib/db';
 import type { Actor } from '@/lib/actor';
 import { ApiError, badRequest, forbidden } from '@/lib/errors';
 import { audit } from '@/lib/audit';
+import { PENDING_STATUS } from '@/lib/approval';
 
 /*
  * Cadastro por tipo de conta e cadastro obrigatório do primeiro acesso.
  *
  *  1. Quem cria a conta pelo site sempre nasce CLIENTE (o campo `role` do login não aceita entrada pública).
- *  2. Logo depois escolhe o tipo: só CLIENTE -> ARQUITETO ou LOJISTA, e só enquanto não tem loja nem perfil.
- *     Parceiro, colaborador e administração nunca saem daqui: são dados pela equipe G+ (PATCH /admin/users/{id}).
- *  3. Arquiteto e lojista só usam o painel depois de preencher o cadastro (`onboarding.required` em /me).
- *     Ao concluir, o servidor cria a loja ou o perfil (a conta vira dona), liga a conta a ele e o selo
- *     "Verificado" aparece sozinho (conta ativa ligada ao registro).
+ *  2. Logo depois escolhe o tipo: só CLIENTE -> ARQUITETO, LOJISTA, PARCEIRO ou COLABORADOR, e só enquanto não tem
+ *     loja nem perfil. A administração nunca sai daqui: é dada pela equipe G+ (PATCH /admin/users/{id}).
+ *  3. Os quatro só usam o painel depois de preencher o cadastro (`onboarding.required` em /me).
+ *     Ao concluir, o servidor cria a loja, o perfil, o estabelecimento ou o vínculo (a conta vira dona) e liga a conta a ele.
+ *     Loja e arquiteto entram direto na vitrine e o selo "Verificado" aparece sozinho (conta ativa ligada ao registro).
+ *  4. Parceiro e colaborador nascem "Em análise": a equipe G+ aprova ou recusa (approval.ts). Parceiro só publica
+ *     vantagens depois de aprovado; a vantagem que ele descreve no cadastro vira a primeira vantagem do Clube na aprovação (flows.ts).
+ *     Colaborador só vê os benefícios depois de aprovado (o vínculo com a empresa é conferido pela equipe).
  */
 
-export const SELF_SERVICE_TYPES = ['ARQUITETO', 'LOJISTA'] as const;
+export const SELF_SERVICE_TYPES = ['ARQUITETO', 'LOJISTA', 'PARCEIRO', 'COLABORADOR'] as const;
 export type SelfServiceType = (typeof SELF_SERVICE_TYPES)[number];
 
 /** Mesmas categorias dos filtros de /lojas (sem "Segmento a confirmar"). */
 export const STORE_SEGMENTS = ['Móveis e planejados', 'Revestimentos', 'Pedras e mármores', 'Decoração', 'Iluminação', 'Vidros e esquadrias', 'Construção', 'Paisagismo'] as const;
 export const PROFESSIONAL_ROLES = ['Arquiteto(a) e urbanista', 'Designer de interiores', 'Paisagista', 'Engenheiro(a) civil', 'Designer de mobiliário', 'Técnico(a) em edificações'] as const;
 export const PROFESSIONAL_SPECIALTIES = ['Residencial', 'Comercial', 'Interiores', 'Reforma e retrofit', 'Paisagismo', 'Iluminação e luminotécnica', 'Consultoria'] as const;
+/** Categorias do Clube de Parceiros (as mesmas dos parceiros e vantagens de exemplo). */
+export const PARTNER_CATEGORIES = ['Gastronomia', 'Cafeteria', 'Bem-estar e academia', 'Saúde', 'Beleza', 'Educação', 'Serviços', 'Floricultura', 'Coworking', 'Lazer', 'Turismo', 'Hospedagem', 'Fotografia', 'Arte e cultura', 'Automotivo'] as const;
+/** Por quanto tempo a primeira vantagem do parceiro vale depois de aprovada. */
+export const OFFER_MONTHS = ['3', '6', '12'] as const;
 export const REGISTRY_TYPES = ['CAU', 'CREA', 'CFT', 'Outro'] as const;
 export const UFS = ['AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO'] as const;
 
 export type OnboardingState = { required: boolean; type: SelfServiceType | null };
 
-/** Arquiteto sem perfil ou lojista sem loja ainda não terminou o cadastro obrigatório. */
-export function onboardingState(actor: Pick<Actor, 'role' | 'storeSlug' | 'professionalSlug'>): OnboardingState {
+/** Quem ainda não tem o perfil do seu tipo (perfil do arquiteto, loja, estabelecimento ou vínculo) não terminou o cadastro obrigatório. */
+export function onboardingState(actor: Pick<Actor, 'role' | 'storeSlug' | 'professionalSlug' | 'partnerSlug' | 'employeeSlug'>): OnboardingState {
   if (actor.role === 'ARQUITETO') return { required: !actor.professionalSlug, type: 'ARQUITETO' };
   if (actor.role === 'LOJISTA') return { required: !actor.storeSlug, type: 'LOJISTA' };
+  if (actor.role === 'PARCEIRO') return { required: !actor.partnerSlug, type: 'PARCEIRO' };
+  if (actor.role === 'COLABORADOR') return { required: !actor.employeeSlug, type: 'COLABORADOR' };
   return { required: false, type: null };
 }
 
 const typeBody = z.object({ type: z.enum(SELF_SERVICE_TYPES) }).strict();
 
-/** Escolha do tipo de conta logo depois do cadastro. Nunca concede administração, colaborador ou parceiro. */
+/** Escolha do tipo de conta logo depois do cadastro. Nunca concede administração. */
 export async function chooseAccountType(actor: Actor | null, body: unknown) {
   if (!actor || actor.keyId) throw new ApiError(401, 'nao_autenticado', 'Entre com sua conta para escolher o tipo.');
   const parsed = typeBody.safeParse(body);
-  if (!parsed.success) throw badRequest('Escolha "ARQUITETO" ou "LOJISTA".', parsed.error.issues);
+  if (!parsed.success) throw badRequest('Escolha "ARQUITETO", "LOJISTA", "PARCEIRO" ou "COLABORADOR".', parsed.error.issues);
   const { type } = parsed.data;
   if (actor.role === type) return { role: type, onboarding: onboardingState({ ...actor, role: type }) };
-  if (actor.role !== 'CLIENTE' || actor.storeSlug || actor.professionalSlug) {
+  if (actor.role !== 'CLIENTE' || actor.storeSlug || actor.professionalSlug || actor.partnerSlug || actor.employeeSlug) {
     throw forbidden('O tipo da conta só pode ser escolhido por quem acabou de se cadastrar como cliente. Fale com a equipe G+ para mudar.');
   }
   await db.user.update({ where: { id: actor.id }, data: { role: type as Role } });
@@ -116,6 +126,37 @@ export const professionalInput = z.object({
   cover: image('a foto de capa'),
 }).strict();
 
+const requiredEmail = z.string({ error: 'Informe o e-mail.' }).trim().max(120).regex(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'Informe um e-mail válido.');
+
+/** Estabelecimento do Clube de Parceiros: dados da empresa e a vantagem que ela oferece. */
+export const partnerInput = z.object({
+  name: text('o nome do estabelecimento', 2, 80),
+  category: z.enum(PARTNER_CATEGORIES, { error: 'Escolha a categoria.' }),
+  description: text('o texto sobre o estabelecimento', 40, 600),
+  rep: text('o nome do responsável', 2, 80),
+  phone,
+  contactEmail: optionalEmail,
+  instagram,
+  address: text('o endereço', 5, 160),
+  city,
+  uf,
+  logo: image('o logo'),
+  img: image('a foto do estabelecimento'),
+  offerName: text('o nome da vantagem', 3, 80),
+  offerRule: text('a regra de uso da vantagem', 20, 300),
+  offerMonths: z.enum(OFFER_MONTHS, { error: 'Escolha por quanto tempo a vantagem vale.' }),
+}).strict();
+
+/** Pedido de acesso do colaborador: quem é e a empresa a que está vinculado (a equipe G+ confere o vínculo). */
+export const employeeInput = z.object({
+  name: text('o nome completo', 2, 80),
+  company: text('a empresa vinculada', 2, 80),
+  jobTitle: text('o cargo ou setor', 2, 60),
+  corporateEmail: requiredEmail,
+  phone,
+  employeeId: z.string().trim().max(30, 'A matrícula passou de 30 caracteres.').optional().default(''),
+}).strict();
+
 export type StoreInput = z.infer<typeof storeInput>;
 export type ProfessionalInput = z.infer<typeof professionalInput>;
 
@@ -125,7 +166,7 @@ export function slugify(name: string): string {
   return name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'perfil';
 }
 
-async function freeKey(tx: Prisma.TransactionClient, collection: 'stores' | 'professionals', name: string): Promise<string> {
+async function freeKey(tx: Prisma.TransactionClient, collection: 'stores' | 'professionals' | 'partners' | 'employees', name: string): Promise<string> {
   const base = slugify(name);
   for (let n = 0; n < 50; n += 1) {
     const key = n === 0 ? base : `${base}-${n + 1}`;
@@ -158,6 +199,44 @@ export async function completeOnboarding(actor: Actor | null, body: unknown) {
     });
     await audit({ actor, action: 'onboarding.complete', collection: 'stores', recordKey: slug, summary: `Concluiu o cadastro da loja ${slug}` });
     return { type: 'LOJISTA' as const, slug, onboarding: { required: false, type: 'LOJISTA' as const } };
+  }
+
+  if (state.type === 'PARCEIRO') {
+    const parsed = partnerInput.safeParse(body);
+    if (!parsed.success) throw badRequest(parsed.error.issues[0]?.message ?? 'Confira os dados do estabelecimento.', parsed.error.issues);
+    const v = parsed.data;
+    const data = {
+      name: v.name, category: v.category, description: v.description, rep: v.rep, phone: v.phone, contactEmail: v.contactEmail, instagram: v.instagram,
+      address: v.address, place: `${v.city} · ${v.uf}`, logo: v.logo, img: v.img,
+      offerName: v.offerName, offerRule: v.offerRule, offerMonths: v.offerMonths,
+      status: PENDING_STATUS, origin: 'autocadastro', requestedAt: new Date().toISOString(), benefits: 0, redemptions: 0,
+    };
+    const slug = await db.$transaction(async (tx) => {
+      const key = await freeKey(tx, 'partners', v.name);
+      await tx.record.create({ data: { collection: 'partners', key, data: data as Prisma.InputJsonValue, ownerId: actor.id, storeSlug: null } });
+      await tx.user.update({ where: { id: actor.id }, data: { partnerSlug: key } });
+      return key;
+    });
+    await audit({ actor, action: 'onboarding.complete', collection: 'partners', recordKey: slug, summary: `Enviou o cadastro do parceiro ${slug} para análise` });
+    return { type: 'PARCEIRO' as const, slug, status: PENDING_STATUS, onboarding: { required: false, type: 'PARCEIRO' as const } };
+  }
+
+  if (state.type === 'COLABORADOR') {
+    const parsed = employeeInput.safeParse(body);
+    if (!parsed.success) throw badRequest(parsed.error.issues[0]?.message ?? 'Confira os dados do pedido.', parsed.error.issues);
+    const v = parsed.data;
+    const data = {
+      name: v.name, company: v.company, jobTitle: v.jobTitle, corporateEmail: v.corporateEmail, phone: v.phone, employeeId: v.employeeId,
+      status: PENDING_STATUS, origin: 'autocadastro', requestedAt: new Date().toISOString(),
+    };
+    const slug = await db.$transaction(async (tx) => {
+      const key = await freeKey(tx, 'employees', v.name);
+      await tx.record.create({ data: { collection: 'employees', key, data: data as Prisma.InputJsonValue, ownerId: actor.id, storeSlug: null } });
+      await tx.user.update({ where: { id: actor.id }, data: { employeeSlug: key } });
+      return key;
+    });
+    await audit({ actor, action: 'onboarding.complete', collection: 'employees', recordKey: slug, summary: `Enviou o pedido de acesso do colaborador ${slug} para análise` });
+    return { type: 'COLABORADOR' as const, slug, status: PENDING_STATUS, onboarding: { required: false, type: 'COLABORADOR' as const } };
   }
 
   const parsed = professionalInput.safeParse(body);

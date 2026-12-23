@@ -288,6 +288,11 @@
     "users"
    ],
    [
+    "Aprovações de cadastro",
+    "/painel/admin/aprovacoes",
+    "user-check"
+   ],
+   [
     "Empresas e lojas",
     "/painel/admin/empresas",
     "store"

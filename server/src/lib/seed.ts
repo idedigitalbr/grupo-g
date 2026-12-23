@@ -17,14 +17,33 @@ const read = <T>(file: string): T => JSON.parse(readFileSync(resolve(dataDir, fi
 
 export const DEMO_PASSWORD = process.env.DEMO_PASSWORD ?? 'GPlus@Demo2026';
 
-export type DemoAccount = { email: string; name: string; role: Role; storeSlug?: string; professionalSlug?: string };
+/**
+ * Cadastros das contas de demonstração de parceiro e colaborador. O parceiro é o "Café Exemplo" que já consta da lista de
+ * parceiros de exemplo (PAR-01). Texto ilustrativo, sem empresa, telefone ou endereço reais; a equipe G+ troca pelos dados verdadeiros.
+ * A mesma carga está na migração 20261223200000_parceiro_colaborador (para o banco que já existe na VPS).
+ */
+export const DEMO_PARTNER_SLUG = 'PAR-01';
+export const DEMO_EMPLOYEE_SLUG = 'colaborador-demonstracao';
+const DEMO_PARTNER = {
+  name: 'Café Exemplo', category: 'Cafeteria', status: 'Ativo', origin: 'demonstração', benefits: 1, redemptions: 28,
+  description: 'Cafeteria de demonstração do Clube de Parceiros G+: cafés coados, lanches leves e um espaço tranquilo para uma conversa rápida. Texto ilustrativo, a ser trocado pelos dados reais do estabelecimento.',
+  rep: 'Responsável de demonstração', phone: '(91) 90000-0000', contactEmail: 'parceiro@gplus.local', instagram: '@cafeexemplo', address: 'Endereço a confirmar', place: 'Belém · PA',
+  logo: 'assets/img/stitch/photo-05.webp', img: 'assets/img/stitch/photo-05.webp',
+  offerName: 'Café cortesia', offerRule: 'Um café coado por visita, mediante apresentação do código ativo.', offerMonths: '12',
+};
+const DEMO_EMPLOYEE = {
+  name: 'Colaborador G+ (demonstração)', company: 'Grupo G (demonstração)', jobTitle: 'Atendimento', corporateEmail: 'colaborador@gplus.local', phone: '(91) 90000-0000', employeeId: 'DEMO-001',
+  status: 'Aprovado', origin: 'demonstração',
+};
+
+export type DemoAccount = { email: string; name: string; role: Role; storeSlug?: string; professionalSlug?: string; partnerSlug?: string; employeeSlug?: string };
 
 export const DEMO_ACCOUNTS: DemoAccount[] = [
   { email: 'cliente@gplus.local', name: 'Mariana Costa', role: 'CLIENTE' },
   { email: 'arquiteto@gplus.local', name: 'Marina Cavalcante', role: 'ARQUITETO', professionalSlug: 'marina-cavalcante' },
   { email: 'lojista@gplus.local', name: 'Lojista Bontempo (demonstração)', role: 'LOJISTA', storeSlug: 'bontempo' },
-  { email: 'parceiro@gplus.local', name: 'Parceiro Café Exemplo', role: 'PARCEIRO' },
-  { email: 'colaborador@gplus.local', name: 'Colaborador G+ (demonstração)', role: 'COLABORADOR' },
+  { email: 'parceiro@gplus.local', name: 'Parceiro Café Exemplo', role: 'PARCEIRO', partnerSlug: DEMO_PARTNER_SLUG },
+  { email: 'colaborador@gplus.local', name: 'Colaborador G+ (demonstração)', role: 'COLABORADOR', employeeSlug: DEMO_EMPLOYEE_SLUG },
   { email: 'admin@gplus.local', name: 'Equipe G+', role: 'ADMIN' },
 ];
 
@@ -43,7 +62,7 @@ async function ensureAccount(acc: DemoAccount): Promise<string> {
   }
   await db.user.update({
     where: { id: user.id },
-    data: { role: acc.role, status: 'ativo', emailVerified: true, storeSlug: acc.storeSlug ?? null, professionalSlug: acc.professionalSlug ?? null },
+    data: { role: acc.role, status: 'ativo', emailVerified: true, storeSlug: acc.storeSlug ?? null, professionalSlug: acc.professionalSlug ?? null, partnerSlug: acc.partnerSlug ?? null, employeeSlug: acc.employeeSlug ?? null },
   });
   return user.id;
 }
@@ -85,6 +104,22 @@ export async function seedDemo(options: { withAccounts?: boolean } = {}): Promis
       });
     }
     counts[collection] = items.length;
+  }
+  if (withAccounts) {
+    /* cadastro aprovado das contas de parceiro e colaborador de demonstração (o parceiro reaproveita o PAR-01 da lista) */
+    const old = await db.record.findUnique({ where: { collection_key: { collection: 'partners', key: DEMO_PARTNER_SLUG } } });
+    const partner = { ...(old?.data && typeof old.data === 'object' && !Array.isArray(old.data) ? old.data : {}), ...DEMO_PARTNER, id: DEMO_PARTNER_SLUG };
+    await db.record.upsert({
+      where: { collection_key: { collection: 'partners', key: DEMO_PARTNER_SLUG } },
+      create: { collection: 'partners', key: DEMO_PARTNER_SLUG, data: partner as Prisma.InputJsonValue, ownerId: ids.PARCEIRO ?? null },
+      update: { data: partner as Prisma.InputJsonValue, ownerId: ids.PARCEIRO ?? null, deletedAt: null },
+    });
+    const employee = { ...DEMO_EMPLOYEE, id: DEMO_EMPLOYEE_SLUG };
+    await db.record.upsert({
+      where: { collection_key: { collection: 'employees', key: DEMO_EMPLOYEE_SLUG } },
+      create: { collection: 'employees', key: DEMO_EMPLOYEE_SLUG, data: employee as Prisma.InputJsonValue, ownerId: ids.COLABORADOR ?? null },
+      update: { data: employee as Prisma.InputJsonValue, ownerId: ids.COLABORADOR ?? null, deletedAt: null },
+    });
   }
   await audit({ actor: null, via: 'sistema', action: 'seed', summary: `Carregou dados de demonstração (${Object.keys(counts).length} coleções)` });
   return { users: withAccounts ? DEMO_ACCOUNTS.length : 0, collections: counts };

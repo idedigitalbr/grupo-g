@@ -1,6 +1,9 @@
 /** Perfis como a API devolve (iguais ao enum Role do servidor). */
 export type ApiRole = 'CLIENTE' | 'ARQUITETO' | 'LOJISTA' | 'PARCEIRO' | 'COLABORADOR' | 'ADMIN';
 
+/** Tipos de conta que a pessoa escolhe sozinha ao se cadastrar (a conta nasce Cliente). */
+export type SelfServiceType = 'ARQUITETO' | 'LOJISTA' | 'PARCEIRO' | 'COLABORADOR';
+
 /** Resposta de GET /api/v1/me */
 export interface ApiMe {
   id: string;
@@ -9,12 +12,16 @@ export interface ApiMe {
   role: ApiRole;
   storeSlug: string | null;
   professionalSlug: string | null;
+  partnerSlug?: string | null;
+  employeeSlug?: string | null;
   via: 'site' | 'api' | 'cli' | 'mcp' | 'sistema';
   scopes: string[];
   /** Preenchido quando a administração vê o painel desta pessoa: quem está logado de verdade. */
   impersonatedBy?: { id: string; name: string; email: string } | null;
-  /** Cadastro obrigatório do primeiro acesso (arquiteto sem perfil, lojista sem loja). */
-  onboarding?: { required: boolean; type: 'ARQUITETO' | 'LOJISTA' | null };
+  /** Cadastro obrigatório do primeiro acesso (perfil, loja, estabelecimento ou vínculo ainda não preenchido). */
+  onboarding?: { required: boolean; type: SelfServiceType | null };
+  /** Parceiro e colaborador: situação do cadastro na aprovação da equipe G+. `approved` libera o painel. */
+  approval?: { status: string; approved: boolean } | null;
   collections: Record<string, { label: string; create: boolean; update: boolean; delete: boolean }>;
 }
 

@@ -17,15 +17,17 @@ const ROLE_LABEL: Record<ApiRole, string> = {
   CLIENTE: 'Cliente', ARQUITETO: 'Arquiteto', LOJISTA: 'Lojista', PARCEIRO: 'Parceiro', COLABORADOR: 'Colaborador', ADMIN: 'Administração',
 };
 
-type SignupType = 'CLIENTE' | 'ARQUITETO' | 'LOJISTA';
+type SignupType = 'CLIENTE' | 'ARQUITETO' | 'LOJISTA' | 'PARCEIRO' | 'COLABORADOR';
 
-/* Tipos de conta que a pessoa cria sozinha. Parceiro, colaborador e administração são liberados pela equipe G+. */
+/* Tipos de conta que a pessoa cria sozinha. Administração é sempre dada pela equipe G+; parceiro e colaborador passam pela aprovação dela. */
 const SIGNUP_TYPES: { type: SignupType; label: string; hint: string; Icon: LucideIcon }[] = [
   { type: 'CLIENTE', label: 'Cliente', hint: 'Quero montar meu projeto', Icon: User },
   { type: 'ARQUITETO', label: 'Arquiteto', hint: 'Tenho um perfil profissional', Icon: DraftingCompass },
   { type: 'LOJISTA', label: 'Lojista', hint: 'Tenho uma loja', Icon: Store },
+  { type: 'PARCEIRO', label: 'Parceiro', hint: 'Tenho um estabelecimento e quero oferecer vantagens no Clube G+', Icon: Handshake },
+  { type: 'COLABORADOR', label: 'Colaborador', hint: 'Trabalho em uma empresa participante e quero os benefícios', Icon: Users },
 ];
-const SIGNUP_FROM_QUERY: Record<string, SignupType> = { cliente: 'CLIENTE', arquiteto: 'ARQUITETO', profissional: 'ARQUITETO', lojista: 'LOJISTA', loja: 'LOJISTA' };
+const SIGNUP_FROM_QUERY: Record<string, SignupType> = { cliente: 'CLIENTE', arquiteto: 'ARQUITETO', profissional: 'ARQUITETO', lojista: 'LOJISTA', loja: 'LOJISTA', parceiro: 'PARCEIRO', colaborador: 'COLABORADOR' };
 
 /* Atalhos do modo teste: cada perfil preenche o usuário com o próprio nome. A senha nunca vem do código. */
 const SHORTCUT_PROFILES: { user: string; label: string; Icon: LucideIcon }[] = [
@@ -84,8 +86,8 @@ function LiveAuth({ register }: { register: boolean }) {
     if (register && !accountType) { setError('Escolha o tipo de conta que você quer criar.'); return; }
     const parsed = (register ? registerSchema : loginSchema).safeParse(data);
     if (!parsed.success) { setError(parsed.error.issues[0]?.message ?? 'Confira os campos.'); return; }
-    /* O servidor só aceita Arquiteto ou Lojista aqui; Cliente é o padrão da conta. */
-    const chosen = accountType === 'ARQUITETO' || accountType === 'LOJISTA' ? accountType : undefined;
+    /* Cliente é o padrão da conta; os outros tipos o servidor confere e cria o cadastro depois. */
+    const chosen = accountType === 'CLIENTE' || accountType === '' ? undefined : accountType;
     await enter(register ? () => signUp(data.name, data.email, data.password, chosen) : () => login(data.email, data.password));
   };
 
@@ -119,7 +121,7 @@ function LiveAuth({ register }: { register: boolean }) {
       </div>}
       {register && <div className="auth-shortcuts" role="group" aria-label="Tipo de conta">
         <small>Que tipo de conta você quer criar?</small>
-        <div className="auth-shortcuts-row">
+        <div className="auth-shortcuts-row is-signup">
           {SIGNUP_TYPES.map(({ type, label, Icon }) => <button
             key={type}
             type="button"
@@ -142,7 +144,9 @@ function LiveAuth({ register }: { register: boolean }) {
       {register && !accountType && error && <p className="auth-live-error" role="alert">{error}</p>}
       {register && <p className="auth-live-note">{accountType === 'ARQUITETO' || accountType === 'LOJISTA'
         ? 'Depois de criar a conta, você preenche os dados do seu perfil em um passo a passo. O painel abre quando o cadastro estiver completo.'
-        : 'Parceiros e colaboradores recebem o acesso da equipe G+, por convite.'}</p>}
+        : accountType === 'PARCEIRO' || accountType === 'COLABORADOR'
+          ? 'Depois de criar a conta, você preenche o cadastro em um passo a passo e a equipe G+ analisa. O painel abre quando for aprovado.'
+          : 'A conta de cliente já abre o seu espaço G+ logo depois de criada.'}</p>}
     </fieldset>
   </form>;
 }

@@ -9,6 +9,7 @@ import { audit } from '@/lib/audit';
 import { afterCreate, afterUpdate } from '@/lib/flows';
 import { storeEditInput } from '@/lib/onboarding';
 import { sanitizeOwnerWrite } from '@/lib/profile';
+import { EMPLOYEE_STATUSES, PARTNER_STATUSES } from '@/lib/approval';
 
 export const PAGE_SIZE = 18;
 export const MAX_PAGE_SIZE = 100;
@@ -142,6 +143,10 @@ export async function updateRecord(actor: Actor, collection: string, key: string
   let data = parsedBody.data;
   if (actor.role === 'ADMIN') await assertOwnerExists(meta.ownerId);
   const base = (current.data && typeof current.data === 'object' && !Array.isArray(current.data) ? current.data : {}) as Record<string, unknown>;
+  if (actor.role === 'ADMIN' && (collection === 'partners' || collection === 'employees') && data.status !== undefined) {
+    const allowed: readonly string[] = collection === 'partners' ? PARTNER_STATUSES : EMPLOYEE_STATUSES;
+    if (typeof data.status !== 'string' || !allowed.includes(data.status)) throw badRequest(`Situação inválida. Use: ${allowed.join(', ')}.`);
+  }
   if (actor.role === 'LOJISTA' && collection === 'stores') {
     /* o lojista só altera campos de apresentação da própria loja, sempre por mesclagem (nota, pontos e status são da equipe G+) */
     const edit = storeEditInput.safeParse(data);
@@ -151,7 +156,7 @@ export async function updateRecord(actor: Actor, collection: string, key: string
   }
   /* o arquiteto só altera os campos de apresentação do próprio perfil e do próprio portfólio (profile.ts); no perfil, sempre por mesclagem */
   const checked = sanitizeOwnerWrite(actor, collection, data, base);
-  if (checked && collection === 'professionals') mode = 'merge';
+  if (checked && (collection === 'professionals' || collection === 'partners' || collection === 'employees')) mode = 'merge';
   const next = mode === 'merge' ? { ...base, ...(checked ?? data) } : checked ? { ...checked } : data;
   const storeField = COLLECTIONS[collection].storeField;
   if (actor.role !== 'ADMIN' && storeField && current.storeSlug) next[storeField] = current.storeSlug; // ninguém muda a loja do registro

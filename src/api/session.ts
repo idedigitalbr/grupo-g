@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { apiFetch, ApiError, ApiUnavailableError } from './client';
 import { isApiConfigured } from './config';
-import type { ApiMe } from './types';
+import type { ApiMe, SelfServiceType } from './types';
 
 /**
  * Sessão do site.
@@ -18,8 +18,8 @@ interface SessionState {
   /** Descobre o modo e quem está logado. Seguro chamar várias vezes. */
   init: (force?: boolean) => Promise<void>;
   login: (email: string, password: string) => Promise<ApiMe>;
-  /** `type` só vale ARQUITETO ou LOJISTA; sem ele a conta é de Cliente. */
-  register: (name: string, email: string, password: string, type?: 'ARQUITETO' | 'LOJISTA') => Promise<ApiMe>;
+  /** `type` só vale ARQUITETO, LOJISTA, PARCEIRO ou COLABORADOR; sem ele a conta é de Cliente. */
+  register: (name: string, email: string, password: string, type?: SelfServiceType) => Promise<ApiMe>;
   /** Envia o cadastro obrigatório (loja ou perfil). Depois, `refreshUser` libera o painel. */
   completeOnboarding: (data: Record<string, unknown>) => Promise<{ type: string; slug: string }>;
   /** Pergunta de novo quem sou eu (usado ao concluir o cadastro). */
@@ -95,7 +95,7 @@ export const useSession = create<SessionState>()((set, get) => ({
   register: async (name, email, password, type) => {
     try {
       await apiFetch('/api/auth/sign-up/email', { method: 'POST', body: { name: name.trim(), email: email.trim(), password } });
-      /* A conta nasce Cliente; o servidor só deixa virar Arquiteto ou Lojista (nunca outro perfil). */
+      /* A conta nasce Cliente; o servidor só deixa virar Arquiteto, Lojista, Parceiro ou Colaborador (nunca administração). */
       if (type) {
         const choose = () => apiFetch('/api/v1/me/account-type', { method: 'POST', body: { type } });
         try { await choose(); } catch (error) {

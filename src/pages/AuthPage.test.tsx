@@ -97,14 +97,40 @@ describe('AuthPage', () => {
     useSession.setState({ status: 'checking', user: null });
     renderPage(true);
     await waitFor(() => expect(screen.getByRole('group', { name: 'Tipo de conta' })).toBeEnabled());
-    expect(screen.getAllByRole('button', { name: /^(Cliente|Arquiteto|Lojista)$/ })).toHaveLength(3);
-    expect(screen.queryByRole('button', { name: /^(Parceiro|Colaborador|Admin)$/ })).not.toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: /^(Cliente|Arquiteto|Lojista|Parceiro|Colaborador)$/ })).toHaveLength(5);
+    expect(screen.queryByRole('button', { name: /^(Admin|Administração)$/ })).not.toBeInTheDocument();
     expect(screen.queryByLabelText('Nome completo')).not.toBeInTheDocument();
     expect(screen.queryByLabelText('Quero participar como')).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Arquiteto' }));
     expect(screen.getByRole('button', { name: 'Arquiteto' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByLabelText('Nome completo')).toBeInTheDocument();
+  });
+
+  it('parceiro e colaborador criam a conta e o tipo vai ao servidor; administração nunca é oferecida', async () => {
+    vi.stubEnv('VITE_API_URL', 'http://localhost:3105');
+    for (const [label, type] of [['Parceiro', 'PARCEIRO'], ['Colaborador', 'COLABORADOR']] as const) {
+      const fetchMock = vi.fn()
+        .mockResolvedValueOnce(json({ error: { code: 'nao_autenticado', message: 'x' } }, 401))
+        .mockResolvedValueOnce(json({ user: {} }))
+        .mockResolvedValueOnce(json({ role: type }))
+        .mockResolvedValueOnce(json({ ...ME, role: type, onboarding: { required: true, type } }));
+      vi.stubGlobal('fetch', fetchMock);
+      useSession.setState({ status: 'checking', user: null });
+      renderPage(true);
+      await waitFor(() => expect(screen.getByRole('button', { name: label })).toBeEnabled());
+      fireEvent.click(screen.getByRole('button', { name: label }));
+      expect(screen.getByRole('status')).toHaveTextContent(/Tenho um estabelecimento|Trabalho em uma empresa/);
+      fireEvent.change(screen.getByLabelText('Nome completo'), { target: { value: 'Beatriz Teste' } });
+      fireEvent.change(screen.getByLabelText('E-mail ou usuário'), { target: { value: 'beatriz@gplus.local' } });
+      fireEvent.change(screen.getByLabelText('Senha'), { target: { value: 'senha-de-teste-1' } });
+      await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Criar conta/ })); });
+      await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(4));
+      const typeCall = fetchMock.mock.calls[2];
+      expect(String(typeCall[0])).toContain('/api/v1/me/account-type');
+      expect(JSON.parse(String((typeCall[1] as RequestInit).body))).toEqual({ type });
+      cleanup();
+    }
   });
 
   it('cadastro exige senha de 8 caracteres', async () => {
