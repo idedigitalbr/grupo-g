@@ -5,6 +5,8 @@
 #
 #   --seed   carrega as contas e dados de demonstracao (so na primeira vez; se ja houver, ignora)
 #   --https  usa https:// nos enderecos (so se houver certificado na frente, ex.: Caddy)
+#   --behind-proxy  VPS que ja tem proxy (Caddy) nas portas 80/443: o site e a API ficam so em 127.0.0.1
+#                   (portas 3110 e 3111), no MESMO endereco https; o proxy precisa mandar /api/* para 3111 e o resto para 3110
 #
 # Na primeira vez cria deploy/.env com senhas aleatorias (fica so nesta VPS, fora do Git).
 set -euo pipefail
@@ -13,10 +15,12 @@ cd "$(dirname "$0")"
 HOST="${1:-}"
 SEED=0
 SCHEME=http
+PROXY=0
 for arg in "${@:2}"; do
   case "$arg" in
     --seed) SEED=1 ;;
     --https) SCHEME=https ;;
+    --behind-proxy) PROXY=1; SCHEME=https ;;
     *) echo "Opcao desconhecida: $arg"; exit 2 ;;
   esac
 done
@@ -27,15 +31,16 @@ docker compose version >/dev/null || { echo "Docker Compose nao encontrado."; ex
 if [ ! -f .env ]; then
   [ -n "$HOST" ] || { echo "Primeira vez: informe o IP ou dominio. Ex.: ./deploy.sh 203.0.113.10 --seed"; exit 2; }
   rand() { head -c 48 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c "$1"; }
-  WEB_PORT=80; API_PORT=3100
+  WEB_PORT=80; API_PORT=3100; BIND_ADDR=0.0.0.0
   SITE="$SCHEME://$HOST"; API="$SCHEME://$HOST:$API_PORT"
-  [ "$SCHEME" = https ] && API="$SCHEME://$HOST:$API_PORT"
+  if [ "$PROXY" = 1 ]; then WEB_PORT=3110; API_PORT=3111; BIND_ADDR=127.0.0.1; API="$SITE"; fi
   umask 077
   cat > .env <<EOF
 SITE_URL=$SITE
 API_URL=$API
 WEB_PORT=$WEB_PORT
 API_PORT=$API_PORT
+BIND_ADDR=$BIND_ADDR
 POSTGRES_PASSWORD=$(rand 32)
 BETTER_AUTH_SECRET=$(rand 48)
 DEMO_PASSWORD=
@@ -77,3 +82,4 @@ docker stats --no-stream --format '  {{.Name}}: {{.MemUsage}}' $(docker compose 
 echo
 echo "Site: $SITE_URL"
 echo "API:  $API_URL/api/saude"
+if [ "${BIND_ADDR:-0.0.0.0}" = 127.0.0.1 ]; then echo "(portas so locais: o proxy da VPS precisa apontar para 127.0.0.1:$WEB_PORT e /api/* para 127.0.0.1:$API_PORT)"; fi
