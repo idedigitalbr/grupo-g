@@ -28,9 +28,11 @@
 .kb-tool{width:22px;height:22px;opacity:0}
 .kb-col:hover .kb-tools .kb-tool:not(.kb-rename-btn),.kb-tools .kb-tool:focus-visible{opacity:.75}
 .kb-tool:hover{opacity:1;background:rgba(255,255,255,.7)}
-/* Lápis de renomear: só aparece com o mouse em cima do cabeçalho da etapa (título e a linha de baixo) */
-.kb-rename-btn{transform:scale(.8);transition:opacity .16s,transform .16s,background .15s}
-.kb-col-head:hover .kb-rename-btn,.kb-rename-btn:hover,.kb-rename-btn:focus-visible{opacity:.9;transform:scale(1)}
+/* Lápis de renomear: um botão pequeno que flutua no canto do título, só com o mouse em cima do título */
+.kb-name{position:relative}
+.kb-name .kb-rename-btn{position:absolute;right:-12px;top:-11px;z-index:2;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid rgba(14,13,11,.14);background:#fff;color:#2A251D;box-shadow:0 3px 8px rgba(14,13,11,.18);opacity:0;pointer-events:none;transform:scale(.7);transition:opacity .15s,transform .18s cubic-bezier(.22,1,.36,1)}
+.kb-name:hover .kb-rename-btn,.kb-name:focus-within .kb-rename-btn{opacity:1;pointer-events:auto;transform:none}
+.kb-rename-btn:hover{background:#FFF8E4}
 .kb-plus{width:30px;height:30px;border-radius:10px;opacity:0}
 .kb-col:hover .kb-plus,.kb-plus:focus-visible{opacity:1}
 .kb-plus:hover{background:rgba(255,255,255,.8);color:#14110C}
@@ -43,7 +45,7 @@
 .kb-unfold{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;height:100%;padding:16px 0;border:0;background:none;color:var(--on-surface)}
 .kb-unfold strong{writing-mode:vertical-rl;font-size:15px;white-space:nowrap}
 .kb-unfold span{font-size:13px;font-weight:700}
-@media (hover:none){.kb-tool,.kb-plus,.kb-rename-btn,.kb-tools .kb-tool{opacity:.8;transform:none}.kb-fold{opacity:.8}.kb-colgap,.kb-gap{pointer-events:none}}
+@media (hover:none){.kb-tool,.kb-plus,.kb-tools .kb-tool{opacity:.8}.kb-rename-btn{opacity:1;pointer-events:auto;transform:none}.kb-fold{opacity:.8}.kb-colgap,.kb-gap{pointer-events:none}}
 
 /* Dica curta (balão escuro) dos botões pequenos do quadro */
 [data-tip]{position:relative}
@@ -107,6 +109,7 @@
 
 html[data-theme='dark'] .kb-col{background:rgba(255,255,255,.05);border-color:#2C2720}
 html[data-theme='dark'] .kb-name,html[data-theme='dark'] .kb-unfold{color:#F2ECE0}
+html[data-theme='dark'] .kb-rename-btn{background:#2A251C;color:#F2ECE0;border-color:#3A3328}
 html[data-theme='dark'] .kb-count{background:#1F1B15;border-color:#3A3328;color:#F2ECE0}
 html[data-theme='dark'] .kb-name-input{background:#1A1712;color:#F2ECE0}
 html[data-theme='dark'] .kb-col-note{color:#B9AF9E}

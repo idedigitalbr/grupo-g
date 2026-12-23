@@ -55,7 +55,7 @@ test('renomear, criar e arrastar para etapas fica salvo', async ({ page }) => {
   await page.goto('./painel/lojista/leads');
   const title = page.getByRole('region', { name: 'Etapa Em atendimento' }).locator('.kb-col-title');
   await title.hover();
-  await expect(page.getByRole('button', { name: 'Renomear etapa Em atendimento' })).toHaveCSS('opacity', /0\.9/);
+  await expect(page.getByRole('button', { name: 'Renomear etapa Em atendimento' })).toHaveCSS('opacity', '1');
   await title.getByRole('button', { name: /Clique duas vezes/ }).dblclick();
   await page.getByLabel('Nome da etapa').fill('Atendimento VIP');
   await page.keyboard.press('Enter');

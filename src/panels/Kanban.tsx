@@ -211,6 +211,7 @@ function StageName({ name, editing, onStart, onDone }: { name: string; editing: 
   return (
     <h3 className="kb-name">
       <button type="button" className="kb-name-btn" onDoubleClick={onStart} onKeyDown={(event) => { if (event.key === 'F2') { event.preventDefault(); onStart(); } }} title="Clique duas vezes para renomear" aria-label={`${name}. Clique duas vezes ou tecle F2 para renomear`}>{name}</button>
+      <button type="button" className="kb-rename-btn" onClick={onStart} aria-label={`Renomear etapa ${name}`} data-tip="Renomear"><Pencil size={13} aria-hidden="true" /></button>
     </h3>
   );
 }
@@ -241,7 +242,6 @@ function Column({ stage, name, tone, count, note, empty, folded, custom, editing
         {addAction && <button type="button" className="kb-plus" data-action={addAction} data-id={encodeAddTarget({ stage })} aria-label={`Adicionar novo em ${name}`} data-tip="Adicionar novo"><Plus size={17} aria-hidden="true" /></button>}
         {note ? <small className="kb-col-note">{note}</small> : <span className="kb-col-note" />}
         <div className="kb-tools">
-          {!editing && <button type="button" className="kb-tool kb-rename-btn" onClick={() => onEdit(true)} aria-label={`Renomear etapa ${name}`} data-tip="Renomear"><Pencil size={13} aria-hidden="true" /></button>}
           {!editing && custom && count === 0 && <button type="button" className="kb-tool" onClick={onRemove} aria-label={`Excluir etapa ${name}`} data-tip="Excluir etapa"><Trash2 size={13} aria-hidden="true" /></button>}
         </div>
       </header>
