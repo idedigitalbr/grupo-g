@@ -8,7 +8,8 @@ Ler nesta ordem: este arquivo, `CHECKLIST.md`, `DESIGN.md`, `ARCHITECTURE.md`.
 
 1. **O site público está em dia (19/12).** CI e Deploy passaram no commit `cc70714` (12:57). Sempre conferir com `gh run list` depois do push. Ver seção 5.
 2. Os cards da loja abrindo em modal já estão na `main` (ver seção 6).
-3. **Os painéis já estão em React.** Os 6 painéis, o orçamento, a validação de cupom e as prévias `/evolucao` vivem em `src/panels/` e as rotas são declarativas em `src/App.tsx`. Não existe mais motor legado nem ponte: os nomes `useLegacyData` e `Legacy*` viraram `useDemoData` (`src/pages/useDemoData.ts`) e `StoreRecord`, `ProfessionalRecord` etc. Os botões dos painéis usam `data-action`, tratado pelo `DashboardShell`. "CRM legado" e "pontos legados" que aparecem em telas são conteúdo do cliente, não código.
+3. **Moldura e CRM dos painéis (23/12).** `DashboardShell` usa `ShellSidebar` (menu escuro com seções, recolhe em ícones, estado em `gplus-sidebar-collapsed`) e `ShellHeader` (busca, tema, avisos e menu da conta com Radix DropdownMenu), com estilos em `src/panels/shell.css`. Os kanbans (CRM do arquiteto/admin em `shared.tsx` e leads da loja em `StorePanel.tsx`) usam `Kanban.tsx` (@dnd-kit/core) e `kanban.css`; o select "Etapa de …" continua em cada card como alternativa. Referência de UX: CRM Bio (pipeline, leads), visto no Chrome do usuário em 23/12.
+3b. **Os painéis já estão em React.** Os 6 painéis, o orçamento, a validação de cupom e as prévias `/evolucao` vivem em `src/panels/` e as rotas são declarativas em `src/App.tsx`. Não existe mais motor legado nem ponte: os nomes `useLegacyData` e `Legacy*` viraram `useDemoData` (`src/pages/useDemoData.ts`) e `StoreRecord`, `ProfessionalRecord` etc. Os botões dos painéis usam `data-action`, tratado pelo `DashboardShell`. "CRM legado" e "pontos legados" que aparecem em telas são conteúdo do cliente, não código.
 3. A pasta `docs/` é só local (está no `.gitignore`).
 
 ## 1. O projeto

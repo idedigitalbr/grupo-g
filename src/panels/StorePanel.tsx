@@ -1,9 +1,11 @@
+import { useState } from 'react';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Button } from '@/components/ui/button';
 import GSelect from '../components/GSelect';
 import { LoadMoreButton, useLoadMore } from '../pages/LoadMore';
 import { assetUrl } from '../pages/useDemoData';
 import type { Engine, StoreRecord } from './engine';
+import KanbanBoard, { type KanbanTone } from './Kanban';
 import ProfileForm from './ProfileForm';
 import RolePanel, { type ScreenProps } from './RolePanel';
 import { ChartPanel } from './shared';
@@ -124,8 +126,19 @@ function Catalog({ engine }: ScreenProps) {
 
 const LEAD_STAGES = ['Novo contato', 'Em atendimento', 'Proposta enviada', 'Concluído'];
 
+const LEAD_TONES: Record<string, KanbanTone> = { 'Novo contato': 'blue', 'Em atendimento': 'amber', 'Proposta enviada': 'gold', 'Concluído': 'green' };
+const LEAD_NEXT: Record<string, string> = { 'Novo contato': 'Fazer o primeiro contato', 'Em atendimento': 'Enviar orçamento', 'Proposta enviada': 'Acompanhar o retorno', 'Concluído': 'Pedir avaliação' };
+const moneyOf = (value: string) => Number(value.replace(/[^\d,]/g, '').replace(',', '.')) || 0;
+const brl = (value: number) => value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+
 function Leads({ engine }: ScreenProps) {
-  const leads = engine.state.leads.filter((lead) => lead.store === engine.state.activeStoreId);
+  const [query, setQuery] = useState('');
+  const mine = engine.state.leads.filter((lead) => lead.store === engine.state.activeStoreId);
+  const needle = query.trim().toLowerCase();
+  const leads = mine.filter((lead) => !needle || `${lead.id} ${lead.name} ${lead.detail}`.toLowerCase().includes(needle));
+  const total = (stage?: string) => mine.filter((lead) => !stage || lead.stage === stage).reduce((sum, lead) => sum + moneyOf(lead.value), 0);
+  const open = mine.filter((lead) => lead.stage !== 'Concluído');
+  const won = mine.filter((lead) => lead.stage === 'Concluído').length;
   const move = (id: string, stage: string) => {
     const lead = engine.state.leads.find((item) => item.id === id);
     if (!lead) return;
@@ -137,22 +150,37 @@ function Leads({ engine }: ScreenProps) {
   return (
     <>
       <PageHeading title="Leads e CRM" subtitle="Acompanhe contatos e oportunidades da sua loja em um fluxo simples." action={action(engine, 'new-lead', 'Registrar contato')} />
-      <div className="kanban-board">
-        {LEAD_STAGES.map((stage) => {
-          const column = leads.filter((lead) => lead.stage === stage);
-          return (
-            <section className="kanban-column" key={stage}>
-              <div className="kanban-column-head"><strong>{stage}</strong><span>{column.length}</span></div>
-              {column.map((lead) => (
-                <article className="kanban-card" key={lead.id}>
-                  <span className="eyebrow">{lead.id}</span><h3>{lead.name}</h3><p>{lead.detail}</p>
-                  <div className="kanban-card-foot"><strong>{lead.value}</strong><GSelect ariaLabel={`Etapa de ${lead.name}`} value={lead.stage} options={LEAD_STAGES.map((item) => ({ value: item, label: item }))} onChange={(next) => move(lead.id, next)} /></div>
-                </article>
-              ))}
-              {!column.length && <div className="kanban-empty">Nenhum lead nesta etapa.</div>}
-            </section>
-          );
-        })}
+      <div className="grid md:grid-cols-4 gap-4 mb-5">
+        <Kpi engine={engine} label="Leads abertos" value={String(open.length)} delta="Ainda em negociação" icon="users" />
+        <Kpi engine={engine} label="Valor no funil" value={brl(open.reduce((sum, lead) => sum + moneyOf(lead.value), 0))} delta="Soma dos leads abertos" icon="wallet" tone="yellow" />
+        <Kpi engine={engine} label="Fechados" value={brl(total('Concluído'))} delta={`${won} ${won === 1 ? 'lead concluído' : 'leads concluídos'}`} icon="trending-up" tone="green" />
+        <Kpi engine={engine} label="Taxa de fechamento" value={mine.length ? `${Math.round((won / mine.length) * 100)}%` : '—'} delta="Concluídos ÷ todos os leads" icon="chart-no-axes-combined" tone="plum" />
+      </div>
+      <div className="crm-filters">
+        <label><span>Buscar lead</span><span className="crm-search"><Icon engine={engine} name="search" /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Contato, número ou descrição" aria-label="Buscar lead" /></span></label>
+      </div>
+      <div className="crm-frame">
+        <div className="crm-frame-head"><h2>Funil de leads<small>{leads.length} {leads.length === 1 ? 'lead' : 'leads'} · arraste os cards entre as etapas</small></h2></div>
+      <KanbanBoard
+        label="Funil de leads"
+        stages={LEAD_STAGES}
+        items={leads}
+        tones={LEAD_TONES}
+        stageNote={(stage, column) => column.length ? `${brl(column.reduce((sum, lead) => sum + moneyOf(lead.value), 0))} ${stage === 'Concluído' ? 'fechados' : 'em negociação'}` : undefined}
+        stageOf={(lead) => lead.stage}
+        onMove={(lead, stage) => { move(lead.id, stage); }}
+        emptyText="Nenhum lead nesta etapa."
+        renderCard={(lead) => (
+          <>
+            <span className="eyebrow">{lead.id}</span><h3>{lead.name}</h3><p>{lead.detail}</p>
+            <div className="kb-meta"><span className="kb-price">{lead.value}</span></div>
+            <span className="kb-next">Próxima ação: <b>{LEAD_NEXT[lead.stage] ?? 'Atualizar etapa'}</b></span>
+            <div className="kb-card-foot" onPointerDown={(event) => event.stopPropagation()} onKeyDown={(event) => event.stopPropagation()}>
+              <GSelect ariaLabel={`Etapa de ${lead.name}`} value={lead.stage} options={LEAD_STAGES.map((item) => ({ value: item, label: item }))} onChange={(next) => move(lead.id, next)} />
+            </div>
+          </>
+        )}
+      />
       </div>
       <div className="detail-side-note mt-5">Cada loja deve visualizar somente seus próprios leads, exceto representantes explicitamente vinculados a múltiplas lojas.</div>
     </>
