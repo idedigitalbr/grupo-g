@@ -102,13 +102,22 @@ describe('sessão', () => {
   });
 
   it('com cookie válido fica autenticado; sem cookie, anônimo', async () => {
-    fetchMock.mockResolvedValueOnce(json(ME));
+    fetchMock.mockResolvedValueOnce(json({ session: {}, user: {} })).mockResolvedValueOnce(json(ME));
     await useSession.getState().init(true);
     expect(useSession.getState()).toMatchObject({ status: 'authenticated', user: { name: 'Mariana Costa' } });
+    expect(String(fetchMock.mock.calls[0]?.[0])).toContain('/api/auth/get-session');
 
     fetchMock.mockResolvedValueOnce(json({ error: { code: 'nao_autenticado', message: 'x' } }, 401));
     await useSession.getState().init(true);
     expect(useSession.getState()).toMatchObject({ status: 'anonymous', user: null });
+  });
+
+  it('visitante sem login: o Better Auth responde 200 com null e o /me nem é chamado (sem 401 no console)', async () => {
+    fetchMock.mockResolvedValueOnce(json(null));
+    await useSession.getState().init(true);
+    expect(useSession.getState()).toMatchObject({ status: 'anonymous', user: null });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(String(fetchMock.mock.calls[0]?.[0])).toContain('/api/auth/get-session');
   });
 
   it('API fora do ar: cai para a demonstração (offline)', async () => {

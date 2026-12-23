@@ -183,9 +183,12 @@ type Props = {
   onOpen: (detail: CardDetail) => void;
   /** perfil do arquiteto: endereço base do perfil e os projetos em destaque (no lugar dos produtos da loja) */
   profile?: { home: string; projects: VitrineItem[] };
+  /** loja vinda do banco: só mostra o que ela cadastrou (sem itens, categorias e tour de exemplo); `services` = seus serviços */
+  live?: boolean;
+  services?: ProductRecord[];
 };
 
-export default function StoreVitrine({ storeId, storeName, products, favorites, onCategory, onOpen, profile }: Props) {
+export default function StoreVitrine({ storeId, storeName, products, favorites, onCategory, onOpen, profile, live = false, services: ownServices = [] }: Props) {
   const [liked, setLiked] = useState<string[]>([]);
   const pro = Boolean(profile);
   const base = profile?.home ?? appHref(`/lojas/${storeId}`);
@@ -198,13 +201,15 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
     id: item.id, eyebrow: item.category, title: item.name, image: assetUrl(item.img), real: true,
     text: item.description || `${item.category} com atendimento pela loja ${storeName}.`,
   }));
-  const demo = SELECTION_DATA.slice(real.length).map(([eyebrow, title, text, image], index) => ({
+  const demo = live ? [] : SELECTION_DATA.slice(real.length).map(([eyebrow, title, text, image], index) => ({
     id: `sel-${index + real.length}`, eyebrow, title, text, image: photo(image), real: false,
   }));
   const selection = pro
     ? (profile?.projects ?? []).map((item) => ({ ...item, image: assetUrl(item.image), real: false }))
     : [...real, ...demo];
-  const services = (pro ? PRO_SERVICES_DATA : SERVICES_DATA).map(([eyebrow, title, text, image], index) => ({ id: `srv-${index}`, eyebrow, title, text, image: photo(image) }));
+  const services = live
+    ? ownServices.slice(0, 3).map((item) => ({ id: item.id, eyebrow: item.category, title: item.name, text: item.description || `${item.category} com atendimento pela loja ${storeName}.`, image: assetUrl(item.img) }))
+    : (pro ? PRO_SERVICES_DATA : SERVICES_DATA).map(([eyebrow, title, text, image], index) => ({ id: `srv-${index}`, eyebrow, title, text, image: photo(image) }));
   const categories = pro
     ? PRO_CATEGORIES.map((item) => ({ ...item, category: '', href: servicesHref }))
     : CATEGORIES.map((item) => ({ ...item, href: productsHref }));
@@ -221,7 +226,7 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
 
   return (
     <>
-      <section aria-labelledby="gps-categorias">
+      {!live && <section aria-labelledby="gps-categorias">
         <div className="gpv-head">
           <div>
             
@@ -239,9 +244,9 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
             </li>
           ))}
         </ul>
-      </section>
+      </section>}
 
-      <section aria-labelledby="gpv-estrutura">
+      {!live && <section aria-labelledby="gpv-estrutura">
         <div className="gpv-head">
           <div>
             
@@ -253,7 +258,7 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
           </a>
         </div>
         <StoreTour text={tourText} />
-      </section>
+      </section>}
 
       <section className="gpv-help" aria-labelledby="gpv-ajuda">
         <img src={photo('05')} alt="" />
@@ -265,7 +270,7 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
         </Button>
       </section>
 
-      <section aria-labelledby="gpv-selecao">
+      {selection.length > 0 && <section aria-labelledby="gpv-selecao">
         <div className="gpv-head">
           <div>
             
@@ -310,9 +315,9 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
             );
           })}
         </div>
-      </section>
+      </section>}
 
-      <section className="gpv-card gpv-services" aria-labelledby="gpv-servicos">
+      {services.length > 0 && <section className="gpv-card gpv-services" aria-labelledby="gpv-servicos">
         <img src={photo('plantas')} alt="Planta de projeto enrolada com uma caneta" />
         <div>
           
@@ -322,9 +327,9 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
         <a className="gpv-outline-btn" href={servicesHref}>
           <span>Conhecer serviços</span><ArrowRight width={14} height={14} aria-hidden="true" />
         </a>
-      </section>
+      </section>}
 
-      <section className="gpv-service-mosaic" aria-labelledby="gpv-servicos">
+      {services.length > 0 && <section className="gpv-service-mosaic" aria-labelledby="gpv-servicos">
         <div className="gpv-mosaic">
           {services.map((item) => (
             <Button variant="bare"
@@ -344,7 +349,7 @@ export default function StoreVitrine({ storeId, storeName, products, favorites, 
             </Button>
           ))}
         </div>
-      </section>
+      </section>}
     </>
   );
 }

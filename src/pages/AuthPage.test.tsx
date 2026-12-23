@@ -166,7 +166,7 @@ describe('AuthPage', () => {
 
   it('quem já está logado vê o atalho para o painel', async () => {
     vi.stubEnv('VITE_API_URL', 'http://localhost:3105');
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(json(ME)));
+    vi.stubGlobal('fetch', vi.fn().mockImplementation(async () => json(ME)));
     useSession.setState({ status: 'checking', user: null });
     renderPage();
     expect(await screen.findByText(/Mariana Costa/)).toBeInTheDocument();

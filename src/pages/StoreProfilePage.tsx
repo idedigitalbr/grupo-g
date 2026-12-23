@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import PublicLayout from './PublicLayout';
 import { photoUrl, tips } from './TipsPage';
 import { assetUrl, useDemoData, type CouponRecord, type ProductRecord, type StoreRecord } from './useDemoData';
+import { isApiConfigured } from '../api/config';
 import { LoadMoreButton, useListLimit } from './LoadMore';
 import CategoryBadge from '../components/CategoryBadge';
 import { Button } from '../components/ui/button';
@@ -270,7 +271,14 @@ function storeBadge(name: string): { initials: string; sub: string } {
   return { initials, sub };
 }
 
-function unitsForStore(store: StoreRecord): StoreUnit[] {
+/* Com a API ligada a loja vem do banco: só aparece o que ela mesma cadastrou (endereço, cidade, telefone, e-mail,
+   Instagram, horário). Sem a API (demonstração), continuam os exemplos de sempre. */
+function unitsForStore(store: StoreRecord, live: boolean): StoreUnit[] {
+  if (live) {
+    const address = [store.address, store.city].map((part) => part?.trim()).filter(Boolean).join(', ');
+    if (!address) return [];
+    return [{ id: 'sede', tag: store.name, title: store.city?.trim() || 'Loja', rating: '', shortRate: '', address, status: store.hours?.trim() ?? '', pin: { cx: 123, cy: 68 } }];
+  }
   return [
     {
       id: 'umarizal',
@@ -355,8 +363,9 @@ function couponCodeOf(coupon: CouponRecord): string {
 /* ---------- Sidebar Escura ---------- */
 
 function StoreSidebar({ store }: { store: StoreRecord }) {
-  const units = unitsForStore(store);
-  const [selectedUnitId, setSelectedUnitId] = useState(units[0].id);
+  const live = isApiConfigured();
+  const units = unitsForStore(store, live);
+  const [selectedUnitId, setSelectedUnitId] = useState(units[0]?.id ?? '');
   const [unitSearch, setUnitSearch] = useState('');
   const [nearNotice, setNearNotice] = useState(false);
 
@@ -366,8 +375,15 @@ function StoreSidebar({ store }: { store: StoreRecord }) {
     : units;
 
   const activeUnit = matchingUnits.find((u) => u.id === selectedUnitId) || matchingUnits[0] || units[0];
-  const otherUnits = matchingUnits.filter((u) => u.id !== activeUnit.id);
-  const mapQuery = encodeURIComponent(`${store.name} ${activeUnit.address}`);
+  const otherUnits = activeUnit ? matchingUnits.filter((u) => u.id !== activeUnit.id) : [];
+  const mapQuery = encodeURIComponent(`${store.name} ${activeUnit?.address ?? ''}`);
+  const phone = store.phone?.trim();
+  const whats = (store.whatsapp?.trim() || phone) ?? '';
+  const phoneDigits = whats.replace(/\D/g, '');
+  const perks = (store.perks ?? []).filter((item) => item?.trim());
+  const email = store.contactEmail?.trim();
+  const hours = store.hours?.trim();
+  const instagram = store.instagram?.trim();
 
   const handleSelectUnit = (unitId: string) => {
     setSelectedUnitId(unitId);
@@ -380,19 +396,22 @@ function StoreSidebar({ store }: { store: StoreRecord }) {
     setNearNotice(true);
   };
 
+  const showUnits = !live || units.length > 0;
+  const hasContact = !live || Boolean(hours || phone || whats || email || instagram);
+
   return (
     <aside className="gps-sidebar" aria-label="Informações de localização e contato">
       {/* Só o miolo rola; o botão "Solicitar orçamento" fica sempre visível, fixo embaixo */}
       <div className="gps-sidebar-scroll">
-      <div className="gps-sidebar-head">
+      {showUnits && <div className="gps-sidebar-head">
         <p className="gps-sidebar-kicker">
           <PinIcon />
-          <span>Encontre nossas unidades</span>
+          <span>{live ? 'Onde estamos' : 'Encontre nossas unidades'}</span>
         </p>
-        <h2>Lojas mais perto de você</h2>
-      </div>
+        <h2>{live ? 'Visite a loja' : 'Lojas mais perto de você'}</h2>
+      </div>}
 
-      <div className="gps-unit-controls">
+      {!live && <div className="gps-unit-controls">
         <label className="sr-only" htmlFor="gps-unit-search">Buscar unidade ou endereço</label>
         <div className="gps-unit-search">
           <SearchIcon />
@@ -411,15 +430,15 @@ function StoreSidebar({ store }: { store: StoreRecord }) {
           <NearMeIcon />
           <span>Perto de mim</span>
         </Button>
-      </div>
+      </div>}
 
-      {nearNotice && (
+      {!live && nearNotice && (
         <p className="gps-unit-note" role="status">
           Unidade mais próxima selecionada: Umarizal
         </p>
       )}
 
-      {matchingUnits.length === 0 ? (
+      {!showUnits ? null : matchingUnits.length === 0 ? (
         <div className="gps-unit-empty">
           <p>Nenhuma unidade encontrada para “{unitSearch}”.</p>
           <Button variant="bare" type="button" onClick={() => setUnitSearch('')}>Limpar busca</Button>
@@ -435,20 +454,20 @@ function StoreSidebar({ store }: { store: StoreRecord }) {
           >
             <img
               className="gps-unit-thumb-lg"
-              src={assetUrl('assets/img/stitch/photo-17.webp')}
+              src={assetUrl(live ? store.img : 'assets/img/stitch/photo-17.webp')}
               alt={`Fachada ${store.name} ${activeUnit.title}`}
             />
             <div className="gps-unit-info">
               <div className="gps-unit-top">
                 <span className="gps-unit-brand">{activeUnit.tag}</span>
-                <span className="gps-unit-rate">★ {activeUnit.rating}</span>
+                {activeUnit.rating && <span className="gps-unit-rate">★ {activeUnit.rating}</span>}
               </div>
               <p className="gps-unit-district">{activeUnit.title}</p>
               <p className="gps-unit-address">
                 <PinIcon />
                 <span>{activeUnit.address}</span>
               </p>
-              <span className="gps-open-pill">{activeUnit.status}</span>
+              {activeUnit.status && <span className="gps-open-pill">{activeUnit.status}</span>}
             </div>
             <span className="gps-chevron-muted"><ChevronRightIcon /></span>
           </Button>
@@ -536,7 +555,7 @@ function StoreSidebar({ store }: { store: StoreRecord }) {
             </div>
           </div>
 
-          <div className="gps-other-units">
+          {otherUnits.length > 0 && <div className="gps-other-units">
             {otherUnits.map((unit) => (
               <Button variant="bare"
                 key={unit.id}
@@ -561,11 +580,73 @@ function StoreSidebar({ store }: { store: StoreRecord }) {
                 </div>
               </Button>
             ))}
-          </div>
+          </div>}
         </>
       )}
 
-      <div className="gps-contact-list">
+      {live && hasContact && <div className="gps-contact-list">
+        {hours && (
+          <div className="gps-contact-item">
+            <div className="gps-contact-left">
+              <span className="gps-contact-circle"><ClockIcon /></span>
+              <div className="min-w-0">
+                <p className="gps-contact-title">Horário de Atendimento</p>
+                <p className="gps-contact-val is-multiline">{hours}</p>
+              </div>
+            </div>
+          </div>
+        )}
+        {whats && (
+          <a className="gps-contact-item" href={phoneDigits.length >= 10 ? `https://wa.me/${phoneDigits.length <= 11 ? `55${phoneDigits}` : phoneDigits}` : `tel:${phoneDigits}`} target="_blank" rel="noopener noreferrer">
+            <div className="gps-contact-left">
+              <span className="gps-contact-circle is-whatsapp"><WhatsAppIcon /></span>
+              <div className="min-w-0">
+                <p className="gps-contact-title">{store.whatsapp?.trim() ? 'WhatsApp' : 'WhatsApp e telefone'}</p>
+                <p className="gps-contact-val">{whats}</p>
+              </div>
+            </div>
+            <span className="gps-chevron-muted"><ChevronRightIcon /></span>
+          </a>
+        )}
+        {phone && store.whatsapp?.trim() && phone !== store.whatsapp.trim() && (
+          <a className="gps-contact-item" href={`tel:${phone.replace(/[^\d+]/g, '')}`}>
+            <div className="gps-contact-left">
+              <span className="gps-contact-circle"><PhoneIcon /></span>
+              <div className="min-w-0">
+                <p className="gps-contact-title">Telefone</p>
+                <p className="gps-contact-val">{phone}</p>
+              </div>
+            </div>
+            <span className="gps-chevron-muted"><ChevronRightIcon /></span>
+          </a>
+        )}
+        {email && (
+          <a className="gps-contact-item" href={`mailto:${email}`}>
+            <div className="gps-contact-left">
+              <span className="gps-contact-circle"><MailIcon /></span>
+              <div className="min-w-0">
+                <p className="gps-contact-title">E-mail</p>
+                <p className="gps-contact-val">{email}</p>
+              </div>
+            </div>
+            <span className="gps-chevron-muted"><ChevronRightIcon /></span>
+          </a>
+        )}
+        {instagram && (
+          <a className="gps-contact-item" href={`https://instagram.com/${instagram.replace(/^@/, '')}`} target="_blank" rel="noopener noreferrer">
+            <div className="gps-contact-left">
+              <span className="gps-contact-circle"><ExternalLinkIcon /></span>
+              <div className="min-w-0">
+                <p className="gps-contact-title">Instagram</p>
+                <p className="gps-contact-val">{instagram.startsWith('@') ? instagram : `@${instagram}`}</p>
+              </div>
+            </div>
+            <span className="gps-chevron-muted"><ChevronRightIcon /></span>
+          </a>
+        )}
+      </div>}
+
+      {!live && <div className="gps-contact-list">
         <Button variant="bare" type="button" className="gps-contact-item" data-action="request-store-contact" data-id={store.id}>
           <div className="gps-contact-left">
             <span className="gps-contact-circle"><ClockIcon /></span>
@@ -609,14 +690,14 @@ function StoreSidebar({ store }: { store: StoreRecord }) {
           </div>
           <span className="gps-chevron-muted"><ChevronRightIcon /></span>
         </Button>
-      </div>
+      </div>}
 
-      <div className="gps-perks">
+      {(!live || perks.length > 0) && <div className="gps-perks">
         <h3>Diferenciais da loja</h3>
         <ul>
-          {PERKS.map((perk) => <li key={perk}>{perk}</li>)}
+          {(live ? perks : PERKS).map((perk) => <li key={perk}>{perk}</li>)}
         </ul>
-      </div>
+      </div>}
 
       {store.verified === true && <a className="gps-verified-card" href={appHref(`/lojas/${store.id}/sobre`)}>
         <div className="gps-verified-left">
@@ -685,14 +766,24 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
     );
   }
 
+  const live = isApiConfigured();
   const badge = storeBadge(store.name);
   const displaySegment = store.segment && store.segment !== 'A confirmar' ? store.segment : 'Arquitetura e Construção';
   const storeProducts = data.products.filter((item) => item.store === store.id);
+  const storeOwnServices = storeProducts.filter((item) => SERVICE_CATEGORIES.includes(item.category));
+  const storeOwnProducts = storeProducts.filter((item) => !SERVICE_CATEGORIES.includes(item.category));
   const storeCoupons = data.coupons.filter((item) => item.store === store.id);
   const primaryCouponCode = storeCoupons[0] ? couponCodeOf(storeCoupons[0]) : 'GPLUS5OFF';
 
   /* 1º slide = mesma foto do card da loja no diretório */
-  const slides = [
+  const liveSlides = [store.img, ...(store.gallery ?? [])].filter((image): image is string => Boolean(image?.trim())).map((image, index) => ({
+    image,
+    alt: index === 0 ? `Foto da loja ${store.name}` : `Foto ${index + 1} da loja ${store.name}`,
+    line1: index === 0 ? (store.tagline?.trim() ?? '') : '',
+    line2Prefix: '',
+    line2Accent: '',
+  }));
+  const slides = live && liveSlides.length > 0 ? liveSlides : [
     {
       image: store.img || 'assets/img/stitch/photo-05.webp',
       alt: `Ambiente assinado em curadoria ${store.name}`,
@@ -735,14 +826,14 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
       image: item.img,
       realProduct: item,
     })),
-    ...HIGHLIGHTS.map((item) => ({
+    ...(live ? [] : HIGHLIGHTS).map((item) => ({
       id: `${store.id}-${item.id}`,
       title: item.title,
       category: item.category,
       description: item.description,
       image: item.image,
     })),
-    ...DEMO_CATALOG.map((item, index) => ({
+    ...(live ? [] : DEMO_CATALOG).map((item, index) => ({
       id: `${store.id}-demo-${index}`,
       title: item.title,
       category: item.category,
@@ -783,7 +874,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
       validity: coupon.validity,
       code: couponCodeOf(coupon),
     })),
-    ...ALL_DEMO_COUPONS,
+    ...(live ? [] : ALL_DEMO_COUPONS),
   ];
   const shownCoupons = couponCards.slice(0, couponsLimit.limit);
 
@@ -813,23 +904,23 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
           />
           <div className="gps-hero-scrim" aria-hidden="true" />
 
-          <Button variant="bare"
+          {slides.length > 1 && <Button variant="bare"
             type="button"
             className="gps-hero-arrow gps-hero-arrow-prev lg-glass"
             aria-label="Slide anterior"
             onClick={() => setSlideIndex((prev) => (prev + slides.length - 1) % slides.length)}
           >
             <ChevronLeftIcon />
-          </Button>
+          </Button>}
 
-          <Button variant="bare"
+          {slides.length > 1 && <Button variant="bare"
             type="button"
             className="gps-hero-arrow gps-hero-arrow-next lg-glass"
             aria-label="Próximo slide"
             onClick={() => setSlideIndex((prev) => (prev + 1) % slides.length)}
           >
             <ChevronRightIcon />
-          </Button>
+          </Button>}
 
           <div className="gps-container gps-hero-inner">
             <div className="gps-hero-identity">
@@ -847,21 +938,21 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                   <span>{displaySegment}</span>
                   {store.verified === true && <VerifiedSeal size={16} />}
                 </div>
-                <div className="gps-store-rating">
+                {!live && <div className="gps-store-rating">
                   <StarFilledIcon className="gps-star-ico" />
                   <strong>{heroRating.scoreLabel}</strong>
                   <span>({reviewsLabel(heroRating.reviews)})</span>
-                </div>
+                </div>}
               </div>
             </div>
 
-            <p className="gps-hero-headline">
+            {(currentSlide.line1 || currentSlide.line2Accent) && <p className="gps-hero-headline">
               {currentSlide.line1}
-              <span className="gps-hero-headline-accent">
+              {currentSlide.line2Accent && <span className="gps-hero-headline-accent">
                 {currentSlide.line2Prefix}
                 <span className="gps-hero-headline-script">{currentSlide.line2Accent}</span>
-              </span>
-            </p>
+              </span>}
+            </p>}
 
             <div>
               <Button variant="bare"
@@ -876,7 +967,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
             </div>
           </div>
 
-          <div className="gps-hero-dots" role="group" aria-label="Selecionar slide">
+          {slides.length > 1 && <div className="gps-hero-dots" role="group" aria-label="Selecionar slide">
             {slides.map((_, index) => (
               <Button variant="bare"
                 key={index}
@@ -887,7 +978,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                 onClick={() => setSlideIndex(index)}
               />
             ))}
-          </div>
+          </div>}
         </section>
 
         <div className={`gps-body is-${sidebarMode}`}>
@@ -943,13 +1034,23 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                 <StoreVitrine
                   storeId={store.id}
                   storeName={store.name}
-                  products={storeProducts}
+                  products={live ? storeOwnProducts : storeProducts}
+                  services={storeOwnServices}
+                  live={live}
                   favorites={data.favorites}
                   onCategory={setSelectedCategory}
                   onOpen={setDetail}
                 />
 
-                <section className="gps-coupon-grid" aria-label="Cupons e Cashback">
+                {live && storeCoupons.length > 0 && (
+                  <section className="gps-coupon-grid" aria-label="Cupons e Cashback">
+                    {storeCoupons.slice(0, 2).map((coupon) => (
+                      <CouponTicket key={coupon.id} tag={coupon.status} title={coupon.name} rule={coupon.rule} validity={coupon.validity} code={couponCodeOf(coupon)} />
+                    ))}
+                  </section>
+                )}
+
+                {!live && <section className="gps-coupon-grid" aria-label="Cupons e Cashback">
                   <CouponTicket
                     tag="Boas-vindas"
                     title="Cupom de Boas-Vindas"
@@ -966,7 +1067,7 @@ export default function StoreProfilePage({ ready }: { ready: boolean }) {
                     link={{ href: appHref(`/lojas/${store.id}/cupons`), label: 'Saiba mais' }}
                     headline={{ big: '10%', small: 'CASHBACK' }}
                   />
-                </section>
+                </section>}
 
               </>
             )}

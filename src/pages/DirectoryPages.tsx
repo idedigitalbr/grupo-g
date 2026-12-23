@@ -15,6 +15,7 @@ import { Input } from '@/components/ui/input';
 import { PanelRight } from 'lucide-react';
 import { reviewsLabel, storeRatingOf } from '../lib/storeRating';
 import { appHref } from '@/lib/routes';
+import { isApiConfigured } from '../api/config';
 
 /* ---------- Ícones de linha (SVG local) ---------- */
 
@@ -185,7 +186,7 @@ function StoreCard({ item }: { item: StoreRecord }) {
           <div className="gpd-store-id">
             <h3>{item.name}</h3>
             <span className="gpd-card-segment">{segment}{confirmed && <VerifiedSeal />}</span>
-            <span className="gpd-store-rating"><StarIcon /><strong>{rating.scoreLabel}</strong><span>({reviewsLabel(rating.reviews)})</span></span>
+            {!isApiConfigured() && <span className="gpd-store-rating"><StarIcon /><strong>{rating.scoreLabel}</strong><span>({reviewsLabel(rating.reviews)})</span></span>}
           </div>
         </div>
       </div>

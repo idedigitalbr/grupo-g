@@ -65,7 +65,11 @@ export const useSession = create<SessionState>()((set, get) => ({
     set({ status: 'checking' });
     inflight = (async () => {
       try {
-        set({ status: 'authenticated', user: await fetchMe() });
+        /* Visitante sem login: o Better Auth responde 200 com `null`. Perguntar direto ao /me daria 401, que o navegador
+           mostra como erro vermelho no console de toda página pública. */
+        const hasSession = (await apiFetch<unknown>('/api/auth/get-session')) !== null;
+        if (!hasSession) set({ status: 'anonymous', user: null });
+        else set({ status: 'authenticated', user: await fetchMe() });
       } catch (error) {
         if (error instanceof ApiError && (error.status === 401 || error.status === 403)) set({ status: 'anonymous', user: null });
         else set({ status: 'offline', user: null });
