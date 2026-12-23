@@ -1,6 +1,7 @@
 import type { ProfessionalRecord } from '../pages/useDemoData';
 import { useDemoStore } from '@/stores/demoStore';
 import { demoEngine } from './demoEngine';
+import type { AfterSale, CrmContact } from './crmData';
 
 /*
  * Tipos e acesso aos dados de demonstração. As telas alteram `engine.state` e chamam
@@ -18,7 +19,7 @@ export type RoleInfo = {
 };
 
 export type Project = { id: string; name: string; type: string; date: string; status: string; recipients: number; description: string; professional: string; location?: string; budget?: string; professionalIds?: string[] };
-export type Opportunity = { id: string; title: string; client: string; location: string; budget: string; date: string; status: string; detail: string; professional?: string; projectId?: string; professionalId?: string };
+export type Opportunity = { id: string; title: string; client: string; location: string; budget: string; date: string; status: string; detail: string; professional?: string; projectId?: string; professionalId?: string; notes?: string };
 export type ProjectDraft = Partial<Record<'name' | 'type' | 'location' | 'stage' | 'description' | 'need' | 'budget' | 'deadline' | 'size' | 'references', string>> & { recipients?: string[]; consent?: boolean };
 
 export type ChatMessage = { id: string; text: string; date: string; fromClient: boolean };
@@ -72,7 +73,9 @@ export type EngineState = {
   consents: { shareBriefing: boolean; transactional: boolean; marketing: boolean };
   privacyRequests: { id: string; user: string; kind: string; date: string; status: string }[];
   quoteRequests?: { id: string; store: string; items: string[]; name?: string; contact?: string; detail?: string; stage?: string }[];
-  leads: { id: string; stage: string; name: string; detail: string; store: string; value: string; date?: string }[];
+  leads: { id: string; stage: string; name: string; detail: string; store: string; value: string; date?: string; notes?: string }[];
+  crmContacts?: CrmContact[];
+  afterSales?: AfterSale[];
   conversations?: Conversation[];
   selectedConversation?: number;
   messages: { id: string; from: string; to: string; text: string; date: string; mine: boolean }[];

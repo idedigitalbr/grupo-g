@@ -217,3 +217,38 @@ html[data-theme='dark'] .crm-pop{background:#171410;border-color:#3A3328;color:#
 
 .crm-tab-intro{margin:0 0 16px;font-size:14px;color:var(--on-surface-muted)}
 .crm-tab-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+
+/* Empresas e contatos, pós-venda e formulários do CRM */
+.crm-tab-tools{align-items:center;margin-bottom:14px}
+.crm-tab-tools .crm-search{flex:1 1 240px;max-width:380px}
+.crm-seg{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:rgba(255,255,255,.62);border:1px solid rgba(117,87,13,.14);flex-wrap:wrap}
+.crm-seg button{padding:8px 14px;border:0;border-radius:9px;background:transparent;font-size:14px;font-weight:600;color:var(--on-surface-muted);white-space:nowrap;transition:background .16s,color .16s}
+.crm-seg button:hover{background:#FBF3DF;color:var(--on-surface)}
+.crm-seg button.is-active{background:var(--secondary);color:#fff}
+.crm-link{display:block;padding:0;border:0;background:none;text-align:left;color:var(--on-surface);cursor:pointer}
+.crm-link:hover strong{color:var(--primary-dark,#75570D);text-decoration:underline}
+.crm-deal-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.crm-deal-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;background:#FBF6EA}
+.crm-deal-list small{display:block;font-size:12px;color:var(--on-surface-muted)}
+.crm-confirm{flex:1;font-weight:700;font-size:14px}
+.crm-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;margin-top:16px}
+.crm-field{display:block;min-width:0}
+.crm-field.is-wide,.crm-form .modal-actions,.crm-error{grid-column:1/-1}
+.crm-field>span{display:block;font-size:12px;font-weight:700;color:var(--on-surface-muted);margin-bottom:6px}
+.crm-field .gs-trigger{width:100%}
+.crm-error{margin:0;font-size:13px;font-weight:600;color:#9B2C2C}
+.crm-mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.crm-mini>div{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.62);border:1px solid rgba(117,87,13,.14)}
+.crm-mini small{display:block;font-size:12.5px;color:var(--on-surface-muted)}
+.crm-mini strong{display:block;font-size:24px;font-weight:800;line-height:1.2;color:var(--on-surface)}
+.crm-stars{color:#C99A1E;letter-spacing:1px;white-space:nowrap}
+.crm-stars i{font-style:normal;color:#D9CFBD}
+.crm-muted{color:var(--on-surface-muted)}
+.crm-overdue{color:#9B2C2C;font-weight:700}
+.crm-row-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.crm-rate{display:flex;align-items:center;gap:4px}
+.crm-rate button{border:0;background:none;font-size:28px;line-height:1;color:#D9CFBD;cursor:pointer;padding:2px;transition:color .12s,transform .12s}
+.crm-rate button.is-on{color:#C99A1E}
+.crm-rate button:hover{transform:scale(1.12)}
+.crm-rate small{margin-left:8px;color:var(--on-surface-muted);font-size:13px}
+@media (max-width:640px){.crm-form{grid-template-columns:1fr}.crm-mini{grid-template-columns:repeat(2,minmax(0,1fr))}}

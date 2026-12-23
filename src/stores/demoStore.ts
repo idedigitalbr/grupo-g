@@ -2,6 +2,7 @@
 import { create } from 'zustand';
 import initialState from '@/data/demo/initialState.json';
 import { safeLocalStorage } from '@/lib/safeStorage';
+import { seedContacts } from '@/panels/crmData';
 
 /*
  * Dados de demonstração dos painéis e das telas públicas.
@@ -55,6 +56,8 @@ export function upgradeDemoData(saved: any): any {
     ['projects', 'opportunities', 'proposals', 'leads', 'portfolioProjects', 'employeeBenefits', 'banners', 'coupons', 'campaigns', 'products', 'contents', 'users', 'partners', 'surveys', 'audit'].forEach(addMissing);
     data.moreListsSeed = 1;
   }
+  if (!Array.isArray(data.crmContacts)) data.crmContacts = seedContacts();
+  if (!Array.isArray(data.afterSales)) data.afterSales = [];
   return data;
 }
 

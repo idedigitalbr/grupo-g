@@ -36,6 +36,8 @@ const SIGNED: Role[] = ['CLIENTE', 'ARQUITETO', 'LOJISTA', 'PARCEIRO', 'COLABORA
 const own = (...roles: Role[]): Rule[] => [{ roles, scope: 'own' }];
 const store = (...roles: Role[]): Rule[] => [{ roles, scope: 'store' }];
 const adminOnly: Rule[] = [];
+/** CRM: o arquiteto mexe no que é dele; o lojista, no que é da loja. */
+const crmOwner: Rule[] = [{ roles: [A], scope: 'own' }, { roles: [L], scope: 'store' }];
 const crudOwn = (...roles: Role[]) => ({ create: own(...roles), update: own(...roles), delete: own(...roles) });
 
 export const COLLECTIONS: Record<string, CollectionDef> = {
@@ -78,6 +80,9 @@ export const COLLECTIONS: Record<string, CollectionDef> = {
 
   /* lojista */
   leads: { label: 'Leads do CRM', read: store(L), create: store(L), update: store(L), delete: store(L), storeField: 'store' },
+  /* agenda de empresas e contatos e pós-venda: do arquiteto (próprios) e da loja (da loja) */
+  crmContacts: { label: 'Empresas e contatos do CRM', read: crmOwner, create: crmOwner, update: crmOwner, delete: crmOwner, storeField: 'store' },
+  afterSales: { label: 'Pós-venda do CRM', read: crmOwner, create: crmOwner, update: crmOwner, delete: crmOwner, storeField: 'store' },
   crmCampaigns: { label: 'Campanhas de CRM', read: store(L), create: store(L), update: store(L), delete: store(L), storeField: 'store' },
 
   /* colaborador e parceiro */

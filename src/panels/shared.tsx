@@ -6,7 +6,11 @@ import { parseMoney, sortRows, type CrmSort } from './CrmFilters';
 import { CrmBar, CrmHead } from './CrmLayout';
 import CrmCardDialog from './CrmCardDialog';
 import { OpportunitiesTab, ProposalsTab } from './ArchitectWork';
-import { AfterSalesPanel, ARCHITECT_TABS, BASE_TABS, ContactsPanel, ReportsPanel, useCrmTab } from './CrmTabs';
+import { ARCHITECT_TABS, BASE_TABS, ReportsPanel, useCrmTab } from './CrmTabs';
+import { ContactsTab } from './CrmContacts';
+import { AfterSalesTab } from './CrmAfterSales';
+import { scopeFor } from './crmData';
+import { saveAfterSale, saveCardNote } from './crmActions';
 import KanbanBoard, { useKanbanBoard } from './Kanban';
 import { CRM_STAGES, STAGE_TONES, opportunityBoardId } from './crmStages';
 import { Icon, Panel, StatusChip, Table } from './ui';
@@ -47,7 +51,7 @@ const NEXT_ACTION: Record<string, string> = { Nova: 'Responder o briefing', 'Em 
 /** "Hoje, 10:42" vira "Hoje"; "15 dez, 2026" vira "15 dez". */
 export const shortDate = (value: string) => (value ? value.split(',')[0].trim() : '');
 
-type CrmRow = { id: string; name: string; title: string; status: string; kind: string; place: string; value: string; when: string; detail: string };
+type CrmRow = { id: string; name: string; title: string; status: string; kind: string; place: string; value: string; when: string; detail: string; notes?: string };
 
 export function Crm({ engine, role }: { engine: Engine; role: 'admin' | 'profissional' }) {
   const admin = role === 'admin';
@@ -60,9 +64,9 @@ export function Crm({ engine, role }: { engine: Engine; role: 'admin' | 'profiss
   const [sort, setSort] = useState<CrmSort>('recentes');
   const [onlyPriced, setOnlyPriced] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
-  const projects: CrmRow[] = engine.state.opportunities.map((item) => ({ id: item.id, name: item.client, title: item.title, status: item.status, kind: 'Projeto', place: item.location, value: item.budget, when: item.date, detail: item.detail }));
+  const projects: CrmRow[] = engine.state.opportunities.map((item) => ({ id: item.id, name: item.client, title: item.title, status: item.status, kind: 'Projeto', place: item.location, value: item.budget, when: item.date, detail: item.detail, notes: item.notes }));
   const all: CrmRow[] = admin
-    ? [...projects, ...engine.state.leads.map((lead) => ({ id: lead.id, name: lead.name, title: lead.detail, status: LEAD_STATUS[lead.stage] || lead.stage, kind: 'Loja', place: engine.storeName(lead.store), value: lead.value, when: lead.date ?? '', detail: lead.detail }))]
+    ? [...projects, ...engine.state.leads.map((lead) => ({ id: lead.id, name: lead.name, title: lead.detail, status: LEAD_STATUS[lead.stage] || lead.stage, kind: 'Loja', place: engine.storeName(lead.store), value: lead.value, when: lead.date ?? '', detail: lead.detail, notes: lead.notes }))]
     : projects;
   const needle = query.trim().toLowerCase();
   const stageActive = stageFilter !== 'Todas';
@@ -93,7 +97,7 @@ export function Crm({ engine, role }: { engine: Engine; role: 'admin' | 'profiss
   };
   const stageOptions = [{ value: 'Todas', label: 'Todas as etapas' }, ...board.stages.map((item) => ({ value: item, label: board.label(item) }))];
   const openRow = all.find((row) => row.id === openId) ?? null;
-  const askReview = (row: { id: string; name: string }) => { engine.addAudit(`Pediu avaliação de ${row.id}`, 'CRM'); engine.toast(`Pedido de avaliação enviado a ${row.name}.`); };
+  const askReview = (row: { id: string; name: string; title: string }) => saveAfterSale(engine, scopeFor(role, ''), row, engine.state.afterSales?.find((item) => item.refId === row.id), { status: 'Avaliação pedida' }, `Pedido de avaliação enviado a ${row.name}.`);
   return (
     <>
       <CrmHead
@@ -119,8 +123,8 @@ export function Crm({ engine, role }: { engine: Engine; role: 'admin' | 'profiss
       />
       {tab === 'oportunidades' && <OpportunitiesTab engine={engine} />}
       {tab === 'propostas' && <ProposalsTab engine={engine} />}
-      {tab === 'contatos' && <ContactsPanel engine={engine} rows={all.map((row) => ({ ...row, status: board.label(row.status) }))} />}
-      {tab === 'posvenda' && <AfterSalesPanel engine={engine} rows={all.filter((row) => row.status === 'Concluída').map((row) => ({ ...row, status: board.label(row.status) }))} onAsk={askReview} />}
+      {tab === 'contatos' && <ContactsTab engine={engine} scope={scopeFor(role, '')} deals={all.map((row) => ({ id: row.id, name: row.name, title: row.title, status: board.label(row.status), value: row.value }))} />}
+      {tab === 'posvenda' && <AfterSalesTab engine={engine} scope={scopeFor(role, '')} done={all.filter((row) => row.status === 'Concluída')} />}
       {tab === 'relatorios' && <ReportsPanel engine={engine} rows={all} stages={board.stages} tones={Object.fromEntries(board.stages.map((stage) => [stage, board.tone(stage)]))} label={board.label} won="Concluída" lost="Recusada" />}
       {tab === 'funil' && (mode === 'kanban' ? (
         <KanbanBoard
@@ -141,7 +145,7 @@ export function Crm({ engine, role }: { engine: Engine; role: 'admin' | 'profiss
           {list.hasMore && <LoadMoreButton onClick={list.more} />}
         </Panel>
       ))}
-      <CrmCardDialog engine={engine} card={openRow} stages={board.stages} stageLabel={board.label} nextAction={NEXT_ACTION[openRow?.status ?? ''] ?? 'Atualizar etapa'} onMove={moveRow} onAskReview={askReview} onClose={() => setOpenId(null)} />
+      <CrmCardDialog engine={engine} card={openRow} stages={board.stages} stageLabel={board.label} nextAction={NEXT_ACTION[openRow?.status ?? ''] ?? 'Atualizar etapa'} onMove={moveRow} onAskReview={askReview} onSaveNote={(card, notes) => saveCardNote(engine, card.id, notes)} onClose={() => setOpenId(null)} />
     </>
   );
 }

@@ -112,6 +112,25 @@ describe('limites por perfil', () => {
   });
 });
 
+describe('CRM: agenda de contatos e pós-venda', () => {
+  it('arquiteto e lojista guardam o que é deles; os outros perfis não entram', async () => {
+    for (const c of ['crmContacts', 'afterSales']) {
+      expect(can(arquiteto, 'create', c)).toBe(true);
+      expect(can(lojista, 'create', c)).toBe(true);
+      expect(can(cliente, 'read', c)).toBe(false);
+      expect(can(parceiro, 'create', c)).toBe(false);
+    }
+    const mine = await createRecord(arquiteto, 'crmContacts', { id: 'CT-TESTE1', name: 'Fulano', kind: 'pessoa', scope: 'profissional' });
+    expect(mine._meta.ownerId).toBe(arquiteto.id);
+    expect((await listRecords(lojista, 'crmContacts', { limit: 100 })).items.some((item) => item.id === 'CT-TESTE1')).toBe(false);
+    const shop = await createRecord(lojista, 'crmContacts', { id: 'CT-TESTE2', name: 'Contato da loja', kind: 'pessoa', store: 'qualquer' });
+    expect(shop._meta.storeSlug).toBe('bontempo');
+    expect(shop.store).toBe('bontempo');
+    expect(await status(updateRecord(outraLoja, 'crmContacts', 'CT-TESTE2', { name: 'x' }))).toBe(404);
+    expect(await status(createRecord(lojista, 'afterSales', { id: 'AS-OP-TESTE', refId: 'OP-TESTE', status: 'A contatar', rating: 0 }))).toBe(200);
+  });
+});
+
 describe('escopos de chave', () => {
   it('chave com escopo de leitura não escreve', async () => {
     const ro = { ...lojista, scopes: ['products:read'], keyId: 'k1' };

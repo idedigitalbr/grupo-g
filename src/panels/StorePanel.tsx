@@ -7,7 +7,10 @@ import type { Engine, StoreRecord } from './engine';
 import { parseMoney, sortRows, type CrmSort } from './CrmFilters';
 import { CrmBar, CrmHead } from './CrmLayout';
 import CrmCardDialog from './CrmCardDialog';
-import { AfterSalesPanel, ContactsPanel, ReportsPanel, useCrmTab } from './CrmTabs';
+import { ReportsPanel, useCrmTab } from './CrmTabs';
+import { ContactsTab } from './CrmContacts';
+import { saveAfterSale, saveCardNote } from './crmActions';
+import { AfterSalesTab } from './CrmAfterSales';
 import KanbanBoard, { useKanbanBoard } from './Kanban';
 import { LEAD_STAGES, LEAD_TONES, leadBoardId, leadStageName } from './crmStages';
 import ProfileForm from './ProfileForm';
@@ -169,8 +172,6 @@ function Leads({ engine }: ScreenProps) {
   const open = mine.filter((lead) => lead.stage !== 'Concluído');
   const won = mine.filter((lead) => lead.stage === 'Concluído').length;
   const asRow = (lead: (typeof mine)[number]) => ({ id: lead.id, name: lead.name, title: lead.detail, status: lead.stage, value: lead.value });
-  /** Igual a `asRow`, mas com o nome da etapa como aparece no quadro (pode ter sido renomeada). */
-  const shown = (lead: (typeof mine)[number]) => ({ ...asRow(lead), status: board.label(lead.stage) });
   const move = (id: string, stage: string) => {
     const lead = engine.state.leads.find((item) => item.id === id);
     if (!lead) return;
@@ -179,7 +180,7 @@ function Leads({ engine }: ScreenProps) {
     engine.commit();
     engine.toast('Etapa do lead atualizada.');
   };
-  const askReview = (row: { id: string; name: string }) => { engine.addAudit(`Pediu avaliação de ${row.id}`, 'CRM'); engine.toast(`Pedido de avaliação enviado a ${row.name}.`); };
+  const askReview = (row: { id: string; name: string; title: string }) => saveAfterSale(engine, engine.state.activeStoreId, { ...row, title: mine.find((lead) => lead.id === row.id)?.detail ?? row.title }, engine.state.afterSales?.find((item) => item.refId === row.id), { status: 'Avaliação pedida' }, `Pedido de avaliação enviado a ${row.name}.`);
   const openLead = mine.find((item) => item.id === openId);
   return (
     <>
@@ -203,8 +204,8 @@ function Leads({ engine }: ScreenProps) {
           sort, onSort: setSort, onlyPriced, onOnlyPriced: setOnlyPriced, onClear: () => { setQuery(''); setStageFilter('Todas'); setSort('recentes'); setOnlyPriced(false); }, active: filtersActive,
         }}
       />
-      {tab === 'contatos' && <ContactsPanel engine={engine} rows={mine.map(shown)} />}
-      {tab === 'posvenda' && <AfterSalesPanel engine={engine} rows={mine.filter((lead) => lead.stage === 'Concluído').map(shown)} onAsk={askReview} />}
+      {tab === 'contatos' && <ContactsTab engine={engine} scope={engine.state.activeStoreId} deals={mine.map((lead) => ({ id: lead.id, name: lead.name, title: lead.detail, status: board.label(lead.stage), value: lead.value }))} />}
+      {tab === 'posvenda' && <AfterSalesTab engine={engine} scope={engine.state.activeStoreId} done={mine.filter((lead) => lead.stage === 'Concluído').map((lead) => ({ id: lead.id, name: lead.name, title: lead.detail }))} />}
       {tab === 'relatorios' && <ReportsPanel engine={engine} showValue rows={mine.map(asRow)} stages={board.stages} tones={Object.fromEntries(board.stages.map((stage) => [stage, board.tone(stage)]))} label={board.label} won="Concluído" />}
       {tab === 'funil' && (
         <KanbanBoard
@@ -221,7 +222,7 @@ function Leads({ engine }: ScreenProps) {
           insertBetween={sort === 'recentes'}
         />
       )}
-      <CrmCardDialog engine={engine} card={openLead ? { id: openLead.id, kind: 'Loja', name: openLead.name, title: openLead.name, status: openLead.stage, place: engine.storeName(openLead.store), value: openLead.value, when: openLead.date ?? '', detail: openLead.detail } : null} stages={board.stages} stageLabel={board.label} nextAction={LEAD_NEXT[openLead?.stage ?? ''] ?? 'Atualizar etapa'} onMove={(card, stage) => { move(card.id, stage); }} onAskReview={askReview} onClose={() => setOpenId(null)} />
+      <CrmCardDialog engine={engine} card={openLead ? { id: openLead.id, kind: 'Loja', name: openLead.name, title: openLead.name, status: openLead.stage, place: engine.storeName(openLead.store), value: openLead.value, when: openLead.date ?? '', detail: openLead.detail, notes: openLead.notes } : null} stages={board.stages} stageLabel={board.label} nextAction={LEAD_NEXT[openLead?.stage ?? ''] ?? 'Atualizar etapa'} onMove={(card, stage) => { move(card.id, stage); }} onAskReview={askReview} onSaveNote={(card, notes) => saveCardNote(engine, card.id, notes)} onClose={() => setOpenId(null)} />
     </>
   );
 }
